@@ -32,7 +32,7 @@ namespace Amazon.PricingPlanManager
     public partial class AmazonPricingPlanManagerConfig : ClientConfig
     {
         private static readonly string UserAgentString =
-            InternalSDKUtils.BuildUserAgentString("Pricing Plan Manager", "4.1.100.0");
+            InternalSDKUtils.BuildUserAgentString("Pricing Plan Manager", "4.1.100.1");
 
         private static readonly AmazonPricingPlanManagerEndpointResolver EndpointResolver =
             new AmazonPricingPlanManagerEndpointResolver();

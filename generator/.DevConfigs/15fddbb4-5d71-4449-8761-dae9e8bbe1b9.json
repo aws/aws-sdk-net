@@ -1,9 +1,0 @@
-{
-  "core": {
-    "changeLogMessages": [
-      "Fixed GenericContainerCredentials retrying errors that occur while reading the container authorization token. A missing AWS_CONTAINER_AUTHORIZATION_TOKEN_FILE or a token containing a newline sequence now fails immediately instead of being retried."
-    ],
-    "type": "patch",
-    "updateMinimum": false
-  }
-}

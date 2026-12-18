@@ -32,7 +32,7 @@ namespace Amazon.CODAAccess
     public partial class AmazonCODAAccessConfig : ClientConfig
     {
         private static readonly string UserAgentString =
-            InternalSDKUtils.BuildUserAgentString("CODA Access", "4.1.100.0");
+            InternalSDKUtils.BuildUserAgentString("CODA Access", "4.1.100.1");
 
         private static readonly AmazonCODAAccessEndpointResolver EndpointResolver =
             new AmazonCODAAccessEndpointResolver();

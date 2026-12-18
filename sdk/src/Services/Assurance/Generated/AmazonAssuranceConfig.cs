@@ -32,7 +32,7 @@ namespace Amazon.Assurance
     public partial class AmazonAssuranceConfig : ClientConfig
     {
         private static readonly string UserAgentString =
-            InternalSDKUtils.BuildUserAgentString("Assurance", "4.1.100.0");
+            InternalSDKUtils.BuildUserAgentString("Assurance", "4.1.100.1");
 
         private static readonly AmazonAssuranceEndpointResolver EndpointResolver =
             new AmazonAssuranceEndpointResolver();

@@ -1,9 +1,0 @@
-{
-  "core": {
-    "changeLogMessages": [
-      "Assume role profiles (`source_profile` or `credential_source`) that set `region` now make the STS `AssumeRole` call in that region. Previously the call was made in the region from `AWS_REGION` or the default profile (us-east-1 if none was set), which could result in an unintended cross-region call."
-    ],
-    "type": "patch",
-    "updateMinimum": true
-  }
-}

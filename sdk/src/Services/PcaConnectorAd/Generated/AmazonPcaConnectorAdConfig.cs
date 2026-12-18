@@ -32,7 +32,7 @@ namespace Amazon.PcaConnectorAd
     public partial class AmazonPcaConnectorAdConfig : ClientConfig
     {
         private static readonly string UserAgentString =
-            InternalSDKUtils.BuildUserAgentString("Pca Connector Ad", "4.1.100.0");
+            InternalSDKUtils.BuildUserAgentString("Pca Connector Ad", "4.1.100.1");
 
         private static readonly AmazonPcaConnectorAdEndpointResolver EndpointResolver =
             new AmazonPcaConnectorAdEndpointResolver();

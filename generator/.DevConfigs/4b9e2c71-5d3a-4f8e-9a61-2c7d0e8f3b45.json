@@ -1,9 +1,0 @@
-{
-  "core": {
-    "updateMinimum": false,
-    "type": "patch",
-    "changeLogMessages": [
-      "Fix SigV4a signing (for example S3 Multi-Region Access Point requests) failing with `CryptographicException` \"Q.X and Q.Y are required fields\" when the netstandard2.0 build of AWSSDK.Core runs on .NET Framework, such as AWS.Tools in Windows PowerShell 5.1."
-    ]
-  }
-}

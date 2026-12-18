@@ -1,3 +1,21 @@
+### 4.1.27.0 (2026-12-18 19:18 UTC)
+* CloudFormation (4.1.101.0)
+	* AWS CloudFormation ListStacks now returns AliasName in each StackSummary, so you can identify the alias associated with each stack directly from the list results.
+* CODA (4.1.101.0)
+	* This release removes the optional Message and StatusReason members from AWS IAM CODA delegation operations and responses. It also removes ExpiresAt from capability grant responses. Use the delegation's ExpiresAt instead.
+* Polly (4.1.101.0)
+	* Added support for the new voices - Gergely (hu-HU), Kieran (en-GB), Lubomir (sk-SK), Maitane (eu-ES), Nick (en-GB), Sadie (en-GB), Spencer (en-GB) and Tereixa (gl-ES). They are available as a Generative voices only.
+* S3 (4.1.100.2)
+	* Fixed a bug where GetPreSignedURL could generate a presigned URL with a zero or negative expiry when Expires is not at least one second in the future. An ArgumentException is now thrown instead.
+* SageMaker (4.1.102.0)
+	* Adds ClusterConfig to ComputeSpec in CreateAIRecommendationJob, so recommendations can be benchmarked on an existing SageMaker HyperPod cluster.
+* Core 4.1.100.2
+	* Assume role profiles (`source_profile` or `credential_source`) that set `region` now make the STS `AssumeRole` call in that region. Previously the call was made in the region from `AWS_REGION` or the default profile (us-east-1 if none was set), which could result in an unintended cross-region call.
+	* Fix SigV4a signing (for example S3 Multi-Region Access Point requests) failing with `CryptographicException` "Q.X and Q.Y are required fields" when the netstandard2.0 build of AWSSDK.Core runs on .NET Framework, such as AWS.Tools in Windows PowerShell 5.1.
+	* Fixed GenericContainerCredentials retrying errors that occur while reading the container authorization token. A missing AWS_CONTAINER_AUTHORIZATION_TOKEN_FILE or a token containing a newline sequence now fails immediately instead of being retried.
+	* Fixed the profile-level `endpoint_url` being ignored when the profile also sets `services`. Services not listed in the `services` section (including STS and SSO, when the profile uses them to resolve credentials) now use the profile's `endpoint_url`, the same as profiles without a `services` section.
+	* All service and extension packages updated to require new Core
+
 ### 4.1.26.0 (2026-12-17 19:12 UTC)
 * CloudFront (4.1.101.0)
 	* CloudFront now returns StatusReasonCode and StatusReason on the domains of a distribution tenant, which explain why a domain is active or inactive and which certificate, if any, CloudFront uses to serve it over HTTPS.

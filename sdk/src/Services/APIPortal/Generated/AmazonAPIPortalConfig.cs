@@ -32,7 +32,7 @@ namespace Amazon.APIPortal
     public partial class AmazonAPIPortalConfig : ClientConfig
     {
         private static readonly string UserAgentString =
-            InternalSDKUtils.BuildUserAgentString("APIPortal", "4.1.100.0");
+            InternalSDKUtils.BuildUserAgentString("APIPortal", "4.1.100.1");
 
         private static readonly AmazonAPIPortalEndpointResolver EndpointResolver =
             new AmazonAPIPortalEndpointResolver();

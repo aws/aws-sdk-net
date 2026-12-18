@@ -32,7 +32,7 @@ namespace Amazon.AgentDiscovery
     public partial class AmazonAgentDiscoveryConfig : ClientConfig
     {
         private static readonly string UserAgentString =
-            InternalSDKUtils.BuildUserAgentString("Agent Discovery", "4.1.100.0");
+            InternalSDKUtils.BuildUserAgentString("Agent Discovery", "4.1.100.1");
 
         private static readonly AmazonAgentDiscoveryEndpointResolver EndpointResolver =
             new AmazonAgentDiscoveryEndpointResolver();

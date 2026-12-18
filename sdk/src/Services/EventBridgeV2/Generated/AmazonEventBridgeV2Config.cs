@@ -32,7 +32,7 @@ namespace Amazon.EventBridgeV2
     public partial class AmazonEventBridgeV2Config : ClientConfig
     {
         private static readonly string UserAgentString =
-            InternalSDKUtils.BuildUserAgentString("EventBridgeV2", "4.1.100.0");
+            InternalSDKUtils.BuildUserAgentString("EventBridgeV2", "4.1.100.1");
 
         private static readonly AmazonEventBridgeV2EndpointResolver EndpointResolver =
             new AmazonEventBridgeV2EndpointResolver();

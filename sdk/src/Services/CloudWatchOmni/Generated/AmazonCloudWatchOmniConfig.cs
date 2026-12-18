@@ -32,7 +32,7 @@ namespace Amazon.CloudWatchOmni
     public partial class AmazonCloudWatchOmniConfig : ClientConfig
     {
         private static readonly string UserAgentString =
-            InternalSDKUtils.BuildUserAgentString("CloudWatchOmni", "4.1.100.0");
+            InternalSDKUtils.BuildUserAgentString("CloudWatchOmni", "4.1.100.1");
 
         private static readonly AmazonCloudWatchOmniEndpointResolver EndpointResolver =
             new AmazonCloudWatchOmniEndpointResolver();

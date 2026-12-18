@@ -32,7 +32,7 @@ namespace Amazon.MarketplaceDiscovery
     public partial class AmazonMarketplaceDiscoveryConfig : ClientConfig
     {
         private static readonly string UserAgentString =
-            InternalSDKUtils.BuildUserAgentString("Marketplace Discovery", "4.1.100.0");
+            InternalSDKUtils.BuildUserAgentString("Marketplace Discovery", "4.1.100.1");
 
         private static readonly AmazonMarketplaceDiscoveryEndpointResolver EndpointResolver =
             new AmazonMarketplaceDiscoveryEndpointResolver();
