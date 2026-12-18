@@ -91,7 +91,8 @@ namespace Amazon.SageMaker.Model
         /// The compute resource specification for the recommendation job. You can specify up
         /// to 3 instance types to consider, and optionally provide capacity reservation configuration.
         /// Use <c>ResourceLimits</c> to cap the accelerator devices that a recommended deployment
-        /// can use on each instance type.
+        /// can use on each instance type. To run the job on a SageMaker HyperPod cluster, use
+        /// <c>ClusterConfig</c>.
         /// </para>
         /// </summary>
         public AIRecommendationComputeSpec ComputeSpec { get; set; }
@@ -185,7 +186,7 @@ namespace Amazon.SageMaker.Model
         /// Gets and sets the property RoleArn. 
         /// <para>
         /// The Amazon Resource Name (ARN) of an IAM role that enables Amazon SageMaker AI to
-        /// perform tasks on your behalf.
+        /// perform tasks on your behalf. You must use a role in your account.
         /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 20, Max = 2048)]

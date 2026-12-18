@@ -33,9 +33,7 @@ namespace Amazon.SageMaker.Model
     /// Container for the parameters to the CreateModelMonitorConfig operation. Creates a
     /// model monitor configuration. <para> The operation runs synchronously and is idempotent.
     /// If you retry the request with the same <c>ClientToken</c>, you get the result of the
-    /// original request. </para> <note> <para> This operation is in public preview release
-    /// for Amazon SageMaker AI and is subject to change. This feature is not recommended
-    /// for production environments. </para> </note>
+    /// original request. </para>
     /// </summary>
     public partial class CreateModelMonitorConfigRequest : AmazonSageMakerRequest
     {

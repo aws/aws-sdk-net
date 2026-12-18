@@ -48,6 +48,25 @@ namespace Amazon.SageMaker.Model
         internal bool IsSetCapacityReservationConfig() => this.CapacityReservationConfig != null;
 
         /// <summary>
+        /// Gets and sets the property ClusterConfig. 
+        /// <para>
+        /// The SageMaker HyperPod cluster to benchmark candidate deployments on. While the job
+        /// runs, SageMaker AI creates an instance group in the cluster, adds nodes of the instance
+        /// type in <c>ComputeAllowance</c> to it, up to <c>MaxNodes</c>, and removes them when
+        /// the job ends. These nodes are billed as part of your cluster. If <c>OptimizeModel</c>
+        /// is true, model optimization runs as SageMaker AI optimization jobs in your account,
+        /// not on the cluster. You can't specify <c>ClusterConfig</c> together with <c>InstanceTypes</c>
+        /// or <c>CapacityReservationConfig</c>.
+        /// </para>
+        /// </summary>
+        public AIRecommendationClusterConfig ClusterConfig { get; set; }
+
+        /// <summary>
+        /// Checks to see if the ClusterConfig property is set.
+        /// </summary>
+        internal bool IsSetClusterConfig() => this.ClusterConfig != null;
+
+        /// <summary>
         /// Gets and sets the property InstanceTypes. 
         /// <para>
         /// The list of instance types to consider for recommendations. You can specify up to
@@ -73,7 +92,9 @@ namespace Amazon.SageMaker.Model
         /// <para>
         /// Limits on the resources a recommended deployment may use. The service chooses each
         /// candidate's layout within them. Available where numeric performance targets are enabled.
-        /// Absent means no limit. These limits cap the recommended deployment.
+        /// Absent means no limit. These limits cap the recommended deployment; on a job with
+        /// <c>ComputeSpec.ClusterConfig</c>, <c>ClusterConfig.ComputeAllowance</c> caps the job's
+        /// own use of the cluster.
         /// </para>
         /// </summary>
         public AIRecommendationResourceLimits ResourceLimits { get; set; }

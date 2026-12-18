@@ -56,6 +56,17 @@ namespace Amazon.SageMaker.Model.Internal.MarshallTransformations
                 context.Writer.WriteEndObject();
             }
 
+            if (requestObject.IsSetClusterConfig())
+            {
+                context.Writer.WritePropertyName("ClusterConfig");
+                context.Writer.WriteStartObject();
+
+                var marshaller = AIRecommendationClusterConfigMarshaller.Instance;
+                marshaller.Marshall(requestObject.ClusterConfig, context);
+
+                context.Writer.WriteEndObject();
+            }
+
             if (requestObject.IsSetInstanceTypes())
             {
                 context.Writer.WritePropertyName("InstanceTypes");

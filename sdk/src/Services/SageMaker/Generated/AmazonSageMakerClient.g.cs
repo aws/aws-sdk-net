@@ -5561,12 +5561,6 @@ namespace Amazon.SageMaker
         /// The operation runs synchronously and is idempotent. If you retry the request with
         /// the same <c>ClientToken</c>, you get the result of the original request.
         /// </para>
-        ///  <note> 
-        /// <para>
-        /// This operation is in public preview release for Amazon SageMaker AI and is subject
-        /// to change. This feature is not recommended for production environments.
-        /// </para>
-        ///  </note>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the CreateModelMonitorConfig service method.</param>
         /// <returns>The response from the CreateModelMonitorConfig service method, as returned by SageMaker.</returns>
@@ -5612,12 +5606,6 @@ namespace Amazon.SageMaker
         /// The operation runs synchronously and is idempotent. If you retry the request with
         /// the same <c>ClientToken</c>, you get the result of the original request.
         /// </para>
-        ///  <note> 
-        /// <para>
-        /// This operation is in public preview release for Amazon SageMaker AI and is subject
-        /// to change. This feature is not recommended for production environments.
-        /// </para>
-        ///  </note>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the CreateModelMonitorConfig service method.</param>
         /// <param name="cancellationToken">
@@ -10910,13 +10898,6 @@ namespace Amazon.SageMaker
         /// or Amazon Resource Name (ARN). Deletion is asynchronous: the status of the configuration
         /// changes to <c>Deleting</c>, and SageMaker AI removes the configuration when deletion
         /// completes. The response is empty.
-        /// 
-        ///  <note> 
-        /// <para>
-        /// This operation is in public preview release for Amazon SageMaker AI and is subject
-        /// to change. This feature is not recommended for production environments.
-        /// </para>
-        ///  </note>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the DeleteModelMonitorConfig service method.</param>
         /// <returns>The response from the DeleteModelMonitorConfig service method, as returned by SageMaker.</returns>
@@ -10952,13 +10933,6 @@ namespace Amazon.SageMaker
         /// or Amazon Resource Name (ARN). Deletion is asynchronous: the status of the configuration
         /// changes to <c>Deleting</c>, and SageMaker AI removes the configuration when deletion
         /// completes. The response is empty.
-        /// 
-        ///  <note> 
-        /// <para>
-        /// This operation is in public preview release for Amazon SageMaker AI and is subject
-        /// to change. This feature is not recommended for production environments.
-        /// </para>
-        ///  </note>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the DeleteModelMonitorConfig service method.</param>
         /// <param name="cancellationToken">
@@ -17370,13 +17344,6 @@ namespace Amazon.SageMaker
         /// <summary>
         /// Returns information about a model monitor configuration. You identify the configuration
         /// by its name or Amazon Resource Name (ARN).
-        /// 
-        ///  <note> 
-        /// <para>
-        /// This operation is in public preview release for Amazon SageMaker AI and is subject
-        /// to change. This feature is not recommended for production environments.
-        /// </para>
-        ///  </note>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the GetModelMonitorConfig service method.</param>
         /// <returns>The response from the GetModelMonitorConfig service method, as returned by SageMaker.</returns>
@@ -17406,13 +17373,6 @@ namespace Amazon.SageMaker
         /// <summary>
         /// Returns information about a model monitor configuration. You identify the configuration
         /// by its name or Amazon Resource Name (ARN).
-        /// 
-        ///  <note> 
-        /// <para>
-        /// This operation is in public preview release for Amazon SageMaker AI and is subject
-        /// to change. This feature is not recommended for production environments.
-        /// </para>
-        ///  </note>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the GetModelMonitorConfig service method.</param>
         /// <param name="cancellationToken">
@@ -17437,13 +17397,6 @@ namespace Amazon.SageMaker
         /// Returns information about one execution of a model monitor configuration. You identify
         /// the execution by the name or Amazon Resource Name (ARN) of the configuration and the
         /// time that the execution was scheduled to run.
-        /// 
-        ///  <note> 
-        /// <para>
-        /// This operation is in public preview release for Amazon SageMaker AI and is subject
-        /// to change. This feature is not recommended for production environments.
-        /// </para>
-        ///  </note>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the GetModelMonitorExecution service method.</param>
         /// <returns>The response from the GetModelMonitorExecution service method, as returned by SageMaker.</returns>
@@ -17474,13 +17427,6 @@ namespace Amazon.SageMaker
         /// Returns information about one execution of a model monitor configuration. You identify
         /// the execution by the name or Amazon Resource Name (ARN) of the configuration and the
         /// time that the execution was scheduled to run.
-        /// 
-        ///  <note> 
-        /// <para>
-        /// This operation is in public preview release for Amazon SageMaker AI and is subject
-        /// to change. This feature is not recommended for production environments.
-        /// </para>
-        ///  </note>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the GetModelMonitorExecution service method.</param>
         /// <param name="cancellationToken">
@@ -20887,13 +20833,6 @@ namespace Amazon.SageMaker
         /// newest first. Results are paginated. To get the next page, use <c>NextToken</c>. A
         /// target can have more than one configuration, so the response includes every configuration
         /// that is attached to the target that you specify.
-        /// 
-        ///  <note> 
-        /// <para>
-        /// This operation is in public preview release for Amazon SageMaker AI and is subject
-        /// to change. This feature is not recommended for production environments.
-        /// </para>
-        ///  </note>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the ListModelMonitorConfigs service method.</param>
         /// <returns>The response from the ListModelMonitorConfigs service method, as returned by SageMaker.</returns>
@@ -20923,13 +20862,6 @@ namespace Amazon.SageMaker
         /// newest first. Results are paginated. To get the next page, use <c>NextToken</c>. A
         /// target can have more than one configuration, so the response includes every configuration
         /// that is attached to the target that you specify.
-        /// 
-        ///  <note> 
-        /// <para>
-        /// This operation is in public preview release for Amazon SageMaker AI and is subject
-        /// to change. This feature is not recommended for production environments.
-        /// </para>
-        ///  </note>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the ListModelMonitorConfigs service method.</param>
         /// <param name="cancellationToken">
@@ -20950,13 +20882,6 @@ namespace Amazon.SageMaker
         /// <summary>
         /// Lists the executions of a model monitor configuration, newest first. Results are paginated.
         /// To get the next page, use <c>NextToken</c>.
-        /// 
-        ///  <note> 
-        /// <para>
-        /// This operation is in public preview release for Amazon SageMaker AI and is subject
-        /// to change. This feature is not recommended for production environments.
-        /// </para>
-        ///  </note>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the ListModelMonitorExecutions service method.</param>
         /// <returns>The response from the ListModelMonitorExecutions service method, as returned by SageMaker.</returns>
@@ -20983,13 +20908,6 @@ namespace Amazon.SageMaker
         /// <summary>
         /// Lists the executions of a model monitor configuration, newest first. Results are paginated.
         /// To get the next page, use <c>NextToken</c>.
-        /// 
-        ///  <note> 
-        /// <para>
-        /// This operation is in public preview release for Amazon SageMaker AI and is subject
-        /// to change. This feature is not recommended for production environments.
-        /// </para>
-        ///  </note>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the ListModelMonitorExecutions service method.</param>
         /// <param name="cancellationToken">
@@ -27517,12 +27435,6 @@ namespace Amazon.SageMaker
         /// The operation runs synchronously and is idempotent. If you retry the request with
         /// the same <c>ClientToken</c>, you get the result of the original request.
         /// </para>
-        ///  <note> 
-        /// <para>
-        /// This operation is in public preview release for Amazon SageMaker AI and is subject
-        /// to change. This feature is not recommended for production environments.
-        /// </para>
-        ///  </note>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the UpdateModelMonitorConfig service method.</param>
         /// <returns>The response from the UpdateModelMonitorConfig service method, as returned by SageMaker.</returns>
@@ -27563,12 +27475,6 @@ namespace Amazon.SageMaker
         /// The operation runs synchronously and is idempotent. If you retry the request with
         /// the same <c>ClientToken</c>, you get the result of the original request.
         /// </para>
-        ///  <note> 
-        /// <para>
-        /// This operation is in public preview release for Amazon SageMaker AI and is subject
-        /// to change. This feature is not recommended for production environments.
-        /// </para>
-        ///  </note>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the UpdateModelMonitorConfig service method.</param>
         /// <param name="cancellationToken">

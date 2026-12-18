@@ -10239,6 +10239,30 @@
     <max>8000</max>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.SageMaker.Model.AIRecommendationClusterConfig.ClusterArn</property>
+    <min>0</min>
+    <max>256</max>
+    <pattern>^arn:aws[a-z\-]*:sagemaker:[a-z0-9\-]*:[0-9]{12}:cluster/[a-z0-9]{12}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SageMaker.Model.AIRecommendationClusterConfig.Namespace</property>
+    <min>1</min>
+    <max>63</max>
+    <pattern>^[a-z0-9]([-a-z0-9]*[a-z0-9])?$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SageMaker.Model.AIRecommendationClusterConfig.PriorityClassName</property>
+    <min>1</min>
+    <max>63</max>
+    <pattern>^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SageMaker.Model.AIRecommendationClusterConfig.QueueName</property>
+    <min>1</min>
+    <max>63</max>
+    <pattern>^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.SageMaker.Model.AIRecommendationConstraint.Target</property>
     <min>0</min>
     <max>1000000000</max>
@@ -10289,6 +10313,10 @@
     <min>1</min>
     <max>2048</max>
     <pattern>^arn:aws[a-z\-]*:sagemaker:[a-z0-9\-]{9,16}:[0-9]{12}:model-package/[\S]{1,2048}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SageMaker.Model.AIRecommendationNodeLimit.MaxNodes</property>
+    <min>1</min>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.SageMaker.Model.AIRecommendationOutputConfig.ModelPackageGroupIdentifier</property>

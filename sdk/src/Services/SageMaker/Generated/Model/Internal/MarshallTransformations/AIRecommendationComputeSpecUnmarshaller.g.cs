@@ -60,6 +60,13 @@ namespace Amazon.SageMaker.Model.Internal.MarshallTransformations
                     continue;
                 }
 
+                if (context.TestExpression("ClusterConfig", targetDepth, ref reader))
+                {
+                    var unmarshaller = AIRecommendationClusterConfigUnmarshaller.Instance;
+                    unmarshalledObject.ClusterConfig = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
                 if (context.TestExpression("InstanceTypes", targetDepth, ref reader))
                 {
                     var unmarshaller = new JsonListUnmarshaller<string, StringUnmarshaller>(StringUnmarshaller.Instance);

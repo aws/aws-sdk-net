@@ -40,8 +40,8 @@ namespace Amazon.SageMaker.Model
         /// <para>
         /// The most accelerator devices a recommended deployment may use, per instance type.
         /// Each instance type may appear at most once and, when <c>InstanceTypes</c> is set,
-        /// must be one of them. An instance type with no entry has no limit. Absent means no
-        /// limit.
+        /// must be one of them. On a cluster job it must be the instance type <c>ClusterConfig.ComputeAllowance.NodeLimits</c>
+        /// selects. An instance type with no entry has no limit. Absent means no limit.
         /// </para>
         /// <para />
         /// Starting with version 4 of the SDK this property will default to null. If no data

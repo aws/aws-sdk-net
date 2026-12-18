@@ -35,9 +35,7 @@ namespace Amazon.SageMaker.Model
     /// or an Amazon Bedrock model, in your account. SageMaker AI lists the configurations
     /// newest first. Results are paginated. To get the next page, use <c>NextToken</c>. A
     /// target can have more than one configuration, so the response includes every configuration
-    /// that is attached to the target that you specify. <note> <para> This operation is in
-    /// public preview release for Amazon SageMaker AI and is subject to change. This feature
-    /// is not recommended for production environments. </para> </note>
+    /// that is attached to the target that you specify.
     /// </summary>
     public partial class ListModelMonitorConfigsRequest : AmazonSageMakerRequest
     {
