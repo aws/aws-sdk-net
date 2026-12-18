@@ -45,10 +45,15 @@ namespace AWSSDK.ProtocolTests.Utils
 
         /// <summary>
         /// Replaces the HttpHandler of the client's pipeline with one backed by a <see cref="MockHttpRequestFactory{T}"/>
-        /// that always returns the given response.
+        /// that always returns the given response. <paramref name="useGeneratedMarshallers"/> clears the client's
+        /// <c>Protocol</c>, so the generated marshallers handle the request instead of the schema protocol.
         /// </summary>
-        public static PlatformMockHttpRequestFactory InjectMockHttp(AmazonServiceClient client, MockHttpResponse response)
+        public static PlatformMockHttpRequestFactory InjectMockHttp(AmazonServiceClient client, MockHttpResponse response, bool useGeneratedMarshallers = false)
         {
+            if (useGeneratedMarshallers)
+            {
+                ((ClientConfig)client.Config).Protocol = null;
+            }
             var factory = new PlatformMockHttpRequestFactory(response);
             CustomResponses.ReplaceHttpRequestHandler(client, factory);
             return factory;

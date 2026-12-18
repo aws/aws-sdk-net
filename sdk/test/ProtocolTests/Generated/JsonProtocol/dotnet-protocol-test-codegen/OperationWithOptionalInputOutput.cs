@@ -47,7 +47,9 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
         [TestCategory("ProtocolTest")]
         [TestCategory("RequestTest")]
         [TestCategory("JsonProtocol")]
-        public async Task can_call_operation_with_no_input_or_outputRequest()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task can_call_operation_with_no_input_or_outputRequest(bool useGeneratedMarshallers)
         {
             // Arrange
             var request = new OperationWithOptionalInputOutputRequest
@@ -64,7 +66,7 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
             {
                 ContentType = "application/json",
                 Body = Encoding.UTF8.GetBytes("{}"),
-            });
+            }, useGeneratedMarshallers);
 
             // Act
             await client.OperationWithOptionalInputOutputAsync(request).ConfigureAwait(false);
@@ -86,7 +88,9 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
         [TestCategory("ProtocolTest")]
         [TestCategory("RequestTest")]
         [TestCategory("JsonProtocol")]
-        public async Task can_call_operation_with_optional_inputRequest()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task can_call_operation_with_optional_inputRequest(bool useGeneratedMarshallers)
         {
             // Arrange
             var request = new OperationWithOptionalInputOutputRequest
@@ -104,7 +108,7 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
             {
                 ContentType = "application/json",
                 Body = Encoding.UTF8.GetBytes("{}"),
-            });
+            }, useGeneratedMarshallers);
 
             // Act
             await client.OperationWithOptionalInputOutputAsync(request).ConfigureAwait(false);

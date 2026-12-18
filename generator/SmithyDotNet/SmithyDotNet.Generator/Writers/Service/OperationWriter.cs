@@ -52,7 +52,8 @@ public sealed class OperationWriter(GenerationContext context, string modelFileN
         var members = ApplyEventStreamPublisher(operation, TypeMapper.ResolveMembers(operation.Input, context));
         var obsolete = TypeMapper.BuildObsolete(operation.Input);
         var checksum = operation.Shape.GetHttpChecksum();
-        var record = new OperationRecord(className, baseClass, doc, members, operation.Input, obsolete, HttpChecksum: checksum);
+        var exposesTraitMemberValues = context.UsesSchemaSerde && OperationSchemaWriter.TraitMemberValues(context, operation).Count > 0;
+        var record = new OperationRecord(className, baseClass, doc, members, operation.Input, obsolete, HttpChecksum: checksum, ExposesTraitMemberValues: exposesTraitMemberValues);
         return WriteClass(record, cancellationToken, writer => OperationSchemaWriter.Write(writer, context, operation, members));
     }
 
@@ -138,7 +139,8 @@ public sealed class OperationWriter(GenerationContext context, string modelFileN
         string? Obsolete = null,
         List<Member>? StreamingMembers = null,
         bool HasRequestEventStream = false,
-        HttpChecksumTrait? HttpChecksum = null);
+        HttpChecksumTrait? HttpChecksum = null,
+        bool ExposesTraitMemberValues = false);
 
     // Core cannot validate the other modeled algorithms (ChecksumUtils.UnsupportedChecksumAlgorithms), so they are left out.
     internal static readonly HashSet<string> ValidatableResponseAlgorithms = ["CRC32C", "CRC32", "SHA256", "SHA1", "CRC64NVME", "SHA512"];
@@ -159,7 +161,7 @@ public sealed class OperationWriter(GenerationContext context, string modelFileN
             {
                 writer.WriteLine(obsolete);
             }
-            writer.OpenBlock($"public partial class {opRecord.ClassName} : {ShapeSchemaWriter.BaseList(context, opRecord.BaseClass)}", () =>
+            writer.OpenBlock($"public partial class {opRecord.ClassName} : {ShapeSchemaWriter.BaseList(context, opRecord.BaseClass, opRecord.ExposesTraitMemberValues)}", () =>
             {
                 SimpleConstructorWriter.Write(writer, context, opRecord.ClassName, opRecord.Members);
                 MemberWriter.WriteMembers(writer, opRecord.Members);

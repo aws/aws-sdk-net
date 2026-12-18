@@ -48,7 +48,9 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
         [TestCategory("ProtocolTest")]
         [TestCategory("RequestTest")]
         [TestCategory("JsonProtocol")]
-        public async Task AwsJson11EnumsRequest()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task AwsJson11EnumsRequest(bool useGeneratedMarshallers)
         {
             // Arrange
             var request = new JsonEnumsRequest
@@ -84,7 +86,7 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
             {
                 ContentType = "application/json",
                 Body = Encoding.UTF8.GetBytes("{}"),
-            });
+            }, useGeneratedMarshallers);
 
             // Act
             await client.JsonEnumsAsync(request).ConfigureAwait(false);
@@ -106,7 +108,9 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
         [TestCategory("ProtocolTest")]
         [TestCategory("ResponseTest")]
         [TestCategory("JsonProtocol")]
-        public async Task AwsJson11EnumsResponse()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task AwsJson11EnumsResponse(bool useGeneratedMarshallers)
         {
             // Arrange
             var config = new AmazonJsonProtocolConfig
@@ -122,7 +126,7 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
                 Body = Encoding.ASCII.GetBytes("{\n    \"fooEnum1\": \"Foo\",\n    \"fooEnum2\": \"0\",\n    \"fooEnum3\": \"1\",\n    \"fooEnumList\": [\n        \"Foo\",\n        \"0\"\n    ],\n    \"fooEnumSet\": [\n        \"Foo\",\n        \"0\"\n    ],\n    \"fooEnumMap\": {\n        \"hi\": \"Foo\",\n        \"zero\": \"0\"\n    }\n}"),
             };
             mockResponse.Headers["Content-Type"] = "application/x-amz-json-1.1";
-            MockHttpClientUtils.InjectMockHttp(client, mockResponse);
+            MockHttpClientUtils.InjectMockHttp(client, mockResponse, useGeneratedMarshallers);
 
             // Act
             var actualResponse = await client.JsonEnumsAsync(new JsonEnumsRequest()).ConfigureAwait(false);

@@ -1,6 +1,7 @@
 using SmithyDotNet.Generator.Generation;
 using SmithyDotNet.Generator.Generation.Operations;
 using SmithyDotNet.Generator.Generation.Schemas;
+using SmithyDotNet.Generator.Model.Shapes;
 using SmithyDotNet.Generator.Model.Traits;
 using SmithyDotNet.Generator.Writers.Serialization;
 using SmithyDotNet.Generator.Writers.Service;
@@ -63,7 +64,9 @@ internal static class OperationSchemaWriter
         if (operation.Shape.GetEndpoint()?.HostPrefix is { Length: > 0 } hostPrefix)
         {
             SchemaTraitValidator.ValidateHostPrefix(operation.Name, hostPrefix);
-            traits.Text("HostPrefix", hostPrefix);
+            var inputMembers = TypeMapper.ResolveMembers(operation.Input, context).ConvertAll(member => member.ModeledName);
+            var split = HostPrefixTemplate.Split(operation.Name, hostPrefix, inputMembers);
+            traits.Add("HostPrefix", $"new {Serde}.Internal.HostPrefixTrait(literals: [{string.Join(", ", split.Literals.Select(CodeWriter.Literal))}], labels: [{string.Join(", ", split.Labels)}])");
         }
 
         traits.Flag("HttpChecksumRequired", operation.Shape.RequiresHttpChecksum());
@@ -86,6 +89,57 @@ internal static class OperationSchemaWriter
             {
                 writer.WriteLine($"{trait},");
             }
+        });
+
+        var sources = TraitMemberValues(context, operation);
+        if (sources.Count > 0)
+        {
+            WriteTraitMemberValues(writer, sources);
+        }
+    }
+
+    /// <summary>
+    /// The input members whose string values the request's traits read, with their schema indexes: the host prefix labels
+    /// and the checksum algorithm member. The request hands them out through <c>ITraitMemberValues</c>, so the protocol
+    /// does not run the whole <c>Write</c> to find them.
+    /// </summary>
+    public static IReadOnlyList<(int Index, Member Member)> TraitMemberValues(GenerationContext context, Operation operation)
+    {
+        var members = TypeMapper.ResolveMembers(operation.Input, context);
+        var indexes = new SortedSet<int>();
+        if (operation.Shape.GetEndpoint()?.HostPrefix is { Length: > 0 } hostPrefix)
+        {
+            foreach (var label in HostPrefixTemplate.Split(operation.Name, hostPrefix, members.ConvertAll(member => member.ModeledName)).Labels)
+            {
+                indexes.Add(label);
+            }
+        }
+        if (operation.Shape.GetHttpChecksum()?.RequestAlgorithmMember is { } algorithm)
+        {
+            var index = members.FindIndex(member => member.ModeledName == algorithm);
+            if (index >= 0)
+            {
+                indexes.Add(index);
+            }
+        }
+        return indexes.Select(index => (index, members[index])).ToList();
+    }
+
+    private static void WriteTraitMemberValues(CodeWriter writer, IReadOnlyList<(int Index, Member Member)> sources)
+    {
+        writer.WriteLine();
+        writer.OpenBlock($"string {ShapeSchemaWriter.TraitMemberValuesName}.GetTraitMemberValue(int index)", () =>
+        {
+            writer.OpenBlock("switch (index)", () =>
+            {
+                foreach (var (index, member) in sources)
+                {
+                    // An enum member is a ConstantClass, whose Value is the string written to the wire.
+                    var value = member.Type.Target is EnumShape ? $"{member.PropertyName}?.Value" : member.PropertyName;
+                    writer.WriteLine($"case {index}: return {value};");
+                }
+                writer.WriteLine("default: return null;");
+            });
         });
     }
 

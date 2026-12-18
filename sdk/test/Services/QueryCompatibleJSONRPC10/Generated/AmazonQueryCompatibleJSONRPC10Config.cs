@@ -49,6 +49,7 @@ namespace Amazon.QueryCompatibleJSONRPC10
         {
             base.ServiceId = "Query Compatible JSON RPC 10";
             this.AuthenticationServiceName = "querycompatiblejsonrpc10";
+            this.Protocol = new Amazon.Runtime.Serde.Protocols.AwsJson10Protocol();
         }
 
         /// <summary>

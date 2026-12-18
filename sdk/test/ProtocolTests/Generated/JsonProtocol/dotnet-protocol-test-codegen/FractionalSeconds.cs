@@ -49,7 +49,9 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
         [TestCategory("ProtocolTest")]
         [TestCategory("ResponseTest")]
         [TestCategory("JsonProtocol")]
-        public async Task AwsJson11DateTimeWithFractionalSecondsResponse()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task AwsJson11DateTimeWithFractionalSecondsResponse(bool useGeneratedMarshallers)
         {
             // Arrange
             var config = new AmazonJsonProtocolConfig
@@ -65,7 +67,7 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
                 Body = Encoding.ASCII.GetBytes("      {\n          \"datetime\": \"2000-01-02T20:34:56.123Z\"\n      }\n"),
             };
             mockResponse.Headers["Content-Type"] = "application/x-amz-json-1.1";
-            MockHttpClientUtils.InjectMockHttp(client, mockResponse);
+            MockHttpClientUtils.InjectMockHttp(client, mockResponse, useGeneratedMarshallers);
 
             // Act
             var actualResponse = await client.FractionalSecondsAsync(new FractionalSecondsRequest()).ConfigureAwait(false);

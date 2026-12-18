@@ -74,18 +74,27 @@ namespace Amazon.Runtime.Serde.Codecs.Json
 
         public override void ReadInto(ISerializableStruct target) => TryReadInto(target);
 
-        // False for an empty body, as the generated unmarshallers treat it: nothing to read, the response keeps its
-        // initial values. (Detected before the first Read, which rejects an empty final block.)
+        // False for an empty or null body, which leaves the target untouched. An array or string at the root is skipped
+        // and reads as an empty structure, as the generated unmarshallers read one; a number or boolean throws.
+        // (An empty body is detected before the first Read, which rejects an empty final block.)
         public override bool TryReadInto(ISerializableStruct target)
         {
             var reader = Open();
             try
             {
-                if (reader.Reader.IsFinalBlock)
+                if (reader.Reader.IsFinalBlock || !reader.Read() || reader.TokenType == JsonTokenType.Null)
+                {
                     return false;
-                // A null body reads as an empty response.
-                if (reader.Read() && reader.TokenType != JsonTokenType.Null)
+                }
+
+                if (reader.TokenType == JsonTokenType.StartArray || reader.TokenType == JsonTokenType.String)
+                {
+                    Skip(ref reader);
+                }
+                else
+                {
                     ReadMembers(ref reader, target);
+                }
                 return true;
             }
             finally
@@ -114,7 +123,11 @@ namespace Amazon.Runtime.Serde.Codecs.Json
             }
         }
 
-        private StreamingUtf8JsonReader Open() => new StreamingUtf8JsonReader(_stream, AWSConfigs.StreamingUtf8JsonReaderBufferSize ?? 4096, _maxDepth);
+        // The reader every body is read with: the configured buffer size and the client's maximum depth.
+        internal static StreamingUtf8JsonReader OpenReader(Stream stream, int maxDepth) =>
+            new StreamingUtf8JsonReader(stream, AWSConfigs.StreamingUtf8JsonReaderBufferSize ?? 4096, maxDepth);
+
+        private StreamingUtf8JsonReader Open() => OpenReader(_stream, _maxDepth);
 
         #region Walking the body
 

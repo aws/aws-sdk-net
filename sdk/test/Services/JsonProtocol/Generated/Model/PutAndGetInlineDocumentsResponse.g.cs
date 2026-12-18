@@ -32,7 +32,7 @@ namespace Amazon.JsonProtocol.Model
     /// <summary>
     /// This is the response object from the PutAndGetInlineDocuments operation.
     /// </summary>
-    public partial class PutAndGetInlineDocumentsResponse : AmazonWebServiceResponse
+    public partial class PutAndGetInlineDocumentsResponse : AmazonWebServiceResponse, Amazon.Runtime.Serde.ISerializableStruct
     {
         /// <summary>
         /// Gets and sets the property InlineDocument.
@@ -43,5 +43,32 @@ namespace Amazon.JsonProtocol.Model
         /// Checks to see if the InlineDocument property is set.
         /// </summary>
         internal bool IsSetInlineDocument() => !this.InlineDocument.IsNull();
+
+        internal static readonly Amazon.Runtime.Serde.Internal.StructureSchema ShapeSchema = new Amazon.Runtime.Serde.Internal.StructureSchema("PutAndGetInlineDocumentsInputOutput")
+        {
+            Create = static () => new PutAndGetInlineDocumentsResponse(),
+            Members =
+            [
+                new("inlineDocument", Amazon.Runtime.Serde.Internal.Prelude.Document),
+            ],
+        };
+
+        Amazon.Runtime.Serde.Internal.StructureSchema Amazon.Runtime.Serde.ISerializableStruct.Schema => ShapeSchema;
+
+        void Amazon.Runtime.Serde.ISerializableStruct.Write(Amazon.Runtime.Serde.ShapeWriter writer)
+        {
+            if (IsSetInlineDocument())
+            {
+                writer.WriteDocument(ShapeSchema.Member(0), InlineDocument);
+            }
+        }
+
+        void Amazon.Runtime.Serde.ISerializableStruct.ReadMember(int index, Amazon.Runtime.Serde.ShapeReader reader)
+        {
+            switch (index)
+            {
+                case 0: InlineDocument = reader.ReadDocument(ShapeSchema.Member(0)); break;
+            }
+        }
     }
 }

@@ -48,7 +48,9 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
         [TestCategory("ProtocolTest")]
         [TestCategory("RequestTest")]
         [TestCategory("JsonProtocol")]
-        public async Task serializes_string_shapesRequest()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task serializes_string_shapesRequest(bool useGeneratedMarshallers)
         {
             // Arrange
             var request = new KitchenSinkOperationRequest
@@ -66,7 +68,7 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
             {
                 ContentType = "application/json",
                 Body = Encoding.UTF8.GetBytes("{}"),
-            });
+            }, useGeneratedMarshallers);
 
             // Act
             await client.KitchenSinkOperationAsync(request).ConfigureAwait(false);
@@ -89,7 +91,9 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
         [TestCategory("ProtocolTest")]
         [TestCategory("RequestTest")]
         [TestCategory("JsonProtocol")]
-        public async Task serializes_string_shapes_with_jsonvalue_traitRequest()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task serializes_string_shapes_with_jsonvalue_traitRequest(bool useGeneratedMarshallers)
         {
             // Arrange
             var request = new KitchenSinkOperationRequest
@@ -107,7 +111,7 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
             {
                 ContentType = "application/json",
                 Body = Encoding.UTF8.GetBytes("{}"),
-            });
+            }, useGeneratedMarshallers);
 
             // Act
             await client.KitchenSinkOperationAsync(request).ConfigureAwait(false);
@@ -130,7 +134,9 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
         [TestCategory("ProtocolTest")]
         [TestCategory("RequestTest")]
         [TestCategory("JsonProtocol")]
-        public async Task serializes_integer_shapesRequest()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task serializes_integer_shapesRequest(bool useGeneratedMarshallers)
         {
             // Arrange
             var request = new KitchenSinkOperationRequest
@@ -148,7 +154,7 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
             {
                 ContentType = "application/json",
                 Body = Encoding.UTF8.GetBytes("{}"),
-            });
+            }, useGeneratedMarshallers);
 
             // Act
             await client.KitchenSinkOperationAsync(request).ConfigureAwait(false);
@@ -171,7 +177,9 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
         [TestCategory("ProtocolTest")]
         [TestCategory("RequestTest")]
         [TestCategory("JsonProtocol")]
-        public async Task serializes_long_shapesRequest()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task serializes_long_shapesRequest(bool useGeneratedMarshallers)
         {
             // Arrange
             var request = new KitchenSinkOperationRequest
@@ -189,7 +197,7 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
             {
                 ContentType = "application/json",
                 Body = Encoding.UTF8.GetBytes("{}"),
-            });
+            }, useGeneratedMarshallers);
 
             // Act
             await client.KitchenSinkOperationAsync(request).ConfigureAwait(false);
@@ -212,7 +220,9 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
         [TestCategory("ProtocolTest")]
         [TestCategory("RequestTest")]
         [TestCategory("JsonProtocol")]
-        public async Task serializes_float_shapesRequest()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task serializes_float_shapesRequest(bool useGeneratedMarshallers)
         {
             // Arrange
             var request = new KitchenSinkOperationRequest
@@ -230,7 +240,7 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
             {
                 ContentType = "application/json",
                 Body = Encoding.UTF8.GetBytes("{}"),
-            });
+            }, useGeneratedMarshallers);
 
             // Act
             await client.KitchenSinkOperationAsync(request).ConfigureAwait(false);
@@ -253,7 +263,9 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
         [TestCategory("ProtocolTest")]
         [TestCategory("RequestTest")]
         [TestCategory("JsonProtocol")]
-        public async Task serializes_double_shapesRequest()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task serializes_double_shapesRequest(bool useGeneratedMarshallers)
         {
             // Arrange
             var request = new KitchenSinkOperationRequest
@@ -271,7 +283,7 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
             {
                 ContentType = "application/json",
                 Body = Encoding.UTF8.GetBytes("{}"),
-            });
+            }, useGeneratedMarshallers);
 
             // Act
             await client.KitchenSinkOperationAsync(request).ConfigureAwait(false);
@@ -294,7 +306,9 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
         [TestCategory("ProtocolTest")]
         [TestCategory("RequestTest")]
         [TestCategory("JsonProtocol")]
-        public async Task serializes_blob_shapesRequest()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task serializes_blob_shapesRequest(bool useGeneratedMarshallers)
         {
             // Arrange
             var request = new KitchenSinkOperationRequest
@@ -312,7 +326,7 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
             {
                 ContentType = "application/json",
                 Body = Encoding.UTF8.GetBytes("{}"),
-            });
+            }, useGeneratedMarshallers);
 
             // Act
             await client.KitchenSinkOperationAsync(request).ConfigureAwait(false);
@@ -335,7 +349,9 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
         [TestCategory("ProtocolTest")]
         [TestCategory("RequestTest")]
         [TestCategory("JsonProtocol")]
-        public async Task serializes_boolean_shapes_trueRequest()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task serializes_boolean_shapes_trueRequest(bool useGeneratedMarshallers)
         {
             // Arrange
             var request = new KitchenSinkOperationRequest
@@ -353,7 +369,7 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
             {
                 ContentType = "application/json",
                 Body = Encoding.UTF8.GetBytes("{}"),
-            });
+            }, useGeneratedMarshallers);
 
             // Act
             await client.KitchenSinkOperationAsync(request).ConfigureAwait(false);
@@ -376,7 +392,9 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
         [TestCategory("ProtocolTest")]
         [TestCategory("RequestTest")]
         [TestCategory("JsonProtocol")]
-        public async Task serializes_boolean_shapes_falseRequest()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task serializes_boolean_shapes_falseRequest(bool useGeneratedMarshallers)
         {
             // Arrange
             var request = new KitchenSinkOperationRequest
@@ -394,7 +412,7 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
             {
                 ContentType = "application/json",
                 Body = Encoding.UTF8.GetBytes("{}"),
-            });
+            }, useGeneratedMarshallers);
 
             // Act
             await client.KitchenSinkOperationAsync(request).ConfigureAwait(false);
@@ -417,7 +435,9 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
         [TestCategory("ProtocolTest")]
         [TestCategory("RequestTest")]
         [TestCategory("JsonProtocol")]
-        public async Task serializes_timestamp_shapesRequest()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task serializes_timestamp_shapesRequest(bool useGeneratedMarshallers)
         {
             // Arrange
             var request = new KitchenSinkOperationRequest
@@ -435,7 +455,7 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
             {
                 ContentType = "application/json",
                 Body = Encoding.UTF8.GetBytes("{}"),
-            });
+            }, useGeneratedMarshallers);
 
             // Act
             await client.KitchenSinkOperationAsync(request).ConfigureAwait(false);
@@ -458,7 +478,9 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
         [TestCategory("ProtocolTest")]
         [TestCategory("RequestTest")]
         [TestCategory("JsonProtocol")]
-        public async Task serializes_timestamp_shapes_with_iso8601_timestampformatRequest()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task serializes_timestamp_shapes_with_iso8601_timestampformatRequest(bool useGeneratedMarshallers)
         {
             // Arrange
             var request = new KitchenSinkOperationRequest
@@ -476,7 +498,7 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
             {
                 ContentType = "application/json",
                 Body = Encoding.UTF8.GetBytes("{}"),
-            });
+            }, useGeneratedMarshallers);
 
             // Act
             await client.KitchenSinkOperationAsync(request).ConfigureAwait(false);
@@ -499,7 +521,9 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
         [TestCategory("ProtocolTest")]
         [TestCategory("RequestTest")]
         [TestCategory("JsonProtocol")]
-        public async Task serializes_timestamp_shapes_with_httpdate_timestampformatRequest()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task serializes_timestamp_shapes_with_httpdate_timestampformatRequest(bool useGeneratedMarshallers)
         {
             // Arrange
             var request = new KitchenSinkOperationRequest
@@ -517,7 +541,7 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
             {
                 ContentType = "application/json",
                 Body = Encoding.UTF8.GetBytes("{}"),
-            });
+            }, useGeneratedMarshallers);
 
             // Act
             await client.KitchenSinkOperationAsync(request).ConfigureAwait(false);
@@ -540,7 +564,9 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
         [TestCategory("ProtocolTest")]
         [TestCategory("RequestTest")]
         [TestCategory("JsonProtocol")]
-        public async Task serializes_timestamp_shapes_with_unixtimestamp_timestampformatRequest()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task serializes_timestamp_shapes_with_unixtimestamp_timestampformatRequest(bool useGeneratedMarshallers)
         {
             // Arrange
             var request = new KitchenSinkOperationRequest
@@ -558,7 +584,7 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
             {
                 ContentType = "application/json",
                 Body = Encoding.UTF8.GetBytes("{}"),
-            });
+            }, useGeneratedMarshallers);
 
             // Act
             await client.KitchenSinkOperationAsync(request).ConfigureAwait(false);
@@ -581,7 +607,9 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
         [TestCategory("ProtocolTest")]
         [TestCategory("RequestTest")]
         [TestCategory("JsonProtocol")]
-        public async Task serializes_list_shapesRequest()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task serializes_list_shapesRequest(bool useGeneratedMarshallers)
         {
             // Arrange
             var request = new KitchenSinkOperationRequest
@@ -604,7 +632,7 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
             {
                 ContentType = "application/json",
                 Body = Encoding.UTF8.GetBytes("{}"),
-            });
+            }, useGeneratedMarshallers);
 
             // Act
             await client.KitchenSinkOperationAsync(request).ConfigureAwait(false);
@@ -627,7 +655,9 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
         [TestCategory("ProtocolTest")]
         [TestCategory("RequestTest")]
         [TestCategory("JsonProtocol")]
-        public async Task serializes_empty_list_shapesRequest()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task serializes_empty_list_shapesRequest(bool useGeneratedMarshallers)
         {
             // Arrange
             var request = new KitchenSinkOperationRequest
@@ -647,7 +677,7 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
             {
                 ContentType = "application/json",
                 Body = Encoding.UTF8.GetBytes("{}"),
-            });
+            }, useGeneratedMarshallers);
 
             // Act
             await client.KitchenSinkOperationAsync(request).ConfigureAwait(false);
@@ -670,7 +700,9 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
         [TestCategory("ProtocolTest")]
         [TestCategory("RequestTest")]
         [TestCategory("JsonProtocol")]
-        public async Task serializes_list_of_map_shapesRequest()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task serializes_list_of_map_shapesRequest(bool useGeneratedMarshallers)
         {
             // Arrange
             var request = new KitchenSinkOperationRequest
@@ -705,7 +737,7 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
             {
                 ContentType = "application/json",
                 Body = Encoding.UTF8.GetBytes("{}"),
-            });
+            }, useGeneratedMarshallers);
 
             // Act
             await client.KitchenSinkOperationAsync(request).ConfigureAwait(false);
@@ -728,7 +760,9 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
         [TestCategory("ProtocolTest")]
         [TestCategory("RequestTest")]
         [TestCategory("JsonProtocol")]
-        public async Task serializes_list_of_structure_shapesRequest()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task serializes_list_of_structure_shapesRequest(bool useGeneratedMarshallers)
         {
             // Arrange
             var request = new KitchenSinkOperationRequest
@@ -760,7 +794,7 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
             {
                 ContentType = "application/json",
                 Body = Encoding.UTF8.GetBytes("{}"),
-            });
+            }, useGeneratedMarshallers);
 
             // Act
             await client.KitchenSinkOperationAsync(request).ConfigureAwait(false);
@@ -783,7 +817,9 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
         [TestCategory("ProtocolTest")]
         [TestCategory("RequestTest")]
         [TestCategory("JsonProtocol")]
-        public async Task serializes_list_of_recursive_structure_shapesRequest()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task serializes_list_of_recursive_structure_shapesRequest(bool useGeneratedMarshallers)
         {
             // Arrange
             var request = new KitchenSinkOperationRequest
@@ -819,7 +855,7 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
             {
                 ContentType = "application/json",
                 Body = Encoding.UTF8.GetBytes("{}"),
-            });
+            }, useGeneratedMarshallers);
 
             // Act
             await client.KitchenSinkOperationAsync(request).ConfigureAwait(false);
@@ -842,7 +878,9 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
         [TestCategory("ProtocolTest")]
         [TestCategory("RequestTest")]
         [TestCategory("JsonProtocol")]
-        public async Task serializes_map_shapesRequest()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task serializes_map_shapesRequest(bool useGeneratedMarshallers)
         {
             // Arrange
             var request = new KitchenSinkOperationRequest
@@ -865,7 +903,7 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
             {
                 ContentType = "application/json",
                 Body = Encoding.UTF8.GetBytes("{}"),
-            });
+            }, useGeneratedMarshallers);
 
             // Act
             await client.KitchenSinkOperationAsync(request).ConfigureAwait(false);
@@ -888,7 +926,9 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
         [TestCategory("ProtocolTest")]
         [TestCategory("RequestTest")]
         [TestCategory("JsonProtocol")]
-        public async Task serializes_empty_map_shapesRequest()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task serializes_empty_map_shapesRequest(bool useGeneratedMarshallers)
         {
             // Arrange
             var request = new KitchenSinkOperationRequest
@@ -909,7 +949,7 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
             {
                 ContentType = "application/json",
                 Body = Encoding.UTF8.GetBytes("{}"),
-            });
+            }, useGeneratedMarshallers);
 
             // Act
             await client.KitchenSinkOperationAsync(request).ConfigureAwait(false);
@@ -932,7 +972,9 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
         [TestCategory("ProtocolTest")]
         [TestCategory("RequestTest")]
         [TestCategory("JsonProtocol")]
-        public async Task serializes_map_of_list_shapesRequest()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task serializes_map_of_list_shapesRequest(bool useGeneratedMarshallers)
         {
             // Arrange
             var request = new KitchenSinkOperationRequest
@@ -963,7 +1005,7 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
             {
                 ContentType = "application/json",
                 Body = Encoding.UTF8.GetBytes("{}"),
-            });
+            }, useGeneratedMarshallers);
 
             // Act
             await client.KitchenSinkOperationAsync(request).ConfigureAwait(false);
@@ -986,7 +1028,9 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
         [TestCategory("ProtocolTest")]
         [TestCategory("RequestTest")]
         [TestCategory("JsonProtocol")]
-        public async Task serializes_map_of_structure_shapesRequest()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task serializes_map_of_structure_shapesRequest(bool useGeneratedMarshallers)
         {
             // Arrange
             var request = new KitchenSinkOperationRequest
@@ -1015,7 +1059,7 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
             {
                 ContentType = "application/json",
                 Body = Encoding.UTF8.GetBytes("{}"),
-            });
+            }, useGeneratedMarshallers);
 
             // Act
             await client.KitchenSinkOperationAsync(request).ConfigureAwait(false);
@@ -1038,7 +1082,9 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
         [TestCategory("ProtocolTest")]
         [TestCategory("RequestTest")]
         [TestCategory("JsonProtocol")]
-        public async Task serializes_map_of_recursive_structure_shapesRequest()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task serializes_map_of_recursive_structure_shapesRequest(bool useGeneratedMarshallers)
         {
             // Arrange
             var request = new KitchenSinkOperationRequest
@@ -1077,7 +1123,7 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
             {
                 ContentType = "application/json",
                 Body = Encoding.UTF8.GetBytes("{}"),
-            });
+            }, useGeneratedMarshallers);
 
             // Act
             await client.KitchenSinkOperationAsync(request).ConfigureAwait(false);
@@ -1100,7 +1146,9 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
         [TestCategory("ProtocolTest")]
         [TestCategory("RequestTest")]
         [TestCategory("JsonProtocol")]
-        public async Task serializes_structure_shapesRequest()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task serializes_structure_shapesRequest(bool useGeneratedMarshallers)
         {
             // Arrange
             var request = new KitchenSinkOperationRequest
@@ -1121,7 +1169,7 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
             {
                 ContentType = "application/json",
                 Body = Encoding.UTF8.GetBytes("{}"),
-            });
+            }, useGeneratedMarshallers);
 
             // Act
             await client.KitchenSinkOperationAsync(request).ConfigureAwait(false);
@@ -1144,7 +1192,9 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
         [TestCategory("ProtocolTest")]
         [TestCategory("RequestTest")]
         [TestCategory("JsonProtocol")]
-        public async Task serializes_structure_members_with_locationname_traitsRequest()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task serializes_structure_members_with_locationname_traitsRequest(bool useGeneratedMarshallers)
         {
             // Arrange
             var request = new KitchenSinkOperationRequest
@@ -1165,7 +1215,7 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
             {
                 ContentType = "application/json",
                 Body = Encoding.UTF8.GetBytes("{}"),
-            });
+            }, useGeneratedMarshallers);
 
             // Act
             await client.KitchenSinkOperationAsync(request).ConfigureAwait(false);
@@ -1188,7 +1238,9 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
         [TestCategory("ProtocolTest")]
         [TestCategory("RequestTest")]
         [TestCategory("JsonProtocol")]
-        public async Task serializes_empty_structure_shapesRequest()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task serializes_empty_structure_shapesRequest(bool useGeneratedMarshallers)
         {
             // Arrange
             var request = new KitchenSinkOperationRequest
@@ -1208,7 +1260,7 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
             {
                 ContentType = "application/json",
                 Body = Encoding.UTF8.GetBytes("{}"),
-            });
+            }, useGeneratedMarshallers);
 
             // Act
             await client.KitchenSinkOperationAsync(request).ConfigureAwait(false);
@@ -1231,7 +1283,9 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
         [TestCategory("ProtocolTest")]
         [TestCategory("RequestTest")]
         [TestCategory("JsonProtocol")]
-        public async Task serializes_structure_which_have_no_membersRequest()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task serializes_structure_which_have_no_membersRequest(bool useGeneratedMarshallers)
         {
             // Arrange
             var request = new KitchenSinkOperationRequest
@@ -1251,7 +1305,7 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
             {
                 ContentType = "application/json",
                 Body = Encoding.UTF8.GetBytes("{}"),
-            });
+            }, useGeneratedMarshallers);
 
             // Act
             await client.KitchenSinkOperationAsync(request).ConfigureAwait(false);
@@ -1274,7 +1328,9 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
         [TestCategory("ProtocolTest")]
         [TestCategory("RequestTest")]
         [TestCategory("JsonProtocol")]
-        public async Task serializes_recursive_structure_shapesRequest()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task serializes_recursive_structure_shapesRequest(bool useGeneratedMarshallers)
         {
             // Arrange
             var request = new KitchenSinkOperationRequest
@@ -1317,7 +1373,7 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
             {
                 ContentType = "application/json",
                 Body = Encoding.UTF8.GetBytes("{}"),
-            });
+            }, useGeneratedMarshallers);
 
             // Act
             await client.KitchenSinkOperationAsync(request).ConfigureAwait(false);
@@ -1340,7 +1396,9 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
         [TestCategory("ProtocolTest")]
         [TestCategory("ResponseTest")]
         [TestCategory("JsonProtocol")]
-        public async Task parses_operations_with_empty_json_bodiesResponse()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task parses_operations_with_empty_json_bodiesResponse(bool useGeneratedMarshallers)
         {
             // Arrange
             var config = new AmazonJsonProtocolConfig
@@ -1356,7 +1414,7 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
                 Body = Encoding.ASCII.GetBytes("{}"),
             };
             mockResponse.Headers["Content-Type"] = "application/x-amz-json-1.1";
-            MockHttpClientUtils.InjectMockHttp(client, mockResponse);
+            MockHttpClientUtils.InjectMockHttp(client, mockResponse, useGeneratedMarshallers);
 
             // Act
             var actualResponse = await client.KitchenSinkOperationAsync(new KitchenSinkOperationRequest()).ConfigureAwait(false);
@@ -1376,7 +1434,9 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
         [TestCategory("ProtocolTest")]
         [TestCategory("ResponseTest")]
         [TestCategory("JsonProtocol")]
-        public async Task parses_string_shapesResponse()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task parses_string_shapesResponse(bool useGeneratedMarshallers)
         {
             // Arrange
             var config = new AmazonJsonProtocolConfig
@@ -1392,7 +1452,7 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
                 Body = Encoding.ASCII.GetBytes("{\"String\":\"string-value\"}"),
             };
             mockResponse.Headers["Content-Type"] = "application/x-amz-json-1.1";
-            MockHttpClientUtils.InjectMockHttp(client, mockResponse);
+            MockHttpClientUtils.InjectMockHttp(client, mockResponse, useGeneratedMarshallers);
 
             // Act
             var actualResponse = await client.KitchenSinkOperationAsync(new KitchenSinkOperationRequest()).ConfigureAwait(false);
@@ -1413,7 +1473,9 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
         [TestCategory("ProtocolTest")]
         [TestCategory("ResponseTest")]
         [TestCategory("JsonProtocol")]
-        public async Task parses_integer_shapesResponse()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task parses_integer_shapesResponse(bool useGeneratedMarshallers)
         {
             // Arrange
             var config = new AmazonJsonProtocolConfig
@@ -1429,7 +1491,7 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
                 Body = Encoding.ASCII.GetBytes("{\"Integer\":1234}"),
             };
             mockResponse.Headers["Content-Type"] = "application/x-amz-json-1.1";
-            MockHttpClientUtils.InjectMockHttp(client, mockResponse);
+            MockHttpClientUtils.InjectMockHttp(client, mockResponse, useGeneratedMarshallers);
 
             // Act
             var actualResponse = await client.KitchenSinkOperationAsync(new KitchenSinkOperationRequest()).ConfigureAwait(false);
@@ -1450,7 +1512,9 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
         [TestCategory("ProtocolTest")]
         [TestCategory("ResponseTest")]
         [TestCategory("JsonProtocol")]
-        public async Task parses_long_shapesResponse()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task parses_long_shapesResponse(bool useGeneratedMarshallers)
         {
             // Arrange
             var config = new AmazonJsonProtocolConfig
@@ -1466,7 +1530,7 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
                 Body = Encoding.ASCII.GetBytes("{\"Long\":1234567890123456789}"),
             };
             mockResponse.Headers["Content-Type"] = "application/x-amz-json-1.1";
-            MockHttpClientUtils.InjectMockHttp(client, mockResponse);
+            MockHttpClientUtils.InjectMockHttp(client, mockResponse, useGeneratedMarshallers);
 
             // Act
             var actualResponse = await client.KitchenSinkOperationAsync(new KitchenSinkOperationRequest()).ConfigureAwait(false);
@@ -1487,7 +1551,9 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
         [TestCategory("ProtocolTest")]
         [TestCategory("ResponseTest")]
         [TestCategory("JsonProtocol")]
-        public async Task parses_float_shapesResponse()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task parses_float_shapesResponse(bool useGeneratedMarshallers)
         {
             // Arrange
             var config = new AmazonJsonProtocolConfig
@@ -1503,7 +1569,7 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
                 Body = Encoding.ASCII.GetBytes("{\"Float\":1234.5}"),
             };
             mockResponse.Headers["Content-Type"] = "application/x-amz-json-1.1";
-            MockHttpClientUtils.InjectMockHttp(client, mockResponse);
+            MockHttpClientUtils.InjectMockHttp(client, mockResponse, useGeneratedMarshallers);
 
             // Act
             var actualResponse = await client.KitchenSinkOperationAsync(new KitchenSinkOperationRequest()).ConfigureAwait(false);
@@ -1524,7 +1590,9 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
         [TestCategory("ProtocolTest")]
         [TestCategory("ResponseTest")]
         [TestCategory("JsonProtocol")]
-        public async Task parses_double_shapesResponse()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task parses_double_shapesResponse(bool useGeneratedMarshallers)
         {
             // Arrange
             var config = new AmazonJsonProtocolConfig
@@ -1540,7 +1608,7 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
                 Body = Encoding.ASCII.GetBytes("{\"Double\":123456789.12345679}"),
             };
             mockResponse.Headers["Content-Type"] = "application/x-amz-json-1.1";
-            MockHttpClientUtils.InjectMockHttp(client, mockResponse);
+            MockHttpClientUtils.InjectMockHttp(client, mockResponse, useGeneratedMarshallers);
 
             // Act
             var actualResponse = await client.KitchenSinkOperationAsync(new KitchenSinkOperationRequest()).ConfigureAwait(false);
@@ -1561,7 +1629,9 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
         [TestCategory("ProtocolTest")]
         [TestCategory("ResponseTest")]
         [TestCategory("JsonProtocol")]
-        public async Task parses_boolean_shapes_trueResponse()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task parses_boolean_shapes_trueResponse(bool useGeneratedMarshallers)
         {
             // Arrange
             var config = new AmazonJsonProtocolConfig
@@ -1577,7 +1647,7 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
                 Body = Encoding.ASCII.GetBytes("{\"Boolean\":true}"),
             };
             mockResponse.Headers["Content-Type"] = "application/x-amz-json-1.1";
-            MockHttpClientUtils.InjectMockHttp(client, mockResponse);
+            MockHttpClientUtils.InjectMockHttp(client, mockResponse, useGeneratedMarshallers);
 
             // Act
             var actualResponse = await client.KitchenSinkOperationAsync(new KitchenSinkOperationRequest()).ConfigureAwait(false);
@@ -1598,7 +1668,9 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
         [TestCategory("ProtocolTest")]
         [TestCategory("ResponseTest")]
         [TestCategory("JsonProtocol")]
-        public async Task parses_boolean_falseResponse()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task parses_boolean_falseResponse(bool useGeneratedMarshallers)
         {
             // Arrange
             var config = new AmazonJsonProtocolConfig
@@ -1614,7 +1686,7 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
                 Body = Encoding.ASCII.GetBytes("{\"Boolean\":false}"),
             };
             mockResponse.Headers["Content-Type"] = "application/x-amz-json-1.1";
-            MockHttpClientUtils.InjectMockHttp(client, mockResponse);
+            MockHttpClientUtils.InjectMockHttp(client, mockResponse, useGeneratedMarshallers);
 
             // Act
             var actualResponse = await client.KitchenSinkOperationAsync(new KitchenSinkOperationRequest()).ConfigureAwait(false);
@@ -1635,7 +1707,9 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
         [TestCategory("ProtocolTest")]
         [TestCategory("ResponseTest")]
         [TestCategory("JsonProtocol")]
-        public async Task parses_blob_shapesResponse()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task parses_blob_shapesResponse(bool useGeneratedMarshallers)
         {
             // Arrange
             var config = new AmazonJsonProtocolConfig
@@ -1651,7 +1725,7 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
                 Body = Encoding.ASCII.GetBytes("{\"Blob\":\"YmluYXJ5LXZhbHVl\"}"),
             };
             mockResponse.Headers["Content-Type"] = "application/x-amz-json-1.1";
-            MockHttpClientUtils.InjectMockHttp(client, mockResponse);
+            MockHttpClientUtils.InjectMockHttp(client, mockResponse, useGeneratedMarshallers);
 
             // Act
             var actualResponse = await client.KitchenSinkOperationAsync(new KitchenSinkOperationRequest()).ConfigureAwait(false);
@@ -1672,7 +1746,9 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
         [TestCategory("ProtocolTest")]
         [TestCategory("ResponseTest")]
         [TestCategory("JsonProtocol")]
-        public async Task parses_timestamp_shapesResponse()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task parses_timestamp_shapesResponse(bool useGeneratedMarshallers)
         {
             // Arrange
             var config = new AmazonJsonProtocolConfig
@@ -1688,7 +1764,7 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
                 Body = Encoding.ASCII.GetBytes("{\"Timestamp\":946845296}"),
             };
             mockResponse.Headers["Content-Type"] = "application/x-amz-json-1.1";
-            MockHttpClientUtils.InjectMockHttp(client, mockResponse);
+            MockHttpClientUtils.InjectMockHttp(client, mockResponse, useGeneratedMarshallers);
 
             // Act
             var actualResponse = await client.KitchenSinkOperationAsync(new KitchenSinkOperationRequest()).ConfigureAwait(false);
@@ -1709,7 +1785,9 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
         [TestCategory("ProtocolTest")]
         [TestCategory("ResponseTest")]
         [TestCategory("JsonProtocol")]
-        public async Task parses_iso8601_timestampsResponse()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task parses_iso8601_timestampsResponse(bool useGeneratedMarshallers)
         {
             // Arrange
             var config = new AmazonJsonProtocolConfig
@@ -1725,7 +1803,7 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
                 Body = Encoding.ASCII.GetBytes("{\"Iso8601Timestamp\":\"2000-01-02T20:34:56Z\"}"),
             };
             mockResponse.Headers["Content-Type"] = "application/x-amz-json-1.1";
-            MockHttpClientUtils.InjectMockHttp(client, mockResponse);
+            MockHttpClientUtils.InjectMockHttp(client, mockResponse, useGeneratedMarshallers);
 
             // Act
             var actualResponse = await client.KitchenSinkOperationAsync(new KitchenSinkOperationRequest()).ConfigureAwait(false);
@@ -1746,7 +1824,9 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
         [TestCategory("ProtocolTest")]
         [TestCategory("ResponseTest")]
         [TestCategory("JsonProtocol")]
-        public async Task parses_httpdate_timestampsResponse()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task parses_httpdate_timestampsResponse(bool useGeneratedMarshallers)
         {
             // Arrange
             var config = new AmazonJsonProtocolConfig
@@ -1762,7 +1842,7 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
                 Body = Encoding.ASCII.GetBytes("{\"HttpdateTimestamp\":\"Sun, 02 Jan 2000 20:34:56 GMT\"}"),
             };
             mockResponse.Headers["Content-Type"] = "application/x-amz-json-1.1";
-            MockHttpClientUtils.InjectMockHttp(client, mockResponse);
+            MockHttpClientUtils.InjectMockHttp(client, mockResponse, useGeneratedMarshallers);
 
             // Act
             var actualResponse = await client.KitchenSinkOperationAsync(new KitchenSinkOperationRequest()).ConfigureAwait(false);
@@ -1783,7 +1863,9 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
         [TestCategory("ProtocolTest")]
         [TestCategory("ResponseTest")]
         [TestCategory("JsonProtocol")]
-        public async Task parses_list_shapesResponse()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task parses_list_shapesResponse(bool useGeneratedMarshallers)
         {
             // Arrange
             var config = new AmazonJsonProtocolConfig
@@ -1799,7 +1881,7 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
                 Body = Encoding.ASCII.GetBytes("{\"ListOfStrings\":[\"abc\",\"mno\",\"xyz\"]}"),
             };
             mockResponse.Headers["Content-Type"] = "application/x-amz-json-1.1";
-            MockHttpClientUtils.InjectMockHttp(client, mockResponse);
+            MockHttpClientUtils.InjectMockHttp(client, mockResponse, useGeneratedMarshallers);
 
             // Act
             var actualResponse = await client.KitchenSinkOperationAsync(new KitchenSinkOperationRequest()).ConfigureAwait(false);
@@ -1825,7 +1907,9 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
         [TestCategory("ProtocolTest")]
         [TestCategory("ResponseTest")]
         [TestCategory("JsonProtocol")]
-        public async Task parses_list_of_map_shapesResponse()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task parses_list_of_map_shapesResponse(bool useGeneratedMarshallers)
         {
             // Arrange
             var config = new AmazonJsonProtocolConfig
@@ -1841,7 +1925,7 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
                 Body = Encoding.ASCII.GetBytes("{\"ListOfMapsOfStrings\":[{\"size\":\"large\"},{\"color\":\"red\"}]}"),
             };
             mockResponse.Headers["Content-Type"] = "application/x-amz-json-1.1";
-            MockHttpClientUtils.InjectMockHttp(client, mockResponse);
+            MockHttpClientUtils.InjectMockHttp(client, mockResponse, useGeneratedMarshallers);
 
             // Act
             var actualResponse = await client.KitchenSinkOperationAsync(new KitchenSinkOperationRequest()).ConfigureAwait(false);
@@ -1874,7 +1958,9 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
         [TestCategory("ProtocolTest")]
         [TestCategory("ResponseTest")]
         [TestCategory("JsonProtocol")]
-        public async Task parses_list_of_list_shapesResponse()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task parses_list_of_list_shapesResponse(bool useGeneratedMarshallers)
         {
             // Arrange
             var config = new AmazonJsonProtocolConfig
@@ -1890,7 +1976,7 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
                 Body = Encoding.ASCII.GetBytes("{\"ListOfLists\":[[\"abc\",\"mno\",\"xyz\"],[\"hjk\",\"qrs\",\"tuv\"]]}"),
             };
             mockResponse.Headers["Content-Type"] = "application/x-amz-json-1.1";
-            MockHttpClientUtils.InjectMockHttp(client, mockResponse);
+            MockHttpClientUtils.InjectMockHttp(client, mockResponse, useGeneratedMarshallers);
 
             // Act
             var actualResponse = await client.KitchenSinkOperationAsync(new KitchenSinkOperationRequest()).ConfigureAwait(false);
@@ -1925,7 +2011,9 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
         [TestCategory("ProtocolTest")]
         [TestCategory("ResponseTest")]
         [TestCategory("JsonProtocol")]
-        public async Task parses_list_of_structure_shapesResponse()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task parses_list_of_structure_shapesResponse(bool useGeneratedMarshallers)
         {
             // Arrange
             var config = new AmazonJsonProtocolConfig
@@ -1941,7 +2029,7 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
                 Body = Encoding.ASCII.GetBytes("{\"ListOfStructs\":[{\"Value\":\"value-1\"},{\"Value\":\"value-2\"}]}"),
             };
             mockResponse.Headers["Content-Type"] = "application/x-amz-json-1.1";
-            MockHttpClientUtils.InjectMockHttp(client, mockResponse);
+            MockHttpClientUtils.InjectMockHttp(client, mockResponse, useGeneratedMarshallers);
 
             // Act
             var actualResponse = await client.KitchenSinkOperationAsync(new KitchenSinkOperationRequest()).ConfigureAwait(false);
@@ -1972,7 +2060,9 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
         [TestCategory("ProtocolTest")]
         [TestCategory("ResponseTest")]
         [TestCategory("JsonProtocol")]
-        public async Task parses_list_of_recursive_structure_shapesResponse()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task parses_list_of_recursive_structure_shapesResponse(bool useGeneratedMarshallers)
         {
             // Arrange
             var config = new AmazonJsonProtocolConfig
@@ -1988,7 +2078,7 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
                 Body = Encoding.ASCII.GetBytes("{\"RecursiveList\":[{\"RecursiveList\":[{\"RecursiveList\":[{\"String\":\"value\"}]}]}]}"),
             };
             mockResponse.Headers["Content-Type"] = "application/x-amz-json-1.1";
-            MockHttpClientUtils.InjectMockHttp(client, mockResponse);
+            MockHttpClientUtils.InjectMockHttp(client, mockResponse, useGeneratedMarshallers);
 
             // Act
             var actualResponse = await client.KitchenSinkOperationAsync(new KitchenSinkOperationRequest()).ConfigureAwait(false);
@@ -2027,7 +2117,9 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
         [TestCategory("ProtocolTest")]
         [TestCategory("ResponseTest")]
         [TestCategory("JsonProtocol")]
-        public async Task parses_map_shapesResponse()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task parses_map_shapesResponse(bool useGeneratedMarshallers)
         {
             // Arrange
             var config = new AmazonJsonProtocolConfig
@@ -2043,7 +2135,7 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
                 Body = Encoding.ASCII.GetBytes("{\"MapOfStrings\":{\"size\":\"large\",\"color\":\"red\"}}"),
             };
             mockResponse.Headers["Content-Type"] = "application/x-amz-json-1.1";
-            MockHttpClientUtils.InjectMockHttp(client, mockResponse);
+            MockHttpClientUtils.InjectMockHttp(client, mockResponse, useGeneratedMarshallers);
 
             // Act
             var actualResponse = await client.KitchenSinkOperationAsync(new KitchenSinkOperationRequest()).ConfigureAwait(false);
@@ -2069,7 +2161,9 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
         [TestCategory("ProtocolTest")]
         [TestCategory("ResponseTest")]
         [TestCategory("JsonProtocol")]
-        public async Task parses_map_of_list_shapesResponse()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task parses_map_of_list_shapesResponse(bool useGeneratedMarshallers)
         {
             // Arrange
             var config = new AmazonJsonProtocolConfig
@@ -2085,7 +2179,7 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
                 Body = Encoding.ASCII.GetBytes("{\"MapOfListsOfStrings\":{\"sizes\":[\"large\",\"small\"],\"colors\":[\"red\",\"green\"]}}"),
             };
             mockResponse.Headers["Content-Type"] = "application/x-amz-json-1.1";
-            MockHttpClientUtils.InjectMockHttp(client, mockResponse);
+            MockHttpClientUtils.InjectMockHttp(client, mockResponse, useGeneratedMarshallers);
 
             // Act
             var actualResponse = await client.KitchenSinkOperationAsync(new KitchenSinkOperationRequest()).ConfigureAwait(false);
@@ -2119,7 +2213,9 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
         [TestCategory("ProtocolTest")]
         [TestCategory("ResponseTest")]
         [TestCategory("JsonProtocol")]
-        public async Task parses_map_of_map_shapesResponse()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task parses_map_of_map_shapesResponse(bool useGeneratedMarshallers)
         {
             // Arrange
             var config = new AmazonJsonProtocolConfig
@@ -2135,7 +2231,7 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
                 Body = Encoding.ASCII.GetBytes("{\"MapOfMaps\":{\"sizes\":{\"large\":\"L\",\"medium\":\"M\"},\"colors\":{\"red\":\"R\",\"blue\":\"B\"}}}"),
             };
             mockResponse.Headers["Content-Type"] = "application/x-amz-json-1.1";
-            MockHttpClientUtils.InjectMockHttp(client, mockResponse);
+            MockHttpClientUtils.InjectMockHttp(client, mockResponse, useGeneratedMarshallers);
 
             // Act
             var actualResponse = await client.KitchenSinkOperationAsync(new KitchenSinkOperationRequest()).ConfigureAwait(false);
@@ -2171,7 +2267,9 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
         [TestCategory("ProtocolTest")]
         [TestCategory("ResponseTest")]
         [TestCategory("JsonProtocol")]
-        public async Task parses_map_of_structure_shapesResponse()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task parses_map_of_structure_shapesResponse(bool useGeneratedMarshallers)
         {
             // Arrange
             var config = new AmazonJsonProtocolConfig
@@ -2187,7 +2285,7 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
                 Body = Encoding.ASCII.GetBytes("{\"MapOfStructs\":{\"size\":{\"Value\":\"small\"},\"color\":{\"Value\":\"red\"}}}"),
             };
             mockResponse.Headers["Content-Type"] = "application/x-amz-json-1.1";
-            MockHttpClientUtils.InjectMockHttp(client, mockResponse);
+            MockHttpClientUtils.InjectMockHttp(client, mockResponse, useGeneratedMarshallers);
 
             // Act
             var actualResponse = await client.KitchenSinkOperationAsync(new KitchenSinkOperationRequest()).ConfigureAwait(false);
@@ -2219,7 +2317,9 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
         [TestCategory("ProtocolTest")]
         [TestCategory("ResponseTest")]
         [TestCategory("JsonProtocol")]
-        public async Task parses_map_of_recursive_structure_shapesResponse()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task parses_map_of_recursive_structure_shapesResponse(bool useGeneratedMarshallers)
         {
             // Arrange
             var config = new AmazonJsonProtocolConfig
@@ -2235,7 +2335,7 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
                 Body = Encoding.ASCII.GetBytes("{\"RecursiveMap\":{\"key-1\":{\"RecursiveMap\":{\"key-2\":{\"RecursiveMap\":{\"key-3\":{\"String\":\"value\"}}}}}}}"),
             };
             mockResponse.Headers["Content-Type"] = "application/x-amz-json-1.1";
-            MockHttpClientUtils.InjectMockHttp(client, mockResponse);
+            MockHttpClientUtils.InjectMockHttp(client, mockResponse, useGeneratedMarshallers);
 
             // Act
             var actualResponse = await client.KitchenSinkOperationAsync(new KitchenSinkOperationRequest()).ConfigureAwait(false);
@@ -2277,7 +2377,9 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
         [TestCategory("ProtocolTest")]
         [TestCategory("ResponseTest")]
         [TestCategory("JsonProtocol")]
-        public async Task parses_the_request_id_from_the_responseResponse()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task parses_the_request_id_from_the_responseResponse(bool useGeneratedMarshallers)
         {
             // Arrange
             var config = new AmazonJsonProtocolConfig
@@ -2294,7 +2396,7 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
             };
             mockResponse.Headers["Content-Type"] = "application/x-amz-json-1.1";
             mockResponse.Headers["X-Amzn-Requestid"] = "amazon-uniq-request-id";
-            MockHttpClientUtils.InjectMockHttp(client, mockResponse);
+            MockHttpClientUtils.InjectMockHttp(client, mockResponse, useGeneratedMarshallers);
 
             // Act
             var actualResponse = await client.KitchenSinkOperationAsync(new KitchenSinkOperationRequest()).ConfigureAwait(false);

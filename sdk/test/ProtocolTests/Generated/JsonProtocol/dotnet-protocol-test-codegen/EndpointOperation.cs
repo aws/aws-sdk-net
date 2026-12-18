@@ -48,7 +48,9 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
         [TestCategory("ProtocolTest")]
         [TestCategory("RequestTest")]
         [TestCategory("JsonProtocol")]
-        public async Task AwsJson11EndpointTraitRequest()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task AwsJson11EndpointTraitRequest(bool useGeneratedMarshallers)
         {
             // Arrange
             var request = new EndpointOperationRequest
@@ -65,7 +67,7 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
             {
                 ContentType = "application/json",
                 Body = Encoding.UTF8.GetBytes("{}"),
-            });
+            }, useGeneratedMarshallers);
 
             // Act
             await client.EndpointOperationAsync(request).ConfigureAwait(false);

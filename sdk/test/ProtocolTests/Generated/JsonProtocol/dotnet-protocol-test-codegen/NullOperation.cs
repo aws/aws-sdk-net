@@ -48,7 +48,9 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
         [TestCategory("ProtocolTest")]
         [TestCategory("RequestTest")]
         [TestCategory("JsonProtocol")]
-        public async Task AwsJson11StructuresDontSerializeNullValuesRequest()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task AwsJson11StructuresDontSerializeNullValuesRequest(bool useGeneratedMarshallers)
         {
             // Arrange
             var request = new NullOperationRequest
@@ -66,7 +68,7 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
             {
                 ContentType = "application/json",
                 Body = Encoding.UTF8.GetBytes("{}"),
-            });
+            }, useGeneratedMarshallers);
 
             // Act
             await client.NullOperationAsync(request).ConfigureAwait(false);
@@ -88,7 +90,9 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
         [TestCategory("ProtocolTest")]
         [TestCategory("ResponseTest")]
         [TestCategory("JsonProtocol")]
-        public async Task AwsJson11StructuresDontDeserializeNullValuesResponse()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task AwsJson11StructuresDontDeserializeNullValuesResponse(bool useGeneratedMarshallers)
         {
             // Arrange
             var config = new AmazonJsonProtocolConfig
@@ -104,7 +108,7 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
                 Body = Encoding.ASCII.GetBytes("{\n    \"string\": null\n}"),
             };
             mockResponse.Headers["Content-Type"] = "application/x-amz-json-1.1";
-            MockHttpClientUtils.InjectMockHttp(client, mockResponse);
+            MockHttpClientUtils.InjectMockHttp(client, mockResponse, useGeneratedMarshallers);
 
             // Act
             var actualResponse = await client.NullOperationAsync(new NullOperationRequest()).ConfigureAwait(false);

@@ -172,7 +172,7 @@
           "target": "com.example#PingPart"
         },
         "checksumAlgorithm": {
-          "target": "smithy.api#String",
+          "target": "com.example#ChecksumAlgorithm",
           "traits": {
             "smithy.api#httpHeader": "x-amz-sdk-checksum-algorithm"
           }
@@ -371,6 +371,23 @@
           "target": "smithy.api#Unit",
           "traits": {
             "smithy.api#enumValue": "high"
+          }
+        }
+      }
+    },
+    "com.example#ChecksumAlgorithm": {
+      "type": "enum",
+      "members": {
+        "CRC32": {
+          "target": "smithy.api#Unit",
+          "traits": {
+            "smithy.api#enumValue": "CRC32"
+          }
+        },
+        "SHA256": {
+          "target": "smithy.api#Unit",
+          "traits": {
+            "smithy.api#enumValue": "SHA256"
           }
         }
       }

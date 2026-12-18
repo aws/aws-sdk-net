@@ -48,7 +48,9 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
         [TestCategory("ProtocolTest")]
         [TestCategory("RequestTest")]
         [TestCategory("JsonProtocol")]
-        public async Task AwsJson11IntEnumsRequest()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task AwsJson11IntEnumsRequest(bool useGeneratedMarshallers)
         {
             // Arrange
             var request = new JsonIntEnumsRequest
@@ -84,7 +86,7 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
             {
                 ContentType = "application/json",
                 Body = Encoding.UTF8.GetBytes("{}"),
-            });
+            }, useGeneratedMarshallers);
 
             // Act
             await client.JsonIntEnumsAsync(request).ConfigureAwait(false);
@@ -106,7 +108,9 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
         [TestCategory("ProtocolTest")]
         [TestCategory("ResponseTest")]
         [TestCategory("JsonProtocol")]
-        public async Task AwsJson11IntEnumsResponse()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task AwsJson11IntEnumsResponse(bool useGeneratedMarshallers)
         {
             // Arrange
             var config = new AmazonJsonProtocolConfig
@@ -123,7 +127,7 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
             };
             mockResponse.Headers["Content-Type"] = "application/x-amz-json-1.1";
             mockResponse.Headers["X-Amz-Target"] = "JsonProtocol.JsonIntEnums";
-            MockHttpClientUtils.InjectMockHttp(client, mockResponse);
+            MockHttpClientUtils.InjectMockHttp(client, mockResponse, useGeneratedMarshallers);
 
             // Act
             var actualResponse = await client.JsonIntEnumsAsync(new JsonIntEnumsRequest()).ConfigureAwait(false);

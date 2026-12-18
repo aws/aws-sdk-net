@@ -32,7 +32,7 @@ namespace Amazon.JsonProtocol.Model
     /// <summary>
     /// Container for the parameters to the NullOperation operation.
     /// </summary>
-    public partial class NullOperationRequest : AmazonJsonProtocolRequest
+    public partial class NullOperationRequest : AmazonJsonProtocolRequest, Amazon.Runtime.Serde.ISerializableStruct
     {
         /// <summary>
         /// Gets and sets the property String.
@@ -43,5 +43,39 @@ namespace Amazon.JsonProtocol.Model
         /// Checks to see if the String property is set.
         /// </summary>
         internal bool IsSetString() => this.String != null;
+
+        internal static readonly Amazon.Runtime.Serde.Internal.StructureSchema ShapeSchema = new Amazon.Runtime.Serde.Internal.StructureSchema("NullOperationInputOutput")
+        {
+            Create = static () => new NullOperationRequest(),
+            Members =
+            [
+                new("string", Amazon.Runtime.Serde.Internal.Prelude.String),
+            ],
+        };
+
+        Amazon.Runtime.Serde.Internal.StructureSchema Amazon.Runtime.Serde.ISerializableStruct.Schema => ShapeSchema;
+
+        void Amazon.Runtime.Serde.ISerializableStruct.Write(Amazon.Runtime.Serde.ShapeWriter writer)
+        {
+            if (IsSetString())
+            {
+                writer.WriteString(ShapeSchema.Member(0), String);
+            }
+        }
+
+        void Amazon.Runtime.Serde.ISerializableStruct.ReadMember(int index, Amazon.Runtime.Serde.ShapeReader reader)
+        {
+            switch (index)
+            {
+                case 0: String = reader.ReadString(ShapeSchema.Member(0)); break;
+            }
+        }
+
+        internal static readonly Amazon.Runtime.Serde.Internal.OperationSchema OperationSchema = new("NullOperation")
+        {
+            Service = Amazon.JsonProtocol.Internal.AmazonJsonProtocolServiceSchema.Service,
+            Input = ShapeSchema,
+            Output = Amazon.JsonProtocol.Model.NullOperationResponse.ShapeSchema,
+        };
     }
 }

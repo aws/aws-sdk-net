@@ -49,7 +49,9 @@ namespace AWSSDK.ProtocolTests.JsonRpc10
         [TestCategory("ProtocolTest")]
         [TestCategory("RequestTest")]
         [TestCategory("JsonRpc10")]
-        public async Task AwsJson10EndpointTraitWithHostLabelRequest()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task AwsJson10EndpointTraitWithHostLabelRequest(bool useGeneratedMarshallers)
         {
             // Arrange
             var request = new EndpointWithHostLabelOperationRequest
@@ -67,7 +69,7 @@ namespace AWSSDK.ProtocolTests.JsonRpc10
             {
                 ContentType = "application/json",
                 Body = Encoding.UTF8.GetBytes("{}"),
-            });
+            }, useGeneratedMarshallers);
 
             // Act
             await client.EndpointWithHostLabelOperationAsync(request).ConfigureAwait(false);

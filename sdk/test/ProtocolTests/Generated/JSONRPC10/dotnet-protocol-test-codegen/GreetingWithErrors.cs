@@ -48,7 +48,9 @@ namespace AWSSDK.ProtocolTests.JsonRpc10
         [TestCategory("ProtocolTest")]
         [TestCategory("ErrorTest")]
         [TestCategory("JsonRpc10")]
-        public async Task AwsJson10InvalidGreetingErrorErrorResponse()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task AwsJson10InvalidGreetingErrorErrorResponse(bool useGeneratedMarshallers)
         {
             // Arrange
             var config = new AmazonJSONRPC10Config
@@ -64,7 +66,7 @@ namespace AWSSDK.ProtocolTests.JsonRpc10
                 Body = Encoding.ASCII.GetBytes("{\n    \"__type\": \"aws.protocoltests.json10#InvalidGreeting\",\n    \"Message\": \"Hi\"\n}"),
             };
             mockResponse.Headers["Content-Type"] = "application/x-amz-json-1.0";
-            MockHttpClientUtils.InjectMockHttp(client, mockResponse);
+            MockHttpClientUtils.InjectMockHttp(client, mockResponse, useGeneratedMarshallers);
 
             // Act
             var errorResponse = await Assert.ThrowsExactlyAsync<InvalidGreetingException>(() => client.GreetingWithErrorsAsync(new GreetingWithErrorsRequest())).ConfigureAwait(false);
@@ -80,7 +82,9 @@ namespace AWSSDK.ProtocolTests.JsonRpc10
         [TestCategory("ProtocolTest")]
         [TestCategory("ErrorTest")]
         [TestCategory("JsonRpc10")]
-        public async Task AwsJson10ComplexErrorErrorResponse()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task AwsJson10ComplexErrorErrorResponse(bool useGeneratedMarshallers)
         {
             // Arrange
             var config = new AmazonJSONRPC10Config
@@ -96,7 +100,7 @@ namespace AWSSDK.ProtocolTests.JsonRpc10
                 Body = Encoding.ASCII.GetBytes("{\n    \"__type\": \"aws.protocoltests.json10#ComplexError\",\n    \"TopLevel\": \"Top level\",\n    \"Nested\": {\n        \"Foo\": \"bar\"\n    }\n}"),
             };
             mockResponse.Headers["Content-Type"] = "application/x-amz-json-1.0";
-            MockHttpClientUtils.InjectMockHttp(client, mockResponse);
+            MockHttpClientUtils.InjectMockHttp(client, mockResponse, useGeneratedMarshallers);
 
             // Act
             var errorResponse = await Assert.ThrowsExactlyAsync<ComplexErrorException>(() => client.GreetingWithErrorsAsync(new GreetingWithErrorsRequest())).ConfigureAwait(false);
@@ -112,7 +116,9 @@ namespace AWSSDK.ProtocolTests.JsonRpc10
         [TestCategory("ProtocolTest")]
         [TestCategory("ErrorTest")]
         [TestCategory("JsonRpc10")]
-        public async Task AwsJson10EmptyComplexErrorErrorResponse()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task AwsJson10EmptyComplexErrorErrorResponse(bool useGeneratedMarshallers)
         {
             // Arrange
             var config = new AmazonJSONRPC10Config
@@ -128,7 +134,7 @@ namespace AWSSDK.ProtocolTests.JsonRpc10
                 Body = Encoding.ASCII.GetBytes("{\n    \"__type\": \"aws.protocoltests.json10#ComplexError\"\n}"),
             };
             mockResponse.Headers["Content-Type"] = "application/x-amz-json-1.0";
-            MockHttpClientUtils.InjectMockHttp(client, mockResponse);
+            MockHttpClientUtils.InjectMockHttp(client, mockResponse, useGeneratedMarshallers);
 
             // Act
             var errorResponse = await Assert.ThrowsExactlyAsync<ComplexErrorException>(() => client.GreetingWithErrorsAsync(new GreetingWithErrorsRequest())).ConfigureAwait(false);
@@ -145,7 +151,9 @@ namespace AWSSDK.ProtocolTests.JsonRpc10
         [TestCategory("ProtocolTest")]
         [TestCategory("ErrorTest")]
         [TestCategory("JsonRpc10")]
-        public async Task AwsJson10FooErrorUsingXAmznErrorTypeErrorResponse()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task AwsJson10FooErrorUsingXAmznErrorTypeErrorResponse(bool useGeneratedMarshallers)
         {
             // Arrange
             var config = new AmazonJSONRPC10Config
@@ -161,7 +169,7 @@ namespace AWSSDK.ProtocolTests.JsonRpc10
                 Body = Encoding.ASCII.GetBytes(""),
             };
             mockResponse.Headers["X-Amzn-Errortype"] = "FooError";
-            MockHttpClientUtils.InjectMockHttp(client, mockResponse);
+            MockHttpClientUtils.InjectMockHttp(client, mockResponse, useGeneratedMarshallers);
 
             // Act
             var errorResponse = await Assert.ThrowsExactlyAsync<FooErrorException>(() => client.GreetingWithErrorsAsync(new GreetingWithErrorsRequest())).ConfigureAwait(false);
@@ -182,7 +190,9 @@ namespace AWSSDK.ProtocolTests.JsonRpc10
         [TestCategory("ProtocolTest")]
         [TestCategory("ErrorTest")]
         [TestCategory("JsonRpc10")]
-        public async Task AwsJson10FooErrorUsingXAmznErrorTypeWithUriErrorResponse()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task AwsJson10FooErrorUsingXAmznErrorTypeWithUriErrorResponse(bool useGeneratedMarshallers)
         {
             // Arrange
             var config = new AmazonJSONRPC10Config
@@ -198,7 +208,7 @@ namespace AWSSDK.ProtocolTests.JsonRpc10
                 Body = Encoding.ASCII.GetBytes(""),
             };
             mockResponse.Headers["X-Amzn-Errortype"] = "FooError:http://internal.amazon.com/coral/com.amazon.coral.validate/";
-            MockHttpClientUtils.InjectMockHttp(client, mockResponse);
+            MockHttpClientUtils.InjectMockHttp(client, mockResponse, useGeneratedMarshallers);
 
             // Act
             var errorResponse = await Assert.ThrowsExactlyAsync<FooErrorException>(() => client.GreetingWithErrorsAsync(new GreetingWithErrorsRequest())).ConfigureAwait(false);
@@ -216,7 +226,9 @@ namespace AWSSDK.ProtocolTests.JsonRpc10
         [TestCategory("ProtocolTest")]
         [TestCategory("ErrorTest")]
         [TestCategory("JsonRpc10")]
-        public async Task AwsJson10FooErrorUsingXAmznErrorTypeWithUriAndNamespaceErrorResponse()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task AwsJson10FooErrorUsingXAmznErrorTypeWithUriAndNamespaceErrorResponse(bool useGeneratedMarshallers)
         {
             // Arrange
             var config = new AmazonJSONRPC10Config
@@ -232,7 +244,7 @@ namespace AWSSDK.ProtocolTests.JsonRpc10
                 Body = Encoding.ASCII.GetBytes(""),
             };
             mockResponse.Headers["X-Amzn-Errortype"] = "aws.protocoltests.json10#FooError:http://internal.amazon.com/coral/com.amazon.coral.validate/";
-            MockHttpClientUtils.InjectMockHttp(client, mockResponse);
+            MockHttpClientUtils.InjectMockHttp(client, mockResponse, useGeneratedMarshallers);
 
             // Act
             var errorResponse = await Assert.ThrowsExactlyAsync<FooErrorException>(() => client.GreetingWithErrorsAsync(new GreetingWithErrorsRequest())).ConfigureAwait(false);
@@ -252,7 +264,9 @@ namespace AWSSDK.ProtocolTests.JsonRpc10
         [TestCategory("ProtocolTest")]
         [TestCategory("ErrorTest")]
         [TestCategory("JsonRpc10")]
-        public async Task AwsJson10FooErrorUsingCodeErrorResponse()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task AwsJson10FooErrorUsingCodeErrorResponse(bool useGeneratedMarshallers)
         {
             // Arrange
             var config = new AmazonJSONRPC10Config
@@ -268,7 +282,7 @@ namespace AWSSDK.ProtocolTests.JsonRpc10
                 Body = Encoding.ASCII.GetBytes("{\n    \"code\": \"FooError\"\n}"),
             };
             mockResponse.Headers["Content-Type"] = "application/x-amz-json-1.0";
-            MockHttpClientUtils.InjectMockHttp(client, mockResponse);
+            MockHttpClientUtils.InjectMockHttp(client, mockResponse, useGeneratedMarshallers);
 
             // Act
             var errorResponse = await Assert.ThrowsExactlyAsync<FooErrorException>(() => client.GreetingWithErrorsAsync(new GreetingWithErrorsRequest())).ConfigureAwait(false);
@@ -286,7 +300,9 @@ namespace AWSSDK.ProtocolTests.JsonRpc10
         [TestCategory("ProtocolTest")]
         [TestCategory("ErrorTest")]
         [TestCategory("JsonRpc10")]
-        public async Task AwsJson10FooErrorUsingCodeAndNamespaceErrorResponse()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task AwsJson10FooErrorUsingCodeAndNamespaceErrorResponse(bool useGeneratedMarshallers)
         {
             // Arrange
             var config = new AmazonJSONRPC10Config
@@ -302,7 +318,7 @@ namespace AWSSDK.ProtocolTests.JsonRpc10
                 Body = Encoding.ASCII.GetBytes("{\n    \"code\": \"aws.protocoltests.json10#FooError\"\n}"),
             };
             mockResponse.Headers["Content-Type"] = "application/x-amz-json-1.0";
-            MockHttpClientUtils.InjectMockHttp(client, mockResponse);
+            MockHttpClientUtils.InjectMockHttp(client, mockResponse, useGeneratedMarshallers);
 
             // Act
             var errorResponse = await Assert.ThrowsExactlyAsync<FooErrorException>(() => client.GreetingWithErrorsAsync(new GreetingWithErrorsRequest())).ConfigureAwait(false);
@@ -322,7 +338,9 @@ namespace AWSSDK.ProtocolTests.JsonRpc10
         [TestCategory("ProtocolTest")]
         [TestCategory("ErrorTest")]
         [TestCategory("JsonRpc10")]
-        public async Task AwsJson10FooErrorUsingCodeUriAndNamespaceErrorResponse()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task AwsJson10FooErrorUsingCodeUriAndNamespaceErrorResponse(bool useGeneratedMarshallers)
         {
             // Arrange
             var config = new AmazonJSONRPC10Config
@@ -338,7 +356,7 @@ namespace AWSSDK.ProtocolTests.JsonRpc10
                 Body = Encoding.ASCII.GetBytes("{\n    \"code\": \"aws.protocoltests.json10#FooError:http://internal.amazon.com/coral/com.amazon.coral.validate/\"\n}"),
             };
             mockResponse.Headers["Content-Type"] = "application/x-amz-json-1.0";
-            MockHttpClientUtils.InjectMockHttp(client, mockResponse);
+            MockHttpClientUtils.InjectMockHttp(client, mockResponse, useGeneratedMarshallers);
 
             // Act
             var errorResponse = await Assert.ThrowsExactlyAsync<FooErrorException>(() => client.GreetingWithErrorsAsync(new GreetingWithErrorsRequest())).ConfigureAwait(false);
@@ -354,7 +372,9 @@ namespace AWSSDK.ProtocolTests.JsonRpc10
         [TestCategory("ProtocolTest")]
         [TestCategory("ErrorTest")]
         [TestCategory("JsonRpc10")]
-        public async Task AwsJson10FooErrorWithDunderTypeErrorResponse()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task AwsJson10FooErrorWithDunderTypeErrorResponse(bool useGeneratedMarshallers)
         {
             // Arrange
             var config = new AmazonJSONRPC10Config
@@ -370,7 +390,7 @@ namespace AWSSDK.ProtocolTests.JsonRpc10
                 Body = Encoding.ASCII.GetBytes("{\n    \"__type\": \"FooError\"\n}"),
             };
             mockResponse.Headers["Content-Type"] = "application/x-amz-json-1.0";
-            MockHttpClientUtils.InjectMockHttp(client, mockResponse);
+            MockHttpClientUtils.InjectMockHttp(client, mockResponse, useGeneratedMarshallers);
 
             // Act
             var errorResponse = await Assert.ThrowsExactlyAsync<FooErrorException>(() => client.GreetingWithErrorsAsync(new GreetingWithErrorsRequest())).ConfigureAwait(false);
@@ -388,7 +408,9 @@ namespace AWSSDK.ProtocolTests.JsonRpc10
         [TestCategory("ProtocolTest")]
         [TestCategory("ErrorTest")]
         [TestCategory("JsonRpc10")]
-        public async Task AwsJson10FooErrorWithDunderTypeAndNamespaceErrorResponse()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task AwsJson10FooErrorWithDunderTypeAndNamespaceErrorResponse(bool useGeneratedMarshallers)
         {
             // Arrange
             var config = new AmazonJSONRPC10Config
@@ -404,7 +426,7 @@ namespace AWSSDK.ProtocolTests.JsonRpc10
                 Body = Encoding.ASCII.GetBytes("{\n    \"__type\": \"aws.protocoltests.json10#FooError\"\n}"),
             };
             mockResponse.Headers["Content-Type"] = "application/x-amz-json-1.0";
-            MockHttpClientUtils.InjectMockHttp(client, mockResponse);
+            MockHttpClientUtils.InjectMockHttp(client, mockResponse, useGeneratedMarshallers);
 
             // Act
             var errorResponse = await Assert.ThrowsExactlyAsync<FooErrorException>(() => client.GreetingWithErrorsAsync(new GreetingWithErrorsRequest())).ConfigureAwait(false);
@@ -421,7 +443,9 @@ namespace AWSSDK.ProtocolTests.JsonRpc10
         [TestCategory("ProtocolTest")]
         [TestCategory("ErrorTest")]
         [TestCategory("JsonRpc10")]
-        public async Task AwsJson10FooErrorWithDunderTypeAndDifferentNamespaceErrorResponse()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task AwsJson10FooErrorWithDunderTypeAndDifferentNamespaceErrorResponse(bool useGeneratedMarshallers)
         {
             // Arrange
             var config = new AmazonJSONRPC10Config
@@ -437,7 +461,7 @@ namespace AWSSDK.ProtocolTests.JsonRpc10
                 Body = Encoding.ASCII.GetBytes("{\n    \"__type\": \"aws.different.namespace#FooError\"\n}"),
             };
             mockResponse.Headers["Content-Type"] = "application/x-amz-json-1.0";
-            MockHttpClientUtils.InjectMockHttp(client, mockResponse);
+            MockHttpClientUtils.InjectMockHttp(client, mockResponse, useGeneratedMarshallers);
 
             // Act
             var errorResponse = await Assert.ThrowsExactlyAsync<FooErrorException>(() => client.GreetingWithErrorsAsync(new GreetingWithErrorsRequest())).ConfigureAwait(false);
@@ -457,7 +481,9 @@ namespace AWSSDK.ProtocolTests.JsonRpc10
         [TestCategory("ProtocolTest")]
         [TestCategory("ErrorTest")]
         [TestCategory("JsonRpc10")]
-        public async Task AwsJson10FooErrorWithDunderTypeUriAndNamespaceErrorResponse()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task AwsJson10FooErrorWithDunderTypeUriAndNamespaceErrorResponse(bool useGeneratedMarshallers)
         {
             // Arrange
             var config = new AmazonJSONRPC10Config
@@ -473,7 +499,7 @@ namespace AWSSDK.ProtocolTests.JsonRpc10
                 Body = Encoding.ASCII.GetBytes("{\n    \"__type\": \"aws.protocoltests.json10#FooError:http://internal.amazon.com/coral/com.amazon.coral.validate/\"\n}"),
             };
             mockResponse.Headers["Content-Type"] = "application/x-amz-json-1.0";
-            MockHttpClientUtils.InjectMockHttp(client, mockResponse);
+            MockHttpClientUtils.InjectMockHttp(client, mockResponse, useGeneratedMarshallers);
 
             // Act
             var errorResponse = await Assert.ThrowsExactlyAsync<FooErrorException>(() => client.GreetingWithErrorsAsync(new GreetingWithErrorsRequest())).ConfigureAwait(false);
@@ -493,7 +519,9 @@ namespace AWSSDK.ProtocolTests.JsonRpc10
         [TestCategory("ProtocolTest")]
         [TestCategory("ErrorTest")]
         [TestCategory("JsonRpc10")]
-        public async Task AwsJson10FooErrorWithNestedTypePropertyErrorResponse()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task AwsJson10FooErrorWithNestedTypePropertyErrorResponse(bool useGeneratedMarshallers)
         {
             // Arrange
             var config = new AmazonJSONRPC10Config
@@ -509,7 +537,7 @@ namespace AWSSDK.ProtocolTests.JsonRpc10
                 Body = Encoding.ASCII.GetBytes("{\n    \"__type\": \"aws.protocoltests.json10#FooError\",\n    \"ErrorDetails\": [\n      {\n          \"__type\": \"com.amazon.internal#ErrorDetails\",\n          \"reason\": \"Some reason\"\n      }\n    ]\n}"),
             };
             mockResponse.Headers["Content-Type"] = "application/x-amz-json-1.0";
-            MockHttpClientUtils.InjectMockHttp(client, mockResponse);
+            MockHttpClientUtils.InjectMockHttp(client, mockResponse, useGeneratedMarshallers);
 
             // Act
             var errorResponse = await Assert.ThrowsExactlyAsync<FooErrorException>(() => client.GreetingWithErrorsAsync(new GreetingWithErrorsRequest())).ConfigureAwait(false);

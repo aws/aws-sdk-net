@@ -81,6 +81,45 @@ Wire-level entries, by protocol, are in `references/wire.md`. Per-service overri
 - An HTTP/2 operation exists only under `#if NET8_0_OR_GREATER`, sync and async, client and
   interface. Inherited.
 
+## Schema serde
+
+A service listed in `generator/ServiceModels/_schema-serde-services.json` also gets a schema on each
+model type, with `Write` and `ReadMember` that use it, a service schema, and an `OperationSchema` on
+each request. This is new, so each entry is a convention or a limit.
+
+- Listing adds schemas and, for a protocol Core implements (`ProtocolResolver.ClientProtocolClass`), sets
+  `ClientConfig.Protocol` in the generated config, so the client takes the schema path. The
+  marshallers are still generated; setting `Protocol` to null goes back to them. Convention.
+- The protocol tests of a listed service run on both paths: `HttpProtocolTestGenerator.java` emits
+  `[DataRow(false)]` (schema) and `[DataRow(true)]` (marshallers) for the services in its
+  `SCHEMA_SERDE_SERVICES`, which must match the listed ones. Convention.
+- An operation's host prefix is emitted as `HostPrefixTrait` (the literals and each label's input
+  member index), and a request with host labels or a checksum algorithm member also implements
+  `ITraitMemberValues`, so the protocol reads those values without a second `Write`. Convention.
+- The classes implement `Amazon.Runtime.Serde.ISerializableStruct` with explicit members, so no
+  public member is added, but the interface is in the base list: a visible API change for those
+  services. Convention.
+- Types are named `Amazon.Runtime.Serde.X`, and a structure target `{Namespace}.Model.{Type}.ShapeSchema`,
+  never bare: a model type can shadow a Serde type under a `using` (CleanRooms `Schema`, Odb
+  `ShapeType`), and a property can share a model type's name. Only the first segment can be hidden,
+  in an expression, by a class member named `Amazon`; that is a limit.
+- Members are in the marshallers' order (`TypeMapper.ResolveMembers`), so `Write` produces the same
+  bytes. Convention.
+- A static field initializes in textual order, so the `OperationSchema` follows the request's
+  `ShapeSchema`, which it reads, and a reference between structures on one cycle is lazy
+  (`() => ...ShapeSchema`): an initializer that reads a schema still being initialized reads null.
+  Convention.
+- A member the base class declares (a response's `ContentLength`, an exception's `RequestId` and
+  `ErrorCode`) is in the schema but not on the class, so `Write` and `ReadMember` go through the
+  base property, with no `IsSet`. Inherited.
+- Member traits are emitted in groups (`Json`, `Http`, `Streaming`): `MemberSchema` holds one
+  reference per group, so a member with none of a group pays nothing for it. Convention.
+- The schema states the model and the protocol applies it: a checksum only with a body, and so on,
+  belong to the protocol in Core. Convention.
+- Generation fails for a protocol other than awsJson1_0, awsJson1_1 and restJson1, an event stream
+  member, a `dataTypeSwap`, a member that targets an error shape, and a class or member named
+  `ShapeSchema` or `OperationSchema`. Limit.
+
 ## Documentation
 
 - HTML entities in `@documentation` are not decoded in doc comments. Inherited.

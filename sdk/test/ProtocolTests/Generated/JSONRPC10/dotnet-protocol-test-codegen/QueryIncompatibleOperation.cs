@@ -48,7 +48,9 @@ namespace AWSSDK.ProtocolTests.JsonRpc10
         [TestCategory("ProtocolTest")]
         [TestCategory("RequestTest")]
         [TestCategory("JsonRpc10")]
-        public async Task NonQueryCompatibleAwsJson10ForbidsQueryModeHeaderRequest()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task NonQueryCompatibleAwsJson10ForbidsQueryModeHeaderRequest(bool useGeneratedMarshallers)
         {
             // Arrange
             var request = new QueryIncompatibleOperationRequest
@@ -65,7 +67,7 @@ namespace AWSSDK.ProtocolTests.JsonRpc10
             {
                 ContentType = "application/json",
                 Body = Encoding.UTF8.GetBytes("{}"),
-            });
+            }, useGeneratedMarshallers);
 
             // Act
             await client.QueryIncompatibleOperationAsync(request).ConfigureAwait(false);

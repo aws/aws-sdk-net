@@ -48,7 +48,9 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
         [TestCategory("ProtocolTest")]
         [TestCategory("RequestTest")]
         [TestCategory("JsonProtocol")]
-        public async Task sends_requests_to_slashRequest()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task sends_requests_to_slashRequest(bool useGeneratedMarshallers)
         {
             // Arrange
             var request = new EmptyOperationRequest
@@ -65,7 +67,7 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
             {
                 ContentType = "application/json",
                 Body = Encoding.UTF8.GetBytes("{}"),
-            });
+            }, useGeneratedMarshallers);
 
             // Act
             await client.EmptyOperationAsync(request).ConfigureAwait(false);
@@ -85,7 +87,9 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
         [TestCategory("ProtocolTest")]
         [TestCategory("RequestTest")]
         [TestCategory("JsonProtocol")]
-        public async Task includes_x_amz_target_and_content_typeRequest()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task includes_x_amz_target_and_content_typeRequest(bool useGeneratedMarshallers)
         {
             // Arrange
             var request = new EmptyOperationRequest
@@ -102,7 +106,7 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
             {
                 ContentType = "application/json",
                 Body = Encoding.UTF8.GetBytes("{}"),
-            });
+            }, useGeneratedMarshallers);
 
             // Act
             await client.EmptyOperationAsync(request).ConfigureAwait(false);
@@ -127,7 +131,9 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
         [TestCategory("ProtocolTest")]
         [TestCategory("RequestTest")]
         [TestCategory("JsonProtocol")]
-        public async Task json_1_1_client_sends_empty_payload_for_no_input_shapeRequest()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task json_1_1_client_sends_empty_payload_for_no_input_shapeRequest(bool useGeneratedMarshallers)
         {
             // Arrange
             var request = new EmptyOperationRequest
@@ -144,7 +150,7 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
             {
                 ContentType = "application/json",
                 Body = Encoding.UTF8.GetBytes("{}"),
-            });
+            }, useGeneratedMarshallers);
 
             // Act
             await client.EmptyOperationAsync(request).ConfigureAwait(false);
@@ -169,7 +175,9 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
         [TestCategory("ProtocolTest")]
         [TestCategory("ResponseTest")]
         [TestCategory("JsonProtocol")]
-        public async Task handles_empty_output_shapeResponse()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task handles_empty_output_shapeResponse(bool useGeneratedMarshallers)
         {
             // Arrange
             var config = new AmazonJsonProtocolConfig
@@ -185,7 +193,7 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
                 Body = Encoding.ASCII.GetBytes("{}"),
             };
             mockResponse.Headers["Content-Type"] = "application/x-amz-json-1.1";
-            MockHttpClientUtils.InjectMockHttp(client, mockResponse);
+            MockHttpClientUtils.InjectMockHttp(client, mockResponse, useGeneratedMarshallers);
 
             // Act
             var actualResponse = await client.EmptyOperationAsync(new EmptyOperationRequest()).ConfigureAwait(false);
@@ -207,7 +215,9 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
         [TestCategory("ProtocolTest")]
         [TestCategory("ResponseTest")]
         [TestCategory("JsonProtocol")]
-        public async Task handles_unexpected_json_outputResponse()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task handles_unexpected_json_outputResponse(bool useGeneratedMarshallers)
         {
             // Arrange
             var config = new AmazonJsonProtocolConfig
@@ -223,7 +233,7 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
                 Body = Encoding.ASCII.GetBytes("{\n    \"foo\": true\n}"),
             };
             mockResponse.Headers["Content-Type"] = "application/x-amz-json-1.1";
-            MockHttpClientUtils.InjectMockHttp(client, mockResponse);
+            MockHttpClientUtils.InjectMockHttp(client, mockResponse, useGeneratedMarshallers);
 
             // Act
             var actualResponse = await client.EmptyOperationAsync(new EmptyOperationRequest()).ConfigureAwait(false);
@@ -247,7 +257,9 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
         [TestCategory("ProtocolTest")]
         [TestCategory("ResponseTest")]
         [TestCategory("JsonProtocol")]
-        public async Task json_1_1_service_responds_with_no_payloadResponse()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task json_1_1_service_responds_with_no_payloadResponse(bool useGeneratedMarshallers)
         {
             // Arrange
             var config = new AmazonJsonProtocolConfig
@@ -263,7 +275,7 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
                 Body = Encoding.ASCII.GetBytes(""),
             };
             mockResponse.Headers["Content-Type"] = "application/x-amz-json-1.1";
-            MockHttpClientUtils.InjectMockHttp(client, mockResponse);
+            MockHttpClientUtils.InjectMockHttp(client, mockResponse, useGeneratedMarshallers);
 
             // Act
             var actualResponse = await client.EmptyOperationAsync(new EmptyOperationRequest()).ConfigureAwait(false);

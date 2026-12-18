@@ -239,6 +239,7 @@ namespace Amazon.JsonProtocol
             var options = new Amazon.Runtime.Internal.InvokeOptions();
             options.RequestMarshaller = ContentTypeParametersRequestMarshaller.Instance;
             options.ResponseUnmarshaller = ContentTypeParametersResponseUnmarshaller.Instance;
+            options.OperationSchema = Amazon.JsonProtocol.Model.ContentTypeParametersRequest.OperationSchema;
 
             return Invoke<ContentTypeParametersResponse>(request, options);
         }
@@ -248,6 +249,7 @@ namespace Amazon.JsonProtocol
             var options = new Amazon.Runtime.Internal.InvokeOptions();
             options.RequestMarshaller = ContentTypeParametersRequestMarshaller.Instance;
             options.ResponseUnmarshaller = ContentTypeParametersResponseUnmarshaller.Instance;
+            options.OperationSchema = Amazon.JsonProtocol.Model.ContentTypeParametersRequest.OperationSchema;
 
             return Invoke<ContentTypeParametersResponse>(request, options);
         }
@@ -268,6 +270,7 @@ namespace Amazon.JsonProtocol
             var options = new Amazon.Runtime.Internal.InvokeOptions();
             options.RequestMarshaller = ContentTypeParametersRequestMarshaller.Instance;
             options.ResponseUnmarshaller = ContentTypeParametersResponseUnmarshaller.Instance;
+            options.OperationSchema = Amazon.JsonProtocol.Model.ContentTypeParametersRequest.OperationSchema;
 
             return InvokeAsync<ContentTypeParametersResponse>(request, options, cancellationToken);
         }
@@ -283,6 +286,7 @@ namespace Amazon.JsonProtocol
             var options = new Amazon.Runtime.Internal.InvokeOptions();
             options.RequestMarshaller = DatetimeOffsetsRequestMarshaller.Instance;
             options.ResponseUnmarshaller = DatetimeOffsetsResponseUnmarshaller.Instance;
+            options.OperationSchema = Amazon.JsonProtocol.Model.DatetimeOffsetsRequest.OperationSchema;
 
             return Invoke<DatetimeOffsetsResponse>(request, options);
         }
@@ -292,6 +296,7 @@ namespace Amazon.JsonProtocol
             var options = new Amazon.Runtime.Internal.InvokeOptions();
             options.RequestMarshaller = DatetimeOffsetsRequestMarshaller.Instance;
             options.ResponseUnmarshaller = DatetimeOffsetsResponseUnmarshaller.Instance;
+            options.OperationSchema = Amazon.JsonProtocol.Model.DatetimeOffsetsRequest.OperationSchema;
 
             return Invoke<DatetimeOffsetsResponse>(request, options);
         }
@@ -310,6 +315,7 @@ namespace Amazon.JsonProtocol
             var options = new Amazon.Runtime.Internal.InvokeOptions();
             options.RequestMarshaller = DatetimeOffsetsRequestMarshaller.Instance;
             options.ResponseUnmarshaller = DatetimeOffsetsResponseUnmarshaller.Instance;
+            options.OperationSchema = Amazon.JsonProtocol.Model.DatetimeOffsetsRequest.OperationSchema;
 
             return InvokeAsync<DatetimeOffsetsResponse>(request, options, cancellationToken);
         }
@@ -325,6 +331,7 @@ namespace Amazon.JsonProtocol
             var options = new Amazon.Runtime.Internal.InvokeOptions();
             options.RequestMarshaller = EmptyOperationRequestMarshaller.Instance;
             options.ResponseUnmarshaller = EmptyOperationResponseUnmarshaller.Instance;
+            options.OperationSchema = Amazon.JsonProtocol.Model.EmptyOperationRequest.OperationSchema;
 
             return Invoke<EmptyOperationResponse>(request, options);
         }
@@ -334,6 +341,7 @@ namespace Amazon.JsonProtocol
             var options = new Amazon.Runtime.Internal.InvokeOptions();
             options.RequestMarshaller = EmptyOperationRequestMarshaller.Instance;
             options.ResponseUnmarshaller = EmptyOperationResponseUnmarshaller.Instance;
+            options.OperationSchema = Amazon.JsonProtocol.Model.EmptyOperationRequest.OperationSchema;
 
             return Invoke<EmptyOperationResponse>(request, options);
         }
@@ -352,6 +360,7 @@ namespace Amazon.JsonProtocol
             var options = new Amazon.Runtime.Internal.InvokeOptions();
             options.RequestMarshaller = EmptyOperationRequestMarshaller.Instance;
             options.ResponseUnmarshaller = EmptyOperationResponseUnmarshaller.Instance;
+            options.OperationSchema = Amazon.JsonProtocol.Model.EmptyOperationRequest.OperationSchema;
 
             return InvokeAsync<EmptyOperationResponse>(request, options, cancellationToken);
         }
@@ -367,6 +376,7 @@ namespace Amazon.JsonProtocol
             var options = new Amazon.Runtime.Internal.InvokeOptions();
             options.RequestMarshaller = EndpointOperationRequestMarshaller.Instance;
             options.ResponseUnmarshaller = EndpointOperationResponseUnmarshaller.Instance;
+            options.OperationSchema = Amazon.JsonProtocol.Model.EndpointOperationRequest.OperationSchema;
 
             return Invoke<EndpointOperationResponse>(request, options);
         }
@@ -376,6 +386,7 @@ namespace Amazon.JsonProtocol
             var options = new Amazon.Runtime.Internal.InvokeOptions();
             options.RequestMarshaller = EndpointOperationRequestMarshaller.Instance;
             options.ResponseUnmarshaller = EndpointOperationResponseUnmarshaller.Instance;
+            options.OperationSchema = Amazon.JsonProtocol.Model.EndpointOperationRequest.OperationSchema;
 
             return Invoke<EndpointOperationResponse>(request, options);
         }
@@ -394,6 +405,7 @@ namespace Amazon.JsonProtocol
             var options = new Amazon.Runtime.Internal.InvokeOptions();
             options.RequestMarshaller = EndpointOperationRequestMarshaller.Instance;
             options.ResponseUnmarshaller = EndpointOperationResponseUnmarshaller.Instance;
+            options.OperationSchema = Amazon.JsonProtocol.Model.EndpointOperationRequest.OperationSchema;
 
             return InvokeAsync<EndpointOperationResponse>(request, options, cancellationToken);
         }
@@ -409,6 +421,7 @@ namespace Amazon.JsonProtocol
             var options = new Amazon.Runtime.Internal.InvokeOptions();
             options.RequestMarshaller = EndpointWithHostLabelOperationRequestMarshaller.Instance;
             options.ResponseUnmarshaller = EndpointWithHostLabelOperationResponseUnmarshaller.Instance;
+            options.OperationSchema = Amazon.JsonProtocol.Model.EndpointWithHostLabelOperationRequest.OperationSchema;
 
             return Invoke<EndpointWithHostLabelOperationResponse>(request, options);
         }
@@ -418,6 +431,7 @@ namespace Amazon.JsonProtocol
             var options = new Amazon.Runtime.Internal.InvokeOptions();
             options.RequestMarshaller = EndpointWithHostLabelOperationRequestMarshaller.Instance;
             options.ResponseUnmarshaller = EndpointWithHostLabelOperationResponseUnmarshaller.Instance;
+            options.OperationSchema = Amazon.JsonProtocol.Model.EndpointWithHostLabelOperationRequest.OperationSchema;
 
             return Invoke<EndpointWithHostLabelOperationResponse>(request, options);
         }
@@ -436,6 +450,7 @@ namespace Amazon.JsonProtocol
             var options = new Amazon.Runtime.Internal.InvokeOptions();
             options.RequestMarshaller = EndpointWithHostLabelOperationRequestMarshaller.Instance;
             options.ResponseUnmarshaller = EndpointWithHostLabelOperationResponseUnmarshaller.Instance;
+            options.OperationSchema = Amazon.JsonProtocol.Model.EndpointWithHostLabelOperationRequest.OperationSchema;
 
             return InvokeAsync<EndpointWithHostLabelOperationResponse>(request, options, cancellationToken);
         }
@@ -451,6 +466,7 @@ namespace Amazon.JsonProtocol
             var options = new Amazon.Runtime.Internal.InvokeOptions();
             options.RequestMarshaller = FractionalSecondsRequestMarshaller.Instance;
             options.ResponseUnmarshaller = FractionalSecondsResponseUnmarshaller.Instance;
+            options.OperationSchema = Amazon.JsonProtocol.Model.FractionalSecondsRequest.OperationSchema;
 
             return Invoke<FractionalSecondsResponse>(request, options);
         }
@@ -460,6 +476,7 @@ namespace Amazon.JsonProtocol
             var options = new Amazon.Runtime.Internal.InvokeOptions();
             options.RequestMarshaller = FractionalSecondsRequestMarshaller.Instance;
             options.ResponseUnmarshaller = FractionalSecondsResponseUnmarshaller.Instance;
+            options.OperationSchema = Amazon.JsonProtocol.Model.FractionalSecondsRequest.OperationSchema;
 
             return Invoke<FractionalSecondsResponse>(request, options);
         }
@@ -478,6 +495,7 @@ namespace Amazon.JsonProtocol
             var options = new Amazon.Runtime.Internal.InvokeOptions();
             options.RequestMarshaller = FractionalSecondsRequestMarshaller.Instance;
             options.ResponseUnmarshaller = FractionalSecondsResponseUnmarshaller.Instance;
+            options.OperationSchema = Amazon.JsonProtocol.Model.FractionalSecondsRequest.OperationSchema;
 
             return InvokeAsync<FractionalSecondsResponse>(request, options, cancellationToken);
         }
@@ -507,6 +525,7 @@ namespace Amazon.JsonProtocol
             var options = new Amazon.Runtime.Internal.InvokeOptions();
             options.RequestMarshaller = GreetingWithErrorsRequestMarshaller.Instance;
             options.ResponseUnmarshaller = GreetingWithErrorsResponseUnmarshaller.Instance;
+            options.OperationSchema = Amazon.JsonProtocol.Model.GreetingWithErrorsRequest.OperationSchema;
 
             return Invoke<GreetingWithErrorsResponse>(request, options);
         }
@@ -516,6 +535,7 @@ namespace Amazon.JsonProtocol
             var options = new Amazon.Runtime.Internal.InvokeOptions();
             options.RequestMarshaller = GreetingWithErrorsRequestMarshaller.Instance;
             options.ResponseUnmarshaller = GreetingWithErrorsResponseUnmarshaller.Instance;
+            options.OperationSchema = Amazon.JsonProtocol.Model.GreetingWithErrorsRequest.OperationSchema;
 
             return Invoke<GreetingWithErrorsResponse>(request, options);
         }
@@ -548,6 +568,7 @@ namespace Amazon.JsonProtocol
             var options = new Amazon.Runtime.Internal.InvokeOptions();
             options.RequestMarshaller = GreetingWithErrorsRequestMarshaller.Instance;
             options.ResponseUnmarshaller = GreetingWithErrorsResponseUnmarshaller.Instance;
+            options.OperationSchema = Amazon.JsonProtocol.Model.GreetingWithErrorsRequest.OperationSchema;
 
             return InvokeAsync<GreetingWithErrorsResponse>(request, options, cancellationToken);
         }
@@ -563,6 +584,7 @@ namespace Amazon.JsonProtocol
             var options = new Amazon.Runtime.Internal.InvokeOptions();
             options.RequestMarshaller = HostWithPathOperationRequestMarshaller.Instance;
             options.ResponseUnmarshaller = HostWithPathOperationResponseUnmarshaller.Instance;
+            options.OperationSchema = Amazon.JsonProtocol.Model.HostWithPathOperationRequest.OperationSchema;
 
             return Invoke<HostWithPathOperationResponse>(request, options);
         }
@@ -572,6 +594,7 @@ namespace Amazon.JsonProtocol
             var options = new Amazon.Runtime.Internal.InvokeOptions();
             options.RequestMarshaller = HostWithPathOperationRequestMarshaller.Instance;
             options.ResponseUnmarshaller = HostWithPathOperationResponseUnmarshaller.Instance;
+            options.OperationSchema = Amazon.JsonProtocol.Model.HostWithPathOperationRequest.OperationSchema;
 
             return Invoke<HostWithPathOperationResponse>(request, options);
         }
@@ -590,6 +613,7 @@ namespace Amazon.JsonProtocol
             var options = new Amazon.Runtime.Internal.InvokeOptions();
             options.RequestMarshaller = HostWithPathOperationRequestMarshaller.Instance;
             options.ResponseUnmarshaller = HostWithPathOperationResponseUnmarshaller.Instance;
+            options.OperationSchema = Amazon.JsonProtocol.Model.HostWithPathOperationRequest.OperationSchema;
 
             return InvokeAsync<HostWithPathOperationResponse>(request, options, cancellationToken);
         }
@@ -606,6 +630,7 @@ namespace Amazon.JsonProtocol
             var options = new Amazon.Runtime.Internal.InvokeOptions();
             options.RequestMarshaller = JsonEnumsRequestMarshaller.Instance;
             options.ResponseUnmarshaller = JsonEnumsResponseUnmarshaller.Instance;
+            options.OperationSchema = Amazon.JsonProtocol.Model.JsonEnumsRequest.OperationSchema;
 
             return Invoke<JsonEnumsResponse>(request, options);
         }
@@ -615,6 +640,7 @@ namespace Amazon.JsonProtocol
             var options = new Amazon.Runtime.Internal.InvokeOptions();
             options.RequestMarshaller = JsonEnumsRequestMarshaller.Instance;
             options.ResponseUnmarshaller = JsonEnumsResponseUnmarshaller.Instance;
+            options.OperationSchema = Amazon.JsonProtocol.Model.JsonEnumsRequest.OperationSchema;
 
             return Invoke<JsonEnumsResponse>(request, options);
         }
@@ -634,6 +660,7 @@ namespace Amazon.JsonProtocol
             var options = new Amazon.Runtime.Internal.InvokeOptions();
             options.RequestMarshaller = JsonEnumsRequestMarshaller.Instance;
             options.ResponseUnmarshaller = JsonEnumsResponseUnmarshaller.Instance;
+            options.OperationSchema = Amazon.JsonProtocol.Model.JsonEnumsRequest.OperationSchema;
 
             return InvokeAsync<JsonEnumsResponse>(request, options, cancellationToken);
         }
@@ -650,6 +677,7 @@ namespace Amazon.JsonProtocol
             var options = new Amazon.Runtime.Internal.InvokeOptions();
             options.RequestMarshaller = JsonIntEnumsRequestMarshaller.Instance;
             options.ResponseUnmarshaller = JsonIntEnumsResponseUnmarshaller.Instance;
+            options.OperationSchema = Amazon.JsonProtocol.Model.JsonIntEnumsRequest.OperationSchema;
 
             return Invoke<JsonIntEnumsResponse>(request, options);
         }
@@ -659,6 +687,7 @@ namespace Amazon.JsonProtocol
             var options = new Amazon.Runtime.Internal.InvokeOptions();
             options.RequestMarshaller = JsonIntEnumsRequestMarshaller.Instance;
             options.ResponseUnmarshaller = JsonIntEnumsResponseUnmarshaller.Instance;
+            options.OperationSchema = Amazon.JsonProtocol.Model.JsonIntEnumsRequest.OperationSchema;
 
             return Invoke<JsonIntEnumsResponse>(request, options);
         }
@@ -678,6 +707,7 @@ namespace Amazon.JsonProtocol
             var options = new Amazon.Runtime.Internal.InvokeOptions();
             options.RequestMarshaller = JsonIntEnumsRequestMarshaller.Instance;
             options.ResponseUnmarshaller = JsonIntEnumsResponseUnmarshaller.Instance;
+            options.OperationSchema = Amazon.JsonProtocol.Model.JsonIntEnumsRequest.OperationSchema;
 
             return InvokeAsync<JsonIntEnumsResponse>(request, options, cancellationToken);
         }
@@ -694,6 +724,7 @@ namespace Amazon.JsonProtocol
             var options = new Amazon.Runtime.Internal.InvokeOptions();
             options.RequestMarshaller = JsonUnionsRequestMarshaller.Instance;
             options.ResponseUnmarshaller = JsonUnionsResponseUnmarshaller.Instance;
+            options.OperationSchema = Amazon.JsonProtocol.Model.JsonUnionsRequest.OperationSchema;
 
             return Invoke<JsonUnionsResponse>(request, options);
         }
@@ -703,6 +734,7 @@ namespace Amazon.JsonProtocol
             var options = new Amazon.Runtime.Internal.InvokeOptions();
             options.RequestMarshaller = JsonUnionsRequestMarshaller.Instance;
             options.ResponseUnmarshaller = JsonUnionsResponseUnmarshaller.Instance;
+            options.OperationSchema = Amazon.JsonProtocol.Model.JsonUnionsRequest.OperationSchema;
 
             return Invoke<JsonUnionsResponse>(request, options);
         }
@@ -722,6 +754,7 @@ namespace Amazon.JsonProtocol
             var options = new Amazon.Runtime.Internal.InvokeOptions();
             options.RequestMarshaller = JsonUnionsRequestMarshaller.Instance;
             options.ResponseUnmarshaller = JsonUnionsResponseUnmarshaller.Instance;
+            options.OperationSchema = Amazon.JsonProtocol.Model.JsonUnionsRequest.OperationSchema;
 
             return InvokeAsync<JsonUnionsResponse>(request, options, cancellationToken);
         }
@@ -741,6 +774,7 @@ namespace Amazon.JsonProtocol
             var options = new Amazon.Runtime.Internal.InvokeOptions();
             options.RequestMarshaller = KitchenSinkOperationRequestMarshaller.Instance;
             options.ResponseUnmarshaller = KitchenSinkOperationResponseUnmarshaller.Instance;
+            options.OperationSchema = Amazon.JsonProtocol.Model.KitchenSinkOperationRequest.OperationSchema;
 
             return Invoke<KitchenSinkOperationResponse>(request, options);
         }
@@ -750,6 +784,7 @@ namespace Amazon.JsonProtocol
             var options = new Amazon.Runtime.Internal.InvokeOptions();
             options.RequestMarshaller = KitchenSinkOperationRequestMarshaller.Instance;
             options.ResponseUnmarshaller = KitchenSinkOperationResponseUnmarshaller.Instance;
+            options.OperationSchema = Amazon.JsonProtocol.Model.KitchenSinkOperationRequest.OperationSchema;
 
             return Invoke<KitchenSinkOperationResponse>(request, options);
         }
@@ -772,6 +807,7 @@ namespace Amazon.JsonProtocol
             var options = new Amazon.Runtime.Internal.InvokeOptions();
             options.RequestMarshaller = KitchenSinkOperationRequestMarshaller.Instance;
             options.ResponseUnmarshaller = KitchenSinkOperationResponseUnmarshaller.Instance;
+            options.OperationSchema = Amazon.JsonProtocol.Model.KitchenSinkOperationRequest.OperationSchema;
 
             return InvokeAsync<KitchenSinkOperationResponse>(request, options, cancellationToken);
         }
@@ -787,6 +823,7 @@ namespace Amazon.JsonProtocol
             var options = new Amazon.Runtime.Internal.InvokeOptions();
             options.RequestMarshaller = NullOperationRequestMarshaller.Instance;
             options.ResponseUnmarshaller = NullOperationResponseUnmarshaller.Instance;
+            options.OperationSchema = Amazon.JsonProtocol.Model.NullOperationRequest.OperationSchema;
 
             return Invoke<NullOperationResponse>(request, options);
         }
@@ -796,6 +833,7 @@ namespace Amazon.JsonProtocol
             var options = new Amazon.Runtime.Internal.InvokeOptions();
             options.RequestMarshaller = NullOperationRequestMarshaller.Instance;
             options.ResponseUnmarshaller = NullOperationResponseUnmarshaller.Instance;
+            options.OperationSchema = Amazon.JsonProtocol.Model.NullOperationRequest.OperationSchema;
 
             return Invoke<NullOperationResponse>(request, options);
         }
@@ -814,6 +852,7 @@ namespace Amazon.JsonProtocol
             var options = new Amazon.Runtime.Internal.InvokeOptions();
             options.RequestMarshaller = NullOperationRequestMarshaller.Instance;
             options.ResponseUnmarshaller = NullOperationResponseUnmarshaller.Instance;
+            options.OperationSchema = Amazon.JsonProtocol.Model.NullOperationRequest.OperationSchema;
 
             return InvokeAsync<NullOperationResponse>(request, options, cancellationToken);
         }
@@ -829,6 +868,7 @@ namespace Amazon.JsonProtocol
             var options = new Amazon.Runtime.Internal.InvokeOptions();
             options.RequestMarshaller = OperationWithOptionalInputOutputRequestMarshaller.Instance;
             options.ResponseUnmarshaller = OperationWithOptionalInputOutputResponseUnmarshaller.Instance;
+            options.OperationSchema = Amazon.JsonProtocol.Model.OperationWithOptionalInputOutputRequest.OperationSchema;
 
             return Invoke<OperationWithOptionalInputOutputResponse>(request, options);
         }
@@ -838,6 +878,7 @@ namespace Amazon.JsonProtocol
             var options = new Amazon.Runtime.Internal.InvokeOptions();
             options.RequestMarshaller = OperationWithOptionalInputOutputRequestMarshaller.Instance;
             options.ResponseUnmarshaller = OperationWithOptionalInputOutputResponseUnmarshaller.Instance;
+            options.OperationSchema = Amazon.JsonProtocol.Model.OperationWithOptionalInputOutputRequest.OperationSchema;
 
             return Invoke<OperationWithOptionalInputOutputResponse>(request, options);
         }
@@ -856,6 +897,7 @@ namespace Amazon.JsonProtocol
             var options = new Amazon.Runtime.Internal.InvokeOptions();
             options.RequestMarshaller = OperationWithOptionalInputOutputRequestMarshaller.Instance;
             options.ResponseUnmarshaller = OperationWithOptionalInputOutputResponseUnmarshaller.Instance;
+            options.OperationSchema = Amazon.JsonProtocol.Model.OperationWithOptionalInputOutputRequest.OperationSchema;
 
             return InvokeAsync<OperationWithOptionalInputOutputResponse>(request, options, cancellationToken);
         }
@@ -872,6 +914,7 @@ namespace Amazon.JsonProtocol
             var options = new Amazon.Runtime.Internal.InvokeOptions();
             options.RequestMarshaller = PutAndGetInlineDocumentsRequestMarshaller.Instance;
             options.ResponseUnmarshaller = PutAndGetInlineDocumentsResponseUnmarshaller.Instance;
+            options.OperationSchema = Amazon.JsonProtocol.Model.PutAndGetInlineDocumentsRequest.OperationSchema;
 
             return Invoke<PutAndGetInlineDocumentsResponse>(request, options);
         }
@@ -881,6 +924,7 @@ namespace Amazon.JsonProtocol
             var options = new Amazon.Runtime.Internal.InvokeOptions();
             options.RequestMarshaller = PutAndGetInlineDocumentsRequestMarshaller.Instance;
             options.ResponseUnmarshaller = PutAndGetInlineDocumentsResponseUnmarshaller.Instance;
+            options.OperationSchema = Amazon.JsonProtocol.Model.PutAndGetInlineDocumentsRequest.OperationSchema;
 
             return Invoke<PutAndGetInlineDocumentsResponse>(request, options);
         }
@@ -900,6 +944,7 @@ namespace Amazon.JsonProtocol
             var options = new Amazon.Runtime.Internal.InvokeOptions();
             options.RequestMarshaller = PutAndGetInlineDocumentsRequestMarshaller.Instance;
             options.ResponseUnmarshaller = PutAndGetInlineDocumentsResponseUnmarshaller.Instance;
+            options.OperationSchema = Amazon.JsonProtocol.Model.PutAndGetInlineDocumentsRequest.OperationSchema;
 
             return InvokeAsync<PutAndGetInlineDocumentsResponse>(request, options, cancellationToken);
         }
@@ -915,6 +960,7 @@ namespace Amazon.JsonProtocol
             var options = new Amazon.Runtime.Internal.InvokeOptions();
             options.RequestMarshaller = PutWithContentEncodingRequestMarshaller.Instance;
             options.ResponseUnmarshaller = PutWithContentEncodingResponseUnmarshaller.Instance;
+            options.OperationSchema = Amazon.JsonProtocol.Model.PutWithContentEncodingRequest.OperationSchema;
 
             return Invoke<PutWithContentEncodingResponse>(request, options);
         }
@@ -924,6 +970,7 @@ namespace Amazon.JsonProtocol
             var options = new Amazon.Runtime.Internal.InvokeOptions();
             options.RequestMarshaller = PutWithContentEncodingRequestMarshaller.Instance;
             options.ResponseUnmarshaller = PutWithContentEncodingResponseUnmarshaller.Instance;
+            options.OperationSchema = Amazon.JsonProtocol.Model.PutWithContentEncodingRequest.OperationSchema;
 
             return Invoke<PutWithContentEncodingResponse>(request, options);
         }
@@ -942,6 +989,7 @@ namespace Amazon.JsonProtocol
             var options = new Amazon.Runtime.Internal.InvokeOptions();
             options.RequestMarshaller = PutWithContentEncodingRequestMarshaller.Instance;
             options.ResponseUnmarshaller = PutWithContentEncodingResponseUnmarshaller.Instance;
+            options.OperationSchema = Amazon.JsonProtocol.Model.PutWithContentEncodingRequest.OperationSchema;
 
             return InvokeAsync<PutWithContentEncodingResponse>(request, options, cancellationToken);
         }
@@ -957,6 +1005,7 @@ namespace Amazon.JsonProtocol
             var options = new Amazon.Runtime.Internal.InvokeOptions();
             options.RequestMarshaller = SimpleScalarPropertiesRequestMarshaller.Instance;
             options.ResponseUnmarshaller = SimpleScalarPropertiesResponseUnmarshaller.Instance;
+            options.OperationSchema = Amazon.JsonProtocol.Model.SimpleScalarPropertiesRequest.OperationSchema;
 
             return Invoke<SimpleScalarPropertiesResponse>(request, options);
         }
@@ -966,6 +1015,7 @@ namespace Amazon.JsonProtocol
             var options = new Amazon.Runtime.Internal.InvokeOptions();
             options.RequestMarshaller = SimpleScalarPropertiesRequestMarshaller.Instance;
             options.ResponseUnmarshaller = SimpleScalarPropertiesResponseUnmarshaller.Instance;
+            options.OperationSchema = Amazon.JsonProtocol.Model.SimpleScalarPropertiesRequest.OperationSchema;
 
             return Invoke<SimpleScalarPropertiesResponse>(request, options);
         }
@@ -984,6 +1034,7 @@ namespace Amazon.JsonProtocol
             var options = new Amazon.Runtime.Internal.InvokeOptions();
             options.RequestMarshaller = SimpleScalarPropertiesRequestMarshaller.Instance;
             options.ResponseUnmarshaller = SimpleScalarPropertiesResponseUnmarshaller.Instance;
+            options.OperationSchema = Amazon.JsonProtocol.Model.SimpleScalarPropertiesRequest.OperationSchema;
 
             return InvokeAsync<SimpleScalarPropertiesResponse>(request, options, cancellationToken);
         }
@@ -999,6 +1050,7 @@ namespace Amazon.JsonProtocol
             var options = new Amazon.Runtime.Internal.InvokeOptions();
             options.RequestMarshaller = SparseNullsOperationRequestMarshaller.Instance;
             options.ResponseUnmarshaller = SparseNullsOperationResponseUnmarshaller.Instance;
+            options.OperationSchema = Amazon.JsonProtocol.Model.SparseNullsOperationRequest.OperationSchema;
 
             return Invoke<SparseNullsOperationResponse>(request, options);
         }
@@ -1008,6 +1060,7 @@ namespace Amazon.JsonProtocol
             var options = new Amazon.Runtime.Internal.InvokeOptions();
             options.RequestMarshaller = SparseNullsOperationRequestMarshaller.Instance;
             options.ResponseUnmarshaller = SparseNullsOperationResponseUnmarshaller.Instance;
+            options.OperationSchema = Amazon.JsonProtocol.Model.SparseNullsOperationRequest.OperationSchema;
 
             return Invoke<SparseNullsOperationResponse>(request, options);
         }
@@ -1026,6 +1079,7 @@ namespace Amazon.JsonProtocol
             var options = new Amazon.Runtime.Internal.InvokeOptions();
             options.RequestMarshaller = SparseNullsOperationRequestMarshaller.Instance;
             options.ResponseUnmarshaller = SparseNullsOperationResponseUnmarshaller.Instance;
+            options.OperationSchema = Amazon.JsonProtocol.Model.SparseNullsOperationRequest.OperationSchema;
 
             return InvokeAsync<SparseNullsOperationResponse>(request, options, cancellationToken);
         }

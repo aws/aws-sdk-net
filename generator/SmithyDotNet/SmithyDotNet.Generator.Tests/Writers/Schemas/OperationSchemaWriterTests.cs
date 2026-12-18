@@ -40,7 +40,7 @@ public class OperationSchemaWriterTests
     {
         var put = OperationSchema("PutThing");
 
-        Assert.Contains("""HostPrefix = "{name}.",""", put);
+        Assert.Contains($$"""HostPrefix = new {{Serde}}.Internal.HostPrefixTrait(literals: ["", "."], labels: [{{MemberIndex(Request(_context, "PutThing"), "name")}}]),""", put);
         Assert.Contains("HttpChecksum = new() { RequestAlgorithmMember = ShapeSchema.Member(", put);
         Assert.Contains("RequestChecksumRequired = true, RequestValidationModeMember = ShapeSchema.Member(", put);
         Assert.Contains("ResponseAlgorithms = [Amazon.Runtime.CoreChecksumAlgorithm.CRC32, Amazon.Runtime.CoreChecksumAlgorithm.SHA256] },", put);
@@ -57,6 +57,24 @@ public class OperationSchemaWriterTests
 
         Assert.Contains($"RequestAlgorithmMember = ShapeSchema.Member({MemberIndex(request, "checksumAlgorithm")})", request);
         Assert.Contains($"RequestValidationModeMember = ShapeSchema.Member({MemberIndex(request, "validationMode")})", request);
+    }
+
+    [Fact]
+    public void RequestExposesTheTraitMemberValuesItsTraitsRead()
+    {
+        // PutThing has a host label and a checksum algorithm member; both are handed out by index.
+        var request = Request(_context, "PutThing");
+
+        Assert.Contains($"ITraitMemberValues", request[..request.IndexOf("ShapeSchema =", StringComparison.Ordinal)]);
+        Assert.Contains($"case {MemberIndex(request, "name")}: return Name;", request);
+        Assert.Contains($"case {MemberIndex(request, "checksumAlgorithm")}: return ChecksumAlgorithm?.Value;", request);
+        Assert.Contains("default: return null;", request);
+    }
+
+    [Fact]
+    public void RequestWithoutHostLabelsOrAChecksumAlgorithmDoesNotExposeTraitMemberValues()
+    {
+        Assert.DoesNotContain("ITraitMemberValues", Request(_context, "GetData"));
     }
 
     [Fact]

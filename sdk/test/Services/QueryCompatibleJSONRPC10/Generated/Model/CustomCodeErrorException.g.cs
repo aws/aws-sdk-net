@@ -34,7 +34,7 @@ namespace Amazon.QueryCompatibleJSONRPC10.Model
 #if !NETSTANDARD
     [Serializable]
 #endif
-    public partial class CustomCodeErrorException : AmazonQueryCompatibleJSONRPC10Exception
+    public partial class CustomCodeErrorException : AmazonQueryCompatibleJSONRPC10Exception, Amazon.Runtime.Serde.ISerializableStruct
     {
         /// <summary>
         /// Default constructor for CustomCodeErrorException
@@ -96,5 +96,20 @@ namespace Amazon.QueryCompatibleJSONRPC10.Model
             base.GetObjectData(info, context);
         }
 #endif
+
+        internal static readonly Amazon.Runtime.Serde.Internal.ErrorSchema ShapeSchema = new("CustomCodeError", static response => new CustomCodeErrorException(response.Message, response.InnerException, response.Type, response.Code, response.RequestId, response.StatusCode))
+        {
+            AwsQueryError = new("Customized", 402),
+        };
+
+        Amazon.Runtime.Serde.Internal.StructureSchema Amazon.Runtime.Serde.ISerializableStruct.Schema => ShapeSchema;
+
+        void Amazon.Runtime.Serde.ISerializableStruct.Write(Amazon.Runtime.Serde.ShapeWriter writer)
+        {
+        }
+
+        void Amazon.Runtime.Serde.ISerializableStruct.ReadMember(int index, Amazon.Runtime.Serde.ShapeReader reader)
+        {
+        }
     }
 }

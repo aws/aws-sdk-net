@@ -28,4 +28,23 @@ public class ProtocolResolverTests
     {
         Assert.Null(ProtocolResolver.ResolveTraitId(["aws.api#service"], "Example"));
     }
+
+    [Theory]
+    [InlineData(AWSProtocol.AwsJson1_0, "AwsJson10Protocol")]
+    [InlineData(AWSProtocol.AwsJson1_1, "AwsJson11Protocol")]
+    public void ClientProtocolClass_NamesTheCoreClassOfAnImplementedProtocol(AWSProtocol protocol, string expected)
+    {
+        Assert.Equal(expected, ProtocolResolver.ClientProtocolClass(protocol));
+    }
+
+    [Theory]
+    [InlineData(AWSProtocol.RestJson1)]
+    [InlineData(AWSProtocol.RpcV2Cbor)]
+    [InlineData(AWSProtocol.RestXml)]
+    [InlineData(AWSProtocol.AwsQuery)]
+    [InlineData(AWSProtocol.Ec2Query)]
+    public void ClientProtocolClass_ReturnsNullForAProtocolCoreDoesNotHaveYet(AWSProtocol protocol)
+    {
+        Assert.Null(ProtocolResolver.ClientProtocolClass(protocol));
+    }
 }

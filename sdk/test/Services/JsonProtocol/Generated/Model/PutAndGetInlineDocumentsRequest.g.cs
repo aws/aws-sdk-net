@@ -33,7 +33,7 @@ namespace Amazon.JsonProtocol.Model
     /// Container for the parameters to the PutAndGetInlineDocuments operation. This example
     /// serializes an inline document as part of the payload.
     /// </summary>
-    public partial class PutAndGetInlineDocumentsRequest : AmazonJsonProtocolRequest
+    public partial class PutAndGetInlineDocumentsRequest : AmazonJsonProtocolRequest, Amazon.Runtime.Serde.ISerializableStruct
     {
         /// <summary>
         /// Gets and sets the property InlineDocument.
@@ -44,5 +44,39 @@ namespace Amazon.JsonProtocol.Model
         /// Checks to see if the InlineDocument property is set.
         /// </summary>
         internal bool IsSetInlineDocument() => !this.InlineDocument.IsNull();
+
+        internal static readonly Amazon.Runtime.Serde.Internal.StructureSchema ShapeSchema = new Amazon.Runtime.Serde.Internal.StructureSchema("PutAndGetInlineDocumentsInputOutput")
+        {
+            Create = static () => new PutAndGetInlineDocumentsRequest(),
+            Members =
+            [
+                new("inlineDocument", Amazon.Runtime.Serde.Internal.Prelude.Document),
+            ],
+        };
+
+        Amazon.Runtime.Serde.Internal.StructureSchema Amazon.Runtime.Serde.ISerializableStruct.Schema => ShapeSchema;
+
+        void Amazon.Runtime.Serde.ISerializableStruct.Write(Amazon.Runtime.Serde.ShapeWriter writer)
+        {
+            if (IsSetInlineDocument())
+            {
+                writer.WriteDocument(ShapeSchema.Member(0), InlineDocument);
+            }
+        }
+
+        void Amazon.Runtime.Serde.ISerializableStruct.ReadMember(int index, Amazon.Runtime.Serde.ShapeReader reader)
+        {
+            switch (index)
+            {
+                case 0: InlineDocument = reader.ReadDocument(ShapeSchema.Member(0)); break;
+            }
+        }
+
+        internal static readonly Amazon.Runtime.Serde.Internal.OperationSchema OperationSchema = new("PutAndGetInlineDocuments")
+        {
+            Service = Amazon.JsonProtocol.Internal.AmazonJsonProtocolServiceSchema.Service,
+            Input = ShapeSchema,
+            Output = Amazon.JsonProtocol.Model.PutAndGetInlineDocumentsResponse.ShapeSchema,
+        };
     }
 }

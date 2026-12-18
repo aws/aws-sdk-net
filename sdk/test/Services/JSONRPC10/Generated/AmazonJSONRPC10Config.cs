@@ -49,6 +49,7 @@ namespace Amazon.JSONRPC10
         {
             base.ServiceId = "JSON RPC 10";
             this.AuthenticationServiceName = "jsonrpc10";
+            this.Protocol = new Amazon.Runtime.Serde.Protocols.AwsJson10Protocol();
         }
 
         /// <summary>

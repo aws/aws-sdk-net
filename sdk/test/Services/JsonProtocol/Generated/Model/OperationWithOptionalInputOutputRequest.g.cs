@@ -32,7 +32,7 @@ namespace Amazon.JsonProtocol.Model
     /// <summary>
     /// Container for the parameters to the OperationWithOptionalInputOutput operation.
     /// </summary>
-    public partial class OperationWithOptionalInputOutputRequest : AmazonJsonProtocolRequest
+    public partial class OperationWithOptionalInputOutputRequest : AmazonJsonProtocolRequest, Amazon.Runtime.Serde.ISerializableStruct
     {
         /// <summary>
         /// Gets and sets the property Value.
@@ -43,5 +43,39 @@ namespace Amazon.JsonProtocol.Model
         /// Checks to see if the Value property is set.
         /// </summary>
         internal bool IsSetValue() => this.Value != null;
+
+        internal static readonly Amazon.Runtime.Serde.Internal.StructureSchema ShapeSchema = new Amazon.Runtime.Serde.Internal.StructureSchema("OperationWithOptionalInputOutputInput")
+        {
+            Create = static () => new OperationWithOptionalInputOutputRequest(),
+            Members =
+            [
+                new("Value", Amazon.Runtime.Serde.Internal.Prelude.String),
+            ],
+        };
+
+        Amazon.Runtime.Serde.Internal.StructureSchema Amazon.Runtime.Serde.ISerializableStruct.Schema => ShapeSchema;
+
+        void Amazon.Runtime.Serde.ISerializableStruct.Write(Amazon.Runtime.Serde.ShapeWriter writer)
+        {
+            if (IsSetValue())
+            {
+                writer.WriteString(ShapeSchema.Member(0), Value);
+            }
+        }
+
+        void Amazon.Runtime.Serde.ISerializableStruct.ReadMember(int index, Amazon.Runtime.Serde.ShapeReader reader)
+        {
+            switch (index)
+            {
+                case 0: Value = reader.ReadString(ShapeSchema.Member(0)); break;
+            }
+        }
+
+        internal static readonly Amazon.Runtime.Serde.Internal.OperationSchema OperationSchema = new("OperationWithOptionalInputOutput")
+        {
+            Service = Amazon.JsonProtocol.Internal.AmazonJsonProtocolServiceSchema.Service,
+            Input = ShapeSchema,
+            Output = Amazon.JsonProtocol.Model.OperationWithOptionalInputOutputResponse.ShapeSchema,
+        };
     }
 }

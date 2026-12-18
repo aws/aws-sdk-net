@@ -32,7 +32,7 @@ namespace Amazon.JSONRPC10.Model
     /// <summary>
     /// Container for the parameters to the EndpointWithHostLabelOperation operation.
     /// </summary>
-    public partial class EndpointWithHostLabelOperationRequest : AmazonJSONRPC10Request, Amazon.Runtime.Serde.ISerializableStruct
+    public partial class EndpointWithHostLabelOperationRequest : AmazonJSONRPC10Request, Amazon.Runtime.Serde.ISerializableStruct, Amazon.Runtime.Serde.Internal.ITraitMemberValues
     {
         /// <summary>
         /// Gets and sets the property Label.
@@ -77,7 +77,16 @@ namespace Amazon.JSONRPC10.Model
             Service = Amazon.JSONRPC10.Internal.AmazonJSONRPC10ServiceSchema.Service,
             Input = ShapeSchema,
             Output = Amazon.JSONRPC10.Model.EndpointWithHostLabelOperationResponse.ShapeSchema,
-            HostPrefix = "foo.{label}.",
+            HostPrefix = new Amazon.Runtime.Serde.Internal.HostPrefixTrait(literals: ["foo.", "."], labels: [0]),
         };
+
+        string Amazon.Runtime.Serde.Internal.ITraitMemberValues.GetTraitMemberValue(int index)
+        {
+            switch (index)
+            {
+                case 0: return Label;
+                default: return null;
+            }
+        }
     }
 }

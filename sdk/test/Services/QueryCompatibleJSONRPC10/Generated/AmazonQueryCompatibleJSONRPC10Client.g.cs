@@ -241,6 +241,7 @@ namespace Amazon.QueryCompatibleJSONRPC10
             var options = new Amazon.Runtime.Internal.InvokeOptions();
             options.RequestMarshaller = QueryCompatibleOperationRequestMarshaller.Instance;
             options.ResponseUnmarshaller = QueryCompatibleOperationResponseUnmarshaller.Instance;
+            options.OperationSchema = Amazon.QueryCompatibleJSONRPC10.Model.QueryCompatibleOperationRequest.OperationSchema;
 
             return Invoke<QueryCompatibleOperationResponse>(request, options);
         }
@@ -250,6 +251,7 @@ namespace Amazon.QueryCompatibleJSONRPC10
             var options = new Amazon.Runtime.Internal.InvokeOptions();
             options.RequestMarshaller = QueryCompatibleOperationRequestMarshaller.Instance;
             options.ResponseUnmarshaller = QueryCompatibleOperationResponseUnmarshaller.Instance;
+            options.OperationSchema = Amazon.QueryCompatibleJSONRPC10.Model.QueryCompatibleOperationRequest.OperationSchema;
 
             return Invoke<QueryCompatibleOperationResponse>(request, options);
         }
@@ -272,6 +274,7 @@ namespace Amazon.QueryCompatibleJSONRPC10
             var options = new Amazon.Runtime.Internal.InvokeOptions();
             options.RequestMarshaller = QueryCompatibleOperationRequestMarshaller.Instance;
             options.ResponseUnmarshaller = QueryCompatibleOperationResponseUnmarshaller.Instance;
+            options.OperationSchema = Amazon.QueryCompatibleJSONRPC10.Model.QueryCompatibleOperationRequest.OperationSchema;
 
             return InvokeAsync<QueryCompatibleOperationResponse>(request, options, cancellationToken);
         }

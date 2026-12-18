@@ -31,7 +31,7 @@ namespace Amazon.JsonProtocol.Model
 {
     /// <summary>
     /// </summary>
-    public partial class KitchenSink
+    public partial class KitchenSink : Amazon.Runtime.Serde.ISerializableStruct
     {
         /// <summary>
         /// Gets and sets the property Blob.
@@ -352,5 +352,208 @@ namespace Amazon.JsonProtocol.Model
         /// Checks to see if the UnixTimestamp property is set.
         /// </summary>
         internal bool IsSetUnixTimestamp() => this.UnixTimestamp.HasValue;
+
+        internal static readonly Amazon.Runtime.Serde.Internal.StructureSchema ShapeSchema = new Amazon.Runtime.Serde.Internal.StructureSchema("KitchenSink")
+        {
+            Create = static () => new KitchenSink(),
+            Members =
+            [
+                new("Blob", Amazon.Runtime.Serde.Internal.Prelude.Blob),
+                new("Boolean", Amazon.Runtime.Serde.Internal.Prelude.Boolean),
+                new("Double", Amazon.Runtime.Serde.Internal.Prelude.Double),
+                new("EmptyStruct", Amazon.JsonProtocol.Model.EmptyStruct.ShapeSchema),
+                new("Float", Amazon.Runtime.Serde.Internal.Prelude.Float),
+                new("HttpdateTimestamp", Amazon.Runtime.Serde.Internal.Prelude.Timestamp) { TimestampFormat = Amazon.Runtime.Serde.TimestampFormat.HttpDate },
+                new("Integer", Amazon.Runtime.Serde.Internal.Prelude.Integer),
+                new("Iso8601Timestamp", Amazon.Runtime.Serde.Internal.Prelude.Timestamp) { TimestampFormat = Amazon.Runtime.Serde.TimestampFormat.DateTime },
+                new("JsonValue", Amazon.Runtime.Serde.Internal.Prelude.String) { MediaType = "application/json" },
+                new("ListOfLists", new Amazon.Runtime.Serde.Internal.ListSchema<List<string>>("ListOfListOfStrings", new Amazon.Runtime.Serde.Internal.ListSchema<string>("ListOfStrings", Amazon.Runtime.Serde.Internal.Prelude.String))),
+                new("ListOfMapsOfStrings", new Amazon.Runtime.Serde.Internal.ListSchema<Dictionary<string, string>>("ListOfMapsOfStrings", new Amazon.Runtime.Serde.Internal.MapSchema<string>("MapOfStrings", Amazon.Runtime.Serde.Internal.Prelude.String))),
+                new("ListOfStrings", new Amazon.Runtime.Serde.Internal.ListSchema<string>("ListOfStrings", Amazon.Runtime.Serde.Internal.Prelude.String)),
+                new("ListOfStructs", new Amazon.Runtime.Serde.Internal.ListSchema<SimpleStruct>("ListOfStructs", Amazon.JsonProtocol.Model.SimpleStruct.ShapeSchema)),
+                new("Long", Amazon.Runtime.Serde.Internal.Prelude.Long),
+                new("MapOfListsOfStrings", new Amazon.Runtime.Serde.Internal.MapSchema<List<string>>("MapOfListsOfStrings", new Amazon.Runtime.Serde.Internal.ListSchema<string>("ListOfStrings", Amazon.Runtime.Serde.Internal.Prelude.String))),
+                new("MapOfMaps", new Amazon.Runtime.Serde.Internal.MapSchema<Dictionary<string, string>>("MapOfMapOfStrings", new Amazon.Runtime.Serde.Internal.MapSchema<string>("MapOfStrings", Amazon.Runtime.Serde.Internal.Prelude.String))),
+                new("MapOfStrings", new Amazon.Runtime.Serde.Internal.MapSchema<string>("MapOfStrings", Amazon.Runtime.Serde.Internal.Prelude.String)),
+                new("MapOfStructs", new Amazon.Runtime.Serde.Internal.MapSchema<SimpleStruct>("MapOfStructs", Amazon.JsonProtocol.Model.SimpleStruct.ShapeSchema)),
+                new("RecursiveList", new Amazon.Runtime.Serde.Internal.ListSchema<KitchenSink>("ListOfKitchenSinks", () => Amazon.JsonProtocol.Model.KitchenSink.ShapeSchema)),
+                new("RecursiveMap", new Amazon.Runtime.Serde.Internal.MapSchema<KitchenSink>("MapOfKitchenSinks", () => Amazon.JsonProtocol.Model.KitchenSink.ShapeSchema)),
+                new("RecursiveStruct", () => Amazon.JsonProtocol.Model.KitchenSink.ShapeSchema),
+                new("SimpleStruct", Amazon.JsonProtocol.Model.SimpleStruct.ShapeSchema),
+                new("String", Amazon.Runtime.Serde.Internal.Prelude.String),
+                new("StructWithJsonName", Amazon.JsonProtocol.Model.StructWithJsonName.ShapeSchema),
+                new("Timestamp", Amazon.Runtime.Serde.Internal.Prelude.Timestamp),
+                new("UnixTimestamp", Amazon.Runtime.Serde.Internal.Prelude.Timestamp) { TimestampFormat = Amazon.Runtime.Serde.TimestampFormat.EpochSeconds },
+            ],
+        };
+
+        Amazon.Runtime.Serde.Internal.StructureSchema Amazon.Runtime.Serde.ISerializableStruct.Schema => ShapeSchema;
+
+        void Amazon.Runtime.Serde.ISerializableStruct.Write(Amazon.Runtime.Serde.ShapeWriter writer)
+        {
+            if (IsSetBlob())
+            {
+                writer.WriteBlob(ShapeSchema.Member(0), Blob);
+            }
+            if (IsSetBoolean())
+            {
+                writer.WriteBoolean(ShapeSchema.Member(1), Boolean.Value);
+            }
+            if (IsSetDouble())
+            {
+                writer.WriteDouble(ShapeSchema.Member(2), Double.Value);
+            }
+            if (IsSetEmptyStruct())
+            {
+                writer.WriteStruct(ShapeSchema.Member(3), EmptyStruct);
+            }
+            if (IsSetFloat())
+            {
+                writer.WriteFloat(ShapeSchema.Member(4), Float.Value);
+            }
+            if (IsSetHttpdateTimestamp())
+            {
+                writer.WriteTimestamp(ShapeSchema.Member(5), HttpdateTimestamp.Value);
+            }
+            if (IsSetInteger())
+            {
+                writer.WriteInteger(ShapeSchema.Member(6), Integer.Value);
+            }
+            if (IsSetIso8601Timestamp())
+            {
+                writer.WriteTimestamp(ShapeSchema.Member(7), Iso8601Timestamp.Value);
+            }
+            if (IsSetJsonValue())
+            {
+                writer.WriteString(ShapeSchema.Member(8), JsonValue);
+            }
+            if (IsSetListOfLists())
+            {
+                var element0 = ShapeSchema.Member(9).ListMember;
+                writer.WriteStartList(ShapeSchema.Member(9), ListOfLists.Count);
+                foreach (var item0 in ListOfLists)
+                {
+                    writer.WriteStringList(element0, item0);
+                }
+                writer.WriteEndList();
+            }
+            if (IsSetListOfMapsOfStrings())
+            {
+                var element0 = ShapeSchema.Member(10).ListMember;
+                writer.WriteStartList(ShapeSchema.Member(10), ListOfMapsOfStrings.Count);
+                foreach (var item0 in ListOfMapsOfStrings)
+                {
+                    writer.WriteStringMap(element0, item0);
+                }
+                writer.WriteEndList();
+            }
+            if (IsSetListOfStrings())
+            {
+                writer.WriteStringList(ShapeSchema.Member(11), ListOfStrings);
+            }
+            if (IsSetListOfStructs())
+            {
+                writer.WriteStructList(ShapeSchema.Member(12), ListOfStructs);
+            }
+            if (IsSetLong())
+            {
+                writer.WriteLong(ShapeSchema.Member(13), Long.Value);
+            }
+            if (IsSetMapOfListsOfStrings())
+            {
+                var value0 = ShapeSchema.Member(14).MapValue;
+                writer.WriteStartMap(ShapeSchema.Member(14), MapOfListsOfStrings.Count);
+                foreach (var entry0 in MapOfListsOfStrings)
+                {
+                    writer.WriteKey(entry0.Key);
+                    writer.WriteStringList(value0, entry0.Value);
+                }
+                writer.WriteEndMap();
+            }
+            if (IsSetMapOfMaps())
+            {
+                var value0 = ShapeSchema.Member(15).MapValue;
+                writer.WriteStartMap(ShapeSchema.Member(15), MapOfMaps.Count);
+                foreach (var entry0 in MapOfMaps)
+                {
+                    writer.WriteKey(entry0.Key);
+                    writer.WriteStringMap(value0, entry0.Value);
+                }
+                writer.WriteEndMap();
+            }
+            if (IsSetMapOfStrings())
+            {
+                writer.WriteStringMap(ShapeSchema.Member(16), MapOfStrings);
+            }
+            if (IsSetMapOfStructs())
+            {
+                writer.WriteStructMap(ShapeSchema.Member(17), MapOfStructs);
+            }
+            if (IsSetRecursiveList())
+            {
+                writer.WriteStructList(ShapeSchema.Member(18), RecursiveList);
+            }
+            if (IsSetRecursiveMap())
+            {
+                writer.WriteStructMap(ShapeSchema.Member(19), RecursiveMap);
+            }
+            if (IsSetRecursiveStruct())
+            {
+                writer.WriteStruct(ShapeSchema.Member(20), RecursiveStruct);
+            }
+            if (IsSetSimpleStruct())
+            {
+                writer.WriteStruct(ShapeSchema.Member(21), SimpleStruct);
+            }
+            if (IsSetString())
+            {
+                writer.WriteString(ShapeSchema.Member(22), String);
+            }
+            if (IsSetStructWithJsonName())
+            {
+                writer.WriteStruct(ShapeSchema.Member(23), StructWithJsonName);
+            }
+            if (IsSetTimestamp())
+            {
+                writer.WriteTimestamp(ShapeSchema.Member(24), Timestamp.Value);
+            }
+            if (IsSetUnixTimestamp())
+            {
+                writer.WriteTimestamp(ShapeSchema.Member(25), UnixTimestamp.Value);
+            }
+        }
+
+        void Amazon.Runtime.Serde.ISerializableStruct.ReadMember(int index, Amazon.Runtime.Serde.ShapeReader reader)
+        {
+            switch (index)
+            {
+                case 0: Blob = reader.ReadBlob(ShapeSchema.Member(0)); break;
+                case 1: Boolean = reader.ReadBoolean(ShapeSchema.Member(1)); break;
+                case 2: Double = reader.ReadDouble(ShapeSchema.Member(2)); break;
+                case 3: EmptyStruct = reader.ReadStruct<EmptyStruct>(ShapeSchema.Member(3)); break;
+                case 4: Float = reader.ReadFloat(ShapeSchema.Member(4)); break;
+                case 5: HttpdateTimestamp = reader.ReadTimestamp(ShapeSchema.Member(5)); break;
+                case 6: Integer = reader.ReadInteger(ShapeSchema.Member(6)); break;
+                case 7: Iso8601Timestamp = reader.ReadTimestamp(ShapeSchema.Member(7)); break;
+                case 8: JsonValue = reader.ReadString(ShapeSchema.Member(8)); break;
+                case 9: ListOfLists = reader.ReadList<List<string>>(ShapeSchema.Member(9)); break;
+                case 10: ListOfMapsOfStrings = reader.ReadList<Dictionary<string, string>>(ShapeSchema.Member(10)); break;
+                case 11: ListOfStrings = reader.ReadList<string>(ShapeSchema.Member(11)); break;
+                case 12: ListOfStructs = reader.ReadList<SimpleStruct>(ShapeSchema.Member(12)); break;
+                case 13: Long = reader.ReadLong(ShapeSchema.Member(13)); break;
+                case 14: MapOfListsOfStrings = reader.ReadMap<List<string>>(ShapeSchema.Member(14)); break;
+                case 15: MapOfMaps = reader.ReadMap<Dictionary<string, string>>(ShapeSchema.Member(15)); break;
+                case 16: MapOfStrings = reader.ReadMap<string>(ShapeSchema.Member(16)); break;
+                case 17: MapOfStructs = reader.ReadMap<SimpleStruct>(ShapeSchema.Member(17)); break;
+                case 18: RecursiveList = reader.ReadList<KitchenSink>(ShapeSchema.Member(18)); break;
+                case 19: RecursiveMap = reader.ReadMap<KitchenSink>(ShapeSchema.Member(19)); break;
+                case 20: RecursiveStruct = reader.ReadStruct<KitchenSink>(ShapeSchema.Member(20)); break;
+                case 21: SimpleStruct = reader.ReadStruct<SimpleStruct>(ShapeSchema.Member(21)); break;
+                case 22: String = reader.ReadString(ShapeSchema.Member(22)); break;
+                case 23: StructWithJsonName = reader.ReadStruct<StructWithJsonName>(ShapeSchema.Member(23)); break;
+                case 24: Timestamp = reader.ReadTimestamp(ShapeSchema.Member(24)); break;
+                case 25: UnixTimestamp = reader.ReadTimestamp(ShapeSchema.Member(25)); break;
+            }
+        }
     }
 }

@@ -107,6 +107,24 @@ public class ConfigWriterTests
         Assert.Contains("this.EndpointProvider = new AmazonCloudTrailDataEndpointProvider();", _output);
     }
 
+    [Theory]
+    [InlineData("Codegen/awsjson10-model.json", "AwsJson10Protocol")]
+    [InlineData("Codegen/awsjson11-model.json", "AwsJson11Protocol")]
+    public void ListedServiceDefaultsToItsProtocol(string model, string protocol)
+    {
+        var config = new ConfigWriter(TestModels.SchemaSerdeContext(model), Path.GetFileName(model), ServiceFileVersion).Write(TestContext.Current.CancellationToken);
+
+        Assert.Contains($"this.Protocol = new Amazon.Runtime.Serde.Protocols.{protocol}();", config);
+    }
+
+    [Fact]
+    public void UnlistedServiceLeavesTheProtocolUnset()
+    {
+        var config = new ConfigWriter(TestModels.Context("Codegen/awsjson10-model.json"), "awsjson10-model.json", ServiceFileVersion).Write(TestContext.Current.CancellationToken);
+
+        Assert.DoesNotContain("this.Protocol", config);
+    }
+
     [Fact]
     public void EmitsRegionFallback_OnlyWhenMetadataSetsDefaultRegion()
     {

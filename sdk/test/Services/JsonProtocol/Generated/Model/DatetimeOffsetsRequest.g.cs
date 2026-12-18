@@ -32,7 +32,30 @@ namespace Amazon.JsonProtocol.Model
     /// <summary>
     /// Container for the parameters to the DatetimeOffsets operation.
     /// </summary>
-    public partial class DatetimeOffsetsRequest : AmazonJsonProtocolRequest
+    public partial class DatetimeOffsetsRequest : AmazonJsonProtocolRequest, Amazon.Runtime.Serde.ISerializableStruct
     {
+
+        internal static readonly Amazon.Runtime.Serde.Internal.StructureSchema ShapeSchema = new Amazon.Runtime.Serde.Internal.StructureSchema("Unit")
+        {
+            Create = static () => new DatetimeOffsetsRequest(),
+            Namespace = "smithy.api",
+        };
+
+        Amazon.Runtime.Serde.Internal.StructureSchema Amazon.Runtime.Serde.ISerializableStruct.Schema => ShapeSchema;
+
+        void Amazon.Runtime.Serde.ISerializableStruct.Write(Amazon.Runtime.Serde.ShapeWriter writer)
+        {
+        }
+
+        void Amazon.Runtime.Serde.ISerializableStruct.ReadMember(int index, Amazon.Runtime.Serde.ShapeReader reader)
+        {
+        }
+
+        internal static readonly Amazon.Runtime.Serde.Internal.OperationSchema OperationSchema = new("DatetimeOffsets")
+        {
+            Service = Amazon.JsonProtocol.Internal.AmazonJsonProtocolServiceSchema.Service,
+            Input = ShapeSchema,
+            Output = Amazon.JsonProtocol.Model.DatetimeOffsetsResponse.ShapeSchema,
+        };
     }
 }

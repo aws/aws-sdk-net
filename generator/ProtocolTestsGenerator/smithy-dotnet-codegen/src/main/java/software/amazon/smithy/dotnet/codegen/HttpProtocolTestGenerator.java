@@ -61,13 +61,23 @@ public final class HttpProtocolTestGenerator implements Runnable {
             ShapeId.from("aws.protocoltests.json10#JsonRpc10"),
             ShapeId.from("aws.protocoltests.restjson#RestJson"),
             ShapeId.from("aws.protocoltests.json#JsonProtocol"),
+            ShapeId.from("aws.protocoltests.json10#QueryCompatibleJsonRpc10"),
             ShapeId.from("aws.protocoltests.query#AwsQuery"),
             ShapeId.from("aws.protocoltests.ec2#AwsEc2"),
             ShapeId.from("aws.protocoltests.restxml#RestXml"),
             ShapeId.from("aws.protocoltests.restxml.xmlns#RestXmlWithNamespace"),
             ShapeId.from("smithy.protocoltests.corpus#RpcV2CborCorpusTests")
     );
+    // Services listed for schema serde (generator/ServiceModels/_schema-serde-services.json), whose clients default to
+    // the schema path. Their mocked-client tests run twice: DataRow(false) on that path, DataRow(true) on the generated
+    // marshallers, which still ship for the services not listed.
+    private static final Set<ShapeId> SCHEMA_SERDE_SERVICES = Set.of(
+            ShapeId.from("aws.protocoltests.json10#JsonRpc10"),
+            ShapeId.from("aws.protocoltests.json#JsonProtocol"),
+            ShapeId.from("aws.protocoltests.json10#QueryCompatibleJsonRpc10")
+    );
     private final boolean useMockedClient;
+    private final boolean runsOnBothSerdePaths;
     private final List<String> tagsToSkip = List.of("defaults" , "skip-legacy-conversion");
     private static final ShapeId INITIAL_HTTP_REQUEST = ShapeId.from("smithy.test#InitialHttpRequest");
     private static final ShapeId INITIAL_HTTP_RESPONSE = ShapeId.from("smithy.test#InitialHttpResponse");
@@ -89,6 +99,7 @@ public final class HttpProtocolTestGenerator implements Runnable {
 
         this.serviceNamespace = serviceNamespace.replace(" ", "");
         this.useMockedClient = MOCKED_CLIENT_SERVICES.contains(service.getId());
+        this.runsOnBothSerdePaths = SCHEMA_SERDE_SERVICES.contains(service.getId());
     }
 
     @Override
@@ -151,9 +162,10 @@ public final class HttpProtocolTestGenerator implements Runnable {
         writer.write("[TestCategory(\"ProtocolTest\")]");
         writer.write("[TestCategory(\"ErrorTest\")]");
         writer.write("[TestCategory(\"$L\")]", serviceName);
+        writeSerdePathDataRows();
         if (useMockedClient) {
             writer.addImport(serviceName, "System.Threading.Tasks");
-            writer.openBlock("public async Task $LErrorResponse()\n{", "}", httpResponseTestCase.getId(), () -> {
+            writer.openBlock("public async Task $LErrorResponse($L)\n{", "}", httpResponseTestCase.getId(), serdePathParameter(), () -> {
                 generateErrorResponseTestBlockV2(operation, error, httpResponseTestCase);
             });
         } else {
@@ -186,7 +198,7 @@ public final class HttpProtocolTestGenerator implements Runnable {
         writer.write("using var client = new $L(MockHttpClientUtils.TestCredentials, config);",
                 ProtocolTestUtils.getProtocolClient(this.serviceNamespace));
         arrangeMockHttpResponse(httpResponseTestCase);
-        writer.write("MockHttpClientUtils.InjectMockHttp(client, mockResponse);");
+        writer.write("MockHttpClientUtils.InjectMockHttp(client, mockResponse$L);", serdePathArgument());
         writer.write("\n");
         //Act
         writer.writeSingleLineComment("Act");
@@ -247,11 +259,29 @@ public final class HttpProtocolTestGenerator implements Runnable {
         });
     }
 
+    private void writeSerdePathDataRows() {
+        if (runsOnBothSerdePaths) {
+            writer.write("[DataRow(false)]");
+            writer.write("[DataRow(true)]");
+        }
+    }
+
+    // The test method's parameter list: the serde path of a service that runs on both.
+    private String serdePathParameter() {
+        return runsOnBothSerdePaths ? "bool useGeneratedMarshallers" : "";
+    }
+
+    // The argument that passes that parameter on to InjectMockHttp.
+    private String serdePathArgument() {
+        return runsOnBothSerdePaths ? ", useGeneratedMarshallers" : "";
+    }
+
     private void WriteRequestTestAttributes(){
         writer.write("[TestMethod]");
         writer.write("[TestCategory(\"ProtocolTest\")]");
         writer.write("[TestCategory(\"RequestTest\")]");
         writer.write("[TestCategory(\"$L\")]", serviceName);
+        writeSerdePathDataRows();
     }
 
     private void generateEventStreamTests(OperationShape operation) {
@@ -468,7 +498,7 @@ public final class HttpProtocolTestGenerator implements Runnable {
         });
         initialResponse.ifPresent(response -> response.getHeaders().forEach((name, value) ->
                 writer.write("mockResponse.Headers[$S] = $S;", name, value)));
-        writer.write("var mockHttp = MockHttpClientUtils.InjectMockHttp(client, mockResponse);");
+        writer.write("var mockHttp = MockHttpClientUtils.InjectMockHttp(client, mockResponse$L);", serdePathArgument());
     }
 
     private void writeResponseEventBytes(Event event) {
@@ -584,7 +614,7 @@ public final class HttpProtocolTestGenerator implements Runnable {
         WriteRequestTestAttributes();
         if (useMockedClient) {
             writer.addImport(serviceName, "System.Threading.Tasks");
-            writer.openBlock("public async Task $LRequest()\n{", "}", httpRequestTestCase.getId(), () -> {
+            writer.openBlock("public async Task $LRequest($L)\n{", "}", httpRequestTestCase.getId(), serdePathParameter(), () -> {
                 generateRequestTestBlockV2(operation, httpRequestTestCase);
             });
         } else {
@@ -661,8 +691,8 @@ public final class HttpProtocolTestGenerator implements Runnable {
                          {
                              ContentType = "application/json",
                              Body = Encoding.UTF8.GetBytes("{}"),
-                         });
-                         """);
+                         }$L);
+                         """, serdePathArgument());
         } else {
             // XML responses (Query, EC2 and REST XML) are read by the XML unmarshaller, which rejects a "{}"
             // JSON body and throws on an empty body ("Root element is missing"). A minimal well-formed XML
@@ -672,8 +702,8 @@ public final class HttpProtocolTestGenerator implements Runnable {
                          {
                              ContentType = "text/xml",
                              Body = Encoding.UTF8.GetBytes("<Response/>"),
-                         });
-                         """);
+                         }$L);
+                         """, serdePathArgument());
         }
     }
 
@@ -879,9 +909,10 @@ public final class HttpProtocolTestGenerator implements Runnable {
         writer.write("[TestCategory(\"ProtocolTest\")]");
         writer.write("[TestCategory(\"ResponseTest\")]");
         writer.write("[TestCategory(\"$L\")]", serviceName);
+        writeSerdePathDataRows();
         if (useMockedClient) {
             writer.addImport(serviceName, "System.Threading.Tasks");
-            writer.openBlock("public async Task $LResponse()\n{", "}", httpResponseTestCase.getId(), () -> {
+            writer.openBlock("public async Task $LResponse($L)\n{", "}", httpResponseTestCase.getId(), serdePathParameter(), () -> {
                 generateResponseTestBlockV2(operation, httpResponseTestCase);
             });
         } else {
@@ -914,7 +945,7 @@ public final class HttpProtocolTestGenerator implements Runnable {
         writer.write("using var client = new $L(MockHttpClientUtils.TestCredentials, config);",
                 ProtocolTestUtils.getProtocolClient(this.serviceNamespace));
         arrangeMockHttpResponse(httpResponseTestCase);
-        writer.write("MockHttpClientUtils.InjectMockHttp(client, mockResponse);");
+        writer.write("MockHttpClientUtils.InjectMockHttp(client, mockResponse$L);", serdePathArgument());
         writer.write("\n");
         //Act
         writer.writeSingleLineComment("Act");

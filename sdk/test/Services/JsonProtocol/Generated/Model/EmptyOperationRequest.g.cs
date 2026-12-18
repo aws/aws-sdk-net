@@ -32,7 +32,30 @@ namespace Amazon.JsonProtocol.Model
     /// <summary>
     /// Container for the parameters to the EmptyOperation operation.
     /// </summary>
-    public partial class EmptyOperationRequest : AmazonJsonProtocolRequest
+    public partial class EmptyOperationRequest : AmazonJsonProtocolRequest, Amazon.Runtime.Serde.ISerializableStruct
     {
+
+        internal static readonly Amazon.Runtime.Serde.Internal.StructureSchema ShapeSchema = new Amazon.Runtime.Serde.Internal.StructureSchema("Unit")
+        {
+            Create = static () => new EmptyOperationRequest(),
+            Namespace = "smithy.api",
+        };
+
+        Amazon.Runtime.Serde.Internal.StructureSchema Amazon.Runtime.Serde.ISerializableStruct.Schema => ShapeSchema;
+
+        void Amazon.Runtime.Serde.ISerializableStruct.Write(Amazon.Runtime.Serde.ShapeWriter writer)
+        {
+        }
+
+        void Amazon.Runtime.Serde.ISerializableStruct.ReadMember(int index, Amazon.Runtime.Serde.ShapeReader reader)
+        {
+        }
+
+        internal static readonly Amazon.Runtime.Serde.Internal.OperationSchema OperationSchema = new("EmptyOperation")
+        {
+            Service = Amazon.JsonProtocol.Internal.AmazonJsonProtocolServiceSchema.Service,
+            Input = ShapeSchema,
+            Output = Amazon.JsonProtocol.Model.EmptyOperationResponse.ShapeSchema,
+        };
     }
 }

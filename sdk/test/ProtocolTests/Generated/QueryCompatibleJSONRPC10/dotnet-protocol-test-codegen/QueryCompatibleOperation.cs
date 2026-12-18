@@ -34,6 +34,7 @@ using System.IO;
 using System.Linq;
 using System.Net;
 using System.Text;
+using System.Threading.Tasks;
 
 namespace AWSSDK.ProtocolTests.QueryCompatibleJsonRpc10
 {
@@ -48,7 +49,9 @@ namespace AWSSDK.ProtocolTests.QueryCompatibleJsonRpc10
         [TestCategory("ProtocolTest")]
         [TestCategory("RequestTest")]
         [TestCategory("QueryCompatibleJsonRpc10")]
-        public void QueryCompatibleAwsJson10CborSendsQueryModeHeaderRequest()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task QueryCompatibleAwsJson10CborSendsQueryModeHeaderRequest(bool useGeneratedMarshallers)
         {
             // Arrange
             var request = new QueryCompatibleOperationRequest
@@ -56,22 +59,29 @@ namespace AWSSDK.ProtocolTests.QueryCompatibleJsonRpc10
             };
             var config = new AmazonQueryCompatibleJSONRPC10Config
             {
-              ServiceURL = "https://test.com/"
+              ServiceURL = MockHttpClientUtils.TestServiceUrl,
+              MaxErrorRetry = 0,
             };
 
-            var marshaller = new QueryCompatibleOperationRequestMarshaller();
+            using var client = new AmazonQueryCompatibleJSONRPC10Client(MockHttpClientUtils.TestCredentials, config);
+            var mockHttp = MockHttpClientUtils.InjectMockHttp(client, new MockHttpResponse
+            {
+                ContentType = "application/json",
+                Body = Encoding.UTF8.GetBytes("{}"),
+            }, useGeneratedMarshallers);
+
             // Act
-            var marshalledRequest = ProtocolTestUtils.RunMockRequest(request,marshaller,config);
+            await client.QueryCompatibleOperationAsync(request).ConfigureAwait(false);
+            var actualRequest = mockHttp.LastCreatedRequest;
 
             // Assert
             var expectedBody = "{}";
-            JsonProtocolUtils.AssertBody(marshalledRequest, expectedBody);
-            Assert.AreEqual("POST", marshalledRequest.HttpMethod);
-            Uri actualUri = AmazonServiceClient.ComposeUrl(marshalledRequest);
-            Assert.AreEqual("/", ProtocolTestUtils.GetEncodedResourcePathFromOriginalString(actualUri));
-            Assert.AreEqual("application/x-amz-json-1.0".Replace(" ",""), marshalledRequest.Headers["Content-Type"].Replace(" ",""));
-            Assert.AreEqual("QueryCompatibleJsonRpc10.QueryCompatibleOperation".Replace(" ",""), marshalledRequest.Headers["X-Amz-Target"].Replace(" ",""));
-            Assert.AreEqual("true".Replace(" ",""), marshalledRequest.Headers["x-amzn-query-mode"].Replace(" ",""));
+            JsonProtocolUtils.AssertBody(actualRequest.Body, expectedBody);
+            Assert.AreEqual("POST", actualRequest.Method);
+            Assert.AreEqual("/", ProtocolTestUtils.GetEncodedResourcePathFromOriginalString(actualRequest.RequestUri));
+            Assert.AreEqual("application/x-amz-json-1.0".Replace(" ",""), actualRequest.Headers["Content-Type"].Replace(" ",""));
+            Assert.AreEqual("QueryCompatibleJsonRpc10.QueryCompatibleOperation".Replace(" ",""), actualRequest.Headers["X-Amz-Target"].Replace(" ",""));
+            Assert.AreEqual("true".Replace(" ",""), actualRequest.Headers["x-amzn-query-mode"].Replace(" ",""));
         }
 
         /// <summary>
@@ -81,20 +91,31 @@ namespace AWSSDK.ProtocolTests.QueryCompatibleJsonRpc10
         [TestCategory("ProtocolTest")]
         [TestCategory("ErrorTest")]
         [TestCategory("QueryCompatibleJsonRpc10")]
-        public void QueryCompatibleAwsJson10NoCustomCodeErrorErrorResponse()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task QueryCompatibleAwsJson10NoCustomCodeErrorErrorResponse(bool useGeneratedMarshallers)
         {
             // Arrange
-            var webResponseData = new WebResponseData();
-            webResponseData.StatusCode = (HttpStatusCode)Enum.ToObject(typeof(HttpStatusCode), 400);
-            webResponseData.Headers["Content-Type"] = "application/x-amz-json-1.0";
-            byte[] bytes = Encoding.ASCII.GetBytes("{\n    \"__type\": \"aws.protocoltests.json10#NoCustomCodeError\",\n    \"message\": \"Hi\"\n}");
-            var stream = new MemoryStream(bytes);
-            var context = new JsonUnmarshallerContext(stream,true,webResponseData);
+            var config = new AmazonQueryCompatibleJSONRPC10Config
+            {
+              ServiceURL = MockHttpClientUtils.TestServiceUrl,
+              MaxErrorRetry = 0,
+            };
+
+            using var client = new AmazonQueryCompatibleJSONRPC10Client(MockHttpClientUtils.TestCredentials, config);
+            var mockResponse = new MockHttpResponse
+            {
+                StatusCode = (HttpStatusCode)Enum.ToObject(typeof(HttpStatusCode), 400),
+                Body = Encoding.ASCII.GetBytes("{\n    \"__type\": \"aws.protocoltests.json10#NoCustomCodeError\",\n    \"message\": \"Hi\"\n}"),
+            };
+            mockResponse.Headers["Content-Type"] = "application/x-amz-json-1.0";
+            MockHttpClientUtils.InjectMockHttp(client, mockResponse, useGeneratedMarshallers);
+
             // Act
-            var errorResponse = new QueryCompatibleOperationResponseUnmarshaller().UnmarshallException(context, null, (HttpStatusCode)Enum.ToObject(typeof(HttpStatusCode), 400));
+            var errorResponse = await Assert.ThrowsExactlyAsync<NoCustomCodeErrorException>(() => client.QueryCompatibleOperationAsync(new QueryCompatibleOperationRequest())).ConfigureAwait(false);
+
             // Assert
-            Assert.IsInstanceOfType(errorResponse, typeof(NoCustomCodeErrorException));
-            Assert.AreEqual(errorResponse.StatusCode,(HttpStatusCode)Enum.ToObject(typeof(HttpStatusCode), 400));
+            Assert.AreEqual((HttpStatusCode)Enum.ToObject(typeof(HttpStatusCode), 400), errorResponse.StatusCode);
         }
 
     }

@@ -48,7 +48,9 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
         [TestCategory("ProtocolTest")]
         [TestCategory("RequestTest")]
         [TestCategory("JsonProtocol")]
-        public async Task SDKAppliedContentEncoding_awsJson1_1Request()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task SDKAppliedContentEncoding_awsJson1_1Request(bool useGeneratedMarshallers)
         {
             // Arrange
             var request = new PutWithContentEncodingRequest
@@ -66,7 +68,7 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
             {
                 ContentType = "application/json",
                 Body = Encoding.UTF8.GetBytes("{}"),
-            });
+            }, useGeneratedMarshallers);
 
             // Act
             await client.PutWithContentEncodingAsync(request).ConfigureAwait(false);
@@ -88,7 +90,9 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
         [TestCategory("ProtocolTest")]
         [TestCategory("RequestTest")]
         [TestCategory("JsonProtocol")]
-        public async Task SDKAppendsGzipAndIgnoresHttpProvidedEncoding_awsJson1_1Request()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task SDKAppendsGzipAndIgnoresHttpProvidedEncoding_awsJson1_1Request(bool useGeneratedMarshallers)
         {
             // Arrange
             var request = new PutWithContentEncodingRequest
@@ -107,7 +111,7 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
             {
                 ContentType = "application/json",
                 Body = Encoding.UTF8.GetBytes("{}"),
-            });
+            }, useGeneratedMarshallers);
 
             // Act
             await client.PutWithContentEncodingAsync(request).ConfigureAwait(false);

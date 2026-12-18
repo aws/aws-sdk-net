@@ -48,7 +48,9 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
         [TestCategory("ProtocolTest")]
         [TestCategory("RequestTest")]
         [TestCategory("JsonProtocol")]
-        public async Task AwsJson11SparseMapsSerializeNullValuesRequest()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task AwsJson11SparseMapsSerializeNullValuesRequest(bool useGeneratedMarshallers)
         {
             // Arrange
             var request = new SparseNullsOperationRequest
@@ -70,7 +72,7 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
             {
                 ContentType = "application/json",
                 Body = Encoding.UTF8.GetBytes("{}"),
-            });
+            }, useGeneratedMarshallers);
 
             // Act
             await client.SparseNullsOperationAsync(request).ConfigureAwait(false);
@@ -92,7 +94,9 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
         [TestCategory("ProtocolTest")]
         [TestCategory("RequestTest")]
         [TestCategory("JsonProtocol")]
-        public async Task AwsJson11SparseListsSerializeNullRequest()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task AwsJson11SparseListsSerializeNullRequest(bool useGeneratedMarshallers)
         {
             // Arrange
             var request = new SparseNullsOperationRequest
@@ -113,7 +117,7 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
             {
                 ContentType = "application/json",
                 Body = Encoding.UTF8.GetBytes("{}"),
-            });
+            }, useGeneratedMarshallers);
 
             // Act
             await client.SparseNullsOperationAsync(request).ConfigureAwait(false);
@@ -135,7 +139,9 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
         [TestCategory("ProtocolTest")]
         [TestCategory("ResponseTest")]
         [TestCategory("JsonProtocol")]
-        public async Task AwsJson11SparseMapsDeserializeNullValuesResponse()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task AwsJson11SparseMapsDeserializeNullValuesResponse(bool useGeneratedMarshallers)
         {
             // Arrange
             var config = new AmazonJsonProtocolConfig
@@ -151,7 +157,7 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
                 Body = Encoding.ASCII.GetBytes("{\n    \"sparseStringMap\": {\n        \"foo\": null\n    }\n}"),
             };
             mockResponse.Headers["Content-Type"] = "application/x-amz-json-1.1";
-            MockHttpClientUtils.InjectMockHttp(client, mockResponse);
+            MockHttpClientUtils.InjectMockHttp(client, mockResponse, useGeneratedMarshallers);
 
             // Act
             var actualResponse = await client.SparseNullsOperationAsync(new SparseNullsOperationRequest()).ConfigureAwait(false);
@@ -176,7 +182,9 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
         [TestCategory("ProtocolTest")]
         [TestCategory("ResponseTest")]
         [TestCategory("JsonProtocol")]
-        public async Task AwsJson11SparseListsDeserializeNullResponse()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task AwsJson11SparseListsDeserializeNullResponse(bool useGeneratedMarshallers)
         {
             // Arrange
             var config = new AmazonJsonProtocolConfig
@@ -192,7 +200,7 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
                 Body = Encoding.ASCII.GetBytes("{\n    \"sparseStringList\": [\n        null\n    ]\n}"),
             };
             mockResponse.Headers["Content-Type"] = "application/x-amz-json-1.1";
-            MockHttpClientUtils.InjectMockHttp(client, mockResponse);
+            MockHttpClientUtils.InjectMockHttp(client, mockResponse, useGeneratedMarshallers);
 
             // Act
             var actualResponse = await client.SparseNullsOperationAsync(new SparseNullsOperationRequest()).ConfigureAwait(false);

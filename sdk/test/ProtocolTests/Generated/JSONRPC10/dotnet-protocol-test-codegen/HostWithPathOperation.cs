@@ -47,7 +47,9 @@ namespace AWSSDK.ProtocolTests.JsonRpc10
         [TestCategory("ProtocolTest")]
         [TestCategory("RequestTest")]
         [TestCategory("JsonRpc10")]
-        public async Task AwsJson10HostWithPathRequest()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task AwsJson10HostWithPathRequest(bool useGeneratedMarshallers)
         {
             // Arrange
             var request = new HostWithPathOperationRequest
@@ -64,7 +66,7 @@ namespace AWSSDK.ProtocolTests.JsonRpc10
             {
                 ContentType = "application/json",
                 Body = Encoding.UTF8.GetBytes("{}"),
-            });
+            }, useGeneratedMarshallers);
 
             // Act
             await client.HostWithPathOperationAsync(request).ConfigureAwait(false);

@@ -59,4 +59,15 @@ public static class ProtocolResolver
         var skip = SkipProtocolForService.GetValueOrDefault(sdkId);
         return ProtocolPriority.FirstOrDefault(id => id != skip && traitIds.Contains(id));
     }
+
+    /// <summary>
+    /// The name of the <c>Amazon.Runtime.Serde.Protocols</c> client protocol class in Core for the protocol, or null when
+    /// Core has none for it.
+    /// </summary>
+    public static string? ClientProtocolClass(AWSProtocol protocol) => protocol switch
+    {
+        AWSProtocol.AwsJson1_0 => "AwsJson10Protocol",
+        AWSProtocol.AwsJson1_1 => "AwsJson11Protocol",
+        _ => null,
+    };
 }

@@ -49,7 +49,9 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
         [TestCategory("ProtocolTest")]
         [TestCategory("RequestTest")]
         [TestCategory("JsonProtocol")]
-        public async Task PutAndGetInlineDocumentsInputRequest()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task PutAndGetInlineDocumentsInputRequest(bool useGeneratedMarshallers)
         {
             // Arrange
             var request = new PutAndGetInlineDocumentsRequest
@@ -70,7 +72,7 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
             {
                 ContentType = "application/json",
                 Body = Encoding.UTF8.GetBytes("{}"),
-            });
+            }, useGeneratedMarshallers);
 
             // Act
             await client.PutAndGetInlineDocumentsAsync(request).ConfigureAwait(false);
@@ -93,7 +95,9 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
         [TestCategory("ProtocolTest")]
         [TestCategory("ResponseTest")]
         [TestCategory("JsonProtocol")]
-        public async Task PutAndGetInlineDocumentsInputResponse()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task PutAndGetInlineDocumentsInputResponse(bool useGeneratedMarshallers)
         {
             // Arrange
             var config = new AmazonJsonProtocolConfig
@@ -109,7 +113,7 @@ namespace AWSSDK.ProtocolTests.JsonProtocol
                 Body = Encoding.ASCII.GetBytes("{\n    \"inlineDocument\": {\"foo\": \"bar\"}\n}"),
             };
             mockResponse.Headers["Content-Type"] = "application/x-amz-json-1.1";
-            MockHttpClientUtils.InjectMockHttp(client, mockResponse);
+            MockHttpClientUtils.InjectMockHttp(client, mockResponse, useGeneratedMarshallers);
 
             // Act
             var actualResponse = await client.PutAndGetInlineDocumentsAsync(new PutAndGetInlineDocumentsRequest()).ConfigureAwait(false);

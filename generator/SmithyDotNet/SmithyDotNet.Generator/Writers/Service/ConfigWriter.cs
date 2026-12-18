@@ -1,5 +1,6 @@
 using SmithyDotNet.Generator.Generation;
 using SmithyDotNet.Generator.Generation.Endpoints;
+using SmithyDotNet.Generator.Generation.Protocols;
 
 namespace SmithyDotNet.Generator.Writers.Service;
 
@@ -133,6 +134,12 @@ public sealed class ConfigWriter(GenerationContext context, string modelFileName
             if (context.HasEndpointRuleSet)
             {
                 writer.WriteLine($"this.EndpointProvider = new {context.ClientName}EndpointProvider();");
+            }
+
+            // A listed service takes the schema path; setting Protocol to null goes back to the generated marshallers.
+            if (context.UsesSchemaSerde && ProtocolResolver.ClientProtocolClass(context.Protocol) is { } protocol)
+            {
+                writer.WriteLine($"this.Protocol = new Amazon.Runtime.Serde.Protocols.{protocol}();");
             }
         });
     }

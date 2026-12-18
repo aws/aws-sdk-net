@@ -73,11 +73,10 @@ namespace Amazon.Runtime.Serde.Internal
         public HttpTrait Http { get; init; }
 
         /// <summary>
-        /// The <c>endpoint</c> trait's host prefix template, such as <c>{AccountId}.</c>, or null. A <c>{Name}</c> is replaced by
-        /// the value of the input member of that name. The generator leaves it out when the endpoint rules already place the
-        /// host label, and it checks the template, so a protocol does not.
+        /// The <c>endpoint</c> trait's host prefix, such as <c>{AccountId}.</c>, or null. The generator leaves it out when the
+        /// endpoint rules already place the host label.
         /// </summary>
-        public string HostPrefix { get; init; }
+        public HostPrefixTrait HostPrefix { get; init; }
 
         /// <summary>The <c>httpChecksumRequired</c> trait: the request carries an MD5 checksum.</summary>
         public bool HttpChecksumRequired { get; init; }

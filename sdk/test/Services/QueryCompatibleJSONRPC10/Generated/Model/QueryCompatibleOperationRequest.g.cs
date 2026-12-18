@@ -32,7 +32,31 @@ namespace Amazon.QueryCompatibleJSONRPC10.Model
     /// <summary>
     /// Container for the parameters to the QueryCompatibleOperation operation.
     /// </summary>
-    public partial class QueryCompatibleOperationRequest : AmazonQueryCompatibleJSONRPC10Request
+    public partial class QueryCompatibleOperationRequest : AmazonQueryCompatibleJSONRPC10Request, Amazon.Runtime.Serde.ISerializableStruct
     {
+
+        internal static readonly Amazon.Runtime.Serde.Internal.StructureSchema ShapeSchema = new Amazon.Runtime.Serde.Internal.StructureSchema("Unit")
+        {
+            Create = static () => new QueryCompatibleOperationRequest(),
+            Namespace = "smithy.api",
+        };
+
+        Amazon.Runtime.Serde.Internal.StructureSchema Amazon.Runtime.Serde.ISerializableStruct.Schema => ShapeSchema;
+
+        void Amazon.Runtime.Serde.ISerializableStruct.Write(Amazon.Runtime.Serde.ShapeWriter writer)
+        {
+        }
+
+        void Amazon.Runtime.Serde.ISerializableStruct.ReadMember(int index, Amazon.Runtime.Serde.ShapeReader reader)
+        {
+        }
+
+        internal static readonly Amazon.Runtime.Serde.Internal.OperationSchema OperationSchema = new("QueryCompatibleOperation")
+        {
+            Service = Amazon.QueryCompatibleJSONRPC10.Internal.AmazonQueryCompatibleJSONRPC10ServiceSchema.Service,
+            Input = ShapeSchema,
+            Output = Amazon.QueryCompatibleJSONRPC10.Model.QueryCompatibleOperationResponse.ShapeSchema,
+            Errors = [Amazon.QueryCompatibleJSONRPC10.Model.CustomCodeErrorException.ShapeSchema, Amazon.QueryCompatibleJSONRPC10.Model.NoCustomCodeErrorException.ShapeSchema],
+        };
     }
 }

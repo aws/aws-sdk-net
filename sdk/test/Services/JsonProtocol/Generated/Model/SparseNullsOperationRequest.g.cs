@@ -32,7 +32,7 @@ namespace Amazon.JsonProtocol.Model
     /// <summary>
     /// Container for the parameters to the SparseNullsOperation operation.
     /// </summary>
-    public partial class SparseNullsOperationRequest : AmazonJsonProtocolRequest
+    public partial class SparseNullsOperationRequest : AmazonJsonProtocolRequest, Amazon.Runtime.Serde.ISerializableStruct
     {
         /// <summary>
         /// Gets and sets the property SparseStringList.
@@ -65,5 +65,72 @@ namespace Amazon.JsonProtocol.Model
         /// Checks to see if the SparseStringMap property is set.
         /// </summary>
         internal bool IsSetSparseStringMap() => this.SparseStringMap != null && (this.SparseStringMap.Count > 0 || !AWSConfigs.InitializeCollections);
+
+        internal static readonly Amazon.Runtime.Serde.Internal.StructureSchema ShapeSchema = new Amazon.Runtime.Serde.Internal.StructureSchema("SparseNullsOperationInputOutput")
+        {
+            Create = static () => new SparseNullsOperationRequest(),
+            Members =
+            [
+                new("sparseStringList", new Amazon.Runtime.Serde.Internal.ListSchema<string>("SparseStringList", Amazon.Runtime.Serde.Internal.Prelude.String) { Sparse = true }),
+                new("sparseStringMap", new Amazon.Runtime.Serde.Internal.MapSchema<string>("SparseStringMap", Amazon.Runtime.Serde.Internal.Prelude.String) { Sparse = true }),
+            ],
+        };
+
+        Amazon.Runtime.Serde.Internal.StructureSchema Amazon.Runtime.Serde.ISerializableStruct.Schema => ShapeSchema;
+
+        void Amazon.Runtime.Serde.ISerializableStruct.Write(Amazon.Runtime.Serde.ShapeWriter writer)
+        {
+            if (IsSetSparseStringList())
+            {
+                var element0 = ShapeSchema.Member(0).ListMember;
+                writer.WriteStartList(ShapeSchema.Member(0), SparseStringList.Count);
+                foreach (var item0 in SparseStringList)
+                {
+                    if (item0 != null)
+                    {
+                        writer.WriteString(element0, item0);
+                    }
+                    else
+                    {
+                        writer.WriteNull(element0);
+                    }
+                }
+                writer.WriteEndList();
+            }
+            if (IsSetSparseStringMap())
+            {
+                var value0 = ShapeSchema.Member(1).MapValue;
+                writer.WriteStartMap(ShapeSchema.Member(1), SparseStringMap.Count);
+                foreach (var entry0 in SparseStringMap)
+                {
+                    writer.WriteKey(entry0.Key);
+                    if (entry0.Value != null)
+                    {
+                        writer.WriteString(value0, entry0.Value);
+                    }
+                    else
+                    {
+                        writer.WriteNull(value0);
+                    }
+                }
+                writer.WriteEndMap();
+            }
+        }
+
+        void Amazon.Runtime.Serde.ISerializableStruct.ReadMember(int index, Amazon.Runtime.Serde.ShapeReader reader)
+        {
+            switch (index)
+            {
+                case 0: SparseStringList = reader.ReadList<string>(ShapeSchema.Member(0)); break;
+                case 1: SparseStringMap = reader.ReadMap<string>(ShapeSchema.Member(1)); break;
+            }
+        }
+
+        internal static readonly Amazon.Runtime.Serde.Internal.OperationSchema OperationSchema = new("SparseNullsOperation")
+        {
+            Service = Amazon.JsonProtocol.Internal.AmazonJsonProtocolServiceSchema.Service,
+            Input = ShapeSchema,
+            Output = Amazon.JsonProtocol.Model.SparseNullsOperationResponse.ShapeSchema,
+        };
     }
 }

@@ -32,7 +32,7 @@ namespace Amazon.JsonProtocol.Model
     /// <summary>
     /// Container for the parameters to the PutWithContentEncoding operation.
     /// </summary>
-    public partial class PutWithContentEncodingRequest : AmazonJsonProtocolRequest
+    public partial class PutWithContentEncodingRequest : AmazonJsonProtocolRequest, Amazon.Runtime.Serde.ISerializableStruct
     {
         /// <summary>
         /// Gets and sets the property Data.
@@ -53,5 +53,46 @@ namespace Amazon.JsonProtocol.Model
         /// Checks to see if the Encoding property is set.
         /// </summary>
         internal bool IsSetEncoding() => this.Encoding != null;
+
+        internal static readonly Amazon.Runtime.Serde.Internal.StructureSchema ShapeSchema = new Amazon.Runtime.Serde.Internal.StructureSchema("PutWithContentEncodingInput")
+        {
+            Create = static () => new PutWithContentEncodingRequest(),
+            Members =
+            [
+                new("data", Amazon.Runtime.Serde.Internal.Prelude.String),
+                new("encoding", Amazon.Runtime.Serde.Internal.Prelude.String) { Http = new() { Header = "Content-Encoding" } },
+            ],
+        };
+
+        Amazon.Runtime.Serde.Internal.StructureSchema Amazon.Runtime.Serde.ISerializableStruct.Schema => ShapeSchema;
+
+        void Amazon.Runtime.Serde.ISerializableStruct.Write(Amazon.Runtime.Serde.ShapeWriter writer)
+        {
+            if (IsSetData())
+            {
+                writer.WriteString(ShapeSchema.Member(0), Data);
+            }
+            if (IsSetEncoding())
+            {
+                writer.WriteString(ShapeSchema.Member(1), Encoding);
+            }
+        }
+
+        void Amazon.Runtime.Serde.ISerializableStruct.ReadMember(int index, Amazon.Runtime.Serde.ShapeReader reader)
+        {
+            switch (index)
+            {
+                case 0: Data = reader.ReadString(ShapeSchema.Member(0)); break;
+                case 1: Encoding = reader.ReadString(ShapeSchema.Member(1)); break;
+            }
+        }
+
+        internal static readonly Amazon.Runtime.Serde.Internal.OperationSchema OperationSchema = new("PutWithContentEncoding")
+        {
+            Service = Amazon.JsonProtocol.Internal.AmazonJsonProtocolServiceSchema.Service,
+            Input = ShapeSchema,
+            Output = Amazon.JsonProtocol.Model.PutWithContentEncodingResponse.ShapeSchema,
+            RequestCompression = Amazon.Runtime.CompressionEncodingAlgorithm.gzip,
+        };
     }
 }

@@ -53,7 +53,9 @@ namespace AWSSDK.ProtocolTests.JsonRpc10
         [TestCategory("ProtocolTest")]
         [TestCategory("RequestTest")]
         [TestCategory("JsonRpc10")]
-        public async Task AwsJson10MustAlwaysSendEmptyJsonPayloadRequest()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task AwsJson10MustAlwaysSendEmptyJsonPayloadRequest(bool useGeneratedMarshallers)
         {
             // Arrange
             var request = new NoInputAndNoOutputRequest
@@ -70,7 +72,7 @@ namespace AWSSDK.ProtocolTests.JsonRpc10
             {
                 ContentType = "application/json",
                 Body = Encoding.UTF8.GetBytes("{}"),
-            });
+            }, useGeneratedMarshallers);
 
             // Act
             await client.NoInputAndNoOutputAsync(request).ConfigureAwait(false);
@@ -95,7 +97,9 @@ namespace AWSSDK.ProtocolTests.JsonRpc10
         [TestCategory("ProtocolTest")]
         [TestCategory("ResponseTest")]
         [TestCategory("JsonRpc10")]
-        public async Task AwsJson10HandlesEmptyOutputShapeResponse()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task AwsJson10HandlesEmptyOutputShapeResponse(bool useGeneratedMarshallers)
         {
             // Arrange
             var config = new AmazonJSONRPC10Config
@@ -111,7 +115,7 @@ namespace AWSSDK.ProtocolTests.JsonRpc10
                 Body = Encoding.ASCII.GetBytes("{}"),
             };
             mockResponse.Headers["Content-Type"] = "application/x-amz-json-1.0";
-            MockHttpClientUtils.InjectMockHttp(client, mockResponse);
+            MockHttpClientUtils.InjectMockHttp(client, mockResponse, useGeneratedMarshallers);
 
             // Act
             var actualResponse = await client.NoInputAndNoOutputAsync(new NoInputAndNoOutputRequest()).ConfigureAwait(false);
@@ -133,7 +137,9 @@ namespace AWSSDK.ProtocolTests.JsonRpc10
         [TestCategory("ProtocolTest")]
         [TestCategory("ResponseTest")]
         [TestCategory("JsonRpc10")]
-        public async Task AwsJson10HandlesUnexpectedJsonOutputResponse()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task AwsJson10HandlesUnexpectedJsonOutputResponse(bool useGeneratedMarshallers)
         {
             // Arrange
             var config = new AmazonJSONRPC10Config
@@ -149,7 +155,7 @@ namespace AWSSDK.ProtocolTests.JsonRpc10
                 Body = Encoding.ASCII.GetBytes("{\n    \"foo\": true\n}"),
             };
             mockResponse.Headers["Content-Type"] = "application/x-amz-json-1.0";
-            MockHttpClientUtils.InjectMockHttp(client, mockResponse);
+            MockHttpClientUtils.InjectMockHttp(client, mockResponse, useGeneratedMarshallers);
 
             // Act
             var actualResponse = await client.NoInputAndNoOutputAsync(new NoInputAndNoOutputRequest()).ConfigureAwait(false);
@@ -173,7 +179,9 @@ namespace AWSSDK.ProtocolTests.JsonRpc10
         [TestCategory("ProtocolTest")]
         [TestCategory("ResponseTest")]
         [TestCategory("JsonRpc10")]
-        public async Task AwsJson10ServiceRespondsWithNoPayloadResponse()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task AwsJson10ServiceRespondsWithNoPayloadResponse(bool useGeneratedMarshallers)
         {
             // Arrange
             var config = new AmazonJSONRPC10Config
@@ -189,7 +197,7 @@ namespace AWSSDK.ProtocolTests.JsonRpc10
                 Body = Encoding.ASCII.GetBytes(""),
             };
             mockResponse.Headers["Content-Type"] = "application/x-amz-json-1.0";
-            MockHttpClientUtils.InjectMockHttp(client, mockResponse);
+            MockHttpClientUtils.InjectMockHttp(client, mockResponse, useGeneratedMarshallers);
 
             // Act
             var actualResponse = await client.NoInputAndNoOutputAsync(new NoInputAndNoOutputRequest()).ConfigureAwait(false);

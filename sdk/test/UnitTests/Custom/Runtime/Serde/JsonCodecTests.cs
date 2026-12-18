@@ -151,6 +151,40 @@ namespace AWSSDK.UnitTests
         [TestMethod]
         [TestCategory("UnitTest")]
         [TestCategory("Runtime")]
+        public void ANullBodyLeavesTheStructureUntouched()
+        {
+            var order = new Order { Id = "kept" };
+
+            Assert.IsFalse(Codec.CreateReader(new MemoryStream(Encoding.UTF8.GetBytes("null"))).TryReadInto(order));
+            Assert.AreEqual("kept", order.Id);
+        }
+
+        [TestMethod]
+        [TestCategory("UnitTest")]
+        [TestCategory("Runtime")]
+        [DataRow("[{\"id\":\"x\"}]")]
+        [DataRow("\"text\"")]
+        public void AnArrayOrStringBodyIsSkippedAndSetsNothing(string body)
+        {
+            var order = new Order { Id = "kept" };
+
+            Assert.IsTrue(Codec.CreateReader(new MemoryStream(Encoding.UTF8.GetBytes(body))).TryReadInto(order));
+            Assert.AreEqual("kept", order.Id);
+        }
+
+        [TestMethod]
+        [TestCategory("UnitTest")]
+        [TestCategory("Runtime")]
+        [DataRow("1 ")]
+        [DataRow("true")]
+        public void ANumberOrBooleanBodyThrows(string body)
+        {
+            Assert.ThrowsExactly<Amazon.Runtime.AmazonClientException>(() => Codec.CreateReader(new MemoryStream(Encoding.UTF8.GetBytes(body))).TryReadInto(new Order()));
+        }
+
+        [TestMethod]
+        [TestCategory("UnitTest")]
+        [TestCategory("Runtime")]
         public void AnEmptyObjectSetsNothing()
         {
             var order = Read<Order>("{}");

@@ -20,8 +20,15 @@ public static class ShapeSchemaWriter
     /// <summary>The interface the class declares; its members are emitted explicitly, off the public surface.</summary>
     public const string InterfaceName = $"{Serde}.ISerializableStruct";
 
-    /// <summary>A class's base list: <paramref name="baseClass"/>, plus the interface for a service that uses schema serde.</summary>
-    public static string BaseList(GenerationContext context, string baseClass) => context.UsesSchemaSerde ? $"{baseClass}, {InterfaceName}" : baseClass;
+    /// <summary>The interface of a request that hands out the values of the input members its operation's traits read.</summary>
+    public const string TraitMemberValuesName = $"{Serde}.Internal.ITraitMemberValues";
+
+    /// <summary>
+    /// A class's base list: <paramref name="baseClass"/>, plus the interface for a service that uses schema serde, and
+    /// <see cref="TraitMemberValuesName"/> for a request that exposes member values.
+    /// </summary>
+    public static string BaseList(GenerationContext context, string baseClass, bool exposesTraitMemberValues = false) =>
+        !context.UsesSchemaSerde ? baseClass : exposesTraitMemberValues ? $"{baseClass}, {InterfaceName}, {TraitMemberValuesName}" : $"{baseClass}, {InterfaceName}";
 
     /// <summary>
     /// A structure, union, or operation request or response class. <paramref name="members"/> are the members read and

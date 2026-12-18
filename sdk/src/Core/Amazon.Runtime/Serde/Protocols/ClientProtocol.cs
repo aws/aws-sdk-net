@@ -15,8 +15,10 @@
 
 using System;
 using System.Net;
+using System.Text;
 using Amazon.Runtime.Internal;
 using Amazon.Runtime.Internal.Transform;
+using Amazon.Runtime.Internal.Util;
 using Amazon.Runtime.Serde.Internal;
 using Amazon.Util;
 
@@ -73,6 +75,70 @@ namespace Amazon.Runtime.Serde.Protocols
         {
             response.ResponseMetadata = new ResponseMetadata();
             response.ResponseMetadata.RequestId = context.ResponseData.GetHeaderValue(HeaderKeys.RequestIdHeader);
+        }
+
+        /// <summary>
+        /// The values of the input members the operation's traits read (the host prefix labels and the checksum algorithm),
+        /// or null when it reads none.
+        /// </summary>
+        internal static ITraitMemberValues TraitMemberValues(OperationSchema operation, AmazonWebServiceRequest request)
+        {
+            if ((operation.HostPrefix?.Labels.Length ?? 0) == 0 && operation.HttpChecksum?.RequestAlgorithmMember == null)
+            {
+                return null;
+            }
+            return request as ITraitMemberValues
+                ?? throw new AmazonClientException($"{request.GetType().Name} does not expose the input member values its operation needs.");
+        }
+
+        // The host prefix with its labels filled in; each label is validated first, in member order.
+        internal static void ApplyHostPrefix(OperationSchema operation, IRequest httpRequest, ITraitMemberValues values)
+        {
+            var hostPrefix = operation.HostPrefix;
+            if (hostPrefix == null)
+            {
+                return;
+            }
+
+            if (hostPrefix.Labels.Length == 0)
+            {
+                httpRequest.HostPrefix = hostPrefix.Literals[0];
+                return;
+            }
+
+            foreach (var index in hostPrefix.LabelsInMemberOrder)
+            {
+                if (!HostPrefixUtils.IsValidLabelValue(values.GetTraitMemberValue(index)))
+                {
+                    throw operation.Service.CreateServiceException(new ErrorResponse { Message = $"{operation.Input.Member(index).Name} can only contain alphanumeric characters and dashes and must be between 1 and 63 characters long." });
+                }
+            }
+
+            var prefix = new StringBuilder(32);
+            for (var i = 0; i < hostPrefix.Labels.Length; i++)
+            {
+                prefix.Append(hostPrefix.Literals[i]).Append(values.GetTraitMemberValue(hostPrefix.Labels[i]));
+            }
+            httpRequest.HostPrefix = prefix.Append(hostPrefix.Literals[hostPrefix.Labels.Length]).ToString();
+        }
+
+        // The checksum the operation asks for: the algorithm in its input member, else the default one when a checksum is
+        // required, else MD5 for httpChecksumRequired. <paramref name="values"/> gives the algorithm member's value.
+        internal static void ApplyChecksum(OperationSchema operation, IRequest httpRequest, ITraitMemberValues values)
+        {
+            var checksum = operation.HttpChecksum;
+            if (checksum?.RequestAlgorithmMember is MemberSchema algorithm)
+            {
+                ChecksumUtils.SetChecksumData(httpRequest, values.GetTraitMemberValue(algorithm.Index), fallbackToMD5: false, checksum.RequestChecksumRequired, algorithm.Http.Header ?? string.Empty);
+            }
+            else if (checksum?.RequestChecksumRequired == true)
+            {
+                ChecksumUtils.SetChecksumData(httpRequest, checksumAlgorithm: null, fallbackToMD5: false, isRequestChecksumRequired: true);
+            }
+            else if (operation.HttpChecksumRequired)
+            {
+                ChecksumUtils.SetChecksumData(httpRequest);
+            }
         }
 
         /// <summary>

@@ -33,7 +33,7 @@ namespace Amazon.JsonProtocol.Model
     /// Container for the parameters to the JsonUnions operation. This operation uses unions
     /// for inputs and outputs.
     /// </summary>
-    public partial class JsonUnionsRequest : AmazonJsonProtocolRequest
+    public partial class JsonUnionsRequest : AmazonJsonProtocolRequest, Amazon.Runtime.Serde.ISerializableStruct
     {
         /// <summary>
         /// Gets and sets the property Contents.
@@ -44,5 +44,39 @@ namespace Amazon.JsonProtocol.Model
         /// Checks to see if the Contents property is set.
         /// </summary>
         internal bool IsSetContents() => this.Contents != null;
+
+        internal static readonly Amazon.Runtime.Serde.Internal.StructureSchema ShapeSchema = new Amazon.Runtime.Serde.Internal.StructureSchema("UnionInputOutput")
+        {
+            Create = static () => new JsonUnionsRequest(),
+            Members =
+            [
+                new("contents", Amazon.JsonProtocol.Model.MyUnion.ShapeSchema),
+            ],
+        };
+
+        Amazon.Runtime.Serde.Internal.StructureSchema Amazon.Runtime.Serde.ISerializableStruct.Schema => ShapeSchema;
+
+        void Amazon.Runtime.Serde.ISerializableStruct.Write(Amazon.Runtime.Serde.ShapeWriter writer)
+        {
+            if (IsSetContents())
+            {
+                writer.WriteStruct(ShapeSchema.Member(0), Contents);
+            }
+        }
+
+        void Amazon.Runtime.Serde.ISerializableStruct.ReadMember(int index, Amazon.Runtime.Serde.ShapeReader reader)
+        {
+            switch (index)
+            {
+                case 0: Contents = reader.ReadStruct<MyUnion>(ShapeSchema.Member(0)); break;
+            }
+        }
+
+        internal static readonly Amazon.Runtime.Serde.Internal.OperationSchema OperationSchema = new("JsonUnions")
+        {
+            Service = Amazon.JsonProtocol.Internal.AmazonJsonProtocolServiceSchema.Service,
+            Input = ShapeSchema,
+            Output = Amazon.JsonProtocol.Model.JsonUnionsResponse.ShapeSchema,
+        };
     }
 }

@@ -49,6 +49,7 @@ namespace Amazon.JsonProtocol
         {
             base.ServiceId = "Json Protocol";
             this.AuthenticationServiceName = "jsonprotocol";
+            this.Protocol = new Amazon.Runtime.Serde.Protocols.AwsJson11Protocol();
         }
 
         /// <summary>

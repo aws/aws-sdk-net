@@ -34,7 +34,7 @@ namespace Amazon.JsonProtocol.Model
 #if !NETSTANDARD
     [Serializable]
 #endif
-    public partial class ErrorWithMembersException : AmazonJsonProtocolException
+    public partial class ErrorWithMembersException : AmazonJsonProtocolException, Amazon.Runtime.Serde.ISerializableStruct
     {
         /// <summary>
         /// Default constructor for ErrorWithMembersException
@@ -180,5 +180,61 @@ namespace Amazon.JsonProtocol.Model
             info.AddValue("StringField", this.StringField);
         }
 #endif
+
+        internal static readonly Amazon.Runtime.Serde.Internal.ErrorSchema ShapeSchema = new("ErrorWithMembers", static response => new ErrorWithMembersException(response.Message, response.InnerException, response.Type, response.Code, response.RequestId, response.StatusCode))
+        {
+            Members =
+            [
+                new("Code", Amazon.Runtime.Serde.Internal.Prelude.String),
+                new("ComplexData", Amazon.JsonProtocol.Model.KitchenSink.ShapeSchema),
+                new("IntegerField", Amazon.Runtime.Serde.Internal.Prelude.Integer),
+                new("ListField", new Amazon.Runtime.Serde.Internal.ListSchema<string>("ListOfStrings", Amazon.Runtime.Serde.Internal.Prelude.String)),
+                new("MapField", new Amazon.Runtime.Serde.Internal.MapSchema<string>("MapOfStrings", Amazon.Runtime.Serde.Internal.Prelude.String)),
+                new("StringField", Amazon.Runtime.Serde.Internal.Prelude.String),
+            ],
+        };
+
+        Amazon.Runtime.Serde.Internal.StructureSchema Amazon.Runtime.Serde.ISerializableStruct.Schema => ShapeSchema;
+
+        void Amazon.Runtime.Serde.ISerializableStruct.Write(Amazon.Runtime.Serde.ShapeWriter writer)
+        {
+            if (IsSetCode())
+            {
+                writer.WriteString(ShapeSchema.Member(0), Code);
+            }
+            if (IsSetComplexData())
+            {
+                writer.WriteStruct(ShapeSchema.Member(1), ComplexData);
+            }
+            if (IsSetIntegerField())
+            {
+                writer.WriteInteger(ShapeSchema.Member(2), IntegerField.Value);
+            }
+            if (IsSetListField())
+            {
+                writer.WriteStringList(ShapeSchema.Member(3), ListField);
+            }
+            if (IsSetMapField())
+            {
+                writer.WriteStringMap(ShapeSchema.Member(4), MapField);
+            }
+            if (IsSetStringField())
+            {
+                writer.WriteString(ShapeSchema.Member(5), StringField);
+            }
+        }
+
+        void Amazon.Runtime.Serde.ISerializableStruct.ReadMember(int index, Amazon.Runtime.Serde.ShapeReader reader)
+        {
+            switch (index)
+            {
+                case 0: Code = reader.ReadString(ShapeSchema.Member(0)); break;
+                case 1: ComplexData = reader.ReadStruct<KitchenSink>(ShapeSchema.Member(1)); break;
+                case 2: IntegerField = reader.ReadInteger(ShapeSchema.Member(2)); break;
+                case 3: ListField = reader.ReadList<string>(ShapeSchema.Member(3)); break;
+                case 4: MapField = reader.ReadMap<string>(ShapeSchema.Member(4)); break;
+                case 5: StringField = reader.ReadString(ShapeSchema.Member(5)); break;
+            }
+        }
     }
 }

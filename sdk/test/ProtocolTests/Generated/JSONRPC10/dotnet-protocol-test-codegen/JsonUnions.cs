@@ -48,7 +48,9 @@ namespace AWSSDK.ProtocolTests.JsonRpc10
         [TestCategory("ProtocolTest")]
         [TestCategory("RequestTest")]
         [TestCategory("JsonRpc10")]
-        public async Task AwsJson10SerializeStringUnionValueRequest()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task AwsJson10SerializeStringUnionValueRequest(bool useGeneratedMarshallers)
         {
             // Arrange
             var request = new JsonUnionsRequest
@@ -68,7 +70,7 @@ namespace AWSSDK.ProtocolTests.JsonRpc10
             {
                 ContentType = "application/json",
                 Body = Encoding.UTF8.GetBytes("{}"),
-            });
+            }, useGeneratedMarshallers);
 
             // Act
             await client.JsonUnionsAsync(request).ConfigureAwait(false);
@@ -90,7 +92,9 @@ namespace AWSSDK.ProtocolTests.JsonRpc10
         [TestCategory("ProtocolTest")]
         [TestCategory("RequestTest")]
         [TestCategory("JsonRpc10")]
-        public async Task AwsJson10SerializeBooleanUnionValueRequest()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task AwsJson10SerializeBooleanUnionValueRequest(bool useGeneratedMarshallers)
         {
             // Arrange
             var request = new JsonUnionsRequest
@@ -110,7 +114,7 @@ namespace AWSSDK.ProtocolTests.JsonRpc10
             {
                 ContentType = "application/json",
                 Body = Encoding.UTF8.GetBytes("{}"),
-            });
+            }, useGeneratedMarshallers);
 
             // Act
             await client.JsonUnionsAsync(request).ConfigureAwait(false);
@@ -132,7 +136,9 @@ namespace AWSSDK.ProtocolTests.JsonRpc10
         [TestCategory("ProtocolTest")]
         [TestCategory("RequestTest")]
         [TestCategory("JsonRpc10")]
-        public async Task AwsJson10SerializeNumberUnionValueRequest()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task AwsJson10SerializeNumberUnionValueRequest(bool useGeneratedMarshallers)
         {
             // Arrange
             var request = new JsonUnionsRequest
@@ -152,7 +158,7 @@ namespace AWSSDK.ProtocolTests.JsonRpc10
             {
                 ContentType = "application/json",
                 Body = Encoding.UTF8.GetBytes("{}"),
-            });
+            }, useGeneratedMarshallers);
 
             // Act
             await client.JsonUnionsAsync(request).ConfigureAwait(false);
@@ -174,7 +180,9 @@ namespace AWSSDK.ProtocolTests.JsonRpc10
         [TestCategory("ProtocolTest")]
         [TestCategory("RequestTest")]
         [TestCategory("JsonRpc10")]
-        public async Task AwsJson10SerializeBlobUnionValueRequest()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task AwsJson10SerializeBlobUnionValueRequest(bool useGeneratedMarshallers)
         {
             // Arrange
             var request = new JsonUnionsRequest
@@ -194,7 +202,7 @@ namespace AWSSDK.ProtocolTests.JsonRpc10
             {
                 ContentType = "application/json",
                 Body = Encoding.UTF8.GetBytes("{}"),
-            });
+            }, useGeneratedMarshallers);
 
             // Act
             await client.JsonUnionsAsync(request).ConfigureAwait(false);
@@ -216,7 +224,9 @@ namespace AWSSDK.ProtocolTests.JsonRpc10
         [TestCategory("ProtocolTest")]
         [TestCategory("RequestTest")]
         [TestCategory("JsonRpc10")]
-        public async Task AwsJson10SerializeTimestampUnionValueRequest()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task AwsJson10SerializeTimestampUnionValueRequest(bool useGeneratedMarshallers)
         {
             // Arrange
             var request = new JsonUnionsRequest
@@ -236,7 +246,7 @@ namespace AWSSDK.ProtocolTests.JsonRpc10
             {
                 ContentType = "application/json",
                 Body = Encoding.UTF8.GetBytes("{}"),
-            });
+            }, useGeneratedMarshallers);
 
             // Act
             await client.JsonUnionsAsync(request).ConfigureAwait(false);
@@ -258,7 +268,9 @@ namespace AWSSDK.ProtocolTests.JsonRpc10
         [TestCategory("ProtocolTest")]
         [TestCategory("RequestTest")]
         [TestCategory("JsonRpc10")]
-        public async Task AwsJson10SerializeEnumUnionValueRequest()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task AwsJson10SerializeEnumUnionValueRequest(bool useGeneratedMarshallers)
         {
             // Arrange
             var request = new JsonUnionsRequest
@@ -278,7 +290,7 @@ namespace AWSSDK.ProtocolTests.JsonRpc10
             {
                 ContentType = "application/json",
                 Body = Encoding.UTF8.GetBytes("{}"),
-            });
+            }, useGeneratedMarshallers);
 
             // Act
             await client.JsonUnionsAsync(request).ConfigureAwait(false);
@@ -300,7 +312,9 @@ namespace AWSSDK.ProtocolTests.JsonRpc10
         [TestCategory("ProtocolTest")]
         [TestCategory("RequestTest")]
         [TestCategory("JsonRpc10")]
-        public async Task AwsJson10SerializeIntEnumUnionValueRequest()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task AwsJson10SerializeIntEnumUnionValueRequest(bool useGeneratedMarshallers)
         {
             // Arrange
             var request = new JsonUnionsRequest
@@ -320,7 +334,7 @@ namespace AWSSDK.ProtocolTests.JsonRpc10
             {
                 ContentType = "application/json",
                 Body = Encoding.UTF8.GetBytes("{}"),
-            });
+            }, useGeneratedMarshallers);
 
             // Act
             await client.JsonUnionsAsync(request).ConfigureAwait(false);
@@ -342,7 +356,9 @@ namespace AWSSDK.ProtocolTests.JsonRpc10
         [TestCategory("ProtocolTest")]
         [TestCategory("RequestTest")]
         [TestCategory("JsonRpc10")]
-        public async Task AwsJson10SerializeListUnionValueRequest()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task AwsJson10SerializeListUnionValueRequest(bool useGeneratedMarshallers)
         {
             // Arrange
             var request = new JsonUnionsRequest
@@ -366,7 +382,7 @@ namespace AWSSDK.ProtocolTests.JsonRpc10
             {
                 ContentType = "application/json",
                 Body = Encoding.UTF8.GetBytes("{}"),
-            });
+            }, useGeneratedMarshallers);
 
             // Act
             await client.JsonUnionsAsync(request).ConfigureAwait(false);
@@ -388,7 +404,9 @@ namespace AWSSDK.ProtocolTests.JsonRpc10
         [TestCategory("ProtocolTest")]
         [TestCategory("RequestTest")]
         [TestCategory("JsonRpc10")]
-        public async Task AwsJson10SerializeMapUnionValueRequest()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task AwsJson10SerializeMapUnionValueRequest(bool useGeneratedMarshallers)
         {
             // Arrange
             var request = new JsonUnionsRequest
@@ -413,7 +431,7 @@ namespace AWSSDK.ProtocolTests.JsonRpc10
             {
                 ContentType = "application/json",
                 Body = Encoding.UTF8.GetBytes("{}"),
-            });
+            }, useGeneratedMarshallers);
 
             // Act
             await client.JsonUnionsAsync(request).ConfigureAwait(false);
@@ -435,7 +453,9 @@ namespace AWSSDK.ProtocolTests.JsonRpc10
         [TestCategory("ProtocolTest")]
         [TestCategory("RequestTest")]
         [TestCategory("JsonRpc10")]
-        public async Task AwsJson10SerializeStructureUnionValueRequest()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task AwsJson10SerializeStructureUnionValueRequest(bool useGeneratedMarshallers)
         {
             // Arrange
             var request = new JsonUnionsRequest
@@ -458,7 +478,7 @@ namespace AWSSDK.ProtocolTests.JsonRpc10
             {
                 ContentType = "application/json",
                 Body = Encoding.UTF8.GetBytes("{}"),
-            });
+            }, useGeneratedMarshallers);
 
             // Act
             await client.JsonUnionsAsync(request).ConfigureAwait(false);
@@ -480,7 +500,9 @@ namespace AWSSDK.ProtocolTests.JsonRpc10
         [TestCategory("ProtocolTest")]
         [TestCategory("ResponseTest")]
         [TestCategory("JsonRpc10")]
-        public async Task AwsJson10DeserializeStringUnionValueResponse()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task AwsJson10DeserializeStringUnionValueResponse(bool useGeneratedMarshallers)
         {
             // Arrange
             var config = new AmazonJSONRPC10Config
@@ -496,7 +518,7 @@ namespace AWSSDK.ProtocolTests.JsonRpc10
                 Body = Encoding.ASCII.GetBytes("{\n    \"contents\": {\n        \"stringValue\": \"foo\"\n    }\n}"),
             };
             mockResponse.Headers["Content-Type"] = "application/x-amz-json-1.0";
-            MockHttpClientUtils.InjectMockHttp(client, mockResponse);
+            MockHttpClientUtils.InjectMockHttp(client, mockResponse, useGeneratedMarshallers);
 
             // Act
             var actualResponse = await client.JsonUnionsAsync(new JsonUnionsRequest()).ConfigureAwait(false);
@@ -519,7 +541,9 @@ namespace AWSSDK.ProtocolTests.JsonRpc10
         [TestCategory("ProtocolTest")]
         [TestCategory("ResponseTest")]
         [TestCategory("JsonRpc10")]
-        public async Task AwsJson10DeserializeBooleanUnionValueResponse()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task AwsJson10DeserializeBooleanUnionValueResponse(bool useGeneratedMarshallers)
         {
             // Arrange
             var config = new AmazonJSONRPC10Config
@@ -535,7 +559,7 @@ namespace AWSSDK.ProtocolTests.JsonRpc10
                 Body = Encoding.ASCII.GetBytes("{\n    \"contents\": {\n        \"booleanValue\": true\n    }\n}"),
             };
             mockResponse.Headers["Content-Type"] = "application/x-amz-json-1.0";
-            MockHttpClientUtils.InjectMockHttp(client, mockResponse);
+            MockHttpClientUtils.InjectMockHttp(client, mockResponse, useGeneratedMarshallers);
 
             // Act
             var actualResponse = await client.JsonUnionsAsync(new JsonUnionsRequest()).ConfigureAwait(false);
@@ -558,7 +582,9 @@ namespace AWSSDK.ProtocolTests.JsonRpc10
         [TestCategory("ProtocolTest")]
         [TestCategory("ResponseTest")]
         [TestCategory("JsonRpc10")]
-        public async Task AwsJson10DeserializeNumberUnionValueResponse()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task AwsJson10DeserializeNumberUnionValueResponse(bool useGeneratedMarshallers)
         {
             // Arrange
             var config = new AmazonJSONRPC10Config
@@ -574,7 +600,7 @@ namespace AWSSDK.ProtocolTests.JsonRpc10
                 Body = Encoding.ASCII.GetBytes("{\n    \"contents\": {\n        \"numberValue\": 1\n    }\n}"),
             };
             mockResponse.Headers["Content-Type"] = "application/x-amz-json-1.0";
-            MockHttpClientUtils.InjectMockHttp(client, mockResponse);
+            MockHttpClientUtils.InjectMockHttp(client, mockResponse, useGeneratedMarshallers);
 
             // Act
             var actualResponse = await client.JsonUnionsAsync(new JsonUnionsRequest()).ConfigureAwait(false);
@@ -597,7 +623,9 @@ namespace AWSSDK.ProtocolTests.JsonRpc10
         [TestCategory("ProtocolTest")]
         [TestCategory("ResponseTest")]
         [TestCategory("JsonRpc10")]
-        public async Task AwsJson10DeserializeBlobUnionValueResponse()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task AwsJson10DeserializeBlobUnionValueResponse(bool useGeneratedMarshallers)
         {
             // Arrange
             var config = new AmazonJSONRPC10Config
@@ -613,7 +641,7 @@ namespace AWSSDK.ProtocolTests.JsonRpc10
                 Body = Encoding.ASCII.GetBytes("{\n    \"contents\": {\n        \"blobValue\": \"Zm9v\"\n    }\n}"),
             };
             mockResponse.Headers["Content-Type"] = "application/x-amz-json-1.0";
-            MockHttpClientUtils.InjectMockHttp(client, mockResponse);
+            MockHttpClientUtils.InjectMockHttp(client, mockResponse, useGeneratedMarshallers);
 
             // Act
             var actualResponse = await client.JsonUnionsAsync(new JsonUnionsRequest()).ConfigureAwait(false);
@@ -636,7 +664,9 @@ namespace AWSSDK.ProtocolTests.JsonRpc10
         [TestCategory("ProtocolTest")]
         [TestCategory("ResponseTest")]
         [TestCategory("JsonRpc10")]
-        public async Task AwsJson10DeserializeTimestampUnionValueResponse()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task AwsJson10DeserializeTimestampUnionValueResponse(bool useGeneratedMarshallers)
         {
             // Arrange
             var config = new AmazonJSONRPC10Config
@@ -652,7 +682,7 @@ namespace AWSSDK.ProtocolTests.JsonRpc10
                 Body = Encoding.ASCII.GetBytes("{\n    \"contents\": {\n        \"timestampValue\": 1398796238\n    }\n}"),
             };
             mockResponse.Headers["Content-Type"] = "application/x-amz-json-1.0";
-            MockHttpClientUtils.InjectMockHttp(client, mockResponse);
+            MockHttpClientUtils.InjectMockHttp(client, mockResponse, useGeneratedMarshallers);
 
             // Act
             var actualResponse = await client.JsonUnionsAsync(new JsonUnionsRequest()).ConfigureAwait(false);
@@ -675,7 +705,9 @@ namespace AWSSDK.ProtocolTests.JsonRpc10
         [TestCategory("ProtocolTest")]
         [TestCategory("ResponseTest")]
         [TestCategory("JsonRpc10")]
-        public async Task AwsJson10DeserializeEnumUnionValueResponse()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task AwsJson10DeserializeEnumUnionValueResponse(bool useGeneratedMarshallers)
         {
             // Arrange
             var config = new AmazonJSONRPC10Config
@@ -691,7 +723,7 @@ namespace AWSSDK.ProtocolTests.JsonRpc10
                 Body = Encoding.ASCII.GetBytes("{\n    \"contents\": {\n        \"enumValue\": \"Foo\"\n    }\n}"),
             };
             mockResponse.Headers["Content-Type"] = "application/x-amz-json-1.0";
-            MockHttpClientUtils.InjectMockHttp(client, mockResponse);
+            MockHttpClientUtils.InjectMockHttp(client, mockResponse, useGeneratedMarshallers);
 
             // Act
             var actualResponse = await client.JsonUnionsAsync(new JsonUnionsRequest()).ConfigureAwait(false);
@@ -714,7 +746,9 @@ namespace AWSSDK.ProtocolTests.JsonRpc10
         [TestCategory("ProtocolTest")]
         [TestCategory("ResponseTest")]
         [TestCategory("JsonRpc10")]
-        public async Task AwsJson10DeserializeIntEnumUnionValueResponse()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task AwsJson10DeserializeIntEnumUnionValueResponse(bool useGeneratedMarshallers)
         {
             // Arrange
             var config = new AmazonJSONRPC10Config
@@ -730,7 +764,7 @@ namespace AWSSDK.ProtocolTests.JsonRpc10
                 Body = Encoding.ASCII.GetBytes("{\n    \"contents\": {\n        \"intEnumValue\": 1\n    }\n}"),
             };
             mockResponse.Headers["Content-Type"] = "application/x-amz-json-1.0";
-            MockHttpClientUtils.InjectMockHttp(client, mockResponse);
+            MockHttpClientUtils.InjectMockHttp(client, mockResponse, useGeneratedMarshallers);
 
             // Act
             var actualResponse = await client.JsonUnionsAsync(new JsonUnionsRequest()).ConfigureAwait(false);
@@ -753,7 +787,9 @@ namespace AWSSDK.ProtocolTests.JsonRpc10
         [TestCategory("ProtocolTest")]
         [TestCategory("ResponseTest")]
         [TestCategory("JsonRpc10")]
-        public async Task AwsJson10DeserializeListUnionValueResponse()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task AwsJson10DeserializeListUnionValueResponse(bool useGeneratedMarshallers)
         {
             // Arrange
             var config = new AmazonJSONRPC10Config
@@ -769,7 +805,7 @@ namespace AWSSDK.ProtocolTests.JsonRpc10
                 Body = Encoding.ASCII.GetBytes("{\n    \"contents\": {\n        \"listValue\": [\"foo\", \"bar\"]\n    }\n}"),
             };
             mockResponse.Headers["Content-Type"] = "application/x-amz-json-1.0";
-            MockHttpClientUtils.InjectMockHttp(client, mockResponse);
+            MockHttpClientUtils.InjectMockHttp(client, mockResponse, useGeneratedMarshallers);
 
             // Act
             var actualResponse = await client.JsonUnionsAsync(new JsonUnionsRequest()).ConfigureAwait(false);
@@ -796,7 +832,9 @@ namespace AWSSDK.ProtocolTests.JsonRpc10
         [TestCategory("ProtocolTest")]
         [TestCategory("ResponseTest")]
         [TestCategory("JsonRpc10")]
-        public async Task AwsJson10DeserializeMapUnionValueResponse()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task AwsJson10DeserializeMapUnionValueResponse(bool useGeneratedMarshallers)
         {
             // Arrange
             var config = new AmazonJSONRPC10Config
@@ -812,7 +850,7 @@ namespace AWSSDK.ProtocolTests.JsonRpc10
                 Body = Encoding.ASCII.GetBytes("{\n    \"contents\": {\n        \"mapValue\": {\n            \"foo\": \"bar\",\n            \"spam\": \"eggs\"\n        }\n    }\n}"),
             };
             mockResponse.Headers["Content-Type"] = "application/x-amz-json-1.0";
-            MockHttpClientUtils.InjectMockHttp(client, mockResponse);
+            MockHttpClientUtils.InjectMockHttp(client, mockResponse, useGeneratedMarshallers);
 
             // Act
             var actualResponse = await client.JsonUnionsAsync(new JsonUnionsRequest()).ConfigureAwait(false);
@@ -840,7 +878,9 @@ namespace AWSSDK.ProtocolTests.JsonRpc10
         [TestCategory("ProtocolTest")]
         [TestCategory("ResponseTest")]
         [TestCategory("JsonRpc10")]
-        public async Task AwsJson10DeserializeStructureUnionValueResponse()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task AwsJson10DeserializeStructureUnionValueResponse(bool useGeneratedMarshallers)
         {
             // Arrange
             var config = new AmazonJSONRPC10Config
@@ -856,7 +896,7 @@ namespace AWSSDK.ProtocolTests.JsonRpc10
                 Body = Encoding.ASCII.GetBytes("{\n    \"contents\": {\n        \"structureValue\": {\n            \"hi\": \"hello\"\n        }\n    }\n}"),
             };
             mockResponse.Headers["Content-Type"] = "application/x-amz-json-1.0";
-            MockHttpClientUtils.InjectMockHttp(client, mockResponse);
+            MockHttpClientUtils.InjectMockHttp(client, mockResponse, useGeneratedMarshallers);
 
             // Act
             var actualResponse = await client.JsonUnionsAsync(new JsonUnionsRequest()).ConfigureAwait(false);
@@ -882,7 +922,9 @@ namespace AWSSDK.ProtocolTests.JsonRpc10
         [TestCategory("ProtocolTest")]
         [TestCategory("ResponseTest")]
         [TestCategory("JsonRpc10")]
-        public async Task AwsJson10DeserializeIgnoreTypeResponse()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task AwsJson10DeserializeIgnoreTypeResponse(bool useGeneratedMarshallers)
         {
             // Arrange
             var config = new AmazonJSONRPC10Config
@@ -898,7 +940,7 @@ namespace AWSSDK.ProtocolTests.JsonRpc10
                 Body = Encoding.ASCII.GetBytes("{\n    \"contents\": {\n        \"__type\": \"aws.protocoltests.json10#MyUnion\",\n        \"structureValue\": {\n            \"hi\": \"hello\"\n        }\n    }\n}"),
             };
             mockResponse.Headers["Content-Type"] = "application/x-amz-json-1.0";
-            MockHttpClientUtils.InjectMockHttp(client, mockResponse);
+            MockHttpClientUtils.InjectMockHttp(client, mockResponse, useGeneratedMarshallers);
 
             // Act
             var actualResponse = await client.JsonUnionsAsync(new JsonUnionsRequest()).ConfigureAwait(false);
@@ -924,7 +966,9 @@ namespace AWSSDK.ProtocolTests.JsonRpc10
         [TestCategory("ProtocolTest")]
         [TestCategory("ResponseTest")]
         [TestCategory("JsonRpc10")]
-        public async Task AwsJson10DeserializeAllowNullsResponse()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task AwsJson10DeserializeAllowNullsResponse(bool useGeneratedMarshallers)
         {
             // Arrange
             var config = new AmazonJSONRPC10Config
@@ -940,7 +984,7 @@ namespace AWSSDK.ProtocolTests.JsonRpc10
                 Body = Encoding.ASCII.GetBytes("{\n    \"contents\": {\n      \"stringValue\": null,\n      \"booleanValue\": null,\n      \"numberValue\": null,\n      \"blobValue\": null,\n      \"timestampValue\": null,\n      \"enumValue\": null,\n      \"intEnumValue\": null,\n      \"listValue\": null,\n      \"mapValue\": null,\n      \"structureValue\": {\n          \"hi\": \"hello\"\n      }\n    }\n}"),
             };
             mockResponse.Headers["Content-Type"] = "application/x-amz-json-1.0";
-            MockHttpClientUtils.InjectMockHttp(client, mockResponse);
+            MockHttpClientUtils.InjectMockHttp(client, mockResponse, useGeneratedMarshallers);
 
             // Act
             var actualResponse = await client.JsonUnionsAsync(new JsonUnionsRequest()).ConfigureAwait(false);

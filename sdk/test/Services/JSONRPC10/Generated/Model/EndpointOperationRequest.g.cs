@@ -56,7 +56,7 @@ namespace Amazon.JSONRPC10.Model
             Service = Amazon.JSONRPC10.Internal.AmazonJSONRPC10ServiceSchema.Service,
             Input = ShapeSchema,
             Output = Amazon.JSONRPC10.Model.EndpointOperationResponse.ShapeSchema,
-            HostPrefix = "foo.",
+            HostPrefix = new Amazon.Runtime.Serde.Internal.HostPrefixTrait(literals: ["foo."], labels: []),
         };
     }
 }
