@@ -35,6 +35,21 @@ namespace Amazon.CloudFormation.Model
     public partial class StackSummary
     {
         /// <summary>
+        /// Gets and sets the property AliasName. 
+        /// <para>
+        /// The alias that you assign to the stack, if any. You can use an alias in place of the
+        /// stack name in any CloudFormation API call that accepts the <c>StackName</c> parameter.
+        /// </para>
+        /// </summary>
+        [AWSProperty(Min = 1, Max = 128)]
+        public string AliasName { get; set; }
+
+        /// <summary>
+        /// Checks to see if the AliasName property is set.
+        /// </summary>
+        internal bool IsSetAliasName() => this.AliasName != null;
+
+        /// <summary>
         /// Gets and sets the property CreationTime. 
         /// <para>
         /// The time the stack was created.
