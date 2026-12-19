@@ -118,10 +118,7 @@ namespace Amazon.Runtime.Internal.Util
         /// </summary>
         public static void Clear()
         {
-            lock (cacheLock)
-            {
-                cache.Clear();
-            }
+            cache.Clear();
         }
 
         /// <summary>
