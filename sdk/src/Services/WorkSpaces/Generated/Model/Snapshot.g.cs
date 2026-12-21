@@ -35,6 +35,34 @@ namespace Amazon.WorkSpaces.Model
     public partial class Snapshot
     {
         /// <summary>
+        /// Gets and sets the property ExpirationTime. 
+        /// <para>
+        /// The time when the snapshot expires. After this time, you can't use the snapshot to
+        /// restore or rebuild the WorkSpace.
+        /// </para>
+        /// </summary>
+        public DateTime? ExpirationTime { get; set; }
+
+        /// <summary>
+        /// Checks to see if the ExpirationTime property is set.
+        /// </summary>
+        internal bool IsSetExpirationTime() => this.ExpirationTime.HasValue;
+
+        /// <summary>
+        /// Gets and sets the property SnapshotProperties. 
+        /// <para>
+        /// The properties of the snapshot, including how it differs from the WorkSpace as it
+        /// is now.
+        /// </para>
+        /// </summary>
+        public SnapshotProperties SnapshotProperties { get; set; }
+
+        /// <summary>
+        /// Checks to see if the SnapshotProperties property is set.
+        /// </summary>
+        internal bool IsSetSnapshotProperties() => this.SnapshotProperties != null;
+
+        /// <summary>
         /// Gets and sets the property SnapshotTime. 
         /// <para>
         /// The time when the snapshot was created.

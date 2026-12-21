@@ -67,6 +67,11 @@ namespace Amazon.WorkSpaces.Model.Internal.MarshallTransformations
             {
                 writer.WriteStartMap(null);
                 var context = new CborMarshallerContext(request, writer);
+                if (publicRequest.IsSetSelectedSnapshotTimestamp())
+                {
+                    context.Writer.WriteTextString("SelectedSnapshotTimestamp");
+                    context.Writer.WriteDateTime(publicRequest.SelectedSnapshotTimestamp.Value);
+                }
                 if (publicRequest.IsSetWorkspaceId())
                 {
                     context.Writer.WriteTextString("WorkspaceId");

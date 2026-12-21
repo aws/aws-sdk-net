@@ -3529,6 +3529,52 @@ namespace Amazon.WorkSpaces
     }
 
     /// <summary>
+    /// Constants used for properties of type SnapshotPropertyName.
+    /// </summary>
+    public class SnapshotPropertyName : ConstantClass
+    {
+        /// <summary>
+        /// Constant FIRMWARE_COMPATIBILITY for SnapshotPropertyName
+        /// </summary>
+        public static readonly SnapshotPropertyName FIRMWARE_COMPATIBILITY = new SnapshotPropertyName("FIRMWARE_COMPATIBILITY");
+
+        /// <summary>
+        /// Constant INSTALLED_APPLICATIONS for SnapshotPropertyName
+        /// </summary>
+        public static readonly SnapshotPropertyName INSTALLED_APPLICATIONS = new SnapshotPropertyName("INSTALLED_APPLICATIONS");
+
+        /// <summary>
+        /// Constant PROTOCOL_COMPATIBILITY for SnapshotPropertyName
+        /// </summary>
+        public static readonly SnapshotPropertyName PROTOCOL_COMPATIBILITY = new SnapshotPropertyName("PROTOCOL_COMPATIBILITY");
+
+        /// <summary>
+        /// Constructs a custom SnapshotPropertyName for a value not among the defined constants.
+        /// </summary>
+        public SnapshotPropertyName(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static SnapshotPropertyName FindValue(string value)
+        {
+            return FindValue<SnapshotPropertyName>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator SnapshotPropertyName(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
     /// Constants used for properties of type StandbyWorkspaceRelationshipType.
     /// </summary>
     public class StandbyWorkspaceRelationshipType : ConstantClass

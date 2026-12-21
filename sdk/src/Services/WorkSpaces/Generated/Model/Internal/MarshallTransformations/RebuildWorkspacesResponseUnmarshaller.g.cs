@@ -87,6 +87,10 @@ namespace Amazon.WorkSpaces.Model.Internal.MarshallTransformations
             {
                 using (var contextCopy = new CborUnmarshallerContext(streamCopy, false, context.ResponseData))
                 {
+                    if (errorResponse.Code != null && errorResponse.Code.Equals("AccessDeniedException"))
+                    {
+                        return AccessDeniedExceptionUnmarshaller.Instance.Unmarshall(contextCopy, errorResponse);
+                    }
                     if (errorResponse.Code != null && errorResponse.Code.Equals("OperationNotSupportedException"))
                     {
                         return OperationNotSupportedExceptionUnmarshaller.Instance.Unmarshall(contextCopy, errorResponse);

@@ -62,6 +62,18 @@ namespace Amazon.WorkSpaces.Model.Internal.MarshallTransformations
                 var propertyName = reader.ReadTextString();
                 switch (propertyName)
                 {
+                    case "ExpirationTime":
+                        context.AddPathSegment("ExpirationTime");
+                        unmarshalledObject.ExpirationTime = CborNullableDateTimeUnmarshaller.Instance.Unmarshall(context);
+                        context.PopPathSegment();
+                        break;
+
+                    case "SnapshotProperties":
+                        context.AddPathSegment("SnapshotProperties");
+                        unmarshalledObject.SnapshotProperties = SnapshotPropertiesUnmarshaller.Instance.Unmarshall(context);
+                        context.PopPathSegment();
+                        break;
+
                     case "SnapshotTime":
                         context.AddPathSegment("SnapshotTime");
                         unmarshalledObject.SnapshotTime = CborNullableDateTimeUnmarshaller.Instance.Unmarshall(context);

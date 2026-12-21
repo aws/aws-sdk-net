@@ -35,6 +35,22 @@ namespace Amazon.WorkSpaces.Model
     public partial class RebuildRequest
     {
         /// <summary>
+        /// Gets and sets the property SelectedSnapshotTimestamp. 
+        /// <para>
+        /// The time of the snapshot to rebuild the WorkSpace from. Use a <c>SnapshotTime</c>
+        /// value from <c>RebuildSnapshots</c> in the <c>DescribeWorkspaceSnapshots</c> response.
+        /// If you don't specify a time, WorkSpaces rebuilds the WorkSpace from its most recent
+        /// snapshot.
+        /// </para>
+        /// </summary>
+        public DateTime? SelectedSnapshotTimestamp { get; set; }
+
+        /// <summary>
+        /// Checks to see if the SelectedSnapshotTimestamp property is set.
+        /// </summary>
+        internal bool IsSetSelectedSnapshotTimestamp() => this.SelectedSnapshotTimestamp.HasValue;
+
+        /// <summary>
         /// Gets and sets the property WorkspaceId. 
         /// <para>
         /// The identifier of the WorkSpace.

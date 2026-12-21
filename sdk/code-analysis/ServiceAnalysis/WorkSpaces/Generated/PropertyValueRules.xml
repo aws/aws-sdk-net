@@ -2070,6 +2070,15 @@
     <pattern>^\d{12}|AMAZON$</pattern>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.WorkSpaceApplicationSummary.ApplicationId</property>
+    <pattern>^wsa-[0-9a-z]{8,63}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.WorkSpaceApplicationSummary.DisplayName</property>
+    <min>0</min>
+    <max>100</max>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.WorkSpaces.Model.Workspace.BundleId</property>
     <pattern>^wsb-[0-9a-z]{8,63}$</pattern>
   </property-value-rule>

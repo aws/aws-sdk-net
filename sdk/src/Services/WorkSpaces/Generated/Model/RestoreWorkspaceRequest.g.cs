@@ -41,6 +41,22 @@ namespace Amazon.WorkSpaces.Model
     public partial class RestoreWorkspaceRequest : AmazonWorkSpacesRequest
     {
         /// <summary>
+        /// Gets and sets the property SelectedSnapshotTimestamp. 
+        /// <para>
+        /// The time of the snapshot to restore the WorkSpace from. Use a <c>SnapshotTime</c>
+        /// value from <c>RestoreSnapshots</c> in the <c>DescribeWorkspaceSnapshots</c> response.
+        /// If you don't specify a time, WorkSpaces restores the WorkSpace to its last known healthy
+        /// state.
+        /// </para>
+        /// </summary>
+        public DateTime? SelectedSnapshotTimestamp { get; set; }
+
+        /// <summary>
+        /// Checks to see if the SelectedSnapshotTimestamp property is set.
+        /// </summary>
+        internal bool IsSetSelectedSnapshotTimestamp() => this.SelectedSnapshotTimestamp.HasValue;
+
+        /// <summary>
         /// Gets and sets the property WorkspaceId. 
         /// <para>
         /// The identifier of the WorkSpace.

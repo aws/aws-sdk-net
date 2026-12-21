@@ -48,6 +48,12 @@ namespace Amazon.WorkSpaces.Model.Internal.MarshallTransformations
         {
             if (requestObject == null) return;
 
+            if (requestObject.IsSetSelectedSnapshotTimestamp())
+            {
+                context.Writer.WriteTextString("SelectedSnapshotTimestamp");
+                context.Writer.WriteDateTime(requestObject.SelectedSnapshotTimestamp.Value);
+            }
+
             if (requestObject.IsSetWorkspaceId())
             {
                 context.Writer.WriteTextString("WorkspaceId");
