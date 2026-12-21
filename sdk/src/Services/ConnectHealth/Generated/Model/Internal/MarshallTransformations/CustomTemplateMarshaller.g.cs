@@ -45,6 +45,17 @@ namespace Amazon.ConnectHealth.Model.Internal.MarshallTransformations
         {
             if (requestObject == null) return;
 
+            if (requestObject.IsSetBaseSectionsToInclude())
+            {
+                context.Writer.WritePropertyName("baseSectionsToInclude");
+                context.Writer.WriteStartObject();
+
+                var marshaller = BaseSectionSelectionMarshaller.Instance;
+                marshaller.Marshall(requestObject.BaseSectionsToInclude, context);
+
+                context.Writer.WriteEndObject();
+            }
+
             if (requestObject.IsSetTemplateInstructions())
             {
                 context.Writer.WritePropertyName("templateInstructions");

@@ -22,6 +22,132 @@ using Amazon.Runtime;
 namespace Amazon.ConnectHealth
 {
     /// <summary>
+    /// Constants used for properties of type BaseSectionName.
+    /// </summary>
+    public class BaseSectionName : ConstantClass
+    {
+        /// <summary>
+        /// Constant ASSESSMENT for BaseSectionName
+        /// </summary>
+        public static readonly BaseSectionName ASSESSMENT = new BaseSectionName("ASSESSMENT");
+
+        /// <summary>
+        /// Constant BEHAVIOR for BaseSectionName
+        /// </summary>
+        public static readonly BaseSectionName BEHAVIOR = new BaseSectionName("BEHAVIOR");
+
+        /// <summary>
+        /// Constant CHIEF_COMPLAINT for BaseSectionName
+        /// </summary>
+        public static readonly BaseSectionName CHIEF_COMPLAINT = new BaseSectionName("CHIEF_COMPLAINT");
+
+        /// <summary>
+        /// Constant DATA for BaseSectionName
+        /// </summary>
+        public static readonly BaseSectionName DATA = new BaseSectionName("DATA");
+
+        /// <summary>
+        /// Constant DIAGNOSTIC_TESTING for BaseSectionName
+        /// </summary>
+        public static readonly BaseSectionName DIAGNOSTIC_TESTING = new BaseSectionName("DIAGNOSTIC_TESTING");
+
+        /// <summary>
+        /// Constant GOAL for BaseSectionName
+        /// </summary>
+        public static readonly BaseSectionName GOAL = new BaseSectionName("GOAL");
+
+        /// <summary>
+        /// Constant HISTORY_OF_PRESENT_ILLNESS for BaseSectionName
+        /// </summary>
+        public static readonly BaseSectionName HISTORY_OF_PRESENT_ILLNESS = new BaseSectionName("HISTORY_OF_PRESENT_ILLNESS");
+
+        /// <summary>
+        /// Constant INTERVENTION for BaseSectionName
+        /// </summary>
+        public static readonly BaseSectionName INTERVENTION = new BaseSectionName("INTERVENTION");
+
+        /// <summary>
+        /// Constant OBJECTIVE for BaseSectionName
+        /// </summary>
+        public static readonly BaseSectionName OBJECTIVE = new BaseSectionName("OBJECTIVE");
+
+        /// <summary>
+        /// Constant PAST_FAMILY_HISTORY for BaseSectionName
+        /// </summary>
+        public static readonly BaseSectionName PAST_FAMILY_HISTORY = new BaseSectionName("PAST_FAMILY_HISTORY");
+
+        /// <summary>
+        /// Constant PAST_MEDICAL_HISTORY for BaseSectionName
+        /// </summary>
+        public static readonly BaseSectionName PAST_MEDICAL_HISTORY = new BaseSectionName("PAST_MEDICAL_HISTORY");
+
+        /// <summary>
+        /// Constant PAST_SOCIAL_HISTORY for BaseSectionName
+        /// </summary>
+        public static readonly BaseSectionName PAST_SOCIAL_HISTORY = new BaseSectionName("PAST_SOCIAL_HISTORY");
+
+        /// <summary>
+        /// Constant PHYSICAL_EXAMINATION for BaseSectionName
+        /// </summary>
+        public static readonly BaseSectionName PHYSICAL_EXAMINATION = new BaseSectionName("PHYSICAL_EXAMINATION");
+
+        /// <summary>
+        /// Constant PLAN for BaseSectionName
+        /// </summary>
+        public static readonly BaseSectionName PLAN = new BaseSectionName("PLAN");
+
+        /// <summary>
+        /// Constant PROGRESS for BaseSectionName
+        /// </summary>
+        public static readonly BaseSectionName PROGRESS = new BaseSectionName("PROGRESS");
+
+        /// <summary>
+        /// Constant RESPONSE for BaseSectionName
+        /// </summary>
+        public static readonly BaseSectionName RESPONSE = new BaseSectionName("RESPONSE");
+
+        /// <summary>
+        /// Constant REVIEW_OF_SYSTEMS for BaseSectionName
+        /// </summary>
+        public static readonly BaseSectionName REVIEW_OF_SYSTEMS = new BaseSectionName("REVIEW_OF_SYSTEMS");
+
+        /// <summary>
+        /// Constant SITUATION for BaseSectionName
+        /// </summary>
+        public static readonly BaseSectionName SITUATION = new BaseSectionName("SITUATION");
+
+        /// <summary>
+        /// Constant SUBJECTIVE for BaseSectionName
+        /// </summary>
+        public static readonly BaseSectionName SUBJECTIVE = new BaseSectionName("SUBJECTIVE");
+
+        /// <summary>
+        /// Constructs a custom BaseSectionName for a value not among the defined constants.
+        /// </summary>
+        public BaseSectionName(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static BaseSectionName FindValue(string value)
+        {
+            return FindValue<BaseSectionName>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator BaseSectionName(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
     /// Constants used for properties of type ChecklistItemStatus.
     /// </summary>
     public class ChecklistItemStatus : ConstantClass
