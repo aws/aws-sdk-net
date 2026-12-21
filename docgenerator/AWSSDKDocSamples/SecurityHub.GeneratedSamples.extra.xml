@@ -306,6 +306,54 @@
   </doc>
   <doc>
     <members>
+      <member name="M:Amazon.SecurityHub.IAmazonSecurityHub.CreateProviderDeployment(Amazon.SecurityHub.Model.CreateProviderDeploymentRequest)" />
+      <member name="M:Amazon.SecurityHub.AmazonSecurityHubClient.CreateProviderDeployment(Amazon.SecurityHub.Model.CreateProviderDeploymentRequest)" />
+      <member name="T:Amazon.SecurityHub.Model.CreateProviderDeploymentRequest" />
+      <member name="T:Amazon.SecurityHub.Model.CreateProviderDeploymentResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example creates a provider deployment for one capability. The deployment targets one organizational unit (OU) in one Region and uses a management account role.
+        </para>
+        <code title="To create a provider deployment" source=".\AWSSDKDocSamples\SecurityHub\SecurityHub.GeneratedSamples.cs" region="CreateProviderDeployment-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.SecurityHub.IAmazonSecurityHub.CreateProviderTenant(Amazon.SecurityHub.Model.CreateProviderTenantRequest)" />
+      <member name="M:Amazon.SecurityHub.AmazonSecurityHubClient.CreateProviderTenant(Amazon.SecurityHub.Model.CreateProviderTenantRequest)" />
+      <member name="T:Amazon.SecurityHub.Model.CreateProviderTenantRequest" />
+      <member name="T:Amazon.SecurityHub.Model.CreateProviderTenantResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example creates a provider tenant for a product. Security Hub encrypts the tenant data with the specified customer managed key.
+        </para>
+        <code title="To create a provider tenant that uses a customer managed key" source=".\AWSSDKDocSamples\SecurityHub\SecurityHub.GeneratedSamples.cs" region="CreateProviderTenant-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.SecurityHub.IAmazonSecurityHub.CreateProviderTenant(Amazon.SecurityHub.Model.CreateProviderTenantRequest)" />
+      <member name="M:Amazon.SecurityHub.AmazonSecurityHubClient.CreateProviderTenant(Amazon.SecurityHub.Model.CreateProviderTenantRequest)" />
+      <member name="T:Amazon.SecurityHub.Model.CreateProviderTenantRequest" />
+      <member name="T:Amazon.SecurityHub.Model.CreateProviderTenantResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example creates a provider tenant for a product. Security Hub encrypts the tenant data with an AWS owned key.
+        </para>
+        <code title="To create a provider tenant that uses an AWS owned key" source=".\AWSSDKDocSamples\SecurityHub\SecurityHub.GeneratedSamples.cs" region="CreateProviderTenant-2" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
       <member name="M:Amazon.SecurityHub.IAmazonSecurityHub.DeclineInvitations(Amazon.SecurityHub.Model.DeclineInvitationsRequest)" />
       <member name="M:Amazon.SecurityHub.AmazonSecurityHubClient.DeclineInvitations(Amazon.SecurityHub.Model.DeclineInvitationsRequest)" />
       <member name="T:Amazon.SecurityHub.Model.DeclineInvitationsRequest" />
@@ -429,6 +477,38 @@
           The following example deletes the specified member account from Security Hub. This operation can be used to delete member accounts that are part of an organization or that were invited manually.
         </para>
         <code title="To delete a member account" source=".\AWSSDKDocSamples\SecurityHub\SecurityHub.GeneratedSamples.cs" region="DeleteMembers-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.SecurityHub.IAmazonSecurityHub.DeleteProviderDeployment(Amazon.SecurityHub.Model.DeleteProviderDeploymentRequest)" />
+      <member name="M:Amazon.SecurityHub.AmazonSecurityHubClient.DeleteProviderDeployment(Amazon.SecurityHub.Model.DeleteProviderDeploymentRequest)" />
+      <member name="T:Amazon.SecurityHub.Model.DeleteProviderDeploymentRequest" />
+      <member name="T:Amazon.SecurityHub.Model.DeleteProviderDeploymentResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example deletes a provider deployment. Security Hub deletes the CloudFormation stack of the deployment, and the status changes to DELETING.
+        </para>
+        <code title="To delete a provider deployment" source=".\AWSSDKDocSamples\SecurityHub\SecurityHub.GeneratedSamples.cs" region="DeleteProviderDeployment-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.SecurityHub.IAmazonSecurityHub.DeleteProviderTenant(Amazon.SecurityHub.Model.DeleteProviderTenantRequest)" />
+      <member name="M:Amazon.SecurityHub.AmazonSecurityHubClient.DeleteProviderTenant(Amazon.SecurityHub.Model.DeleteProviderTenantRequest)" />
+      <member name="T:Amazon.SecurityHub.Model.DeleteProviderTenantRequest" />
+      <member name="T:Amazon.SecurityHub.Model.DeleteProviderTenantResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example deletes a provider tenant that has no provider deployments.
+        </para>
+        <code title="To delete a provider tenant" source=".\AWSSDKDocSamples\SecurityHub\SecurityHub.GeneratedSamples.cs" region="DeleteProviderTenant-1" />
       </example>
     </value>
   </doc>
@@ -852,6 +932,38 @@
   </doc>
   <doc>
     <members>
+      <member name="M:Amazon.SecurityHub.IAmazonSecurityHub.GetProviderDeployment(Amazon.SecurityHub.Model.GetProviderDeploymentRequest)" />
+      <member name="M:Amazon.SecurityHub.AmazonSecurityHubClient.GetProviderDeployment(Amazon.SecurityHub.Model.GetProviderDeploymentRequest)" />
+      <member name="T:Amazon.SecurityHub.Model.GetProviderDeploymentRequest" />
+      <member name="T:Amazon.SecurityHub.Model.GetProviderDeploymentResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example retrieves a provider deployment that CloudFormation deployed to the target accounts.
+        </para>
+        <code title="To get the details of a provider deployment" source=".\AWSSDKDocSamples\SecurityHub\SecurityHub.GeneratedSamples.cs" region="GetProviderDeployment-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.SecurityHub.IAmazonSecurityHub.GetProviderTenant(Amazon.SecurityHub.Model.GetProviderTenantRequest)" />
+      <member name="M:Amazon.SecurityHub.AmazonSecurityHubClient.GetProviderTenant(Amazon.SecurityHub.Model.GetProviderTenantRequest)" />
+      <member name="T:Amazon.SecurityHub.Model.GetProviderTenantRequest" />
+      <member name="T:Amazon.SecurityHub.Model.GetProviderTenantResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example retrieves a provider tenant that the provider has provisioned.
+        </para>
+        <code title="To get the details of a provider tenant" source=".\AWSSDKDocSamples\SecurityHub\SecurityHub.GeneratedSamples.cs" region="GetProviderTenant-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
       <member name="M:Amazon.SecurityHub.IAmazonSecurityHub.GetSecurityControlDefinition(Amazon.SecurityHub.Model.GetSecurityControlDefinitionRequest)" />
       <member name="M:Amazon.SecurityHub.AmazonSecurityHubClient.GetSecurityControlDefinition(Amazon.SecurityHub.Model.GetSecurityControlDefinitionRequest)" />
       <member name="T:Amazon.SecurityHub.Model.GetSecurityControlDefinitionRequest" />
@@ -1012,6 +1124,38 @@
   </doc>
   <doc>
     <members>
+      <member name="M:Amazon.SecurityHub.IAmazonSecurityHub.ListProviderDeployments(Amazon.SecurityHub.Model.ListProviderDeploymentsRequest)" />
+      <member name="M:Amazon.SecurityHub.AmazonSecurityHubClient.ListProviderDeployments(Amazon.SecurityHub.Model.ListProviderDeploymentsRequest)" />
+      <member name="T:Amazon.SecurityHub.Model.ListProviderDeploymentsRequest" />
+      <member name="T:Amazon.SecurityHub.Model.ListProviderDeploymentsResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example lists the provider deployments of one provider tenant.
+        </para>
+        <code title="To list the provider deployments of a provider tenant" source=".\AWSSDKDocSamples\SecurityHub\SecurityHub.GeneratedSamples.cs" region="ListProviderDeployments-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.SecurityHub.IAmazonSecurityHub.ListProviderTenants(Amazon.SecurityHub.Model.ListProviderTenantsRequest)" />
+      <member name="M:Amazon.SecurityHub.AmazonSecurityHubClient.ListProviderTenants(Amazon.SecurityHub.Model.ListProviderTenantsRequest)" />
+      <member name="T:Amazon.SecurityHub.Model.ListProviderTenantsRequest" />
+      <member name="T:Amazon.SecurityHub.Model.ListProviderTenantsResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example lists the provider tenants in the account for one product.
+        </para>
+        <code title="To list the provider tenants for a product" source=".\AWSSDKDocSamples\SecurityHub\SecurityHub.GeneratedSamples.cs" region="ListProviderTenants-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
       <member name="M:Amazon.SecurityHub.IAmazonSecurityHub.ListSecurityControlDefinitions(Amazon.SecurityHub.Model.ListSecurityControlDefinitionsRequest)" />
       <member name="M:Amazon.SecurityHub.AmazonSecurityHubClient.ListSecurityControlDefinitions(Amazon.SecurityHub.Model.ListSecurityControlDefinitionsRequest)" />
       <member name="T:Amazon.SecurityHub.Model.ListSecurityControlDefinitionsRequest" />
@@ -1076,6 +1220,22 @@
   </doc>
   <doc>
     <members>
+      <member name="M:Amazon.SecurityHub.IAmazonSecurityHub.PutProviderParameters(Amazon.SecurityHub.Model.PutProviderParametersRequest)" />
+      <member name="M:Amazon.SecurityHub.AmazonSecurityHubClient.PutProviderParameters(Amazon.SecurityHub.Model.PutProviderParametersRequest)" />
+      <member name="T:Amazon.SecurityHub.Model.PutProviderParametersRequest" />
+      <member name="T:Amazon.SecurityHub.Model.PutProviderParametersResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example is a call from a provider. It reports that the provisioning is complete and sends one provider parameter.
+        </para>
+        <code title="To report a completed provisioning" source=".\AWSSDKDocSamples\SecurityHub\SecurityHub.GeneratedSamples.cs" region="PutProviderParameters-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
       <member name="M:Amazon.SecurityHub.IAmazonSecurityHub.StartConfigurationPolicyAssociation(Amazon.SecurityHub.Model.StartConfigurationPolicyAssociationRequest)" />
       <member name="M:Amazon.SecurityHub.AmazonSecurityHubClient.StartConfigurationPolicyAssociation(Amazon.SecurityHub.Model.StartConfigurationPolicyAssociationRequest)" />
       <member name="T:Amazon.SecurityHub.Model.StartConfigurationPolicyAssociationRequest" />
@@ -1135,6 +1295,22 @@
           The following example, run by a delegated administrator, starts an export of the last 30 days of findings for a specific organizational unit (OU) in OCSF JSON format.
         </para>
         <code title="Example – Starting an OCSF JSON export scoped to an organizational unit" source=".\AWSSDKDocSamples\SecurityHub\SecurityHub.GeneratedSamples.cs" region="StartExportJobV2-2" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.SecurityHub.IAmazonSecurityHub.StartProviderDeployment(Amazon.SecurityHub.Model.StartProviderDeploymentRequest)" />
+      <member name="M:Amazon.SecurityHub.AmazonSecurityHubClient.StartProviderDeployment(Amazon.SecurityHub.Model.StartProviderDeploymentRequest)" />
+      <member name="T:Amazon.SecurityHub.Model.StartProviderDeploymentRequest" />
+      <member name="T:Amazon.SecurityHub.Model.StartProviderDeploymentResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example starts a provider deployment that is ready to deploy. The deployment runs asynchronously.
+        </para>
+        <code title="To start a provider deployment" source=".\AWSSDKDocSamples\SecurityHub\SecurityHub.GeneratedSamples.cs" region="StartProviderDeployment-1" />
       </example>
     </value>
   </doc>
@@ -1263,6 +1439,38 @@
           This operation updates the way your organization is configured in Security Hub. Only a Security Hub administrator account can invoke this operation.
         </para>
         <code title="To update organization configuration" source=".\AWSSDKDocSamples\SecurityHub\SecurityHub.GeneratedSamples.cs" region="UpdateOrganizationConfiguration-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.SecurityHub.IAmazonSecurityHub.UpdateProviderDeployment(Amazon.SecurityHub.Model.UpdateProviderDeploymentRequest)" />
+      <member name="M:Amazon.SecurityHub.AmazonSecurityHubClient.UpdateProviderDeployment(Amazon.SecurityHub.Model.UpdateProviderDeploymentRequest)" />
+      <member name="T:Amazon.SecurityHub.Model.UpdateProviderDeploymentRequest" />
+      <member name="T:Amazon.SecurityHub.Model.UpdateProviderDeploymentResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example changes a deployed provider deployment to target all accounts in the organization. Security Hub sends a new provisioning request to the provider, and the status changes to CAPABILITY_PROVISIONING_IN_PROGRESS.
+        </para>
+        <code title="To change the target of a provider deployment" source=".\AWSSDKDocSamples\SecurityHub\SecurityHub.GeneratedSamples.cs" region="UpdateProviderDeployment-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.SecurityHub.IAmazonSecurityHub.UpdateProviderTenant(Amazon.SecurityHub.Model.UpdateProviderTenantRequest)" />
+      <member name="M:Amazon.SecurityHub.AmazonSecurityHubClient.UpdateProviderTenant(Amazon.SecurityHub.Model.UpdateProviderTenantRequest)" />
+      <member name="T:Amazon.SecurityHub.Model.UpdateProviderTenantRequest" />
+      <member name="T:Amazon.SecurityHub.Model.UpdateProviderTenantResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example changes the encryption key of a provider tenant from an AWS owned key to a customer managed key. Security Hub sends the provisioning request to the provider again.
+        </para>
+        <code title="To change a provider tenant to a customer managed key" source=".\AWSSDKDocSamples\SecurityHub\SecurityHub.GeneratedSamples.cs" region="UpdateProviderTenant-1" />
       </example>
     </value>
   </doc>

@@ -520,6 +520,126 @@ namespace AWSSDKDocSamples.Amazon.SecurityHub.Generated
             #endregion
         }
 
+        public void SecurityHubCreateProviderDeployment()
+        {
+            #region CreateProviderDeployment-1
+
+            var client = new AmazonSecurityHubClient();
+            var response = client.CreateProviderDeployment(new CreateProviderDeploymentRequest
+            {
+                AutoDeploymentMode = "DISABLED",
+                CapabilityId = "BASE_NATIVE",
+                ClientToken = "create-deployment-example-1",
+                CrossAccountRoleArns = new List<string> {
+                    "arn:aws:iam::444455556666:role/SecurityHub-Deployment-exampleprovider-MA"
+                },
+                DeploymentParameters = new List<DeploymentParameter> {
+                    new DeploymentParameter {
+                        Key = "ScanFrequency",
+                        Value = "DAILY"
+                    }
+                },
+                DeploymentTargets = new DeploymentTargets {
+                    OrganizationalUnitIds = new List<string> {
+                        "ou-abcd-11111111"
+                    },
+                    TargetType = "ORGANIZATIONAL_UNITS"
+                },
+                InvokerRoleArn = "arn:aws:iam::111122223333:role/SecurityHubDeploymentInvokerRole",
+                TargetRegions = new List<string> {
+                    "aa-example-1"
+                },
+                TenantId = "a1b2c3d4e5f60718293a4b5c6d7e8f90"
+            });
+
+            AutoDeploymentMode autoDeploymentMode = response.AutoDeploymentMode;
+            string capabilityId = response.CapabilityId;
+            string capabilityVersion = response.CapabilityVersion;
+            DateTime? createdAt = response.CreatedAt;
+            List<string> crossAccountRoleArns = response.CrossAccountRoleArns;
+            string deploymentArn = response.DeploymentArn;
+            string deploymentId = response.DeploymentId;
+            List<DeploymentParameter> deploymentParameters = response.DeploymentParameters;
+            DeploymentStatus deploymentStatus = response.DeploymentStatus;
+            DeploymentTargets deploymentTargets = response.DeploymentTargets;
+            string invokerRoleArn = response.InvokerRoleArn;
+            string productId = response.ProductId;
+            List<string> targetRegions = response.TargetRegions;
+            string tenantId = response.TenantId;
+            DateTime? updatedAt = response.UpdatedAt;
+
+            #endregion
+        }
+
+        public void SecurityHubCreateProviderTenant()
+        {
+            #region CreateProviderTenant-1
+
+            var client = new AmazonSecurityHubClient();
+            var response = client.CreateProviderTenant(new CreateProviderTenantRequest
+            {
+                ClientToken = "create-tenant-example-2",
+                EncryptionKeyType = "CUSTOMER_MANAGED_KEY",
+                KmsEncryptionKeyId = "arn:aws:kms:aa-example-1:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab",
+                ProductId = "prod-1234567890abc",
+                TenantData = new List<TenantDataItem> {
+                    new TenantDataItem {
+                        Key = "CompanyName",
+                        Value = "AnyCompany"
+                    },
+                    new TenantDataItem {
+                        Key = "AdminEmail",
+                        Value = "mary_major@example.com"
+                    }
+                }
+            });
+
+            DateTime? createdAt = response.CreatedAt;
+            EncryptionKeyType encryptionKeyType = response.EncryptionKeyType;
+            string kmsEncryptionKeyArn = response.KmsEncryptionKeyArn;
+            string productId = response.ProductId;
+            string tenantArn = response.TenantArn;
+            List<TenantDataItem> tenantData = response.TenantData;
+            string tenantId = response.TenantId;
+            TenantStatus tenantStatus = response.TenantStatus;
+            DateTime? updatedAt = response.UpdatedAt;
+
+            #endregion
+        }
+
+        public void SecurityHubCreateProviderTenant()
+        {
+            #region CreateProviderTenant-2
+
+            var client = new AmazonSecurityHubClient();
+            var response = client.CreateProviderTenant(new CreateProviderTenantRequest
+            {
+                ClientToken = "create-tenant-example-1",
+                ProductId = "prod-1234567890abc",
+                TenantData = new List<TenantDataItem> {
+                    new TenantDataItem {
+                        Key = "CompanyName",
+                        Value = "AnyCompany"
+                    },
+                    new TenantDataItem {
+                        Key = "AdminEmail",
+                        Value = "mary_major@example.com"
+                    }
+                }
+            });
+
+            DateTime? createdAt = response.CreatedAt;
+            EncryptionKeyType encryptionKeyType = response.EncryptionKeyType;
+            string productId = response.ProductId;
+            string tenantArn = response.TenantArn;
+            List<TenantDataItem> tenantData = response.TenantData;
+            string tenantId = response.TenantId;
+            TenantStatus tenantStatus = response.TenantStatus;
+            DateTime? updatedAt = response.UpdatedAt;
+
+            #endregion
+        }
+
         public void SecurityHubDeclineInvitations()
         {
             #region DeclineInvitations-1
@@ -642,6 +762,42 @@ namespace AWSSDKDocSamples.Amazon.SecurityHub.Generated
             });
 
             List<Result> unprocessedAccounts = response.UnprocessedAccounts;
+
+            #endregion
+        }
+
+        public void SecurityHubDeleteProviderDeployment()
+        {
+            #region DeleteProviderDeployment-1
+
+            var client = new AmazonSecurityHubClient();
+            var response = client.DeleteProviderDeployment(new DeleteProviderDeploymentRequest
+            {
+                ClientToken = "delete-deployment-example-1",
+                DeploymentId = "0f1e2d3c4b5a69788796a5b4c3d2e1f0"
+            });
+
+            string deploymentArn = response.DeploymentArn;
+            string deploymentId = response.DeploymentId;
+            DeploymentStatus deploymentStatus = response.DeploymentStatus;
+
+            #endregion
+        }
+
+        public void SecurityHubDeleteProviderTenant()
+        {
+            #region DeleteProviderTenant-1
+
+            var client = new AmazonSecurityHubClient();
+            var response = client.DeleteProviderTenant(new DeleteProviderTenantRequest
+            {
+                ClientToken = "delete-tenant-example-1",
+                TenantId = "a1b2c3d4e5f60718293a4b5c6d7e8f90"
+            });
+
+            string tenantArn = response.TenantArn;
+            string tenantId = response.TenantId;
+            TenantStatus tenantStatus = response.TenantStatus;
 
             #endregion
         }
@@ -1094,6 +1250,60 @@ namespace AWSSDKDocSamples.Amazon.SecurityHub.Generated
             #endregion
         }
 
+        public void SecurityHubGetProviderDeployment()
+        {
+            #region GetProviderDeployment-1
+
+            var client = new AmazonSecurityHubClient();
+            var response = client.GetProviderDeployment(new GetProviderDeploymentRequest
+            {
+                DeploymentId = "0f1e2d3c4b5a69788796a5b4c3d2e1f0"
+            });
+
+            AutoDeploymentMode autoDeploymentMode = response.AutoDeploymentMode;
+            string capabilityId = response.CapabilityId;
+            string capabilityVersion = response.CapabilityVersion;
+            DateTime? createdAt = response.CreatedAt;
+            List<string> crossAccountRoleArns = response.CrossAccountRoleArns;
+            string deploymentArn = response.DeploymentArn;
+            string deploymentId = response.DeploymentId;
+            List<DeploymentParameter> deploymentParameters = response.DeploymentParameters;
+            string deploymentRequestToken = response.DeploymentRequestToken;
+            string deploymentResourceArn = response.DeploymentResourceArn;
+            DeploymentStatus deploymentStatus = response.DeploymentStatus;
+            DeploymentTargets deploymentTargets = response.DeploymentTargets;
+            string invokerRoleArn = response.InvokerRoleArn;
+            string productId = response.ProductId;
+            DateTime? startedAt = response.StartedAt;
+            List<string> targetRegions = response.TargetRegions;
+            string tenantId = response.TenantId;
+            DateTime? updatedAt = response.UpdatedAt;
+
+            #endregion
+        }
+
+        public void SecurityHubGetProviderTenant()
+        {
+            #region GetProviderTenant-1
+
+            var client = new AmazonSecurityHubClient();
+            var response = client.GetProviderTenant(new GetProviderTenantRequest
+            {
+                TenantId = "a1b2c3d4e5f60718293a4b5c6d7e8f90"
+            });
+
+            DateTime? createdAt = response.CreatedAt;
+            EncryptionKeyType encryptionKeyType = response.EncryptionKeyType;
+            string productId = response.ProductId;
+            string tenantArn = response.TenantArn;
+            List<TenantDataItem> tenantData = response.TenantData;
+            string tenantId = response.TenantId;
+            TenantStatus tenantStatus = response.TenantStatus;
+            DateTime? updatedAt = response.UpdatedAt;
+
+            #endregion
+        }
+
         public void SecurityHubGetSecurityControlDefinition()
         {
             #region GetSecurityControlDefinition-1
@@ -1254,6 +1464,38 @@ namespace AWSSDKDocSamples.Amazon.SecurityHub.Generated
             #endregion
         }
 
+        public void SecurityHubListProviderDeployments()
+        {
+            #region ListProviderDeployments-1
+
+            var client = new AmazonSecurityHubClient();
+            var response = client.ListProviderDeployments(new ListProviderDeploymentsRequest
+            {
+                MaxResults = 10,
+                TenantId = "a1b2c3d4e5f60718293a4b5c6d7e8f90"
+            });
+
+            List<ProviderDeploymentSummary> providerDeployments = response.ProviderDeployments;
+
+            #endregion
+        }
+
+        public void SecurityHubListProviderTenants()
+        {
+            #region ListProviderTenants-1
+
+            var client = new AmazonSecurityHubClient();
+            var response = client.ListProviderTenants(new ListProviderTenantsRequest
+            {
+                MaxResults = 10,
+                ProductId = "prod-1234567890abc"
+            });
+
+            List<ProviderTenantSummary> providerTenants = response.ProviderTenants;
+
+            #endregion
+        }
+
         public void SecurityHubListSecurityControlDefinitions()
         {
             #region ListSecurityControlDefinitions-1
@@ -1321,6 +1563,30 @@ namespace AWSSDKDocSamples.Amazon.SecurityHub.Generated
             });
 
             Dictionary<string, string> tags = response.Tags;
+
+            #endregion
+        }
+
+        public void SecurityHubPutProviderParameters()
+        {
+            #region PutProviderParameters-1
+
+            var client = new AmazonSecurityHubClient();
+            var response = client.PutProviderParameters(new PutProviderParametersRequest
+            {
+                ClientToken = "put-parameters-example-1",
+                CustomerAccountId = "111122223333",
+                MessageId = "a1b2c3d4-5678-90ab-cdef-111122223333",
+                ProviderParameters = new List<ProviderParameter> {
+                    new ProviderParameter {
+                        Key = "ProviderEndpoint",
+                        Value = "https://api.example.com"
+                    }
+                },
+                ProvisioningStatus = "COMPLETED"
+            });
+
+            string messageId = response.MessageId;
 
             #endregion
         }
@@ -1455,6 +1721,39 @@ namespace AWSSDKDocSamples.Amazon.SecurityHub.Generated
             });
 
             string exportJobId = response.ExportJobId;
+
+            #endregion
+        }
+
+        public void SecurityHubStartProviderDeployment()
+        {
+            #region StartProviderDeployment-1
+
+            var client = new AmazonSecurityHubClient();
+            var response = client.StartProviderDeployment(new StartProviderDeploymentRequest
+            {
+                ClientToken = "start-deployment-example-1",
+                DeploymentId = "0f1e2d3c4b5a69788796a5b4c3d2e1f0"
+            });
+
+            AutoDeploymentMode autoDeploymentMode = response.AutoDeploymentMode;
+            string capabilityId = response.CapabilityId;
+            string capabilityVersion = response.CapabilityVersion;
+            DateTime? createdAt = response.CreatedAt;
+            List<string> crossAccountRoleArns = response.CrossAccountRoleArns;
+            string deploymentArn = response.DeploymentArn;
+            string deploymentId = response.DeploymentId;
+            List<DeploymentParameter> deploymentParameters = response.DeploymentParameters;
+            string deploymentRequestToken = response.DeploymentRequestToken;
+            string deploymentResourceArn = response.DeploymentResourceArn;
+            DeploymentStatus deploymentStatus = response.DeploymentStatus;
+            DeploymentTargets deploymentTargets = response.DeploymentTargets;
+            string invokerRoleArn = response.InvokerRoleArn;
+            string productId = response.ProductId;
+            DateTime? startedAt = response.StartedAt;
+            List<string> targetRegions = response.TargetRegions;
+            string tenantId = response.TenantId;
+            DateTime? updatedAt = response.UpdatedAt;
 
             #endregion
         }
@@ -1653,6 +1952,71 @@ namespace AWSSDKDocSamples.Amazon.SecurityHub.Generated
                 OrganizationConfiguration = new OrganizationConfiguration { ConfigurationType = "CENTRAL" }
             });
 
+
+            #endregion
+        }
+
+        public void SecurityHubUpdateProviderDeployment()
+        {
+            #region UpdateProviderDeployment-1
+
+            var client = new AmazonSecurityHubClient();
+            var response = client.UpdateProviderDeployment(new UpdateProviderDeploymentRequest
+            {
+                ClientToken = "update-deployment-example-1",
+                DeploymentId = "0f1e2d3c4b5a69788796a5b4c3d2e1f0",
+                DeploymentTargets = new DeploymentTargets {
+                    OrganizationalUnitIds = new List<string> {
+                        "r-abcd"
+                    },
+                    TargetType = "ALL_ACCOUNTS"
+                }
+            });
+
+            AutoDeploymentMode autoDeploymentMode = response.AutoDeploymentMode;
+            string capabilityId = response.CapabilityId;
+            string capabilityVersion = response.CapabilityVersion;
+            DateTime? createdAt = response.CreatedAt;
+            List<string> crossAccountRoleArns = response.CrossAccountRoleArns;
+            string deploymentArn = response.DeploymentArn;
+            string deploymentId = response.DeploymentId;
+            List<DeploymentParameter> deploymentParameters = response.DeploymentParameters;
+            string deploymentRequestToken = response.DeploymentRequestToken;
+            string deploymentResourceArn = response.DeploymentResourceArn;
+            DeploymentStatus deploymentStatus = response.DeploymentStatus;
+            DeploymentTargets deploymentTargets = response.DeploymentTargets;
+            string invokerRoleArn = response.InvokerRoleArn;
+            string productId = response.ProductId;
+            DateTime? startedAt = response.StartedAt;
+            List<string> targetRegions = response.TargetRegions;
+            string tenantId = response.TenantId;
+            DateTime? updatedAt = response.UpdatedAt;
+
+            #endregion
+        }
+
+        public void SecurityHubUpdateProviderTenant()
+        {
+            #region UpdateProviderTenant-1
+
+            var client = new AmazonSecurityHubClient();
+            var response = client.UpdateProviderTenant(new UpdateProviderTenantRequest
+            {
+                ClientToken = "update-tenant-example-1",
+                EncryptionKeyType = "CUSTOMER_MANAGED_KEY",
+                KmsEncryptionKeyId = "arn:aws:kms:aa-example-1:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab",
+                TenantId = "a1b2c3d4e5f60718293a4b5c6d7e8f90"
+            });
+
+            DateTime? createdAt = response.CreatedAt;
+            EncryptionKeyType encryptionKeyType = response.EncryptionKeyType;
+            string kmsEncryptionKeyArn = response.KmsEncryptionKeyArn;
+            string productId = response.ProductId;
+            string tenantArn = response.TenantArn;
+            List<TenantDataItem> tenantData = response.TenantData;
+            string tenantId = response.TenantId;
+            TenantStatus tenantStatus = response.TenantStatus;
+            DateTime? updatedAt = response.UpdatedAt;
 
             #endregion
         }
