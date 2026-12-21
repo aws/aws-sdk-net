@@ -1,3 +1,22 @@
+### 4.1.28.0 (2026-12-21 19:09 UTC)
+* ConnectHealth (4.1.101.0)
+	* Amazon Connect Health adds baseSectionsToInclude to CustomTemplate. A custom note template can now keep some or all standard sections of its base template and only give instructions for sections it rewrites or adds.
+* Continuum (4.1.102.0)
+	* Adds optional accessToken to GitHubConfiguration in CreateIntegration for GitHub fine-grained access tokens. Adds optional sourceRepository to GetCodeFinding, ListCodeFindings, GetCodeIssue and ListCodeIssues. Enables tagging for Continuum environments and collectors.
+* Omics (4.1.101.0)
+	* Adds the resourceDigestsUri field to GetRun, a presigned URL to a file that lists the digest of every input of a run started with parametersUri. Adds the parametersUri field to the per-run settings of StartRunBatch, so each run in a batch can read its parameters from a file in Amazon S3.
+* Route53Resolver (4.1.100.2)
+	* Documentation updates for Route 53 Resolver on Outposts and DNS Firewall AutoAllowlist.
+* SecurityHub (4.1.101.0)
+	* Introducing AWS Security Hub Extended Auto Deployment, which lets you set up an Extended plan partner product and deploy its security capabilities to the accounts in your organization from Security Hub, with deployment status in one place.
+* SecurityIR (4.1.101.0)
+	* Update public SDK docs to remove internal comments.
+* WorkSpaces (4.1.101.0)
+	* Adds SelectedSnapshotTimestamp to RestoreWorkspace and RebuildWorkspaces, so customers can restore or rebuild a WorkSpace from a specific snapshot. DescribeWorkspaceSnapshots now returns when each snapshot expires and how it differs from the current WorkSpace.
+* Core 4.1.100.3
+	* Fixed concurrent Login credential refreshes for the same session failing with ObjectDisposedException, or calling Sign-In at the same time, after another refresh of an expired token failed.
+	* Fixed SdkCache.Clear(cacheType), used by DynamoDB's Table.ClearTableCache, throwing InvalidOperationException when a matching cache had expired or was removed by a concurrent SdkCache.Clear().
+
 ### 4.1.27.0 (2026-12-18 19:18 UTC)
 * CloudFormation (4.1.101.0)
 	* AWS CloudFormation ListStacks now returns AliasName in each StackSummary, so you can identify the alias associated with each stack directly from the list results.
