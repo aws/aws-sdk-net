@@ -75,6 +75,12 @@ namespace Amazon.Omics.Model.Internal.MarshallTransformations
                 Amazon.Runtime.Documents.Internal.Transform.DocumentMarshaller.Instance.Write(context.Writer, requestObject.Parameters);
             }
 
+            if (requestObject.IsSetParametersUri())
+            {
+                context.Writer.WritePropertyName("parametersUri");
+                context.Writer.WriteStringValue(requestObject.ParametersUri);
+            }
+
             if (requestObject.IsSetPriority())
             {
                 context.Writer.WritePropertyName("priority");

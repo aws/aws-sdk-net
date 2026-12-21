@@ -373,6 +373,22 @@ namespace Amazon.Omics.Model
         /// <para>
         /// The run's resource digests.
         /// </para>
+        ///  
+        /// <para>
+        /// For a run that you started with <c>parametersUri</c>, <c>GetRun</c> returns either
+        /// <c>resourceDigests</c> or <c>resourceDigestsUri</c>, never both. If the digest file
+        /// of the run is 1,000,000 bytes or smaller and Amazon Web Services HealthOmics can read
+        /// it, <c>GetRun</c> returns all of its digests in <c>resourceDigests</c>. If the file
+        /// is larger, or Amazon Web Services HealthOmics can't read it, <c>GetRun</c> returns
+        /// <c>resourceDigestsUri</c> and omits <c>resourceDigests</c>.
+        /// </para>
+        ///  
+        /// <para>
+        /// While Amazon Web Services HealthOmics validates the parameters, or if Amazon Web Services
+        /// HealthOmics has no digest file for the run, <c>resourceDigests</c> contains only the
+        /// digests of container images and of the <c>engineConfig</c> file. For more information,
+        /// see <c>resourceDigestsUri</c>.
+        /// </para>
         /// <para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
         /// for this property is returned from the service the property will also be null. This
@@ -386,6 +402,62 @@ namespace Amazon.Omics.Model
         /// Checks to see if the ResourceDigests property is set.
         /// </summary>
         internal bool IsSetResourceDigests() => this.ResourceDigests != null && (this.ResourceDigests.Count > 0 || !AWSConfigs.InitializeCollections);
+
+        /// <summary>
+        /// Gets and sets the property ResourceDigestsUri. 
+        /// <para>
+        /// For a run that you started with <c>parametersUri</c>, a presigned HTTPS URL for a
+        /// JSON file that contains the digest of every input URI of the run. The file is one
+        /// JSON object that maps each input URI to its digest, in the same form as <c>resourceDigests</c>.
+        /// The digest of an S3 object starts with <c>etag:</c>, the digest of a container image
+        /// starts with <c>sha256:</c>, and the value for an <c>omics://</c> URI is <c>ACTIVE</c>.
+        /// </para>
+        ///  
+        /// <para>
+        /// When <c>GetRun</c> returns this field, it omits <c>resourceDigests</c>. <c>GetRun</c>
+        /// omits this field when any of the following is true:
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        /// You did not start the run with <c>parametersUri</c>.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// The digest file is 1,000,000 bytes or smaller and Amazon Web Services HealthOmics
+        /// can read it. In this case, <c>GetRun</c> returns all of its digests in <c>resourceDigests</c>.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// Amazon Web Services HealthOmics is still validating the parameters, or validation
+        /// failed.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// The run started before this field was available.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// Amazon Web Services HealthOmics could not record the file or create the URL.
+        /// </para>
+        ///  </li> </ul> 
+        /// <para>
+        /// In the last three cases, <c>resourceDigests</c> contains only the digests of container
+        /// images and of the <c>engineConfig</c> file.
+        /// </para>
+        ///  
+        /// <para>
+        /// The presigned URL expires after a limited time. Call <c>GetRun</c> again to get a
+        /// new URL. Treat the URL as a credential. You must not share or log it, because anyone
+        /// who has it can read the file.
+        /// </para>
+        /// </summary>
+        [AWSProperty(Sensitive = true, Min = 1, Max = 8192)]
+        public string ResourceDigestsUri { get; set; }
+
+        /// <summary>
+        /// Checks to see if the ResourceDigestsUri property is set.
+        /// </summary>
+        internal bool IsSetResourceDigestsUri() => this.ResourceDigestsUri != null;
 
         /// <summary>
         /// Gets and sets the property RetentionMode. 

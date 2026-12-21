@@ -33,7 +33,8 @@ namespace Amazon.Omics.Model
     /// Shared configuration applied to all runs in a batch. Fields specified in a per-run
     /// <c>InlineSetting</c> entry override the corresponding fields in this object for that
     /// run. The <c>parameters</c> and <c>runTags</c> fields are merged rather than replaced
-    /// — run-specific values take precedence when keys overlap.
+    /// — run-specific values take precedence when keys overlap. An entry that specifies <c>parametersUri</c>
+    /// doesn't use the <c>parameters</c> of this object.
     /// </summary>
     public partial class DefaultRunSetting
     {
