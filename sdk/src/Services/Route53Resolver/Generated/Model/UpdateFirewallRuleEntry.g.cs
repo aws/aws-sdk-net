@@ -237,6 +237,11 @@ namespace Amazon.Route53Resolver.Model
         /// chain. You don't need to add the subsequent domains in the redirection list to the
         /// domain list.
         /// </para>
+        ///  
+        /// <para>
+        /// You can't set this value on an AutoAllowlist rule, which always inspects the redirection
+        /// chain.
+        /// </para>
         /// </summary>
         public FirewallDomainRedirectionAction FirewallDomainRedirectionAction { get; set; }
 
@@ -290,7 +295,6 @@ namespace Amazon.Route53Resolver.Model
         ///  </li> </ul> 
         /// <para>
         /// To enumerate the values supported in your account, call <a>ListFirewallRuleTypes</a>.
-        /// It doesn't return <c>AutoAllowlist</c>.
         /// </para>
         ///  
         /// <para>
@@ -414,7 +418,11 @@ namespace Amazon.Route53Resolver.Model
         /// For more information, see <a href="https://en.wikipedia.org/wiki/List_of_DNS_record_types">List
         /// of DNS record types</a>.
         /// </para>
-        ///  </li> </ul>
+        ///  </li> </ul> 
+        /// <para>
+        /// You can't set <c>Qtype</c> on an AutoAllowlist rule, because the rule applies to all
+        /// query types.
+        /// </para>
         /// </summary>
         [AWSProperty(Min = 1, Max = 16)]
         public string Qtype { get; set; }

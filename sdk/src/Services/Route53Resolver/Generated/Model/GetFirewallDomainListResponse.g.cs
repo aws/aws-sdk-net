@@ -66,7 +66,7 @@ namespace Amazon.Route53Resolver.Model
         /// <summary>
         /// Gets and sets the property FirewallThreatProtectionId. 
         /// <para>
-        /// For an AutoAllowlist domain list, the threat protection ID of the auto-allowlist rule
+        /// For an AutoAllowlist domain list, the threat protection ID of the AutoAllowlist rule
         /// that owns this domain list. Provide it to <a>ListFirewallRuleDomains</a> to review
         /// the observed, allowed, and denied domains. Present only when <c>ManagedListType</c>
         /// is <c>AUTOALLOWLIST</c>.

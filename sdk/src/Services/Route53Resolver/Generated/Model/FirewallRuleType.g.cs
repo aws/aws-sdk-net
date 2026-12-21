@@ -39,8 +39,7 @@ namespace Amazon.Route53Resolver.Model
     ///  
     /// <para>
     /// Call <a>ListFirewallRuleTypes</a> to discover which rule-type variants and which values
-    /// within each variant are available in your account and Region. It doesn't return the
-    /// <c>AutoAllowlist</c> variant.
+    /// within each variant are available in your account and Region.
     /// </para>
     /// </summary>
     public partial class FirewallRuleType

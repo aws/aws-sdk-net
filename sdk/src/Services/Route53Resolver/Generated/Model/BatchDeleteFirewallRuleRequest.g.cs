@@ -31,7 +31,8 @@ namespace Amazon.Route53Resolver.Model
 {
     /// <summary>
     /// Container for the parameters to the BatchDeleteFirewallRule operation. Deletes multiple
-    /// DNS Firewall rules from the specified rule group.
+    /// DNS Firewall rules from the specified rule group. Deleting an AutoAllowlist rule also
+    /// deletes its managed domain list and the domains that you allowed.
     /// </summary>
     public partial class BatchDeleteFirewallRuleRequest : AmazonRoute53ResolverRequest
     {

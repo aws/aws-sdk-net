@@ -560,7 +560,8 @@ namespace Amazon.Route53Resolver
 
 #if NETFRAMEWORK
         /// <summary>
-        /// Deletes multiple DNS Firewall rules from the specified rule group.
+        /// Deletes multiple DNS Firewall rules from the specified rule group. Deleting an AutoAllowlist
+        /// rule also deletes its managed domain list and the domains that you allowed.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the BatchDeleteFirewallRule service method.</param>
         /// <returns>The response from the BatchDeleteFirewallRule service method, as returned by Route53Resolver.</returns>
@@ -592,7 +593,8 @@ namespace Amazon.Route53Resolver
 #endif
 
         /// <summary>
-        /// Deletes multiple DNS Firewall rules from the specified rule group.
+        /// Deletes multiple DNS Firewall rules from the specified rule group. Deleting an AutoAllowlist
+        /// rule also deletes its managed domain list and the domains that you allowed.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the BatchDeleteFirewallRule service method.</param>
         /// <param name="cancellationToken">
@@ -783,9 +785,8 @@ namespace Amazon.Route53Resolver
         /// <para>
         ///  <c>FirewallRuleType</c> — match one of the rule-type variants: <c>FirewallAdvancedContentCategory</c>,
         /// <c>FirewallAdvancedThreatCategory</c>, <c>DnsThreatProtection</c>, <c>PartnerThreatProtection</c>,
-        /// or <c>AutoAllowlist</c>. <a>ListFirewallRuleTypes</a> returns the first four. The
-        /// <c>PartnerThreatProtection</c> variant requires an active Amazon Web Services Marketplace
-        /// subscription to the named partner product.
+        /// or <c>AutoAllowlist</c>. The <c>PartnerThreatProtection</c> variant requires an active
+        /// Amazon Web Services Marketplace subscription to the named partner product.
         /// </para>
         ///  </li> </ul> 
         /// <para>
@@ -794,9 +795,10 @@ namespace Amazon.Route53Resolver
         /// and transitions to <c>COMPLETE</c> once the rule is provisioned: for <c>PartnerThreatProtection</c>,
         /// when the marketplace entitlement is verified, and for <c>AutoAllowlist</c>, when DNS
         /// Firewall has read the look-back window of every VPC that uses the rule group, which
-        /// can take hours for a rule group that many VPCs use. If provisioning fails, <c>Status</c>
-        /// becomes <c>CREATION_FAILED</c> and <c>StatusMessage</c> contains a human-readable
-        /// reason; the rule is then immutable and must be removed with <a>DeleteFirewallRule</a>.
+        /// can take days for a rule group that thousands of VPCs use. If provisioning of a <c>PartnerThreatProtection</c>
+        /// rule fails, <c>Status</c> becomes <c>CREATION_FAILED</c> and <c>StatusMessage</c>
+        /// contains a human-readable reason; the rule is then immutable and must be removed with
+        /// <a>DeleteFirewallRule</a>.
         /// </para>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the CreateFirewallRule service method.</param>
@@ -850,9 +852,8 @@ namespace Amazon.Route53Resolver
         /// <para>
         ///  <c>FirewallRuleType</c> — match one of the rule-type variants: <c>FirewallAdvancedContentCategory</c>,
         /// <c>FirewallAdvancedThreatCategory</c>, <c>DnsThreatProtection</c>, <c>PartnerThreatProtection</c>,
-        /// or <c>AutoAllowlist</c>. <a>ListFirewallRuleTypes</a> returns the first four. The
-        /// <c>PartnerThreatProtection</c> variant requires an active Amazon Web Services Marketplace
-        /// subscription to the named partner product.
+        /// or <c>AutoAllowlist</c>. The <c>PartnerThreatProtection</c> variant requires an active
+        /// Amazon Web Services Marketplace subscription to the named partner product.
         /// </para>
         ///  </li> </ul> 
         /// <para>
@@ -861,9 +862,10 @@ namespace Amazon.Route53Resolver
         /// and transitions to <c>COMPLETE</c> once the rule is provisioned: for <c>PartnerThreatProtection</c>,
         /// when the marketplace entitlement is verified, and for <c>AutoAllowlist</c>, when DNS
         /// Firewall has read the look-back window of every VPC that uses the rule group, which
-        /// can take hours for a rule group that many VPCs use. If provisioning fails, <c>Status</c>
-        /// becomes <c>CREATION_FAILED</c> and <c>StatusMessage</c> contains a human-readable
-        /// reason; the rule is then immutable and must be removed with <a>DeleteFirewallRule</a>.
+        /// can take days for a rule group that thousands of VPCs use. If provisioning of a <c>PartnerThreatProtection</c>
+        /// rule fails, <c>Status</c> becomes <c>CREATION_FAILED</c> and <c>StatusMessage</c>
+        /// contains a human-readable reason; the rule is then immutable and must be removed with
+        /// <a>DeleteFirewallRule</a>.
         /// </para>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the CreateFirewallRule service method.</param>
@@ -975,9 +977,10 @@ namespace Amazon.Route53Resolver
         /// 
         ///  <note> 
         /// <para>
-        /// This operation applies to first-generation Outposts only. On second-generation Outposts,
-        /// Resolver is enabled by default and managed automatically by Amazon Web Services, so
-        /// you don't need to create it.
+        /// This operation applies to first-generation Outposts only. By default, Amazon Web Services
+        /// doesn't set up Resolver on second-generation Outposts. To use Resolver on a second-generation
+        /// Outpost, contact Amazon Web Services Support. If your second-generation Outpost already
+        /// has Resolver, it keeps it.
         /// </para>
         ///  </note>
         /// </summary>
@@ -1018,9 +1021,10 @@ namespace Amazon.Route53Resolver
         /// 
         ///  <note> 
         /// <para>
-        /// This operation applies to first-generation Outposts only. On second-generation Outposts,
-        /// Resolver is enabled by default and managed automatically by Amazon Web Services, so
-        /// you don't need to create it.
+        /// This operation applies to first-generation Outposts only. By default, Amazon Web Services
+        /// doesn't set up Resolver on second-generation Outposts. To use Resolver on a second-generation
+        /// Outpost, contact Amazon Web Services Support. If your second-generation Outpost already
+        /// has Resolver, it keeps it.
         /// </para>
         ///  </note>
         /// </summary>
@@ -1455,6 +1459,12 @@ namespace Amazon.Route53Resolver
         ///  <c>DeleteFirewallRule</c> is the only operation that succeeds against a rule whose
         /// <c>Status</c> is <c>CREATION_FAILED</c>.
         /// </para>
+        ///  
+        /// <para>
+        /// To delete an AutoAllowlist rule, identify it by <c>FirewallThreatProtectionId</c>.
+        /// Deleting an AutoAllowlist rule also deletes its managed domain list and the domains
+        /// that you allowed.
+        /// </para>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the DeleteFirewallRule service method.</param>
         /// <returns>The response from the DeleteFirewallRule service method, as returned by Route53Resolver.</returns>
@@ -1494,6 +1504,12 @@ namespace Amazon.Route53Resolver
         /// <para>
         ///  <c>DeleteFirewallRule</c> is the only operation that succeeds against a rule whose
         /// <c>Status</c> is <c>CREATION_FAILED</c>.
+        /// </para>
+        ///  
+        /// <para>
+        /// To delete an AutoAllowlist rule, identify it by <c>FirewallThreatProtectionId</c>.
+        /// Deleting an AutoAllowlist rule also deletes its managed domain list and the domains
+        /// that you allowed.
         /// </para>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the DeleteFirewallRule service method.</param>
@@ -4002,11 +4018,6 @@ namespace Amazon.Route53Resolver
         /// <c>SubscriptionInfo</c> means the variant is fully managed by Amazon Web Services
         /// and requires no separate subscription.
         /// </para>
-        ///  
-        /// <para>
-        /// This operation doesn't return the <c>AutoAllowlist</c> variant. Configure an AutoAllowlist
-        /// rule with <a>AutoAllowlistConfig</a>.
-        /// </para>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the ListFirewallRuleTypes service method.</param>
         /// <returns>The response from the ListFirewallRuleTypes service method, as returned by Route53Resolver.</returns>
@@ -4050,11 +4061,6 @@ namespace Amazon.Route53Resolver
         /// identifying the Amazon Web Services Marketplace product that backs it; absence of
         /// <c>SubscriptionInfo</c> means the variant is fully managed by Amazon Web Services
         /// and requires no separate subscription.
-        /// </para>
-        ///  
-        /// <para>
-        /// This operation doesn't return the <c>AutoAllowlist</c> variant. Configure an AutoAllowlist
-        /// rule with <a>AutoAllowlistConfig</a>.
         /// </para>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the ListFirewallRuleTypes service method.</param>

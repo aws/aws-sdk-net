@@ -35,7 +35,9 @@ namespace Amazon.Route53Resolver.Model
     /// and DNS Firewall Advanced rules) or <c>FirewallThreatProtectionId</c> (for partner-managed
     /// and DNS Firewall Advanced rules) — together with <c>FirewallRuleGroupId</c>. <para>
     /// <c>DeleteFirewallRule</c> is the only operation that succeeds against a rule whose
-    /// <c>Status</c> is <c>CREATION_FAILED</c>. </para>
+    /// <c>Status</c> is <c>CREATION_FAILED</c>. </para> <para> To delete an AutoAllowlist
+    /// rule, identify it by <c>FirewallThreatProtectionId</c>. Deleting an AutoAllowlist
+    /// rule also deletes its managed domain list and the domains that you allowed. </para>
     /// </summary>
     public partial class DeleteFirewallRuleRequest : AmazonRoute53ResolverRequest
     {
@@ -71,7 +73,8 @@ namespace Amazon.Route53Resolver.Model
         /// <summary>
         /// Gets and sets the property FirewallThreatProtectionId. 
         /// <para>
-        ///  The ID that is created for a DNS Firewall Advanced rule. 
+        ///  The ID that is created for a DNS Firewall Advanced rule. For an AutoAllowlist rule,
+        /// use this ID to delete the rule. 
         /// </para>
         /// </summary>
         [AWSProperty(Min = 1, Max = 64)]

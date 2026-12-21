@@ -32,8 +32,10 @@ namespace Amazon.Route53Resolver.Model
     /// <summary>
     /// Container for the parameters to the CreateOutpostResolver operation. Creates a Route
     /// 53 Resolver on an Outpost. <note> <para> This operation applies to first-generation
-    /// Outposts only. On second-generation Outposts, Resolver is enabled by default and managed
-    /// automatically by Amazon Web Services, so you don't need to create it. </para> </note>
+    /// Outposts only. By default, Amazon Web Services doesn't set up Resolver on second-generation
+    /// Outposts. To use Resolver on a second-generation Outpost, contact Amazon Web Services
+    /// Support. If your second-generation Outpost already has Resolver, it keeps it. </para>
+    /// </note>
     /// </summary>
     public partial class CreateOutpostResolverRequest : AmazonRoute53ResolverRequest
     {

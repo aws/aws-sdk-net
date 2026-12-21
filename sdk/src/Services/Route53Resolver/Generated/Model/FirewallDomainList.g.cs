@@ -187,7 +187,8 @@ namespace Amazon.Route53Resolver.Model
         /// <summary>
         /// Gets and sets the property Status. 
         /// <para>
-        /// The status of the domain list. 
+        /// The status of the domain list. For the status values of an AutoAllowlist rule's managed
+        /// domain list, see <a>FirewallDomainListMetadata</a>.
         /// </para>
         /// </summary>
         public FirewallDomainListStatus Status { get; set; }

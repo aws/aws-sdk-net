@@ -48,7 +48,11 @@ namespace Amazon.Route53Resolver.Model
         /// Gets and sets the property FirewallDomainListId. 
         /// <para>
         /// The ID of the AutoAllowlist rule's managed domain list. Provide this to list the domains
-        /// that the rule currently allows.
+        /// that the rule currently allows. Only the AutoAllowlist rule's managed domain list
+        /// is accepted. In this mode, each returned domain includes only <c>DomainName</c>, which
+        /// ends with a trailing period (for example, <c>example.com.</c>), and you can't specify
+        /// <c>QueryOptions</c>. Specify either <c>FirewallThreatProtectionId</c> or <c>FirewallDomainListId</c>,
+        /// but not both.
         /// </para>
         /// </summary>
         [AWSProperty(Min = 1, Max = 64)]
@@ -77,7 +81,8 @@ namespace Amazon.Route53Resolver.Model
         /// Gets and sets the property FirewallThreatProtectionId. 
         /// <para>
         /// The threat protection ID that identifies an AutoAllowlist rule. Provide this to list
-        /// an AutoAllowlist rule's domains.
+        /// an AutoAllowlist rule's domains. Specify either <c>FirewallThreatProtectionId</c>
+        /// or <c>FirewallDomainListId</c>, but not both.
         /// </para>
         /// </summary>
         [AWSProperty(Min = 1, Max = 64)]
@@ -124,7 +129,7 @@ namespace Amazon.Route53Resolver.Model
         /// <para>
         /// Optional filters and sort order for the returned domains. If you don't specify this,
         /// the operation returns the <c>OBSERVED</c> domains sorted by <c>TIME_ADDED</c> in descending
-        /// order. See <a>ListFirewallRuleDomainsQueryOptions</a>.
+        /// order. Valid only with <c>FirewallThreatProtectionId</c>. See <a>ListFirewallRuleDomainsQueryOptions</a>.
         /// </para>
         /// </summary>
         public ListFirewallRuleDomainsQueryOptions QueryOptions { get; set; }

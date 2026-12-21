@@ -39,18 +39,17 @@ namespace Amazon.Route53Resolver.Model
     /// detector (<c>DGA</c>, <c>DNS_TUNNELING</c>, or <c>DICTIONARY_DGA</c>). </para> </li>
     /// <li> <para> <c>FirewallRuleType</c> — match one of the rule-type variants: <c>FirewallAdvancedContentCategory</c>,
     /// <c>FirewallAdvancedThreatCategory</c>, <c>DnsThreatProtection</c>, <c>PartnerThreatProtection</c>,
-    /// or <c>AutoAllowlist</c>. <a>ListFirewallRuleTypes</a> returns the first four. The
-    /// <c>PartnerThreatProtection</c> variant requires an active Amazon Web Services Marketplace
-    /// subscription to the named partner product. </para> </li> </ul> <para> For rules that
-    /// require asynchronous provisioning (the <c>PartnerThreatProtection</c> and <c>AutoAllowlist</c>
-    /// rule types), the rule's <c>Status</c> begins at <c>CREATING</c> and transitions to
-    /// <c>COMPLETE</c> once the rule is provisioned: for <c>PartnerThreatProtection</c>,
+    /// or <c>AutoAllowlist</c>. The <c>PartnerThreatProtection</c> variant requires an active
+    /// Amazon Web Services Marketplace subscription to the named partner product. </para>
+    /// </li> </ul> <para> For rules that require asynchronous provisioning (the <c>PartnerThreatProtection</c>
+    /// and <c>AutoAllowlist</c> rule types), the rule's <c>Status</c> begins at <c>CREATING</c>
+    /// and transitions to <c>COMPLETE</c> once the rule is provisioned: for <c>PartnerThreatProtection</c>,
     /// when the marketplace entitlement is verified, and for <c>AutoAllowlist</c>, when DNS
     /// Firewall has read the look-back window of every VPC that uses the rule group, which
-    /// can take hours for a rule group that many VPCs use. If provisioning fails, <c>Status</c>
-    /// becomes <c>CREATION_FAILED</c> and <c>StatusMessage</c> contains a human-readable
-    /// reason; the rule is then immutable and must be removed with <a>DeleteFirewallRule</a>.
-    /// </para>
+    /// can take days for a rule group that thousands of VPCs use. If provisioning of a <c>PartnerThreatProtection</c>
+    /// rule fails, <c>Status</c> becomes <c>CREATION_FAILED</c> and <c>StatusMessage</c>
+    /// contains a human-readable reason; the rule is then immutable and must be removed with
+    /// <a>DeleteFirewallRule</a>. </para>
     /// </summary>
     public partial class CreateFirewallRuleRequest : AmazonRoute53ResolverRequest
     {
@@ -343,13 +342,13 @@ namespace Amazon.Route53Resolver.Model
         /// </para>
         ///  </li> <li> 
         /// <para>
-        ///  <c>AutoAllowlist</c> — automatically observe the domains that the VPCs associated
-        /// with the rule group resolve, and allow the ones that you approve. See <a>AutoAllowlistConfig</a>.
+        ///  <c>AutoAllowlist</c> — observe the DNS traffic of the VPCs that use the rule group,
+        /// through a rule group association or a Route 53 Profile, and allow the domains that
+        /// you approve. See <a>AutoAllowlistConfig</a>.
         /// </para>
         ///  </li> </ul> 
         /// <para>
         /// To enumerate the values supported in your account, call <a>ListFirewallRuleTypes</a>.
-        /// It doesn't return <c>AutoAllowlist</c>.
         /// </para>
         /// </summary>
         public FirewallRuleType FirewallRuleType { get; set; }

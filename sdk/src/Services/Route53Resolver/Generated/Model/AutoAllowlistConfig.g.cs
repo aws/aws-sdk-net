@@ -34,26 +34,34 @@ namespace Amazon.Route53Resolver.Model
     /// of the VPCs that use the rule group, through a rule group association or a Route 53
     /// Profile. The rule allows the domains on its managed domain list. When you create the
     /// rule, DNS Firewall seeds the observed domains from the look-back window of each VPC.
-    /// After that, a domain is listed as observed when any DNS Firewall rule blocks a query
-    /// for it from a VPC that uses the rule group, including rules in other rule groups,
+    /// After that, a domain can be listed as observed when any DNS Firewall rule blocks a
+    /// query for it from a VPC that uses the rule group, including rules in other rule groups,
     /// so place a rule that blocks the domains you haven't approved after the AutoAllowlist
-    /// rule. To review the observed domains, call <a>ListFirewallRuleDomains</a>. To approve
-    /// or deny them, call <a>UpdateFirewallDomains</a> on the rule's managed domain list.
+    /// rule. Place rules that block known threats before the AutoAllowlist rule, because
+    /// an observed domain can be one that a threat protection rule blocked. DNS Firewall
+    /// keeps up to 10,000 domains in each status for a rule, so while a status is full, a
+    /// newly blocked domain might not be listed. For more information, see <a href="https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/firewall-advanced-automated-allowlists.html#firewall-advanced-automated-allowlists-considerations">Considerations
+    /// for Automated Allowlists</a> in the <i>Amazon Route 53 Developer Guide</i>. To review
+    /// the observed domains, call <a>ListFirewallRuleDomains</a>. To approve or deny them,
+    /// call <a>UpdateFirewallDomains</a> on the rule's managed domain list.
     /// 
     ///  
     /// <para>
     /// An AutoAllowlist rule uses the <c>ALLOW</c> action, applies to all query types, and
     /// always inspects redirection domains. You can't set <c>Qtype</c>, <c>FirewallDomainRedirectionAction</c>,
     /// <c>BlockResponse</c>, or the DNS Firewall Advanced settings on it. A rule group can
-    /// contain one AutoAllowlist rule.
+    /// contain one AutoAllowlist rule. For an AutoAllowlist rule, set <c>Action</c> to <c>ALLOW</c>.
+    /// DNS Firewall rejects <c>BLOCK</c> and <c>ALERT</c>, both when you create the rule
+    /// and when you update it.
     /// </para>
     ///  
     /// <para>
     /// A new AutoAllowlist rule has status <c>CREATING</c> while DNS Firewall reads the look-back
-    /// window of each VPC that uses the rule group, which can take hours for a rule group
-    /// that many VPCs use. Until the status is <c>COMPLETE</c>, the observed domains and
-    /// request counts are partial and <a>UpdateFirewallRule</a> rejects the rule. You can
-    /// approve, remove, and deny domains while the rule is <c>CREATING</c>.
+    /// window of each VPC that uses the rule group, which can take days for a rule group
+    /// that thousands of VPCs use. Until the status is <c>COMPLETE</c>, the observed domains
+    /// and request counts are partial and <a>UpdateFirewallRule</a> rejects the rule. You
+    /// can approve, remove, and deny domains while the rule is <c>CREATING</c>, except while
+    /// its managed domain list has status <c>IMPORTING</c>.
     /// </para>
     /// </summary>
     public partial class AutoAllowlistConfig

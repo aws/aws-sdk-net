@@ -89,8 +89,8 @@ namespace Amazon.Route53Resolver.Model
         /// Gets and sets the property FirewallRuleGroupId. 
         /// <para>
         /// For an AutoAllowlist domain list, the ID of the firewall rule group that contains
-        /// the auto-allowlist rule that owns this domain list. Use it to navigate to the rule
-        /// group and its VPC associations. Present only when <c>ManagedListType</c> is <c>AUTOALLOWLIST</c>.
+        /// the AutoAllowlist rule that owns this domain list. Present only when <c>ManagedListType</c>
+        /// is <c>AUTOALLOWLIST</c>.
         /// </para>
         /// </summary>
         [AWSProperty(Min = 1, Max = 64)]
@@ -104,7 +104,7 @@ namespace Amazon.Route53Resolver.Model
         /// <summary>
         /// Gets and sets the property FirewallThreatProtectionId. 
         /// <para>
-        /// For an AutoAllowlist domain list, the threat protection ID of the auto-allowlist rule
+        /// For an AutoAllowlist domain list, the threat protection ID of the AutoAllowlist rule
         /// that owns this domain list. Provide it to <a>ListFirewallRuleDomains</a> to review
         /// the observed, allowed, and denied domains. Present only when <c>ManagedListType</c>
         /// is <c>AUTOALLOWLIST</c>.
@@ -182,10 +182,11 @@ namespace Amazon.Route53Resolver.Model
         /// are being copied from the source domain list specified at rule creation, <c>COMPLETE_IMPORT_FAILED</c>
         /// if that copy failed, <c>UPDATING</c> while a change made with <a>UpdateFirewallDomains</a>
         /// is being applied, <c>COMPLETE</c> otherwise, and <c>DELETING</c> while the owning
-        /// rule is being deleted. The first change that you make after a failed copy replaces
-        /// <c>COMPLETE_IMPORT_FAILED</c> with <c>UPDATING</c> and then <c>COMPLETE</c>. Present
-        /// only when <c>ManagedListType</c> is <c>AUTOALLOWLIST</c>. Use <a>GetFirewallDomainList</a>
-        /// for the status of other domain lists.
+        /// rule is being deleted. You can't change the list's domains while its status is <c>IMPORTING</c>.
+        /// The first change that you make after a failed copy replaces <c>COMPLETE_IMPORT_FAILED</c>
+        /// with <c>UPDATING</c> and then <c>COMPLETE</c>. Present only when <c>ManagedListType</c>
+        /// is <c>AUTOALLOWLIST</c>. Use <a>GetFirewallDomainList</a> for the status of other
+        /// domain lists.
         /// </para>
         /// </summary>
         public FirewallDomainListStatus Status { get; set; }

@@ -294,7 +294,6 @@ namespace Amazon.Route53Resolver.Model
         ///  </li> </ul> 
         /// <para>
         /// To enumerate the values supported in your account, call <a>ListFirewallRuleTypes</a>.
-        /// It doesn't return <c>AutoAllowlist</c>.
         /// </para>
         ///  
         /// <para>
