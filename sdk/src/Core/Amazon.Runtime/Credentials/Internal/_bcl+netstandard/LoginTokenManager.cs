@@ -229,22 +229,15 @@ namespace Amazon.Runtime.Credentials.Internal
 
                 foreach (var key in staleKeys)
                 {
-                    // Safely attempt to remove the item from the concurrent dictionary
-                    if (_loginSessionLocks.TryRemove(key, out SessionLockEntry removedEntry))
-                    {
-                        // It's vital to dispose of the SemaphoreSlim when done with it.
-                        removedEntry.Semaphore.Dispose();
-                    }
+                    _loginSessionLocks.TryRemove(key, out _);
                 }
             }
 
-            // Deletes the lock assoicated with the specified login session.
+            // Deletes the lock assoicated with the specified login session. The semaphore is not disposed: another
+            // thread may still hold or wait on it, and it has no wait handle to release because AvailableWaitHandle is never used.
             public static void DeleteLock(string loginSession)
             {
-                if (_loginSessionLocks.TryRemove(loginSession, out SessionLockEntry removedEntry))
-                {
-                    removedEntry.Semaphore.Dispose();
-                }
+                _loginSessionLocks.TryRemove(loginSession, out _);
             }
 
             /// <summary>
@@ -552,7 +545,8 @@ namespace Amazon.Runtime.Credentials.Internal
 
             if (executeCleanup)
             {
-                // Find expired sessions in inMemoryCache and delete them. Also delete corresponding SemaphoreSlim locks in LoginSessionLockManager.
+                // Find expired sessions in inMemoryCache and delete them. Their session locks are kept: a refresh of the
+                // session may still hold one, and removing it would let the next caller refresh with the same refresh token concurrently.
                 var expiredLoginSessions = _inMemoryCache
                                             .Where(item => item.Value.Token.IsExpired())
                                             .Select(item => item.Key)
@@ -560,12 +554,7 @@ namespace Amazon.Runtime.Credentials.Internal
 
                 foreach (var session in expiredLoginSessions)
                 {
-                    // Try removing expired login session entry from inMemoryCache.
-                    if (_inMemoryCache.TryRemove(session, out _))
-                    {
-                        // If removal was successful, delete SemaphoreSlim locks in LoginSessionLockManager
-                        LoginSessionLockManager.DeleteLock(session);
-                    }
+                    _inMemoryCache.TryRemove(session, out _);
                 }
             }
         }
