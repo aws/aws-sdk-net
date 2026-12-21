@@ -127,17 +127,24 @@ namespace Amazon.Runtime.Internal.Util
         /// <param name="cacheType"></param>
         public static void Clear(object cacheType)
         {
+            var values = new List<ICache>();
             lock (cacheLock)
             {
                 var keys = cache.Keys;
                 foreach (CacheKey key in keys)
                 {
-                    if (AWSSDKUtils.AreEqual(key.CacheType, cacheType))
+                    ICache value;
+                    if (AWSSDKUtils.AreEqual(key.CacheType, cacheType) && cache.TryGetValue(key, out value))
                     {
-                        var value = cache.GetValue(key, null);
-                        value.Clear();
+                        values.Add(value);
                     }
                 }
+            }
+
+            // Outside cacheLock: a cache's creator runs under that cache's lock and may call into SdkCache.
+            foreach (var value in values)
+            {
+                value.Clear();
             }
         }
 
@@ -328,6 +335,21 @@ namespace Amazon.Runtime.Internal.Util
                 LastCacheClean = AWSSDKUtils.CorrectedUtcNow;
             }
         }
+        // Unlike GetValue, returns an entry even if it is stale, and neither creates nor renews one.
+        internal bool TryGetValue(TKey key, out TValue value)
+        {
+            lock (CacheLock)
+            {
+                CacheItem<TValue> item;
+                if (Contents.TryGetValue(key, out item) && item != null)
+                {
+                    value = item._value;
+                    return true;
+                }
+            }
+            value = default(TValue);
+            return false;
+        }
         public List<TKey> Keys
         {
             get
@@ -487,7 +509,7 @@ namespace Amazon.Runtime.Internal.Util
 
         private class CacheItem<T>
         {
-            private T _value;
+            internal T _value;
 
             public T Value
             {
