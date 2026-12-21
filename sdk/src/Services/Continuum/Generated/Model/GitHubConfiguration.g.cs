@@ -30,14 +30,38 @@ using Amazon.Runtime.Internal;
 namespace Amazon.Continuum.Model
 {
     /// <summary>
-    /// Configuration for a GitHub.com integration using the OAuth authorization code flow.
+    /// Configuration for a GitHub.com integration. Authorize it with either an OAuth authorization
+    /// code or an organization owner's access token.
     /// </summary>
     public partial class GitHubConfiguration
     {
         /// <summary>
+        /// Gets and sets the property AccessToken. 
+        /// <para>
+        /// A GitHub access token used to establish the integration in place of <c>authorization</c>.
+        /// Set exactly one of <c>authorization</c> and <c>accessToken</c>. Requires <c>organizationName</c>.
+        /// Write-only; not stored or returned after creation.
+        /// </para>
+        ///  
+        /// <para>
+        /// Use a fine-grained personal access token that an owner of the GitHub organization
+        /// created, with read access to Organization Administration. The Continuum GitHub App
+        /// must be installed on the organization.
+        /// </para>
+        /// </summary>
+        [AWSProperty(Sensitive = true, Min = 1, Max = 4096)]
+        public string AccessToken { get; set; }
+
+        /// <summary>
+        /// Checks to see if the AccessToken property is set.
+        /// </summary>
+        internal bool IsSetAccessToken() => this.AccessToken != null;
+
+        /// <summary>
         /// Gets and sets the property Authorization. 
         /// <para>
-        /// OAuth authorization used to establish the integration. Required on create; not returned
+        /// OAuth authorization used to establish the integration. Optional when <c>accessToken</c>
+        /// is set. Set exactly one of <c>authorization</c> and <c>accessToken</c>. Not returned
         /// on read operations.
         /// </para>
         /// </summary>

@@ -38,7 +38,8 @@ namespace Amazon.Continuum.Model
         /// <summary>
         /// Gets and sets the property Github. 
         /// <para>
-        /// Configuration for a GitHub.com integration using the OAuth authorization code flow.
+        /// Configuration for a GitHub.com integration. Authorize it with either an OAuth authorization
+        /// code or an organization owner's access token.
         /// </para>
         /// </summary>
         public GitHubConfiguration Github { get; set; }

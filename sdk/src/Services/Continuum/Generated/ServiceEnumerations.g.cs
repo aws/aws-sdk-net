@@ -88,6 +88,52 @@ namespace Amazon.Continuum
     }
 
     /// <summary>
+    /// Constants used for properties of type CodeSourceRepositoryProvider.
+    /// </summary>
+    public class CodeSourceRepositoryProvider : ConstantClass
+    {
+        /// <summary>
+        /// Constant GITHUB for CodeSourceRepositoryProvider
+        /// </summary>
+        public static readonly CodeSourceRepositoryProvider GITHUB = new CodeSourceRepositoryProvider("GITHUB");
+
+        /// <summary>
+        /// Constant GITLAB for CodeSourceRepositoryProvider
+        /// </summary>
+        public static readonly CodeSourceRepositoryProvider GITLAB = new CodeSourceRepositoryProvider("GITLAB");
+
+        /// <summary>
+        /// Constant S3 for CodeSourceRepositoryProvider
+        /// </summary>
+        public static readonly CodeSourceRepositoryProvider S3 = new CodeSourceRepositoryProvider("S3");
+
+        /// <summary>
+        /// Constructs a custom CodeSourceRepositoryProvider for a value not among the defined constants.
+        /// </summary>
+        public CodeSourceRepositoryProvider(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static CodeSourceRepositoryProvider FindValue(string value)
+        {
+            return FindValue<CodeSourceRepositoryProvider>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator CodeSourceRepositoryProvider(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
     /// Constants used for properties of type CollectorStatus.
     /// </summary>
     public class CollectorStatus : ConstantClass

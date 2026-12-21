@@ -129,6 +129,13 @@ namespace Amazon.Continuum.Model.Internal.MarshallTransformations
                     continue;
                 }
 
+                if (context.TestExpression("sourceRepository", targetDepth, ref reader))
+                {
+                    var unmarshaller = CodeSourceRepositoryUnmarshaller.Instance;
+                    unmarshalledObject.SourceRepository = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
                 if (context.TestExpression("status", targetDepth, ref reader))
                 {
                     var unmarshaller = StringUnmarshaller.Instance;

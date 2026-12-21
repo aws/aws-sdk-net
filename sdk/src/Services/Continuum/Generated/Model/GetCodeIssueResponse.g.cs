@@ -191,6 +191,20 @@ namespace Amazon.Continuum.Model
         internal bool IsSetSeverityReasoning() => this.SeverityReasoning != null;
 
         /// <summary>
+        /// Gets and sets the property SourceRepository. The historical repository or archive
+        /// this item came from. Absent when source lineage is not yet pinned, or when older records
+        /// cannot be resolved. Absence means unknown, not the currently configured repository.
+        /// An issue carries its primary finding's source; all sourced members must have compatible
+        /// repository provenance.
+        /// </summary>
+        public CodeSourceRepository SourceRepository { get; set; }
+
+        /// <summary>
+        /// Checks to see if the SourceRepository property is set.
+        /// </summary>
+        internal bool IsSetSourceRepository() => this.SourceRepository != null;
+
+        /// <summary>
         /// Gets and sets the property Status. 
         /// <para>
         /// The current status of the resource.

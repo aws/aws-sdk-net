@@ -45,6 +45,12 @@ namespace Amazon.Continuum.Model.Internal.MarshallTransformations
         {
             if (requestObject == null) return;
 
+            if (requestObject.IsSetAccessToken())
+            {
+                context.Writer.WritePropertyName("accessToken");
+                context.Writer.WriteStringValue(requestObject.AccessToken);
+            }
+
             if (requestObject.IsSetAuthorization())
             {
                 context.Writer.WritePropertyName("authorization");

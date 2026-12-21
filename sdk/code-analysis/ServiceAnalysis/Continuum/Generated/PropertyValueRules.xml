@@ -1518,6 +1518,34 @@
     <pattern>^[a-z0-9]+$</pattern>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.Continuum.Model.CodeSourceRepository.Branch</property>
+    <min>1</min>
+    <max>255</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.CodeSourceRepository.CommitSha</property>
+    <min>40</min>
+    <max>40</max>
+    <pattern>^[a-fA-F0-9]{40}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.CodeSourceRepository.IntegrationId</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^[a-z0-9-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.CodeSourceRepository.Repository</property>
+    <min>1</min>
+    <max>1024</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.CodeSourceRepository.WorkspaceName</property>
+    <min>1</min>
+    <max>128</max>
+    <pattern>^[a-zA-Z0-9_-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.Continuum.Model.CollectorDetails.CollectorDataAccessRoleArn</property>
     <min>1</min>
     <max>1011</max>
@@ -1825,6 +1853,11 @@
     <property>Amazon.Continuum.Model.GitHubAuthorizationConfiguration.State</property>
     <min>1</min>
     <max>1024</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.GitHubConfiguration.AccessToken</property>
+    <min>1</min>
+    <max>4096</max>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.Continuum.Model.GitHubConfiguration.OrganizationName</property>

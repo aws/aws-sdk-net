@@ -32,8 +32,8 @@ namespace Amazon.Continuum.Model
     /// <summary>
     /// The value of a condition. Specify exactly one member, matching the signal and operator:
     /// <c>packageIdentity</c> for PACKAGE_IDENTITY with MATCHES, <c>severity</c> for INSPECTOR_SEVERITY
-    /// with AT_LEAST, EQUALS, or NOT_EQUALS, <c>stringValue</c> for EQUALS or NOT_EQUALS,
-    /// and <c>stringSet</c> for IN.
+    /// with AT_LEAST, EQUALS, or NOT_EQUALS, and <c>stringSet</c> for INSPECTOR_SEVERITY
+    /// with IN. No signal takes <c>stringValue</c>.
     /// </summary>
     public partial class ConditionValue
     {
@@ -86,7 +86,8 @@ namespace Amazon.Continuum.Model
         /// <summary>
         /// Gets and sets the property StringValue. 
         /// <para>
-        /// A single value, for the EQUALS and NOT_EQUALS operators.
+        /// A single string value. No signal accepts it, so a condition that sets <c>stringValue</c>
+        /// returns <c>ValidationException</c>. For one severity, use <c>severity</c>.
         /// </para>
         /// </summary>
         [AWSProperty(Min = 1, Max = 256)]
