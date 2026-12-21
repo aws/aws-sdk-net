@@ -201,6 +201,18 @@ namespace Amazon.SecurityHub.Model
         IListOrganizationAdminAccountsPaginator ListOrganizationAdminAccounts(ListOrganizationAdminAccountsRequest request);
 
         /// <summary>
+        /// Paginator for ListProviderDeployments operation
+        /// </summary>
+        [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
+        IListProviderDeploymentsPaginator ListProviderDeployments(ListProviderDeploymentsRequest request);
+
+        /// <summary>
+        /// Paginator for ListProviderTenants operation
+        /// </summary>
+        [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
+        IListProviderTenantsPaginator ListProviderTenants(ListProviderTenantsRequest request);
+
+        /// <summary>
         /// Paginator for ListSecurityControlDefinitions operation
         /// </summary>
         [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]

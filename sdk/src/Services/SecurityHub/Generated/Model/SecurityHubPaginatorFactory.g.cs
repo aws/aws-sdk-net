@@ -257,6 +257,22 @@ namespace Amazon.SecurityHub.Model
         }
 
         /// <summary>
+        /// Paginator for ListProviderDeployments operation
+        /// </summary>
+        public IListProviderDeploymentsPaginator ListProviderDeployments(ListProviderDeploymentsRequest request)
+        {
+            return new ListProviderDeploymentsPaginator(this.client, request);
+        }
+
+        /// <summary>
+        /// Paginator for ListProviderTenants operation
+        /// </summary>
+        public IListProviderTenantsPaginator ListProviderTenants(ListProviderTenantsRequest request)
+        {
+            return new ListProviderTenantsPaginator(this.client, request);
+        }
+
+        /// <summary>
         /// Paginator for ListSecurityControlDefinitions operation
         /// </summary>
         public IListSecurityControlDefinitionsPaginator ListSecurityControlDefinitions(ListSecurityControlDefinitionsRequest request)

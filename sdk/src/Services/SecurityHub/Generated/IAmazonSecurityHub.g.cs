@@ -2297,6 +2297,156 @@ namespace Amazon.SecurityHub
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Creates a provider deployment. A provider deployment is a configuration that you can
+        /// deploy to the accounts in your organization. It deploys one capability of an Extended
+        /// plan product.
+        /// 
+        ///  
+        /// <para>
+        /// Only the Security Hub delegated administrator account can call this operation. For
+        /// more information, see <a href="https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment.html">Deploying
+        /// Extended plan products with auto deployment</a> in the <i>Security Hub User Guide</i>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateProviderDeployment service method.</param>
+        /// <returns>The response from the CreateProviderDeployment service method, as returned by SecurityHub.</returns>
+        /// <exception cref="Amazon.SecurityHub.Model.AccessDeniedException">
+        /// You don't have permission to perform the action specified in the request.
+        /// </exception>
+        /// <exception cref="Amazon.SecurityHub.Model.ConflictException">
+        /// The request causes conflict with the current state of the service resource.
+        /// </exception>
+        /// <exception cref="Amazon.SecurityHub.Model.InternalServerException">
+        /// The request has failed due to an internal failure of the service.
+        /// </exception>
+        /// <exception cref="Amazon.SecurityHub.Model.ResourceNotFoundException">
+        /// The request was rejected because we can't find the specified resource.
+        /// </exception>
+        /// <exception cref="Amazon.SecurityHub.Model.ThrottlingException">
+        /// The limit on the number of requests per second was exceeded.
+        /// </exception>
+        /// <exception cref="Amazon.SecurityHub.Model.ValidationException">
+        /// The request has failed validation because it's missing required fields or has invalid
+        /// inputs.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/securityhub-2018-10-26/CreateProviderDeployment">REST API Reference for CreateProviderDeployment Operation</seealso>
+        CreateProviderDeploymentResponse CreateProviderDeployment(CreateProviderDeploymentRequest request);
+#endif
+
+        /// <summary>
+        /// Creates a provider deployment. A provider deployment is a configuration that you can
+        /// deploy to the accounts in your organization. It deploys one capability of an Extended
+        /// plan product.
+        /// 
+        ///  
+        /// <para>
+        /// Only the Security Hub delegated administrator account can call this operation. For
+        /// more information, see <a href="https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment.html">Deploying
+        /// Extended plan products with auto deployment</a> in the <i>Security Hub User Guide</i>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateProviderDeployment service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the CreateProviderDeployment service method, as returned by SecurityHub.</returns>
+        /// <exception cref="Amazon.SecurityHub.Model.AccessDeniedException">
+        /// You don't have permission to perform the action specified in the request.
+        /// </exception>
+        /// <exception cref="Amazon.SecurityHub.Model.ConflictException">
+        /// The request causes conflict with the current state of the service resource.
+        /// </exception>
+        /// <exception cref="Amazon.SecurityHub.Model.InternalServerException">
+        /// The request has failed due to an internal failure of the service.
+        /// </exception>
+        /// <exception cref="Amazon.SecurityHub.Model.ResourceNotFoundException">
+        /// The request was rejected because we can't find the specified resource.
+        /// </exception>
+        /// <exception cref="Amazon.SecurityHub.Model.ThrottlingException">
+        /// The limit on the number of requests per second was exceeded.
+        /// </exception>
+        /// <exception cref="Amazon.SecurityHub.Model.ValidationException">
+        /// The request has failed validation because it's missing required fields or has invalid
+        /// inputs.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/securityhub-2018-10-26/CreateProviderDeployment">REST API Reference for CreateProviderDeployment Operation</seealso>
+        Task<CreateProviderDeploymentResponse> CreateProviderDeploymentAsync(CreateProviderDeploymentRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Creates a provider tenant for an Extended plan product. A provider tenant registers
+        /// your organization with the provider of the product. Security Hub sends the tenant
+        /// data to the provider, and the provider provisions your tenant.
+        /// 
+        ///  
+        /// <para>
+        /// Only the Security Hub delegated administrator account can call this operation. Your
+        /// organization can have only one tenant for each product. For more information, see
+        /// <a href="https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment.html">Deploying
+        /// Extended plan products with auto deployment</a> in the <i>Security Hub User Guide</i>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateProviderTenant service method.</param>
+        /// <returns>The response from the CreateProviderTenant service method, as returned by SecurityHub.</returns>
+        /// <exception cref="Amazon.SecurityHub.Model.AccessDeniedException">
+        /// You don't have permission to perform the action specified in the request.
+        /// </exception>
+        /// <exception cref="Amazon.SecurityHub.Model.ConflictException">
+        /// The request causes conflict with the current state of the service resource.
+        /// </exception>
+        /// <exception cref="Amazon.SecurityHub.Model.InternalServerException">
+        /// The request has failed due to an internal failure of the service.
+        /// </exception>
+        /// <exception cref="Amazon.SecurityHub.Model.ThrottlingException">
+        /// The limit on the number of requests per second was exceeded.
+        /// </exception>
+        /// <exception cref="Amazon.SecurityHub.Model.ValidationException">
+        /// The request has failed validation because it's missing required fields or has invalid
+        /// inputs.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/securityhub-2018-10-26/CreateProviderTenant">REST API Reference for CreateProviderTenant Operation</seealso>
+        CreateProviderTenantResponse CreateProviderTenant(CreateProviderTenantRequest request);
+#endif
+
+        /// <summary>
+        /// Creates a provider tenant for an Extended plan product. A provider tenant registers
+        /// your organization with the provider of the product. Security Hub sends the tenant
+        /// data to the provider, and the provider provisions your tenant.
+        /// 
+        ///  
+        /// <para>
+        /// Only the Security Hub delegated administrator account can call this operation. Your
+        /// organization can have only one tenant for each product. For more information, see
+        /// <a href="https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment.html">Deploying
+        /// Extended plan products with auto deployment</a> in the <i>Security Hub User Guide</i>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateProviderTenant service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the CreateProviderTenant service method, as returned by SecurityHub.</returns>
+        /// <exception cref="Amazon.SecurityHub.Model.AccessDeniedException">
+        /// You don't have permission to perform the action specified in the request.
+        /// </exception>
+        /// <exception cref="Amazon.SecurityHub.Model.ConflictException">
+        /// The request causes conflict with the current state of the service resource.
+        /// </exception>
+        /// <exception cref="Amazon.SecurityHub.Model.InternalServerException">
+        /// The request has failed due to an internal failure of the service.
+        /// </exception>
+        /// <exception cref="Amazon.SecurityHub.Model.ThrottlingException">
+        /// The limit on the number of requests per second was exceeded.
+        /// </exception>
+        /// <exception cref="Amazon.SecurityHub.Model.ValidationException">
+        /// The request has failed validation because it's missing required fields or has invalid
+        /// inputs.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/securityhub-2018-10-26/CreateProviderTenant">REST API Reference for CreateProviderTenant Operation</seealso>
+        Task<CreateProviderTenantResponse> CreateProviderTenantAsync(CreateProviderTenantRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Grants permission to create a ticket in the chosen ITSM based on finding information
         /// for the provided finding metadata UID.
         /// </summary>
@@ -3138,6 +3288,162 @@ namespace Amazon.SecurityHub
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/securityhub-2018-10-26/DeleteMembers">REST API Reference for DeleteMembers Operation</seealso>
         Task<DeleteMembersResponse> DeleteMembersAsync(DeleteMembersRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Deletes a provider deployment and the resources that it deployed to the accounts in
+        /// your organization. The deletion runs asynchronously. To check the progress, call <c>GetProviderDeployment</c>.
+        /// 
+        ///  
+        /// <para>
+        /// Only the Security Hub delegated administrator account can call this operation. You
+        /// can't delete a deployment if its status is <c>DEPLOYING</c> or <c>DELETING</c>. If
+        /// you started the deployment before, you also can't delete it if its status is <c>CAPABILITY_PROVISIONING_IN_PROGRESS</c>.
+        /// For more information, see <a href="https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-delete.html#securityhub-v2-extended-plan-deployment-delete-deployment">Deleting
+        /// a deployment</a> in the <i>Security Hub User Guide</i>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteProviderDeployment service method.</param>
+        /// <returns>The response from the DeleteProviderDeployment service method, as returned by SecurityHub.</returns>
+        /// <exception cref="Amazon.SecurityHub.Model.AccessDeniedException">
+        /// You don't have permission to perform the action specified in the request.
+        /// </exception>
+        /// <exception cref="Amazon.SecurityHub.Model.ConflictException">
+        /// The request causes conflict with the current state of the service resource.
+        /// </exception>
+        /// <exception cref="Amazon.SecurityHub.Model.InternalServerException">
+        /// The request has failed due to an internal failure of the service.
+        /// </exception>
+        /// <exception cref="Amazon.SecurityHub.Model.ResourceNotFoundException">
+        /// The request was rejected because we can't find the specified resource.
+        /// </exception>
+        /// <exception cref="Amazon.SecurityHub.Model.ThrottlingException">
+        /// The limit on the number of requests per second was exceeded.
+        /// </exception>
+        /// <exception cref="Amazon.SecurityHub.Model.ValidationException">
+        /// The request has failed validation because it's missing required fields or has invalid
+        /// inputs.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/securityhub-2018-10-26/DeleteProviderDeployment">REST API Reference for DeleteProviderDeployment Operation</seealso>
+        DeleteProviderDeploymentResponse DeleteProviderDeployment(DeleteProviderDeploymentRequest request);
+#endif
+
+        /// <summary>
+        /// Deletes a provider deployment and the resources that it deployed to the accounts in
+        /// your organization. The deletion runs asynchronously. To check the progress, call <c>GetProviderDeployment</c>.
+        /// 
+        ///  
+        /// <para>
+        /// Only the Security Hub delegated administrator account can call this operation. You
+        /// can't delete a deployment if its status is <c>DEPLOYING</c> or <c>DELETING</c>. If
+        /// you started the deployment before, you also can't delete it if its status is <c>CAPABILITY_PROVISIONING_IN_PROGRESS</c>.
+        /// For more information, see <a href="https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-delete.html#securityhub-v2-extended-plan-deployment-delete-deployment">Deleting
+        /// a deployment</a> in the <i>Security Hub User Guide</i>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteProviderDeployment service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the DeleteProviderDeployment service method, as returned by SecurityHub.</returns>
+        /// <exception cref="Amazon.SecurityHub.Model.AccessDeniedException">
+        /// You don't have permission to perform the action specified in the request.
+        /// </exception>
+        /// <exception cref="Amazon.SecurityHub.Model.ConflictException">
+        /// The request causes conflict with the current state of the service resource.
+        /// </exception>
+        /// <exception cref="Amazon.SecurityHub.Model.InternalServerException">
+        /// The request has failed due to an internal failure of the service.
+        /// </exception>
+        /// <exception cref="Amazon.SecurityHub.Model.ResourceNotFoundException">
+        /// The request was rejected because we can't find the specified resource.
+        /// </exception>
+        /// <exception cref="Amazon.SecurityHub.Model.ThrottlingException">
+        /// The limit on the number of requests per second was exceeded.
+        /// </exception>
+        /// <exception cref="Amazon.SecurityHub.Model.ValidationException">
+        /// The request has failed validation because it's missing required fields or has invalid
+        /// inputs.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/securityhub-2018-10-26/DeleteProviderDeployment">REST API Reference for DeleteProviderDeployment Operation</seealso>
+        Task<DeleteProviderDeploymentResponse> DeleteProviderDeploymentAsync(DeleteProviderDeploymentRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Deletes a provider tenant. Security Hub tells the provider to remove your sign-up.
+        /// Delete all provider deployments of the tenant before you delete the tenant.
+        /// 
+        ///  
+        /// <para>
+        /// Only the Security Hub delegated administrator account can call this operation. You
+        /// can't delete a tenant if its status is <c>PROVIDER_PROVISIONING_IN_PROGRESS</c>. For
+        /// more information, see <a href="https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-delete.html#securityhub-v2-extended-plan-deployment-delete-tenant">Deleting
+        /// a tenant</a> in the <i>Security Hub User Guide</i>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteProviderTenant service method.</param>
+        /// <returns>The response from the DeleteProviderTenant service method, as returned by SecurityHub.</returns>
+        /// <exception cref="Amazon.SecurityHub.Model.AccessDeniedException">
+        /// You don't have permission to perform the action specified in the request.
+        /// </exception>
+        /// <exception cref="Amazon.SecurityHub.Model.ConflictException">
+        /// The request causes conflict with the current state of the service resource.
+        /// </exception>
+        /// <exception cref="Amazon.SecurityHub.Model.InternalServerException">
+        /// The request has failed due to an internal failure of the service.
+        /// </exception>
+        /// <exception cref="Amazon.SecurityHub.Model.ResourceNotFoundException">
+        /// The request was rejected because we can't find the specified resource.
+        /// </exception>
+        /// <exception cref="Amazon.SecurityHub.Model.ThrottlingException">
+        /// The limit on the number of requests per second was exceeded.
+        /// </exception>
+        /// <exception cref="Amazon.SecurityHub.Model.ValidationException">
+        /// The request has failed validation because it's missing required fields or has invalid
+        /// inputs.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/securityhub-2018-10-26/DeleteProviderTenant">REST API Reference for DeleteProviderTenant Operation</seealso>
+        DeleteProviderTenantResponse DeleteProviderTenant(DeleteProviderTenantRequest request);
+#endif
+
+        /// <summary>
+        /// Deletes a provider tenant. Security Hub tells the provider to remove your sign-up.
+        /// Delete all provider deployments of the tenant before you delete the tenant.
+        /// 
+        ///  
+        /// <para>
+        /// Only the Security Hub delegated administrator account can call this operation. You
+        /// can't delete a tenant if its status is <c>PROVIDER_PROVISIONING_IN_PROGRESS</c>. For
+        /// more information, see <a href="https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-delete.html#securityhub-v2-extended-plan-deployment-delete-tenant">Deleting
+        /// a tenant</a> in the <i>Security Hub User Guide</i>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteProviderTenant service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the DeleteProviderTenant service method, as returned by SecurityHub.</returns>
+        /// <exception cref="Amazon.SecurityHub.Model.AccessDeniedException">
+        /// You don't have permission to perform the action specified in the request.
+        /// </exception>
+        /// <exception cref="Amazon.SecurityHub.Model.ConflictException">
+        /// The request causes conflict with the current state of the service resource.
+        /// </exception>
+        /// <exception cref="Amazon.SecurityHub.Model.InternalServerException">
+        /// The request has failed due to an internal failure of the service.
+        /// </exception>
+        /// <exception cref="Amazon.SecurityHub.Model.ResourceNotFoundException">
+        /// The request was rejected because we can't find the specified resource.
+        /// </exception>
+        /// <exception cref="Amazon.SecurityHub.Model.ThrottlingException">
+        /// The limit on the number of requests per second was exceeded.
+        /// </exception>
+        /// <exception cref="Amazon.SecurityHub.Model.ValidationException">
+        /// The request has failed validation because it's missing required fields or has invalid
+        /// inputs.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/securityhub-2018-10-26/DeleteProviderTenant">REST API Reference for DeleteProviderTenant Operation</seealso>
+        Task<DeleteProviderTenantResponse> DeleteProviderTenantAsync(DeleteProviderTenantRequest request, CancellationToken cancellationToken = default(CancellationToken));
 
 #if NETFRAMEWORK
         /// <summary>
@@ -6043,6 +6349,154 @@ namespace Amazon.SecurityHub
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Returns the details of a provider deployment, including its status. Only the Security
+        /// Hub delegated administrator account that owns the deployment can call this operation.
+        /// For the meaning of each status, see <a href="https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-monitor.html#securityhub-v2-extended-plan-deployment-status">Deployment
+        /// statuses</a> in the <i>Security Hub User Guide</i>.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetProviderDeployment service method.</param>
+        /// <returns>The response from the GetProviderDeployment service method, as returned by SecurityHub.</returns>
+        /// <exception cref="Amazon.SecurityHub.Model.AccessDeniedException">
+        /// You don't have permission to perform the action specified in the request.
+        /// </exception>
+        /// <exception cref="Amazon.SecurityHub.Model.InternalServerException">
+        /// The request has failed due to an internal failure of the service.
+        /// </exception>
+        /// <exception cref="Amazon.SecurityHub.Model.ResourceNotFoundException">
+        /// The request was rejected because we can't find the specified resource.
+        /// </exception>
+        /// <exception cref="Amazon.SecurityHub.Model.ThrottlingException">
+        /// The limit on the number of requests per second was exceeded.
+        /// </exception>
+        /// <exception cref="Amazon.SecurityHub.Model.ValidationException">
+        /// The request has failed validation because it's missing required fields or has invalid
+        /// inputs.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/securityhub-2018-10-26/GetProviderDeployment">REST API Reference for GetProviderDeployment Operation</seealso>
+        GetProviderDeploymentResponse GetProviderDeployment(GetProviderDeploymentRequest request);
+#endif
+
+        /// <summary>
+        /// Returns the details of a provider deployment, including its status. Only the Security
+        /// Hub delegated administrator account that owns the deployment can call this operation.
+        /// For the meaning of each status, see <a href="https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-monitor.html#securityhub-v2-extended-plan-deployment-status">Deployment
+        /// statuses</a> in the <i>Security Hub User Guide</i>.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetProviderDeployment service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the GetProviderDeployment service method, as returned by SecurityHub.</returns>
+        /// <exception cref="Amazon.SecurityHub.Model.AccessDeniedException">
+        /// You don't have permission to perform the action specified in the request.
+        /// </exception>
+        /// <exception cref="Amazon.SecurityHub.Model.InternalServerException">
+        /// The request has failed due to an internal failure of the service.
+        /// </exception>
+        /// <exception cref="Amazon.SecurityHub.Model.ResourceNotFoundException">
+        /// The request was rejected because we can't find the specified resource.
+        /// </exception>
+        /// <exception cref="Amazon.SecurityHub.Model.ThrottlingException">
+        /// The limit on the number of requests per second was exceeded.
+        /// </exception>
+        /// <exception cref="Amazon.SecurityHub.Model.ValidationException">
+        /// The request has failed validation because it's missing required fields or has invalid
+        /// inputs.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/securityhub-2018-10-26/GetProviderDeployment">REST API Reference for GetProviderDeployment Operation</seealso>
+        Task<GetProviderDeploymentResponse> GetProviderDeploymentAsync(GetProviderDeploymentRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Returns the details of a provider tenant, including the tenant data.
+        /// 
+        ///  
+        /// <para>
+        /// The Security Hub delegated administrator account that owns the tenant can call this
+        /// operation. The provider of the product can also call it through the tenant access
+        /// role. For more information, see <a href="https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-prereqs.html">Prerequisites
+        /// for auto deployment of Extended plan products</a> in the <i>Security Hub User Guide</i>.
+        /// </para>
+        ///  
+        /// <para>
+        /// If the customer managed key that encrypts the tenant data is disabled, scheduled for
+        /// deletion, or deleted, this operation returns a <c>ConflictException</c>. For how to
+        /// restore access, see <a href="https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-key-policy.html#securityhub-v2-extended-plan-deployment-key-policy-availability">Key
+        /// availability</a> in the <i>Security Hub User Guide</i>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetProviderTenant service method.</param>
+        /// <returns>The response from the GetProviderTenant service method, as returned by SecurityHub.</returns>
+        /// <exception cref="Amazon.SecurityHub.Model.AccessDeniedException">
+        /// You don't have permission to perform the action specified in the request.
+        /// </exception>
+        /// <exception cref="Amazon.SecurityHub.Model.ConflictException">
+        /// The request causes conflict with the current state of the service resource.
+        /// </exception>
+        /// <exception cref="Amazon.SecurityHub.Model.InternalServerException">
+        /// The request has failed due to an internal failure of the service.
+        /// </exception>
+        /// <exception cref="Amazon.SecurityHub.Model.ResourceNotFoundException">
+        /// The request was rejected because we can't find the specified resource.
+        /// </exception>
+        /// <exception cref="Amazon.SecurityHub.Model.ThrottlingException">
+        /// The limit on the number of requests per second was exceeded.
+        /// </exception>
+        /// <exception cref="Amazon.SecurityHub.Model.ValidationException">
+        /// The request has failed validation because it's missing required fields or has invalid
+        /// inputs.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/securityhub-2018-10-26/GetProviderTenant">REST API Reference for GetProviderTenant Operation</seealso>
+        GetProviderTenantResponse GetProviderTenant(GetProviderTenantRequest request);
+#endif
+
+        /// <summary>
+        /// Returns the details of a provider tenant, including the tenant data.
+        /// 
+        ///  
+        /// <para>
+        /// The Security Hub delegated administrator account that owns the tenant can call this
+        /// operation. The provider of the product can also call it through the tenant access
+        /// role. For more information, see <a href="https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-prereqs.html">Prerequisites
+        /// for auto deployment of Extended plan products</a> in the <i>Security Hub User Guide</i>.
+        /// </para>
+        ///  
+        /// <para>
+        /// If the customer managed key that encrypts the tenant data is disabled, scheduled for
+        /// deletion, or deleted, this operation returns a <c>ConflictException</c>. For how to
+        /// restore access, see <a href="https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-key-policy.html#securityhub-v2-extended-plan-deployment-key-policy-availability">Key
+        /// availability</a> in the <i>Security Hub User Guide</i>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetProviderTenant service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the GetProviderTenant service method, as returned by SecurityHub.</returns>
+        /// <exception cref="Amazon.SecurityHub.Model.AccessDeniedException">
+        /// You don't have permission to perform the action specified in the request.
+        /// </exception>
+        /// <exception cref="Amazon.SecurityHub.Model.ConflictException">
+        /// The request causes conflict with the current state of the service resource.
+        /// </exception>
+        /// <exception cref="Amazon.SecurityHub.Model.InternalServerException">
+        /// The request has failed due to an internal failure of the service.
+        /// </exception>
+        /// <exception cref="Amazon.SecurityHub.Model.ResourceNotFoundException">
+        /// The request was rejected because we can't find the specified resource.
+        /// </exception>
+        /// <exception cref="Amazon.SecurityHub.Model.ThrottlingException">
+        /// The limit on the number of requests per second was exceeded.
+        /// </exception>
+        /// <exception cref="Amazon.SecurityHub.Model.ValidationException">
+        /// The request has failed validation because it's missing required fields or has invalid
+        /// inputs.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/securityhub-2018-10-26/GetProviderTenant">REST API Reference for GetProviderTenant Operation</seealso>
+        Task<GetProviderTenantResponse> GetProviderTenantAsync(GetProviderTenantRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Retrieves the recommended policy to remediate a Security Hub finding. <c>GetRecommendedPolicyV2</c>
         /// only supports findings for unused permissions.
         /// 
@@ -7996,6 +8450,108 @@ namespace Amazon.SecurityHub
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Returns a list of the provider deployments in your account. The results don't include
+        /// deleted deployments. Only the Security Hub delegated administrator account can call
+        /// this operation.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListProviderDeployments service method.</param>
+        /// <returns>The response from the ListProviderDeployments service method, as returned by SecurityHub.</returns>
+        /// <exception cref="Amazon.SecurityHub.Model.AccessDeniedException">
+        /// You don't have permission to perform the action specified in the request.
+        /// </exception>
+        /// <exception cref="Amazon.SecurityHub.Model.InternalServerException">
+        /// The request has failed due to an internal failure of the service.
+        /// </exception>
+        /// <exception cref="Amazon.SecurityHub.Model.ThrottlingException">
+        /// The limit on the number of requests per second was exceeded.
+        /// </exception>
+        /// <exception cref="Amazon.SecurityHub.Model.ValidationException">
+        /// The request has failed validation because it's missing required fields or has invalid
+        /// inputs.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/securityhub-2018-10-26/ListProviderDeployments">REST API Reference for ListProviderDeployments Operation</seealso>
+        ListProviderDeploymentsResponse ListProviderDeployments(ListProviderDeploymentsRequest request);
+#endif
+
+        /// <summary>
+        /// Returns a list of the provider deployments in your account. The results don't include
+        /// deleted deployments. Only the Security Hub delegated administrator account can call
+        /// this operation.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListProviderDeployments service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the ListProviderDeployments service method, as returned by SecurityHub.</returns>
+        /// <exception cref="Amazon.SecurityHub.Model.AccessDeniedException">
+        /// You don't have permission to perform the action specified in the request.
+        /// </exception>
+        /// <exception cref="Amazon.SecurityHub.Model.InternalServerException">
+        /// The request has failed due to an internal failure of the service.
+        /// </exception>
+        /// <exception cref="Amazon.SecurityHub.Model.ThrottlingException">
+        /// The limit on the number of requests per second was exceeded.
+        /// </exception>
+        /// <exception cref="Amazon.SecurityHub.Model.ValidationException">
+        /// The request has failed validation because it's missing required fields or has invalid
+        /// inputs.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/securityhub-2018-10-26/ListProviderDeployments">REST API Reference for ListProviderDeployments Operation</seealso>
+        Task<ListProviderDeploymentsResponse> ListProviderDeploymentsAsync(ListProviderDeploymentsRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Returns a list of the provider tenants in your account. The results don't include
+        /// deleted tenants. Only the Security Hub delegated administrator account can call this
+        /// operation.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListProviderTenants service method.</param>
+        /// <returns>The response from the ListProviderTenants service method, as returned by SecurityHub.</returns>
+        /// <exception cref="Amazon.SecurityHub.Model.AccessDeniedException">
+        /// You don't have permission to perform the action specified in the request.
+        /// </exception>
+        /// <exception cref="Amazon.SecurityHub.Model.InternalServerException">
+        /// The request has failed due to an internal failure of the service.
+        /// </exception>
+        /// <exception cref="Amazon.SecurityHub.Model.ThrottlingException">
+        /// The limit on the number of requests per second was exceeded.
+        /// </exception>
+        /// <exception cref="Amazon.SecurityHub.Model.ValidationException">
+        /// The request has failed validation because it's missing required fields or has invalid
+        /// inputs.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/securityhub-2018-10-26/ListProviderTenants">REST API Reference for ListProviderTenants Operation</seealso>
+        ListProviderTenantsResponse ListProviderTenants(ListProviderTenantsRequest request);
+#endif
+
+        /// <summary>
+        /// Returns a list of the provider tenants in your account. The results don't include
+        /// deleted tenants. Only the Security Hub delegated administrator account can call this
+        /// operation.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListProviderTenants service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the ListProviderTenants service method, as returned by SecurityHub.</returns>
+        /// <exception cref="Amazon.SecurityHub.Model.AccessDeniedException">
+        /// You don't have permission to perform the action specified in the request.
+        /// </exception>
+        /// <exception cref="Amazon.SecurityHub.Model.InternalServerException">
+        /// The request has failed due to an internal failure of the service.
+        /// </exception>
+        /// <exception cref="Amazon.SecurityHub.Model.ThrottlingException">
+        /// The limit on the number of requests per second was exceeded.
+        /// </exception>
+        /// <exception cref="Amazon.SecurityHub.Model.ValidationException">
+        /// The request has failed validation because it's missing required fields or has invalid
+        /// inputs.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/securityhub-2018-10-26/ListProviderTenants">REST API Reference for ListProviderTenants Operation</seealso>
+        Task<ListProviderTenantsResponse> ListProviderTenantsAsync(ListProviderTenantsRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Lists all of the security controls that apply to a specified standard.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the ListSecurityControlDefinitions service method.</param>
@@ -8150,6 +8706,75 @@ namespace Amazon.SecurityHub
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/securityhub-2018-10-26/ListTagsForResource">REST API Reference for ListTagsForResource Operation</seealso>
         Task<ListTagsForResourceResponse> ListTagsForResourceAsync(ListTagsForResourceRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Reports the status of a provisioning request to Security Hub, and sends the provider
+        /// parameters. Security Hub sends a provisioning request to the provider for a provider
+        /// tenant or a provider deployment. Call this operation to respond to it.
+        /// 
+        ///  
+        /// <para>
+        /// Only the provider of an Extended plan product can call this operation, from its registered
+        /// Amazon Web Services account.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the PutProviderParameters service method.</param>
+        /// <returns>The response from the PutProviderParameters service method, as returned by SecurityHub.</returns>
+        /// <exception cref="Amazon.SecurityHub.Model.AccessDeniedException">
+        /// You don't have permission to perform the action specified in the request.
+        /// </exception>
+        /// <exception cref="Amazon.SecurityHub.Model.ConflictException">
+        /// The request causes conflict with the current state of the service resource.
+        /// </exception>
+        /// <exception cref="Amazon.SecurityHub.Model.InternalServerException">
+        /// The request has failed due to an internal failure of the service.
+        /// </exception>
+        /// <exception cref="Amazon.SecurityHub.Model.ThrottlingException">
+        /// The limit on the number of requests per second was exceeded.
+        /// </exception>
+        /// <exception cref="Amazon.SecurityHub.Model.ValidationException">
+        /// The request has failed validation because it's missing required fields or has invalid
+        /// inputs.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/securityhub-2018-10-26/PutProviderParameters">REST API Reference for PutProviderParameters Operation</seealso>
+        PutProviderParametersResponse PutProviderParameters(PutProviderParametersRequest request);
+#endif
+
+        /// <summary>
+        /// Reports the status of a provisioning request to Security Hub, and sends the provider
+        /// parameters. Security Hub sends a provisioning request to the provider for a provider
+        /// tenant or a provider deployment. Call this operation to respond to it.
+        /// 
+        ///  
+        /// <para>
+        /// Only the provider of an Extended plan product can call this operation, from its registered
+        /// Amazon Web Services account.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the PutProviderParameters service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the PutProviderParameters service method, as returned by SecurityHub.</returns>
+        /// <exception cref="Amazon.SecurityHub.Model.AccessDeniedException">
+        /// You don't have permission to perform the action specified in the request.
+        /// </exception>
+        /// <exception cref="Amazon.SecurityHub.Model.ConflictException">
+        /// The request causes conflict with the current state of the service resource.
+        /// </exception>
+        /// <exception cref="Amazon.SecurityHub.Model.InternalServerException">
+        /// The request has failed due to an internal failure of the service.
+        /// </exception>
+        /// <exception cref="Amazon.SecurityHub.Model.ThrottlingException">
+        /// The limit on the number of requests per second was exceeded.
+        /// </exception>
+        /// <exception cref="Amazon.SecurityHub.Model.ValidationException">
+        /// The request has failed validation because it's missing required fields or has invalid
+        /// inputs.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/securityhub-2018-10-26/PutProviderParameters">REST API Reference for PutProviderParameters Operation</seealso>
+        Task<PutProviderParametersResponse> PutProviderParametersAsync(PutProviderParametersRequest request, CancellationToken cancellationToken = default(CancellationToken));
 
 #if NETFRAMEWORK
         /// <summary>
@@ -8508,6 +9133,89 @@ namespace Amazon.SecurityHub
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/securityhub-2018-10-26/StartExportJobV2">REST API Reference for StartExportJobV2 Operation</seealso>
         Task<StartExportJobV2Response> StartExportJobV2Async(StartExportJobV2Request request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Starts a provider deployment. Security Hub assumes the deployment invoker role, and
+        /// then creates or updates an CloudFormation stack from the template of the provider.
+        /// The deployment runs asynchronously. Use <c>GetProviderDeployment</c> to monitor the
+        /// status.
+        /// 
+        ///  
+        /// <para>
+        /// Only the Security Hub delegated administrator account can call this operation. You
+        /// can start a deployment if its status is <c>PENDING_DEPLOYMENT</c>, <c>DEPLOYED</c>,
+        /// or <c>DEPLOY_FAILED</c>. Start a deployment that is <c>DEPLOYED</c> to run it again
+        /// with the current provider parameters. For more information, see <a href="https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment.html">Deploying
+        /// Extended plan products with auto deployment</a> in the <i>Security Hub User Guide</i>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the StartProviderDeployment service method.</param>
+        /// <returns>The response from the StartProviderDeployment service method, as returned by SecurityHub.</returns>
+        /// <exception cref="Amazon.SecurityHub.Model.AccessDeniedException">
+        /// You don't have permission to perform the action specified in the request.
+        /// </exception>
+        /// <exception cref="Amazon.SecurityHub.Model.ConflictException">
+        /// The request causes conflict with the current state of the service resource.
+        /// </exception>
+        /// <exception cref="Amazon.SecurityHub.Model.InternalServerException">
+        /// The request has failed due to an internal failure of the service.
+        /// </exception>
+        /// <exception cref="Amazon.SecurityHub.Model.ResourceNotFoundException">
+        /// The request was rejected because we can't find the specified resource.
+        /// </exception>
+        /// <exception cref="Amazon.SecurityHub.Model.ThrottlingException">
+        /// The limit on the number of requests per second was exceeded.
+        /// </exception>
+        /// <exception cref="Amazon.SecurityHub.Model.ValidationException">
+        /// The request has failed validation because it's missing required fields or has invalid
+        /// inputs.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/securityhub-2018-10-26/StartProviderDeployment">REST API Reference for StartProviderDeployment Operation</seealso>
+        StartProviderDeploymentResponse StartProviderDeployment(StartProviderDeploymentRequest request);
+#endif
+
+        /// <summary>
+        /// Starts a provider deployment. Security Hub assumes the deployment invoker role, and
+        /// then creates or updates an CloudFormation stack from the template of the provider.
+        /// The deployment runs asynchronously. Use <c>GetProviderDeployment</c> to monitor the
+        /// status.
+        /// 
+        ///  
+        /// <para>
+        /// Only the Security Hub delegated administrator account can call this operation. You
+        /// can start a deployment if its status is <c>PENDING_DEPLOYMENT</c>, <c>DEPLOYED</c>,
+        /// or <c>DEPLOY_FAILED</c>. Start a deployment that is <c>DEPLOYED</c> to run it again
+        /// with the current provider parameters. For more information, see <a href="https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment.html">Deploying
+        /// Extended plan products with auto deployment</a> in the <i>Security Hub User Guide</i>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the StartProviderDeployment service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the StartProviderDeployment service method, as returned by SecurityHub.</returns>
+        /// <exception cref="Amazon.SecurityHub.Model.AccessDeniedException">
+        /// You don't have permission to perform the action specified in the request.
+        /// </exception>
+        /// <exception cref="Amazon.SecurityHub.Model.ConflictException">
+        /// The request causes conflict with the current state of the service resource.
+        /// </exception>
+        /// <exception cref="Amazon.SecurityHub.Model.InternalServerException">
+        /// The request has failed due to an internal failure of the service.
+        /// </exception>
+        /// <exception cref="Amazon.SecurityHub.Model.ResourceNotFoundException">
+        /// The request was rejected because we can't find the specified resource.
+        /// </exception>
+        /// <exception cref="Amazon.SecurityHub.Model.ThrottlingException">
+        /// The limit on the number of requests per second was exceeded.
+        /// </exception>
+        /// <exception cref="Amazon.SecurityHub.Model.ValidationException">
+        /// The request has failed validation because it's missing required fields or has invalid
+        /// inputs.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/securityhub-2018-10-26/StartProviderDeployment">REST API Reference for StartProviderDeployment Operation</seealso>
+        Task<StartProviderDeploymentResponse> StartProviderDeploymentAsync(StartProviderDeploymentRequest request, CancellationToken cancellationToken = default(CancellationToken));
 
 #if NETFRAMEWORK
         /// <summary>
@@ -9268,6 +9976,182 @@ namespace Amazon.SecurityHub
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/securityhub-2018-10-26/UpdateOrganizationConfiguration">REST API Reference for UpdateOrganizationConfiguration Operation</seealso>
         Task<UpdateOrganizationConfigurationResponse> UpdateOrganizationConfigurationAsync(UpdateOrganizationConfigurationRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Updates a provider deployment. Specify only the parameters that you want to change.
+        /// The update doesn't change the resources in your accounts. The changes apply the next
+        /// time the deployment starts, when you call <c>StartProviderDeployment</c> or when Security
+        /// Hub starts it automatically.
+        /// 
+        ///  
+        /// <para>
+        /// Only the Security Hub delegated administrator account can call this operation. You
+        /// can't update a deployment if its status is <c>CAPABILITY_PROVISIONING_IN_PROGRESS</c>,
+        /// <c>DEPLOYING</c>, <c>DELETING</c>, or <c>DELETE_FAILED</c>. For more information,
+        /// see <a href="https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-update.html#securityhub-v2-extended-plan-deployment-setup-update">Updating
+        /// a deployment</a> in the <i>Security Hub User Guide</i>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the UpdateProviderDeployment service method.</param>
+        /// <returns>The response from the UpdateProviderDeployment service method, as returned by SecurityHub.</returns>
+        /// <exception cref="Amazon.SecurityHub.Model.AccessDeniedException">
+        /// You don't have permission to perform the action specified in the request.
+        /// </exception>
+        /// <exception cref="Amazon.SecurityHub.Model.ConflictException">
+        /// The request causes conflict with the current state of the service resource.
+        /// </exception>
+        /// <exception cref="Amazon.SecurityHub.Model.InternalServerException">
+        /// The request has failed due to an internal failure of the service.
+        /// </exception>
+        /// <exception cref="Amazon.SecurityHub.Model.ResourceNotFoundException">
+        /// The request was rejected because we can't find the specified resource.
+        /// </exception>
+        /// <exception cref="Amazon.SecurityHub.Model.ThrottlingException">
+        /// The limit on the number of requests per second was exceeded.
+        /// </exception>
+        /// <exception cref="Amazon.SecurityHub.Model.ValidationException">
+        /// The request has failed validation because it's missing required fields or has invalid
+        /// inputs.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/securityhub-2018-10-26/UpdateProviderDeployment">REST API Reference for UpdateProviderDeployment Operation</seealso>
+        UpdateProviderDeploymentResponse UpdateProviderDeployment(UpdateProviderDeploymentRequest request);
+#endif
+
+        /// <summary>
+        /// Updates a provider deployment. Specify only the parameters that you want to change.
+        /// The update doesn't change the resources in your accounts. The changes apply the next
+        /// time the deployment starts, when you call <c>StartProviderDeployment</c> or when Security
+        /// Hub starts it automatically.
+        /// 
+        ///  
+        /// <para>
+        /// Only the Security Hub delegated administrator account can call this operation. You
+        /// can't update a deployment if its status is <c>CAPABILITY_PROVISIONING_IN_PROGRESS</c>,
+        /// <c>DEPLOYING</c>, <c>DELETING</c>, or <c>DELETE_FAILED</c>. For more information,
+        /// see <a href="https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-update.html#securityhub-v2-extended-plan-deployment-setup-update">Updating
+        /// a deployment</a> in the <i>Security Hub User Guide</i>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the UpdateProviderDeployment service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the UpdateProviderDeployment service method, as returned by SecurityHub.</returns>
+        /// <exception cref="Amazon.SecurityHub.Model.AccessDeniedException">
+        /// You don't have permission to perform the action specified in the request.
+        /// </exception>
+        /// <exception cref="Amazon.SecurityHub.Model.ConflictException">
+        /// The request causes conflict with the current state of the service resource.
+        /// </exception>
+        /// <exception cref="Amazon.SecurityHub.Model.InternalServerException">
+        /// The request has failed due to an internal failure of the service.
+        /// </exception>
+        /// <exception cref="Amazon.SecurityHub.Model.ResourceNotFoundException">
+        /// The request was rejected because we can't find the specified resource.
+        /// </exception>
+        /// <exception cref="Amazon.SecurityHub.Model.ThrottlingException">
+        /// The limit on the number of requests per second was exceeded.
+        /// </exception>
+        /// <exception cref="Amazon.SecurityHub.Model.ValidationException">
+        /// The request has failed validation because it's missing required fields or has invalid
+        /// inputs.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/securityhub-2018-10-26/UpdateProviderDeployment">REST API Reference for UpdateProviderDeployment Operation</seealso>
+        Task<UpdateProviderDeploymentResponse> UpdateProviderDeploymentAsync(UpdateProviderDeploymentRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Updates a provider tenant. Use this operation to change the key that Security Hub
+        /// uses to encrypt your tenant data, or to try again after the tenant status is <c>PROVIDER_PROVISIONING_FAILED</c>.
+        /// You can't change the tenant data.
+        /// 
+        ///  
+        /// <para>
+        /// Only the Security Hub delegated administrator account can call this operation. You
+        /// can update a tenant only if its status is <c>PROVIDER_PROVISIONING_COMPLETED</c> or
+        /// <c>PROVIDER_PROVISIONING_FAILED</c>. For more information, see <a href="https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-key-policy.html">Encryption
+        /// at rest for Extended plan tenant data</a> in the <i>Security Hub User Guide</i>.
+        /// </para>
+        ///  
+        /// <para>
+        /// If the customer managed key that currently encrypts the tenant data is disabled, scheduled
+        /// for deletion, or deleted, this operation returns a <c>ConflictException</c>. For how
+        /// to restore access, see <a href="https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-key-policy.html#securityhub-v2-extended-plan-deployment-key-policy-availability">Key
+        /// availability</a> in the <i>Security Hub User Guide</i>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the UpdateProviderTenant service method.</param>
+        /// <returns>The response from the UpdateProviderTenant service method, as returned by SecurityHub.</returns>
+        /// <exception cref="Amazon.SecurityHub.Model.AccessDeniedException">
+        /// You don't have permission to perform the action specified in the request.
+        /// </exception>
+        /// <exception cref="Amazon.SecurityHub.Model.ConflictException">
+        /// The request causes conflict with the current state of the service resource.
+        /// </exception>
+        /// <exception cref="Amazon.SecurityHub.Model.InternalServerException">
+        /// The request has failed due to an internal failure of the service.
+        /// </exception>
+        /// <exception cref="Amazon.SecurityHub.Model.ResourceNotFoundException">
+        /// The request was rejected because we can't find the specified resource.
+        /// </exception>
+        /// <exception cref="Amazon.SecurityHub.Model.ThrottlingException">
+        /// The limit on the number of requests per second was exceeded.
+        /// </exception>
+        /// <exception cref="Amazon.SecurityHub.Model.ValidationException">
+        /// The request has failed validation because it's missing required fields or has invalid
+        /// inputs.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/securityhub-2018-10-26/UpdateProviderTenant">REST API Reference for UpdateProviderTenant Operation</seealso>
+        UpdateProviderTenantResponse UpdateProviderTenant(UpdateProviderTenantRequest request);
+#endif
+
+        /// <summary>
+        /// Updates a provider tenant. Use this operation to change the key that Security Hub
+        /// uses to encrypt your tenant data, or to try again after the tenant status is <c>PROVIDER_PROVISIONING_FAILED</c>.
+        /// You can't change the tenant data.
+        /// 
+        ///  
+        /// <para>
+        /// Only the Security Hub delegated administrator account can call this operation. You
+        /// can update a tenant only if its status is <c>PROVIDER_PROVISIONING_COMPLETED</c> or
+        /// <c>PROVIDER_PROVISIONING_FAILED</c>. For more information, see <a href="https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-key-policy.html">Encryption
+        /// at rest for Extended plan tenant data</a> in the <i>Security Hub User Guide</i>.
+        /// </para>
+        ///  
+        /// <para>
+        /// If the customer managed key that currently encrypts the tenant data is disabled, scheduled
+        /// for deletion, or deleted, this operation returns a <c>ConflictException</c>. For how
+        /// to restore access, see <a href="https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-key-policy.html#securityhub-v2-extended-plan-deployment-key-policy-availability">Key
+        /// availability</a> in the <i>Security Hub User Guide</i>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the UpdateProviderTenant service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the UpdateProviderTenant service method, as returned by SecurityHub.</returns>
+        /// <exception cref="Amazon.SecurityHub.Model.AccessDeniedException">
+        /// You don't have permission to perform the action specified in the request.
+        /// </exception>
+        /// <exception cref="Amazon.SecurityHub.Model.ConflictException">
+        /// The request causes conflict with the current state of the service resource.
+        /// </exception>
+        /// <exception cref="Amazon.SecurityHub.Model.InternalServerException">
+        /// The request has failed due to an internal failure of the service.
+        /// </exception>
+        /// <exception cref="Amazon.SecurityHub.Model.ResourceNotFoundException">
+        /// The request was rejected because we can't find the specified resource.
+        /// </exception>
+        /// <exception cref="Amazon.SecurityHub.Model.ThrottlingException">
+        /// The limit on the number of requests per second was exceeded.
+        /// </exception>
+        /// <exception cref="Amazon.SecurityHub.Model.ValidationException">
+        /// The request has failed validation because it's missing required fields or has invalid
+        /// inputs.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/securityhub-2018-10-26/UpdateProviderTenant">REST API Reference for UpdateProviderTenant Operation</seealso>
+        Task<UpdateProviderTenantResponse> UpdateProviderTenantAsync(UpdateProviderTenantRequest request, CancellationToken cancellationToken = default(CancellationToken));
 
 #if NETFRAMEWORK
         /// <summary>

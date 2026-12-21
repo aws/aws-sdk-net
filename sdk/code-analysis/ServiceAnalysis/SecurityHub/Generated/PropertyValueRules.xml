@@ -229,6 +229,127 @@
     <pattern>.*\S.*</pattern>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.SecurityHub.Model.CreateProviderDeploymentRequest.CapabilityId</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^[A-Z][A-Z0-9_]*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SecurityHub.Model.CreateProviderDeploymentRequest.ClientToken</property>
+    <min>1</min>
+    <max>63</max>
+    <pattern>^[\x21-\x7E]{1,64}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SecurityHub.Model.CreateProviderDeploymentRequest.InvokerRoleArn</property>
+    <min>20</min>
+    <max>2048</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SecurityHub.Model.CreateProviderDeploymentRequest.TenantId</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^[a-z0-9]{1,64}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SecurityHub.Model.CreateProviderDeploymentResponse.CapabilityId</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^[A-Z][A-Z0-9_]*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SecurityHub.Model.CreateProviderDeploymentResponse.CapabilityVersion</property>
+    <min>1</min>
+    <max>64</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SecurityHub.Model.CreateProviderDeploymentResponse.DeploymentArn</property>
+    <min>20</min>
+    <max>2048</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SecurityHub.Model.CreateProviderDeploymentResponse.DeploymentId</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^[a-z0-9]{1,64}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SecurityHub.Model.CreateProviderDeploymentResponse.DeploymentRequestToken</property>
+    <pattern>.*\S.*</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SecurityHub.Model.CreateProviderDeploymentResponse.DeploymentResourceArn</property>
+    <min>20</min>
+    <max>2048</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SecurityHub.Model.CreateProviderDeploymentResponse.DeploymentStatusReason</property>
+    <min>0</min>
+    <max>1024</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SecurityHub.Model.CreateProviderDeploymentResponse.InvokerRoleArn</property>
+    <min>20</min>
+    <max>2048</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SecurityHub.Model.CreateProviderDeploymentResponse.ProductId</property>
+    <min>1</min>
+    <max>255</max>
+    <pattern>^[\w\-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SecurityHub.Model.CreateProviderDeploymentResponse.TenantId</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^[a-z0-9]{1,64}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SecurityHub.Model.CreateProviderTenantRequest.ClientToken</property>
+    <min>1</min>
+    <max>63</max>
+    <pattern>^[\x21-\x7E]{1,64}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SecurityHub.Model.CreateProviderTenantRequest.KmsEncryptionKeyId</property>
+    <min>1</min>
+    <max>2048</max>
+    <pattern>^[a-zA-Z0-9:/_-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SecurityHub.Model.CreateProviderTenantRequest.ProductId</property>
+    <min>1</min>
+    <max>255</max>
+    <pattern>^[\w\-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SecurityHub.Model.CreateProviderTenantResponse.KmsEncryptionKeyArn</property>
+    <min>20</min>
+    <max>2048</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SecurityHub.Model.CreateProviderTenantResponse.ProductId</property>
+    <min>1</min>
+    <max>255</max>
+    <pattern>^[\w\-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SecurityHub.Model.CreateProviderTenantResponse.TenantArn</property>
+    <min>20</min>
+    <max>2048</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SecurityHub.Model.CreateProviderTenantResponse.TenantId</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^[a-z0-9]{1,64}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SecurityHub.Model.CreateProviderTenantResponse.TenantStatusReason</property>
+    <min>0</min>
+    <max>1024</max>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.SecurityHub.Model.CreateTicketV2Request.ClientToken</property>
     <min>1</min>
     <max>63</max>
@@ -289,6 +410,62 @@
   <property-value-rule>
     <property>Amazon.SecurityHub.Model.DeleteInsightResponse.InsightArn</property>
     <pattern>.*\S.*</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SecurityHub.Model.DeleteProviderDeploymentRequest.ClientToken</property>
+    <min>1</min>
+    <max>63</max>
+    <pattern>^[\x21-\x7E]{1,64}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SecurityHub.Model.DeleteProviderDeploymentRequest.DeploymentId</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^[a-z0-9]{1,64}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SecurityHub.Model.DeleteProviderDeploymentResponse.DeploymentArn</property>
+    <min>20</min>
+    <max>2048</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SecurityHub.Model.DeleteProviderDeploymentResponse.DeploymentId</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^[a-z0-9]{1,64}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SecurityHub.Model.DeleteProviderDeploymentResponse.DeploymentStatusReason</property>
+    <min>0</min>
+    <max>1024</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SecurityHub.Model.DeleteProviderTenantRequest.ClientToken</property>
+    <min>1</min>
+    <max>63</max>
+    <pattern>^[\x21-\x7E]{1,64}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SecurityHub.Model.DeleteProviderTenantRequest.TenantId</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^[a-z0-9]{1,64}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SecurityHub.Model.DeleteProviderTenantResponse.TenantArn</property>
+    <min>20</min>
+    <max>2048</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SecurityHub.Model.DeleteProviderTenantResponse.TenantId</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^[a-z0-9]{1,64}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SecurityHub.Model.DeleteProviderTenantResponse.TenantStatusReason</property>
+    <min>0</min>
+    <max>1024</max>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.SecurityHub.Model.DescribeActionTargetsRequest.MaxResults</property>
@@ -573,6 +750,98 @@
     <max>100</max>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.SecurityHub.Model.GetProviderDeploymentRequest.DeploymentId</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^[a-z0-9]{1,64}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SecurityHub.Model.GetProviderDeploymentResponse.CapabilityId</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^[A-Z][A-Z0-9_]*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SecurityHub.Model.GetProviderDeploymentResponse.CapabilityVersion</property>
+    <min>1</min>
+    <max>64</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SecurityHub.Model.GetProviderDeploymentResponse.DeploymentArn</property>
+    <min>20</min>
+    <max>2048</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SecurityHub.Model.GetProviderDeploymentResponse.DeploymentId</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^[a-z0-9]{1,64}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SecurityHub.Model.GetProviderDeploymentResponse.DeploymentRequestToken</property>
+    <pattern>.*\S.*</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SecurityHub.Model.GetProviderDeploymentResponse.DeploymentResourceArn</property>
+    <min>20</min>
+    <max>2048</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SecurityHub.Model.GetProviderDeploymentResponse.DeploymentStatusReason</property>
+    <min>0</min>
+    <max>1024</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SecurityHub.Model.GetProviderDeploymentResponse.InvokerRoleArn</property>
+    <min>20</min>
+    <max>2048</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SecurityHub.Model.GetProviderDeploymentResponse.ProductId</property>
+    <min>1</min>
+    <max>255</max>
+    <pattern>^[\w\-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SecurityHub.Model.GetProviderDeploymentResponse.TenantId</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^[a-z0-9]{1,64}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SecurityHub.Model.GetProviderTenantRequest.TenantId</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^[a-z0-9]{1,64}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SecurityHub.Model.GetProviderTenantResponse.KmsEncryptionKeyArn</property>
+    <min>20</min>
+    <max>2048</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SecurityHub.Model.GetProviderTenantResponse.ProductId</property>
+    <min>1</min>
+    <max>255</max>
+    <pattern>^[\w\-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SecurityHub.Model.GetProviderTenantResponse.TenantArn</property>
+    <min>20</min>
+    <max>2048</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SecurityHub.Model.GetProviderTenantResponse.TenantId</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^[a-z0-9]{1,64}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SecurityHub.Model.GetProviderTenantResponse.TenantStatusReason</property>
+    <min>0</min>
+    <max>1024</max>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.SecurityHub.Model.GetRecommendedPolicyV2Request.MaxResults</property>
     <min>1</min>
     <max>100</max>
@@ -739,6 +1008,28 @@
     <max>10</max>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.SecurityHub.Model.ListProviderDeploymentsRequest.MaxResults</property>
+    <min>1</min>
+    <max>100</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SecurityHub.Model.ListProviderDeploymentsRequest.TenantId</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^[a-z0-9]{1,64}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SecurityHub.Model.ListProviderTenantsRequest.MaxResults</property>
+    <min>1</min>
+    <max>100</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SecurityHub.Model.ListProviderTenantsRequest.ProductId</property>
+    <min>1</min>
+    <max>255</max>
+    <pattern>^[\w\-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.SecurityHub.Model.ListSecurityControlDefinitionsRequest.MaxResults</property>
     <min>1</min>
     <max>100</max>
@@ -759,6 +1050,39 @@
   <property-value-rule>
     <property>Amazon.SecurityHub.Model.ListTagsForResourceRequest.ResourceArn</property>
     <pattern>^arn:aws:securityhub:.*</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SecurityHub.Model.PutProviderParametersRequest.ClientToken</property>
+    <min>1</min>
+    <max>63</max>
+    <pattern>^[\x21-\x7E]{1,64}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SecurityHub.Model.PutProviderParametersRequest.CustomerAccountId</property>
+    <min>12</min>
+    <max>12</max>
+    <pattern>^[0-9]{12}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SecurityHub.Model.PutProviderParametersRequest.FailedReason</property>
+    <min>0</min>
+    <max>1024</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SecurityHub.Model.PutProviderParametersRequest.MessageId</property>
+    <min>36</min>
+    <max>36</max>
+    <pattern>^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SecurityHub.Model.PutProviderParametersResponse.Error</property>
+    <pattern>.*\S.*</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SecurityHub.Model.PutProviderParametersResponse.MessageId</property>
+    <min>36</min>
+    <max>36</max>
+    <pattern>^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.SecurityHub.Model.RegisterConnectorV2Request.AuthCode</property>
@@ -812,6 +1136,71 @@
     <min>1</min>
     <max>64</max>
     <pattern>^[a-z0-9]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SecurityHub.Model.StartProviderDeploymentRequest.ClientToken</property>
+    <min>1</min>
+    <max>63</max>
+    <pattern>^[\x21-\x7E]{1,64}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SecurityHub.Model.StartProviderDeploymentRequest.DeploymentId</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^[a-z0-9]{1,64}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SecurityHub.Model.StartProviderDeploymentResponse.CapabilityId</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^[A-Z][A-Z0-9_]*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SecurityHub.Model.StartProviderDeploymentResponse.CapabilityVersion</property>
+    <min>1</min>
+    <max>64</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SecurityHub.Model.StartProviderDeploymentResponse.DeploymentArn</property>
+    <min>20</min>
+    <max>2048</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SecurityHub.Model.StartProviderDeploymentResponse.DeploymentId</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^[a-z0-9]{1,64}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SecurityHub.Model.StartProviderDeploymentResponse.DeploymentRequestToken</property>
+    <pattern>.*\S.*</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SecurityHub.Model.StartProviderDeploymentResponse.DeploymentResourceArn</property>
+    <min>20</min>
+    <max>2048</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SecurityHub.Model.StartProviderDeploymentResponse.DeploymentStatusReason</property>
+    <min>0</min>
+    <max>1024</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SecurityHub.Model.StartProviderDeploymentResponse.InvokerRoleArn</property>
+    <min>20</min>
+    <max>2048</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SecurityHub.Model.StartProviderDeploymentResponse.ProductId</property>
+    <min>1</min>
+    <max>255</max>
+    <pattern>^[\w\-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SecurityHub.Model.StartProviderDeploymentResponse.TenantId</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^[a-z0-9]{1,64}$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.SecurityHub.Model.TagResourceRequest.ResourceArn</property>
@@ -949,6 +1338,121 @@
   <property-value-rule>
     <property>Amazon.SecurityHub.Model.UpdateInsightRequest.Name</property>
     <pattern>.*\S.*</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SecurityHub.Model.UpdateProviderDeploymentRequest.ClientToken</property>
+    <min>1</min>
+    <max>63</max>
+    <pattern>^[\x21-\x7E]{1,64}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SecurityHub.Model.UpdateProviderDeploymentRequest.DeploymentId</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^[a-z0-9]{1,64}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SecurityHub.Model.UpdateProviderDeploymentRequest.InvokerRoleArn</property>
+    <min>20</min>
+    <max>2048</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SecurityHub.Model.UpdateProviderDeploymentResponse.CapabilityId</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^[A-Z][A-Z0-9_]*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SecurityHub.Model.UpdateProviderDeploymentResponse.CapabilityVersion</property>
+    <min>1</min>
+    <max>64</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SecurityHub.Model.UpdateProviderDeploymentResponse.DeploymentArn</property>
+    <min>20</min>
+    <max>2048</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SecurityHub.Model.UpdateProviderDeploymentResponse.DeploymentId</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^[a-z0-9]{1,64}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SecurityHub.Model.UpdateProviderDeploymentResponse.DeploymentRequestToken</property>
+    <pattern>.*\S.*</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SecurityHub.Model.UpdateProviderDeploymentResponse.DeploymentResourceArn</property>
+    <min>20</min>
+    <max>2048</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SecurityHub.Model.UpdateProviderDeploymentResponse.DeploymentStatusReason</property>
+    <min>0</min>
+    <max>1024</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SecurityHub.Model.UpdateProviderDeploymentResponse.InvokerRoleArn</property>
+    <min>20</min>
+    <max>2048</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SecurityHub.Model.UpdateProviderDeploymentResponse.ProductId</property>
+    <min>1</min>
+    <max>255</max>
+    <pattern>^[\w\-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SecurityHub.Model.UpdateProviderDeploymentResponse.TenantId</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^[a-z0-9]{1,64}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SecurityHub.Model.UpdateProviderTenantRequest.ClientToken</property>
+    <min>1</min>
+    <max>63</max>
+    <pattern>^[\x21-\x7E]{1,64}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SecurityHub.Model.UpdateProviderTenantRequest.KmsEncryptionKeyId</property>
+    <min>1</min>
+    <max>2048</max>
+    <pattern>^[a-zA-Z0-9:/_-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SecurityHub.Model.UpdateProviderTenantRequest.TenantId</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^[a-z0-9]{1,64}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SecurityHub.Model.UpdateProviderTenantResponse.KmsEncryptionKeyArn</property>
+    <min>20</min>
+    <max>2048</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SecurityHub.Model.UpdateProviderTenantResponse.ProductId</property>
+    <min>1</min>
+    <max>255</max>
+    <pattern>^[\w\-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SecurityHub.Model.UpdateProviderTenantResponse.TenantArn</property>
+    <min>20</min>
+    <max>2048</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SecurityHub.Model.UpdateProviderTenantResponse.TenantId</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^[a-z0-9]{1,64}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SecurityHub.Model.UpdateProviderTenantResponse.TenantStatusReason</property>
+    <min>0</min>
+    <max>1024</max>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.SecurityHub.Model.UpdateSecurityControlRequest.LastUpdateReason</property>
@@ -6596,6 +7100,16 @@
     <pattern>.*\S.*</pattern>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.SecurityHub.Model.DeploymentParameter.Key</property>
+    <min>1</min>
+    <max>128</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SecurityHub.Model.DeploymentParameter.Value</property>
+    <min>1</min>
+    <max>256</max>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.SecurityHub.Model.DnsRequestAction.Domain</property>
     <pattern>.*\S.*</pattern>
   </property-value-rule>
@@ -7131,6 +7645,72 @@
   <property-value-rule>
     <property>Amazon.SecurityHub.Model.PropagatingVgwSetDetails.GatewayId</property>
     <pattern>.*\S.*</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SecurityHub.Model.ProviderDeploymentSummary.CapabilityId</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^[A-Z][A-Z0-9_]*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SecurityHub.Model.ProviderDeploymentSummary.CapabilityVersion</property>
+    <min>1</min>
+    <max>64</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SecurityHub.Model.ProviderDeploymentSummary.DeploymentArn</property>
+    <min>20</min>
+    <max>2048</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SecurityHub.Model.ProviderDeploymentSummary.DeploymentId</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^[a-z0-9]{1,64}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SecurityHub.Model.ProviderDeploymentSummary.ProductId</property>
+    <min>1</min>
+    <max>255</max>
+    <pattern>^[\w\-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SecurityHub.Model.ProviderDeploymentSummary.TenantId</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^[a-z0-9]{1,64}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SecurityHub.Model.ProviderParameter.Key</property>
+    <min>1</min>
+    <max>128</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SecurityHub.Model.ProviderParameter.Value</property>
+    <min>1</min>
+    <max>256</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SecurityHub.Model.ProviderTenantSummary.ProductId</property>
+    <min>1</min>
+    <max>255</max>
+    <pattern>^[\w\-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SecurityHub.Model.ProviderTenantSummary.TenantArn</property>
+    <min>20</min>
+    <max>2048</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SecurityHub.Model.ProviderTenantSummary.TenantId</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^[a-z0-9]{1,64}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SecurityHub.Model.ProviderTenantSummary.TenantStatusReason</property>
+    <min>0</min>
+    <max>1024</max>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.SecurityHub.Model.Recommendation.Text</property>
@@ -8013,6 +8593,16 @@
   <property-value-rule>
     <property>Amazon.SecurityHub.Model.Target.RootId</property>
     <pattern>.*\S.*</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SecurityHub.Model.TenantDataItem.Key</property>
+    <min>1</min>
+    <max>128</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SecurityHub.Model.TenantDataItem.Value</property>
+    <min>1</min>
+    <max>256</max>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.SecurityHub.Model.Threat.Name</property>

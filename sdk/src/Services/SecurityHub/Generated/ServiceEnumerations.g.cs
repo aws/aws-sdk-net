@@ -227,6 +227,47 @@ namespace Amazon.SecurityHub
     }
 
     /// <summary>
+    /// Constants used for properties of type AutoDeploymentMode.
+    /// </summary>
+    public class AutoDeploymentMode : ConstantClass
+    {
+        /// <summary>
+        /// Constant DISABLED for AutoDeploymentMode
+        /// </summary>
+        public static readonly AutoDeploymentMode DISABLED = new AutoDeploymentMode("DISABLED");
+
+        /// <summary>
+        /// Constant ENABLED for AutoDeploymentMode
+        /// </summary>
+        public static readonly AutoDeploymentMode ENABLED = new AutoDeploymentMode("ENABLED");
+
+        /// <summary>
+        /// Constructs a custom AutoDeploymentMode for a value not among the defined constants.
+        /// </summary>
+        public AutoDeploymentMode(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static AutoDeploymentMode FindValue(string value)
+        {
+            return FindValue<AutoDeploymentMode>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator AutoDeploymentMode(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
     /// Constants used for properties of type AutoEnableStandards.
     /// </summary>
     public class AutoEnableStandards : ConstantClass
@@ -1183,6 +1224,128 @@ namespace Amazon.SecurityHub
     }
 
     /// <summary>
+    /// Constants used for properties of type DeploymentStatus.
+    /// </summary>
+    public class DeploymentStatus : ConstantClass
+    {
+        /// <summary>
+        /// Constant CAPABILITY_PROVISIONING_COMPLETED for DeploymentStatus
+        /// </summary>
+        public static readonly DeploymentStatus CAPABILITY_PROVISIONING_COMPLETED = new DeploymentStatus("CAPABILITY_PROVISIONING_COMPLETED");
+
+        /// <summary>
+        /// Constant CAPABILITY_PROVISIONING_FAILED for DeploymentStatus
+        /// </summary>
+        public static readonly DeploymentStatus CAPABILITY_PROVISIONING_FAILED = new DeploymentStatus("CAPABILITY_PROVISIONING_FAILED");
+
+        /// <summary>
+        /// Constant CAPABILITY_PROVISIONING_IN_PROGRESS for DeploymentStatus
+        /// </summary>
+        public static readonly DeploymentStatus CAPABILITY_PROVISIONING_IN_PROGRESS = new DeploymentStatus("CAPABILITY_PROVISIONING_IN_PROGRESS");
+
+        /// <summary>
+        /// Constant DELETED for DeploymentStatus
+        /// </summary>
+        public static readonly DeploymentStatus DELETED = new DeploymentStatus("DELETED");
+
+        /// <summary>
+        /// Constant DELETE_FAILED for DeploymentStatus
+        /// </summary>
+        public static readonly DeploymentStatus DELETE_FAILED = new DeploymentStatus("DELETE_FAILED");
+
+        /// <summary>
+        /// Constant DELETING for DeploymentStatus
+        /// </summary>
+        public static readonly DeploymentStatus DELETING = new DeploymentStatus("DELETING");
+
+        /// <summary>
+        /// Constant DEPLOYED for DeploymentStatus
+        /// </summary>
+        public static readonly DeploymentStatus DEPLOYED = new DeploymentStatus("DEPLOYED");
+
+        /// <summary>
+        /// Constant DEPLOYING for DeploymentStatus
+        /// </summary>
+        public static readonly DeploymentStatus DEPLOYING = new DeploymentStatus("DEPLOYING");
+
+        /// <summary>
+        /// Constant DEPLOY_FAILED for DeploymentStatus
+        /// </summary>
+        public static readonly DeploymentStatus DEPLOY_FAILED = new DeploymentStatus("DEPLOY_FAILED");
+
+        /// <summary>
+        /// Constant PENDING_DEPLOYMENT for DeploymentStatus
+        /// </summary>
+        public static readonly DeploymentStatus PENDING_DEPLOYMENT = new DeploymentStatus("PENDING_DEPLOYMENT");
+
+        /// <summary>
+        /// Constructs a custom DeploymentStatus for a value not among the defined constants.
+        /// </summary>
+        public DeploymentStatus(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static DeploymentStatus FindValue(string value)
+        {
+            return FindValue<DeploymentStatus>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator DeploymentStatus(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type DeploymentTargetType.
+    /// </summary>
+    public class DeploymentTargetType : ConstantClass
+    {
+        /// <summary>
+        /// Constant ALL_ACCOUNTS for DeploymentTargetType
+        /// </summary>
+        public static readonly DeploymentTargetType ALL_ACCOUNTS = new DeploymentTargetType("ALL_ACCOUNTS");
+
+        /// <summary>
+        /// Constant ORGANIZATIONAL_UNITS for DeploymentTargetType
+        /// </summary>
+        public static readonly DeploymentTargetType ORGANIZATIONAL_UNITS = new DeploymentTargetType("ORGANIZATIONAL_UNITS");
+
+        /// <summary>
+        /// Constructs a custom DeploymentTargetType for a value not among the defined constants.
+        /// </summary>
+        public DeploymentTargetType(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static DeploymentTargetType FindValue(string value)
+        {
+            return FindValue<DeploymentTargetType>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator DeploymentTargetType(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
     /// Constants used for properties of type DiscoveryType.
     /// </summary>
     public class DiscoveryType : ConstantClass
@@ -1284,6 +1447,47 @@ namespace Amazon.SecurityHub
         /// <param name="value">The string value to convert to the constant class.</param>
         /// <returns></returns>
         public static implicit operator EnablementStatus(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type EncryptionKeyType.
+    /// </summary>
+    public class EncryptionKeyType : ConstantClass
+    {
+        /// <summary>
+        /// Constant AWS_OWNED_KEY for EncryptionKeyType
+        /// </summary>
+        public static readonly EncryptionKeyType AWS_OWNED_KEY = new EncryptionKeyType("AWS_OWNED_KEY");
+
+        /// <summary>
+        /// Constant CUSTOMER_MANAGED_KEY for EncryptionKeyType
+        /// </summary>
+        public static readonly EncryptionKeyType CUSTOMER_MANAGED_KEY = new EncryptionKeyType("CUSTOMER_MANAGED_KEY");
+
+        /// <summary>
+        /// Constructs a custom EncryptionKeyType for a value not among the defined constants.
+        /// </summary>
+        public EncryptionKeyType(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static EncryptionKeyType FindValue(string value)
+        {
+            return FindValue<EncryptionKeyType>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator EncryptionKeyType(string value)
         {
             return FindValue(value);
         }
@@ -4139,6 +4343,57 @@ namespace Amazon.SecurityHub
     }
 
     /// <summary>
+    /// Constants used for properties of type ProvisioningStatus.
+    /// </summary>
+    public class ProvisioningStatus : ConstantClass
+    {
+        /// <summary>
+        /// Constant ACKNOWLEDGED for ProvisioningStatus
+        /// </summary>
+        public static readonly ProvisioningStatus ACKNOWLEDGED = new ProvisioningStatus("ACKNOWLEDGED");
+
+        /// <summary>
+        /// Constant COMPLETED for ProvisioningStatus
+        /// </summary>
+        public static readonly ProvisioningStatus COMPLETED = new ProvisioningStatus("COMPLETED");
+
+        /// <summary>
+        /// Constant FAILED for ProvisioningStatus
+        /// </summary>
+        public static readonly ProvisioningStatus FAILED = new ProvisioningStatus("FAILED");
+
+        /// <summary>
+        /// Constant IN_PROGRESS for ProvisioningStatus
+        /// </summary>
+        public static readonly ProvisioningStatus IN_PROGRESS = new ProvisioningStatus("IN_PROGRESS");
+
+        /// <summary>
+        /// Constructs a custom ProvisioningStatus for a value not among the defined constants.
+        /// </summary>
+        public ProvisioningStatus(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static ProvisioningStatus FindValue(string value)
+        {
+            return FindValue<ProvisioningStatus>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator ProvisioningStatus(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
     /// Constants used for properties of type RecommendationStatus.
     /// </summary>
     public class RecommendationStatus : ConstantClass
@@ -6112,6 +6367,57 @@ namespace Amazon.SecurityHub
         /// <param name="value">The string value to convert to the constant class.</param>
         /// <returns></returns>
         public static implicit operator TargetType(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type TenantStatus.
+    /// </summary>
+    public class TenantStatus : ConstantClass
+    {
+        /// <summary>
+        /// Constant DELETED for TenantStatus
+        /// </summary>
+        public static readonly TenantStatus DELETED = new TenantStatus("DELETED");
+
+        /// <summary>
+        /// Constant PROVIDER_PROVISIONING_COMPLETED for TenantStatus
+        /// </summary>
+        public static readonly TenantStatus PROVIDER_PROVISIONING_COMPLETED = new TenantStatus("PROVIDER_PROVISIONING_COMPLETED");
+
+        /// <summary>
+        /// Constant PROVIDER_PROVISIONING_FAILED for TenantStatus
+        /// </summary>
+        public static readonly TenantStatus PROVIDER_PROVISIONING_FAILED = new TenantStatus("PROVIDER_PROVISIONING_FAILED");
+
+        /// <summary>
+        /// Constant PROVIDER_PROVISIONING_IN_PROGRESS for TenantStatus
+        /// </summary>
+        public static readonly TenantStatus PROVIDER_PROVISIONING_IN_PROGRESS = new TenantStatus("PROVIDER_PROVISIONING_IN_PROGRESS");
+
+        /// <summary>
+        /// Constructs a custom TenantStatus for a value not among the defined constants.
+        /// </summary>
+        public TenantStatus(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static TenantStatus FindValue(string value)
+        {
+            return FindValue<TenantStatus>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator TenantStatus(string value)
         {
             return FindValue(value);
         }
