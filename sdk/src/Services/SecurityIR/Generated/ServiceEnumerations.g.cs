@@ -233,6 +233,11 @@ namespace Amazon.SecurityIR
         public static readonly AwsRegion SaEast1 = new AwsRegion("sa-east-1");
 
         /// <summary>
+        /// Constant SaWest1 for AwsRegion
+        /// </summary>
+        public static readonly AwsRegion SaWest1 = new AwsRegion("sa-west-1");
+
+        /// <summary>
         /// Constant UsEast1 for AwsRegion
         /// </summary>
         public static readonly AwsRegion UsEast1 = new AwsRegion("us-east-1");
