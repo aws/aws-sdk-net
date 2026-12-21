@@ -41,7 +41,9 @@ internal static class TestModels
     }
 
     // A shape read on its own has no dictionary key to take its id from.
-    public static Shape DeserializeShape(string json) =>
-        (JsonSerializer.Deserialize<Shape>(json, Options) ?? throw new InvalidOperationException("Shape deserialized to null."))
-            with { Id = ShapeId.Parse("com.example#Shape") };
+    public static Shape DeserializeShape(string json)
+    {
+        var shape = JsonSerializer.Deserialize<Shape>(json, Options) ?? throw new InvalidOperationException("Shape deserialized to null.");
+        return shape with { Id = ShapeId.Parse("com.example#Shape") };
+    }
 }

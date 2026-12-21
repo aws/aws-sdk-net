@@ -12,7 +12,7 @@ end_of_line = crlf
 trim_trailing_whitespace = true
 insert_final_newline = true
 
-# --- Conventions AGENTS.md states but nothing currently enforces ---
+# --- Code style ---
 csharp_prefer_braces = true:warning                        # IDE0011 - braces on all if/return
 csharp_style_namespace_declarations = file_scoped:warning  # IDE0161 - file-scoped namespaces
 

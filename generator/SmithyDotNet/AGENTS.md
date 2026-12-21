@@ -34,22 +34,10 @@ Generates every service, and Core's generated files, from the Smithy models unde
 
 ## Code style
 
-- **Keep it simple.** Always reach for the plainest construct that works. No speculative
-  abstraction or ceremony; extract a helper only when a *second* caller exists.
-- **When told to simplify, apply it directly** - don't re-ask, offer a trade-off menu, or
-  reach for a fancier construct.
-- **Be concise.** Code, comments, docs, and commit messages alike. No fluff.
-- **Comments explain *why*, not *what*.** A comment that paraphrases the code earns nothing —
-  assume the reader can read the body. Say why the code exists or what isn't obvious from it, in
-  plain language that lands on first read. If something is provisional (a simplification, a
-  one-case-only path), make it a visible `TODO` rather than burying it in prose.
-- No null-forgiving `!` - use `?? throw` or pattern matching.
-- Braces on all `if`/`return`.
-- Prefer raw string literals (`"""..."""`) over `\"` escaping wherever a literal contains quotes —
-  including interpolated (`$"""..."""`). Only reach for `$$"""..."""` when the *emitted* text has
-  literal braces, and if the triple/quadruple braces get hard to read, hoist the token into a local
-  (`var t = "{" + name + "}";`) and interpolate that instead.
-- Target framework is `SdkGeneratorTarget` in `sdk/Directory.Build.props`; nullable enabled, xUnit v3 (tests pass `TestContext.Current.CancellationToken`).
+`.editorconfig` enforces the formatting rules as build errors. Two it cannot check:
+
+- No null-forgiving `!`; use `?? throw` or pattern matching.
+- Raw string literals (`"""..."""`) instead of `\"` escaping, interpolated ones included.
 
 ## Source of truth
 
@@ -61,16 +49,6 @@ cannot say; read the one that applies before a change and update it with the cha
 - `.agents/skills/service-customizations/SKILL.md`: the hooks in `*.customizations.json`.
 
 Neither describes what the code does. A known gap is a `TODO` next to the code.
-
-## Orchestrating workflows
-
-- Inject these conventions into every agent's shared context.
-- Adversarially verify implementations: independent reviewers, verifiers default to "refuted"
-  unless they can prove a finding is real.
-- Add a "simplicity & conventions" review dimension alongside correctness.
-- Don't tell verifiers to ignore "cosmetic" diffs wholesale - real doc/whitespace bugs hide there.
-- Skip the multi-angle design panel when the target output is already pinned; use it only when
-  the solution space is genuinely open.
 
 ## Testing
 

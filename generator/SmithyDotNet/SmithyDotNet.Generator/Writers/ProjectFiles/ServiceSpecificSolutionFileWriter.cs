@@ -74,7 +74,7 @@ public class ServiceSpecificSolutionFileWriter(GenerationContext context)
         writer.WriteXmlBlock("""<Folder Name="/TestDependencies/">""", "Folder", () =>
         {
             // A project already under /Services/ isn't listed again; a repeated path makes the slnx invalid.
-            foreach(var dependency in dependencies.Except(serviceDependencies))
+            foreach (var dependency in dependencies.Except(serviceDependencies))
             {
                 writer.WriteLine($"""<Project Path="{dependency}" />""");
             }

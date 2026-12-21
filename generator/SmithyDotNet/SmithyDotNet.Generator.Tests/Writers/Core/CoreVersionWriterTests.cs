@@ -7,8 +7,14 @@ namespace SmithyDotNet.Generator.Tests.Writers.Core;
 
 public class CoreVersionWriterTests
 {
-    private static readonly CoreVersionWriter Writer = new(new SdkVersionManifest { CoreVersion = "4.0.102.11", OverrideCoreVersion = "4.1.0", DefaultToPreview = true, PreviewLabel = "preview",
-        ExtensionVersions = new Dictionary<string, ServiceVersion> { ["Extensions.Numerics"] = new() { Version = "4.0.0.2" } } });
+    private static readonly CoreVersionWriter Writer = new(new SdkVersionManifest
+    {
+        CoreVersion = "4.0.102.11",
+        OverrideCoreVersion = "4.1.0",
+        DefaultToPreview = true,
+        PreviewLabel = "preview",
+        ExtensionVersions = new Dictionary<string, ServiceVersion> { ["Extensions.Numerics"] = new() { Version = "4.0.0.2" } }
+    });
 
     // The assembly version is major.minor of OverrideCoreVersion, not of the file version.
     [Fact]

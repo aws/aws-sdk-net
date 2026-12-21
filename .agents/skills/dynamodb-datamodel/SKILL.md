@@ -9,20 +9,6 @@ The DynamoDB DataModel (object persistence) API lives in
 `sdk/src/Services/DynamoDBv2/Custom/DataModel/`. This file captures the non-obvious structure and the
 traps that have repeatedly produced bugs — it is not a full inventory of the API.
 
-## Files
-
-- `Context.cs` / `ContextInternal.cs` — `DynamoDBContext`: save, load, and the document/object conversion.
-  The synchronous and asynchronous entry points are split into `*.Sync.cs` and `*.Async.cs`.
-- `InternalModel.cs` — the configuration model (`ItemStorageConfig`, `StorageConfig`, `PropertyStorage`)
-  and `ItemStorageConfigCache`, which builds and caches it.
-- `Utils.cs` — reflection helpers: member discovery, instantiation, constructor selection.
-- `Attributes.cs` — the public `DynamoDB*Attribute` surface.
-- `ContextBuilder.cs` / `IDynamoDBContextBuilder.cs` — `DynamoDBContextBuilder`, including
-  `AddDefaultConverter`.
-- `Configs.cs` plus the per-operation `*Config.cs` files — V4 replaced the generic
-  `DynamoDBOperationConfig` with operation-specific config objects.
-- `TransactWrite.cs` / `TransactGet.cs` / `BatchGet.cs` / `BatchWrite.cs` — batch and transaction paths.
-
 ## Configuration build order
 
 `ItemStorageConfigCache.CreateStorageConfig` runs, in order:
@@ -194,13 +180,6 @@ never succeed, and add a complement test proving the near-miss case still round-
 
 ### Remediation text has to be true for the types that reach it
 
-Two separate findings were about nothing but misleading advice in an error message, so it is worth
-treating as its own risk. The unsupported-type error told every type without a parameterless constructor
-to retarget to .NET 8, which does not help an abstract, interface or open-generic type, since those
-deliberately never bind. The type-mismatch error told users to pick a type the member's type "converts to
-implicitly", while the validator rejects C# implicit conversions the reflection binder does not perform.
-Both sent users toward a model that would still be rejected.
-
 When a message names a remediation, check it against the set of types that can actually reach that throw,
 and assert the wording in a test so it cannot drift back.
 
@@ -307,10 +286,7 @@ command line: as global properties they propagate into the SDK's `ProjectReferen
 ## Attribute casing (AttributeCasing / CaseMode)
 
 How `[DynamoDBTable]` decides DynamoDB attribute-name casing, and the `AttributeCasing` / `CaseMode`
-feature (GitHub #1162) that extends camelCase to nested objects. Code is in
-`Attributes.cs` (`CaseMode`, `DynamoDBTableAttribute`), `InternalModel.cs` (`ResolveCaseMode`,
-config build + cache), `Utils.cs` (the per-mode policy helpers), and `ContextInternal.cs` (the
-serialize/expression/condition paths).
+feature (GitHub #1162) that extends camelCase to nested objects.
 
 ### The non-obvious semantics
 
@@ -328,11 +304,7 @@ serialize/expression/condition paths).
   nested) and is the **only** mode that does not cascade to nested objects. Confined to
   `Utils.GetInheritableCasing` (returns `null` for it); everything else cascades.
 
-### Precedence (`ResolveCaseMode`)
-
-1. `AttributeCasing != Unset` wins (incl. explicit `PascalCase`) → declares own casing.
-2. else obsolete `LowerCamelCaseProperties == true` → `LegacyCamelCase` → declares own casing.
-3. else `PascalCase`, does **not** declare own casing (so nested instances may inherit).
+### Inheritance gate
 
 The inheritance gate keys off `ItemStorageConfig.DeclaresOwnCasing`, not the resolved mode value —
 that is what makes an explicit `PascalCase` block inheritance while an `Unset` does not. `ResolveCaseMode`
@@ -381,10 +353,3 @@ wrote. All of these seed `InheritedAttributeCasing` (with save/restore):
   own-casing PascalCase declaration. Otherwise such a type would silently inherit a new `CamelCase`
   parent and rename stored attributes on upgrade. Both the obsolete bool constructor and the named
   property route through this.
-
-### Tests
-
-`sdk/test/Services/DynamoDBv2/UnitTests/Custom/DataModel/AttributeCasingTests.cs` — mocked
-`IAmazonDynamoDB`, `DisableFetchingTableMetadata = true`. Covers each mode, nested inheritance and
-explicit-PascalCase blocking, flattened-leaf casing for scan/query/expression, and the explicit-`false`
-back-compat cases. Each fix has a regression test that fails when the fix is reverted.

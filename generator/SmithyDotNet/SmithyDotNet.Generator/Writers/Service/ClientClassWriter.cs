@@ -119,59 +119,59 @@ public sealed class ClientClassWriter(GenerationContext context, string modelFil
         var client = $"{_clientName}Client";
         var config = _configName;
 
-        DocumentationFormatter.WriteConstructorDocumentation(writer,DefaultCredentialsSummary());
+        DocumentationFormatter.WriteConstructorDocumentation(writer, DefaultCredentialsSummary());
         writer.WriteLine($"public {client}() : base(new {config}()) {{ }}");
         writer.WriteLine();
 
-        DocumentationFormatter.WriteConstructorDocumentation(writer,DefaultCredentialsSummary(), ("region", "The region to connect."));
+        DocumentationFormatter.WriteConstructorDocumentation(writer, DefaultCredentialsSummary(), ("region", "The region to connect."));
         writer.WriteLine($"public {client}(RegionEndpoint region) : base(new {config} {{ RegionEndpoint = region }}) {{ }}");
         writer.WriteLine();
 
-        DocumentationFormatter.WriteConstructorDocumentation(writer,DefaultCredentialsSummary(), ("config", $"The {client} Configuration Object"));
+        DocumentationFormatter.WriteConstructorDocumentation(writer, DefaultCredentialsSummary(), ("config", $"The {client} Configuration Object"));
         writer.WriteLine($"public {client}({config} config) : base(config) {{ }}");
         writer.WriteLine();
 
-        DocumentationFormatter.WriteConstructorDocumentation(writer,[$"Constructs {client} with AWS Credentials"], ("credentials", "AWS Credentials"));
+        DocumentationFormatter.WriteConstructorDocumentation(writer, [$"Constructs {client} with AWS Credentials"], ("credentials", "AWS Credentials"));
         writer.WriteLine($"public {client}(AWSCredentials credentials)");
         writer.OpenBlock($"    : this(credentials, new {config}())", () => { });
         writer.WriteLine();
 
-        DocumentationFormatter.WriteConstructorDocumentation(writer,[$"Constructs {client} with AWS Credentials"], ("credentials", "AWS Credentials"), ("region", "The region to connect."));
+        DocumentationFormatter.WriteConstructorDocumentation(writer, [$"Constructs {client} with AWS Credentials"], ("credentials", "AWS Credentials"), ("region", "The region to connect."));
         writer.WriteLine($"public {client}(AWSCredentials credentials, RegionEndpoint region)");
         writer.OpenBlock($"    : this(credentials, new {config} {{ RegionEndpoint = region }})", () => { });
         writer.WriteLine();
 
-        DocumentationFormatter.WriteConstructorDocumentation(writer,[$"Constructs {client} with AWS Credentials and an", $"{client} Configuration object."], ("credentials", "AWS Credentials"), ("clientConfig", $"The {client} Configuration Object"));
+        DocumentationFormatter.WriteConstructorDocumentation(writer, [$"Constructs {client} with AWS Credentials and an", $"{client} Configuration object."], ("credentials", "AWS Credentials"), ("clientConfig", $"The {client} Configuration Object"));
         writer.WriteLine($"public {client}(AWSCredentials credentials, {config} clientConfig)");
         writer.OpenBlock("    : base(credentials, clientConfig)", () => { });
         writer.WriteLine();
 
-        DocumentationFormatter.WriteConstructorDocumentation(writer,AccessKeySummary(), ("awsAccessKeyId", "AWS Access Key ID"), ("awsSecretAccessKey", "AWS Secret Access Key"));
+        DocumentationFormatter.WriteConstructorDocumentation(writer, AccessKeySummary(), ("awsAccessKeyId", "AWS Access Key ID"), ("awsSecretAccessKey", "AWS Secret Access Key"));
         writer.WriteLine($"public {client}(string awsAccessKeyId, string awsSecretAccessKey)");
         writer.OpenBlock($"    : this(awsAccessKeyId, awsSecretAccessKey, new {config}())", () => { });
         writer.WriteLine();
 
-        DocumentationFormatter.WriteConstructorDocumentation(writer,AccessKeySummary(), ("awsAccessKeyId", "AWS Access Key ID"), ("awsSecretAccessKey", "AWS Secret Access Key"), ("region", "The region to connect."));
+        DocumentationFormatter.WriteConstructorDocumentation(writer, AccessKeySummary(), ("awsAccessKeyId", "AWS Access Key ID"), ("awsSecretAccessKey", "AWS Secret Access Key"), ("region", "The region to connect."));
         writer.WriteLine($"public {client}(string awsAccessKeyId, string awsSecretAccessKey, RegionEndpoint region)");
         writer.OpenBlock($"    : this(awsAccessKeyId, awsSecretAccessKey, new {config} {{ RegionEndpoint = region }})", () => { });
         writer.WriteLine();
 
-        DocumentationFormatter.WriteConstructorDocumentation(writer,[$"Constructs {client} with AWS Access Key ID, AWS Secret Key and an", $"{client} Configuration object. "], ("awsAccessKeyId", "AWS Access Key ID"), ("awsSecretAccessKey", "AWS Secret Access Key"), ("clientConfig", $"The {client} Configuration Object"));
+        DocumentationFormatter.WriteConstructorDocumentation(writer, [$"Constructs {client} with AWS Access Key ID, AWS Secret Key and an", $"{client} Configuration object. "], ("awsAccessKeyId", "AWS Access Key ID"), ("awsSecretAccessKey", "AWS Secret Access Key"), ("clientConfig", $"The {client} Configuration Object"));
         writer.WriteLine($"public {client}(string awsAccessKeyId, string awsSecretAccessKey, {config} clientConfig)");
         writer.OpenBlock("    : base(awsAccessKeyId, awsSecretAccessKey, clientConfig)", () => { });
         writer.WriteLine();
 
-        DocumentationFormatter.WriteConstructorDocumentation(writer,AccessKeySummary(), ("awsAccessKeyId", "AWS Access Key ID"), ("awsSecretAccessKey", "AWS Secret Access Key"), ("awsSessionToken", "AWS Session Token"));
+        DocumentationFormatter.WriteConstructorDocumentation(writer, AccessKeySummary(), ("awsAccessKeyId", "AWS Access Key ID"), ("awsSecretAccessKey", "AWS Secret Access Key"), ("awsSessionToken", "AWS Session Token"));
         writer.WriteLine($"public {client}(string awsAccessKeyId, string awsSecretAccessKey, string awsSessionToken)");
         writer.OpenBlock($"    : this(awsAccessKeyId, awsSecretAccessKey, awsSessionToken, new {config}())", () => { });
         writer.WriteLine();
 
-        DocumentationFormatter.WriteConstructorDocumentation(writer,AccessKeySummary(), ("awsAccessKeyId", "AWS Access Key ID"), ("awsSecretAccessKey", "AWS Secret Access Key"), ("awsSessionToken", "AWS Session Token"), ("region", "The region to connect."));
+        DocumentationFormatter.WriteConstructorDocumentation(writer, AccessKeySummary(), ("awsAccessKeyId", "AWS Access Key ID"), ("awsSecretAccessKey", "AWS Secret Access Key"), ("awsSessionToken", "AWS Session Token"), ("region", "The region to connect."));
         writer.WriteLine($"public {client}(string awsAccessKeyId, string awsSecretAccessKey, string awsSessionToken, RegionEndpoint region)");
         writer.OpenBlock($"    : this(awsAccessKeyId, awsSecretAccessKey, awsSessionToken, new {config} {{ RegionEndpoint = region }})", () => { });
         writer.WriteLine();
 
-        DocumentationFormatter.WriteConstructorDocumentation(writer,[$"Constructs {client} with AWS Access Key ID, AWS Secret Key and an", $"{client} Configuration object. "], ("awsAccessKeyId", "AWS Access Key ID"), ("awsSecretAccessKey", "AWS Secret Access Key"), ("awsSessionToken", "AWS Session Token"), ("clientConfig", $"The {client} Configuration Object"));
+        DocumentationFormatter.WriteConstructorDocumentation(writer, [$"Constructs {client} with AWS Access Key ID, AWS Secret Key and an", $"{client} Configuration object. "], ("awsAccessKeyId", "AWS Access Key ID"), ("awsSecretAccessKey", "AWS Secret Access Key"), ("awsSessionToken", "AWS Session Token"), ("clientConfig", $"The {client} Configuration Object"));
         writer.WriteLine($"public {client}(string awsAccessKeyId, string awsSecretAccessKey, string awsSessionToken, {config} clientConfig)");
         writer.OpenBlock("    : base(awsAccessKeyId, awsSecretAccessKey, awsSessionToken, clientConfig)", () => { });
         writer.WriteLine();
