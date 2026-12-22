@@ -77,6 +77,26 @@ namespace Amazon.DSQL.Model
         internal bool IsSetDeletionProtectionEnabled() => this.DeletionProtectionEnabled.HasValue;
 
         /// <summary>
+        /// Gets and sets the property EarlyAccess. 
+        /// <para>
+        /// The early-access features that you requested for the created cluster.
+        /// </para>
+        /// <para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
+        /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
+        /// </summary>
+        [AWSProperty(Max = 32)]
+        public List<string> EarlyAccess { get; set; } = AWSConfigs.InitializeCollections ? new List<string>() : null;
+
+        /// <summary>
+        /// Checks to see if the EarlyAccess property is set.
+        /// </summary>
+        internal bool IsSetEarlyAccess() => this.EarlyAccess != null && (this.EarlyAccess.Count > 0 || !AWSConfigs.InitializeCollections);
+
+        /// <summary>
         /// Gets and sets the property EncryptionDetails. 
         /// <para>
         /// The encryption configuration for the cluster that was specified during the creation
@@ -102,6 +122,20 @@ namespace Amazon.DSQL.Model
         /// Checks to see if the Endpoint property is set.
         /// </summary>
         internal bool IsSetEndpoint() => this.Endpoint != null;
+
+        /// <summary>
+        /// Gets and sets the property Ephemeral. 
+        /// <para>
+        /// When Aurora DSQL deletes the created cluster automatically. Absent if the cluster
+        /// isn't ephemeral.
+        /// </para>
+        /// </summary>
+        public EphemeralDetails Ephemeral { get; set; }
+
+        /// <summary>
+        /// Checks to see if the Ephemeral property is set.
+        /// </summary>
+        internal bool IsSetEphemeral() => this.Ephemeral != null;
 
         /// <summary>
         /// Gets and sets the property Identifier. 
@@ -190,5 +224,24 @@ namespace Amazon.DSQL.Model
         /// Checks to see if the Status property is set.
         /// </summary>
         internal bool IsSetStatus() => this.Status != null;
+
+        /// <summary>
+        /// Gets and sets the property Versions. 
+        /// <para>
+        /// The major versions of the created cluster, with the action and status of each.
+        /// </para>
+        /// <para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
+        /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
+        /// </summary>
+        public List<VersionEntryResponse> Versions { get; set; } = AWSConfigs.InitializeCollections ? new List<VersionEntryResponse>() : null;
+
+        /// <summary>
+        /// Checks to see if the Versions property is set.
+        /// </summary>
+        internal bool IsSetVersions() => this.Versions != null && (this.Versions.Count > 0 || !AWSConfigs.InitializeCollections);
     }
 }

@@ -73,6 +73,13 @@ namespace Amazon.DSQL.Model.Internal.MarshallTransformations
                     continue;
                 }
 
+                if (context.TestExpression("earlyAccess", targetDepth, ref reader))
+                {
+                    var unmarshaller = new JsonListUnmarshaller<string, StringUnmarshaller>(StringUnmarshaller.Instance);
+                    unmarshalledObject.EarlyAccess = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
                 if (context.TestExpression("encryptionDetails", targetDepth, ref reader))
                 {
                     var unmarshaller = EncryptionDetailsUnmarshaller.Instance;
@@ -84,6 +91,13 @@ namespace Amazon.DSQL.Model.Internal.MarshallTransformations
                 {
                     var unmarshaller = StringUnmarshaller.Instance;
                     unmarshalledObject.Endpoint = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
+                if (context.TestExpression("ephemeral", targetDepth, ref reader))
+                {
+                    var unmarshaller = EphemeralDetailsUnmarshaller.Instance;
+                    unmarshalledObject.Ephemeral = unmarshaller.Unmarshall(context, ref reader);
                     continue;
                 }
 
@@ -126,6 +140,13 @@ namespace Amazon.DSQL.Model.Internal.MarshallTransformations
                 {
                     var unmarshaller = StringUnmarshaller.Instance;
                     unmarshalledObject.Status = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
+                if (context.TestExpression("versions", targetDepth, ref reader))
+                {
+                    var unmarshaller = new JsonListUnmarshaller<VersionEntryResponse, VersionEntryResponseUnmarshaller>(VersionEntryResponseUnmarshaller.Instance);
+                    unmarshalledObject.Versions = unmarshaller.Unmarshall(context, ref reader);
                     continue;
                 }
             }

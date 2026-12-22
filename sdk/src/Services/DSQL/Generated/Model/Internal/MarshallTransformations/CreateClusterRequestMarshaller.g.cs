@@ -88,6 +88,21 @@ namespace Amazon.DSQL.Model.Internal.MarshallTransformations
                 context.Writer.WritePropertyName("deletionProtectionEnabled");
                 context.Writer.WriteBooleanValue(publicRequest.DeletionProtectionEnabled.Value);
             }
+            if (publicRequest.IsSetEarlyAccess())
+            {
+                context.Writer.WritePropertyName("earlyAccess");
+                context.Writer.WriteStartArray();
+                foreach (var publicRequestEarlyAccessListValue in publicRequest.EarlyAccess)
+                {
+                    context.Writer.WriteStringValue(publicRequestEarlyAccessListValue);
+                }
+                context.Writer.WriteEndArray();
+            }
+            if (publicRequest.IsSetEphemeral())
+            {
+                context.Writer.WritePropertyName("ephemeral");
+                context.Writer.WriteStringValue(publicRequest.Ephemeral);
+            }
             if (publicRequest.IsSetKmsEncryptionKey())
             {
                 context.Writer.WritePropertyName("kmsEncryptionKey");
@@ -149,6 +164,21 @@ namespace Amazon.DSQL.Model.Internal.MarshallTransformations
                     context.Writer.WriteStringValue(publicRequestTagsValue);
                 }
                 context.Writer.WriteEndObject();
+            }
+            if (publicRequest.IsSetVersions())
+            {
+                context.Writer.WritePropertyName("versions");
+                context.Writer.WriteStartArray();
+                foreach (var publicRequestVersionsListValue in publicRequest.Versions)
+                {
+                    context.Writer.WriteStartObject();
+
+                    var marshaller = CreateClusterVersionEntryMarshaller.Instance;
+                    marshaller.Marshall(publicRequestVersionsListValue, context);
+
+                    context.Writer.WriteEndObject();
+                }
+                context.Writer.WriteEndArray();
             }
 
             writer.WriteEndObject();

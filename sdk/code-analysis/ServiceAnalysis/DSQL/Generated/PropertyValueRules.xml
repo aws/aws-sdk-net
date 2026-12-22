@@ -7,6 +7,12 @@
     <pattern>^[!-~]+$</pattern>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.DSQL.Model.CreateClusterRequest.Ephemeral</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^P(?:\d+W|(?:\d+D)?(?:T(?:\d+H)?(?:\d+M)?(?:\d+S)?)?)$</pattern>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.DSQL.Model.CreateClusterRequest.KmsEncryptionKey</property>
     <min>1</min>
     <max>2048</max>
@@ -259,6 +265,12 @@
     <pattern>^[a-z0-9]{26}$</pattern>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.DSQL.Model.CreateClusterVersionEntry.Version</property>
+    <min>10</min>
+    <max>11</max>
+    <pattern>^MVR\.[0-9]{4}\.[1-9][0-9]?$</pattern>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.DSQL.Model.KinesisTargetDefinition.RoleArn</property>
     <min>20</min>
     <max>2048</max>
@@ -309,5 +321,15 @@
     <property>Amazon.DSQL.Model.Timespec.Seconds</property>
     <min>0</min>
     <max>253402300799</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.DSQL.Model.VersionEntryResponse.StatusReason</property>
+    <max>1024</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.DSQL.Model.VersionEntryResponse.Version</property>
+    <min>10</min>
+    <max>11</max>
+    <pattern>^MVR\.[0-9]{4}\.[1-9][0-9]?$</pattern>
   </property-value-rule>
 </property-value-rules>

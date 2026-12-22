@@ -570,4 +570,111 @@ namespace Amazon.DSQL
             return FindValue(value);
         }
     }
+
+    /// <summary>
+    /// Constants used for properties of type VersionAction.
+    /// </summary>
+    public class VersionAction : ConstantClass
+    {
+        /// <summary>
+        /// Constant ALLOW for VersionAction
+        /// </summary>
+        public static readonly VersionAction ALLOW = new VersionAction("ALLOW");
+
+        /// <summary>
+        /// Constant CANCEL for VersionAction
+        /// </summary>
+        public static readonly VersionAction CANCEL = new VersionAction("CANCEL");
+
+        /// <summary>
+        /// Constant DECOMMISSION for VersionAction
+        /// </summary>
+        public static readonly VersionAction DECOMMISSION = new VersionAction("DECOMMISSION");
+
+        /// <summary>
+        /// Constant DEFAULT for VersionAction
+        /// </summary>
+        public static readonly VersionAction DEFAULT = new VersionAction("DEFAULT");
+
+        /// <summary>
+        /// Constant DRAIN for VersionAction
+        /// </summary>
+        public static readonly VersionAction DRAIN = new VersionAction("DRAIN");
+
+        /// <summary>
+        /// Constructs a custom VersionAction for a value not among the defined constants.
+        /// </summary>
+        public VersionAction(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static VersionAction FindValue(string value)
+        {
+            return FindValue<VersionAction>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator VersionAction(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type VersionStatus.
+    /// </summary>
+    public class VersionStatus : ConstantClass
+    {
+        /// <summary>
+        /// Constant COMPLETE for VersionStatus
+        /// </summary>
+        public static readonly VersionStatus COMPLETE = new VersionStatus("COMPLETE");
+
+        /// <summary>
+        /// Constant FAILED for VersionStatus
+        /// </summary>
+        public static readonly VersionStatus FAILED = new VersionStatus("FAILED");
+
+        /// <summary>
+        /// Constant IN_PROGRESS for VersionStatus
+        /// </summary>
+        public static readonly VersionStatus IN_PROGRESS = new VersionStatus("IN_PROGRESS");
+
+        /// <summary>
+        /// Constant PENDING_MULTI_REGION_SYNC for VersionStatus
+        /// </summary>
+        public static readonly VersionStatus PENDING_MULTI_REGION_SYNC = new VersionStatus("PENDING_MULTI_REGION_SYNC");
+
+        /// <summary>
+        /// Constructs a custom VersionStatus for a value not among the defined constants.
+        /// </summary>
+        public VersionStatus(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static VersionStatus FindValue(string value)
+        {
+            return FindValue<VersionStatus>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator VersionStatus(string value)
+        {
+            return FindValue(value);
+        }
+    }
 }

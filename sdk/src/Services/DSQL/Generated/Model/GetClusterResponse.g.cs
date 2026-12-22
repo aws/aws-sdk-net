@@ -107,6 +107,26 @@ namespace Amazon.DSQL.Model
         internal bool IsSetDeletionTime() => this.DeletionTime.HasValue;
 
         /// <summary>
+        /// Gets and sets the property EarlyAccess. 
+        /// <para>
+        /// The early-access features that are in effect on the cluster.
+        /// </para>
+        /// <para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
+        /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
+        /// </summary>
+        [AWSProperty(Max = 32)]
+        public List<string> EarlyAccess { get; set; } = AWSConfigs.InitializeCollections ? new List<string>() : null;
+
+        /// <summary>
+        /// Checks to see if the EarlyAccess property is set.
+        /// </summary>
+        internal bool IsSetEarlyAccess() => this.EarlyAccess != null && (this.EarlyAccess.Count > 0 || !AWSConfigs.InitializeCollections);
+
+        /// <summary>
         /// Gets and sets the property EncryptionDetails. 
         /// <para>
         /// The current encryption configuration details for the cluster.
@@ -131,6 +151,19 @@ namespace Amazon.DSQL.Model
         /// Checks to see if the Endpoint property is set.
         /// </summary>
         internal bool IsSetEndpoint() => this.Endpoint != null;
+
+        /// <summary>
+        /// Gets and sets the property Ephemeral. 
+        /// <para>
+        /// When Aurora DSQL deletes the cluster automatically. Present only on ephemeral clusters.
+        /// </para>
+        /// </summary>
+        public EphemeralDetails Ephemeral { get; set; }
+
+        /// <summary>
+        /// Checks to see if the Ephemeral property is set.
+        /// </summary>
+        internal bool IsSetEphemeral() => this.Ephemeral != null;
 
         /// <summary>
         /// Gets and sets the property Identifier. 
@@ -170,8 +203,8 @@ namespace Amazon.DSQL.Model
         /// <summary>
         /// Gets and sets the property MultiRegionProperties. 
         /// <para>
-        /// The current multi-Region cluster configuration, which includes the linked clusters
-        /// and, for a cluster that has a witness Region, the witness Region.
+        /// The current multi-Region cluster configuration, which includes the peer clusters and,
+        /// for a cluster that has a witness Region, the witness Region.
         /// </para>
         /// </summary>
         public MultiRegionProperties MultiRegionProperties { get; set; }
@@ -252,5 +285,25 @@ namespace Amazon.DSQL.Model
         /// Checks to see if the Tags property is set.
         /// </summary>
         internal bool IsSetTags() => this.Tags != null && (this.Tags.Count > 0 || !AWSConfigs.InitializeCollections);
+
+        /// <summary>
+        /// Gets and sets the property Versions. 
+        /// <para>
+        /// The major versions of the cluster. Each entry shows the version, the most recent action
+        /// for it, and the status of that action.
+        /// </para>
+        /// <para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
+        /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
+        /// </summary>
+        public List<VersionEntryResponse> Versions { get; set; } = AWSConfigs.InitializeCollections ? new List<VersionEntryResponse>() : null;
+
+        /// <summary>
+        /// Checks to see if the Versions property is set.
+        /// </summary>
+        internal bool IsSetVersions() => this.Versions != null && (this.Versions.Count > 0 || !AWSConfigs.InitializeCollections);
     }
 }

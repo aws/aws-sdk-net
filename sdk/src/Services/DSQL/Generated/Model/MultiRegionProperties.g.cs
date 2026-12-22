@@ -30,8 +30,8 @@ using Amazon.Runtime.Internal;
 namespace Amazon.DSQL.Model
 {
     /// <summary>
-    /// Defines the structure for multi-Region cluster configurations, including the set of
-    /// linked clusters and, for a cluster that has a witness Region, the witness Region.
+    /// Defines the structure for multi-Region cluster configurations, including the peer
+    /// clusters and, for a cluster that has a witness Region, the witness Region.
     /// </summary>
     public partial class MultiRegionProperties
     {

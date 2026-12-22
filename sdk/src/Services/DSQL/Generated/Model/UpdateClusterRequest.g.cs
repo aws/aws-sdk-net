@@ -189,6 +189,10 @@ namespace Amazon.DSQL.Model
         /// opt the cluster out of point-in-time recovery, specify 0. If you omit this parameter,
         /// the recovery period doesn't change.
         /// </para>
+        ///  
+        /// <para>
+        /// You can't specify a value greater than 0 for an ephemeral cluster.
+        /// </para>
         /// </summary>
         [AWSProperty(Min = 0, Max = 35)]
         public int? RecoveryPeriodInDays { get; set; }
