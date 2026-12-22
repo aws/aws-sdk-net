@@ -18551,6 +18551,11 @@ namespace Amazon.EC2
         public static readonly IpamPolicyResourceType LambdaNetworkConnector = new IpamPolicyResourceType("lambda-network-connector");
 
         /// <summary>
+        /// Constant Nlb for IpamPolicyResourceType
+        /// </summary>
+        public static readonly IpamPolicyResourceType Nlb = new IpamPolicyResourceType("nlb");
+
+        /// <summary>
         /// Constant Rds for IpamPolicyResourceType
         /// </summary>
         public static readonly IpamPolicyResourceType Rds = new IpamPolicyResourceType("rds");

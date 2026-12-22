@@ -69,6 +69,11 @@ namespace Amazon.EC2.Model
         /// </para>
         ///  </li> <li> 
         /// <para>
+        ///  <c>association.transit-gateway-policy-table-id</c> - The ID of the policy table for
+        /// the transit gateway.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
         ///  <c>resource-id</c> - The ID of the resource.
         /// </para>
         ///  </li> <li> 

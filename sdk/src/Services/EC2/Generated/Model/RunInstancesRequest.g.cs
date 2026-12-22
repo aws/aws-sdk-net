@@ -42,8 +42,13 @@ namespace Amazon.EC2.Model
     /// types</a>. </para> </li> <li> <para> If you don't specify a security group ID, we
     /// use the default security group for the VPC. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-network-security.html">Security
     /// groups</a>. </para> </li> <li> <para> If any of the AMIs have a product code attached
-    /// for which the user has not subscribed, the request fails. </para> </li> </ul> <para>
-    /// You can create a <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-launch-templates.html">launch
+    /// for which the user has not subscribed, the request fails. </para> </li> <li> <para>
+    /// You can no longer launch an instance from an Amazon S3-backed AMI. The request fails
+    /// with the <c>UnsupportedOperation</c> error and the following message: <c>Amazon S3-backed
+    /// AMI ami-id can no longer be used to launch instances. Use an Amazon EBS-backed AMI
+    /// instead.</c> Amazon EC2 returns the same error when you specify <c>DryRun</c>. This
+    /// restriction applies whether you specify the AMI directly on the request or through
+    /// a launch template. </para> </li> </ul> <para> You can create a <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-launch-templates.html">launch
     /// template</a>, which is a resource that contains the parameters to launch an instance.
     /// When you launch an instance using <a>RunInstances</a>, you can specify the launch
     /// template instead of specifying the launch parameters. </para> <para> To ensure faster
@@ -73,7 +78,7 @@ namespace Amazon.EC2.Model
         /// <summary>
         /// Instantiates RunInstancesRequest with the parameterized properties
         /// </summary>
-        /// <param name="imageId">The ID of the AMI. An AMI ID is required to launch an instance and must be specified   here or in a launch template.</param>
+        /// <param name="imageId">The ID of the AMI. An AMI ID is required to launch an instance and must be specified   here or in a launch template.   You can no longer use an Amazon S3-backed AMI to launch an instance, whether   specified directly here or through a launch template. Use an Amazon EBS-backed AMI   instead.</param>
         /// <param name="minCount">The minimum number of instances to launch. If you specify a value that is more   capacity than Amazon EC2 can provide in the target Availability Zone, Amazon EC2 does   not launch any instances.   Constraints: Between 1 and the quota for the specified instance type for your account for this Region.   For more information, see <a href="https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-instance-quotas.html">Amazon EC2 instance type quotas</a>.</param>
         /// <param name="maxCount">The maximum number of instances to launch. If you specify a value that is more   capacity than Amazon EC2 can launch in the target Availability Zone, Amazon EC2    launches the largest possible number of instances above the specified minimum   count.   Constraints: Between 1 and the quota for the specified instance type for your account for this Region.    For more information, see <a href="https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-instance-quotas.html">Amazon EC2 instance type quotas</a>.</param>
         public RunInstancesRequest(string imageId, int? minCount, int? maxCount)
@@ -393,6 +398,11 @@ namespace Amazon.EC2.Model
         /// <para>
         /// The ID of the AMI. An AMI ID is required to launch an instance and must be specified
         /// here or in a launch template.
+        /// </para>
+        ///  
+        /// <para>
+        /// You can no longer use an Amazon S3-backed AMI to launch an instance, whether specified
+        /// directly here or through a launch template. Use an Amazon EBS-backed AMI instead.
         /// </para>
         /// </summary>
         public string ImageId { get; set; }
@@ -888,6 +898,10 @@ namespace Amazon.EC2.Model
         ///  </li> <li> 
         /// <para>
         /// Network interfaces
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// Secondary interfaces
         /// </para>
         ///  </li> </ul> 
         /// <para>

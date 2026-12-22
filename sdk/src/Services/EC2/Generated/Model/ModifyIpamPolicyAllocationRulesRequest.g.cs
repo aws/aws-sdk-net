@@ -133,6 +133,10 @@ namespace Amazon.EC2.Model
         /// </para>
         ///  </li> <li> 
         /// <para>
+        /// Network Load Balancers
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
         /// Amazon RDS
         /// </para>
         ///  </li> <li> 

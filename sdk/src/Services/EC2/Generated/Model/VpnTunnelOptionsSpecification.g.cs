@@ -67,7 +67,7 @@ namespace Amazon.EC2.Model
         /// </para>
         ///  
         /// <para>
-        /// Default: <c>30</c> 
+        /// Default: <c>40</c> 
         /// </para>
         /// </summary>
         public int? DPDTimeoutSeconds { get; set; }

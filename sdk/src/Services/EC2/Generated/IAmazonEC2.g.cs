@@ -34116,6 +34116,15 @@ namespace Amazon.EC2
         /// If any of the AMIs have a product code attached for which the user has not subscribed,
         /// the request fails.
         /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// You can no longer launch an instance from an Amazon S3-backed AMI. The request fails
+        /// with the <c>UnsupportedOperation</c> error and the following message: <c>Amazon S3-backed
+        /// AMI ami-id can no longer be used to launch instances. Use an Amazon EBS-backed AMI
+        /// instead.</c> Amazon EC2 returns the same error when you specify <c>DryRun</c>. This
+        /// restriction applies whether you specify the AMI directly on the request or through
+        /// a launch template.
+        /// </para>
         ///  </li> </ul> 
         /// <para>
         /// You can create a <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-launch-templates.html">launch
@@ -34196,6 +34205,15 @@ namespace Amazon.EC2
         /// <para>
         /// If any of the AMIs have a product code attached for which the user has not subscribed,
         /// the request fails.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// You can no longer launch an instance from an Amazon S3-backed AMI. The request fails
+        /// with the <c>UnsupportedOperation</c> error and the following message: <c>Amazon S3-backed
+        /// AMI ami-id can no longer be used to launch instances. Use an Amazon EBS-backed AMI
+        /// instead.</c> Amazon EC2 returns the same error when you specify <c>DryRun</c>. This
+        /// restriction applies whether you specify the AMI directly on the request or through
+        /// a launch template.
         /// </para>
         ///  </li> </ul> 
         /// <para>
