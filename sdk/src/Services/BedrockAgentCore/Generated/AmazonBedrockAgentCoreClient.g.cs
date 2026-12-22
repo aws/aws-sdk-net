@@ -8176,6 +8176,7 @@ namespace Amazon.BedrockAgentCore
         /// invalid and correct your request.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-2024-02-28/SearchRegistryRecords">REST API Reference for SearchRegistryRecords Operation</seealso>
+        [Obsolete("Legacy Amazon Bedrock AgentCore Registry reached end of support on 2026-10-30. Use AWS Agent Registry instead.")]
         public virtual SearchRegistryRecordsResponse SearchRegistryRecords(SearchRegistryRecordsRequest request)
         {
             var options = new Amazon.Runtime.Internal.InvokeOptions();
@@ -8185,6 +8186,7 @@ namespace Amazon.BedrockAgentCore
             return Invoke<SearchRegistryRecordsResponse>(request, options);
         }
 #else
+        [Obsolete("Legacy Amazon Bedrock AgentCore Registry reached end of support on 2026-10-30. Use AWS Agent Registry instead.")]
         internal virtual SearchRegistryRecordsResponse SearchRegistryRecords(SearchRegistryRecordsRequest request)
         {
             var options = new Amazon.Runtime.Internal.InvokeOptions();
@@ -8234,6 +8236,7 @@ namespace Amazon.BedrockAgentCore
         /// invalid and correct your request.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-2024-02-28/SearchRegistryRecords">REST API Reference for SearchRegistryRecords Operation</seealso>
+        [Obsolete("Legacy Amazon Bedrock AgentCore Registry reached end of support on 2026-10-30. Use AWS Agent Registry instead.")]
         public virtual Task<SearchRegistryRecordsResponse> SearchRegistryRecordsAsync(SearchRegistryRecordsRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
         {
             var options = new Amazon.Runtime.Internal.InvokeOptions();
