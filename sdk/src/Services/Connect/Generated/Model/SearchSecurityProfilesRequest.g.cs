@@ -31,7 +31,7 @@ namespace Amazon.Connect.Model
 {
     /// <summary>
     /// Container for the parameters to the SearchSecurityProfiles operation. Searches security
-    /// profiles in an Connect Customer instance, with optional filtering. <para> For information
+    /// profiles in a Connect Customer instance, with optional filtering. <para> For information
     /// about security profiles, see <a href="https://docs.aws.amazon.com/connect/latest/adminguide/connect-security-profiles.html">Security
     /// Profiles</a> in the <i>Connect Customer Administrator Guide</i>. For a mapping of
     /// the API name and user interface name of the security profile permissions, see <a href="https://docs.aws.amazon.com/connect/latest/adminguide/security-profile-list.html">List

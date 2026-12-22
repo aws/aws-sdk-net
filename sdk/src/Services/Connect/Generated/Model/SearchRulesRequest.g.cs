@@ -30,7 +30,7 @@ using Amazon.Runtime.Internal;
 namespace Amazon.Connect.Model
 {
     /// <summary>
-    /// Container for the parameters to the SearchRules operation. Searches rules in an Connect
+    /// Container for the parameters to the SearchRules operation. Searches rules in a Connect
     /// Customer instance, with optional filtering.
     /// </summary>
     public partial class SearchRulesRequest : AmazonConnectRequest

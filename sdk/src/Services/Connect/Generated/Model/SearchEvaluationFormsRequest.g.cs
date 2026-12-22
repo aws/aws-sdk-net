@@ -31,7 +31,7 @@ namespace Amazon.Connect.Model
 {
     /// <summary>
     /// Container for the parameters to the SearchEvaluationForms operation. Searches evaluation
-    /// forms in an Connect Customer instance, with optional filtering. <para> <b>Use cases</b>
+    /// forms in a Connect Customer instance, with optional filtering. <para> <b>Use cases</b>
     /// </para> <para> Following are common uses cases for this API: </para> <ul> <li> <para>
     /// List all evaluation forms in an instance. </para> </li> <li> <para> Find all evaluation
     /// forms that meet specific criteria, such as Title, Description, Status, and more. </para>

@@ -156,7 +156,7 @@ namespace Amazon.Connect.Model
         /// <summary>
         /// Gets and sets the property RelatedContactId. 
         /// <para>
-        /// The identifier of an Connect Customer contact related to the new assistant contact.
+        /// The identifier of a Connect Customer contact related to the new assistant contact.
         /// </para>
         ///  <note> 
         /// <para>

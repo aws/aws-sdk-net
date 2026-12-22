@@ -31,7 +31,7 @@ namespace Amazon.Connect.Model
 {
     /// <summary>
     /// Container for the parameters to the SearchContactEvaluations operation. Searches contact
-    /// evaluations in an Connect Customer instance, with optional filtering. <para> <b>Use
+    /// evaluations in a Connect Customer instance, with optional filtering. <para> <b>Use
     /// cases</b> </para> <para> Following are common uses cases for this API: </para> <ul>
     /// <li> <para> Find contact evaluations by using specific search criteria. </para> </li>
     /// <li> <para> Find contact evaluations that are tagged with a specific set of tags.

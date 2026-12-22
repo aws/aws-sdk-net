@@ -31,7 +31,7 @@ namespace Amazon.Connect.Model
 {
     /// <summary>
     /// Container for the parameters to the SearchUserHierarchyGroups operation. Searches
-    /// UserHierarchyGroups in an Connect Customer instance, with optional filtering. <important>
+    /// UserHierarchyGroups in a Connect Customer instance, with optional filtering. <important>
     /// <para> The UserHierarchyGroup with <c>"LevelId": "0"</c> is the foundation for building
     /// levels on top of an instance. It is not user-definable, nor is it visible in the UI.
     /// </para> </important>

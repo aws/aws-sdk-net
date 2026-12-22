@@ -31,7 +31,7 @@ namespace Amazon.Connect.Model
 {
     /// <summary>
     /// Container for the parameters to the SearchResourceTags operation. Searches tags used
-    /// in an Connect Customer instance using optional search criteria.
+    /// in a Connect Customer instance using optional search criteria.
     /// </summary>
     public partial class SearchResourceTagsRequest : AmazonConnectRequest
     {

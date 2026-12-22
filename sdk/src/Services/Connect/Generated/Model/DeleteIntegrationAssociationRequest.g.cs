@@ -31,7 +31,7 @@ namespace Amazon.Connect.Model
 {
     /// <summary>
     /// Container for the parameters to the DeleteIntegrationAssociation operation. Deletes
-    /// an Amazon Web Services resource association from an Connect Customer instance. The
+    /// an Amazon Web Services resource association from a Connect Customer instance. The
     /// association must not have any use cases associated with it.
     /// </summary>
     public partial class DeleteIntegrationAssociationRequest : AmazonConnectRequest

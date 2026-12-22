@@ -31,7 +31,7 @@ namespace Amazon.Connect.Model
 {
     /// <summary>
     /// Container for the parameters to the SearchHoursOfOperations operation. Searches the
-    /// hours of operation in an Connect Customer instance, with optional filtering.
+    /// hours of operation in a Connect Customer instance, with optional filtering.
     /// </summary>
     public partial class SearchHoursOfOperationsRequest : AmazonConnectRequest
     {

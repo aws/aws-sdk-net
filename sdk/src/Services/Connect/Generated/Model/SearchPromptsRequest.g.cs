@@ -30,7 +30,7 @@ using Amazon.Runtime.Internal;
 namespace Amazon.Connect.Model
 {
     /// <summary>
-    /// Container for the parameters to the SearchPrompts operation. Searches prompts in an
+    /// Container for the parameters to the SearchPrompts operation. Searches prompts in a
     /// Connect Customer instance, with optional filtering.
     /// </summary>
     public partial class SearchPromptsRequest : AmazonConnectRequest

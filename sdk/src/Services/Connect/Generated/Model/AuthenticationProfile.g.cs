@@ -145,7 +145,7 @@ namespace Amazon.Connect.Model
         /// <para>
         /// Shows whether the authentication profile is the default authentication profile for
         /// the Connect Customer instance. The default authentication profile applies to all agents
-        /// in an Connect Customer instance, unless overridden by another authentication profile.
+        /// in a Connect Customer instance, unless overridden by another authentication profile.
         /// </para>
         /// </summary>
         public bool? IsDefault { get; set; }

@@ -32,7 +32,7 @@ namespace Amazon.Connect.Model
     /// <summary>
     /// Container for the parameters to the AssociateApprovedOrigin operation. This API is
     /// in preview release for Connect Customer and is subject to change. <para> Associates
-    /// an approved origin to an Connect Customer instance. </para>
+    /// an approved origin to a Connect Customer instance. </para>
     /// </summary>
     public partial class AssociateApprovedOriginRequest : AmazonConnectRequest
     {

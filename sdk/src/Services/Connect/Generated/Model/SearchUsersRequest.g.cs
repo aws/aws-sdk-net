@@ -30,7 +30,7 @@ using Amazon.Runtime.Internal;
 namespace Amazon.Connect.Model
 {
     /// <summary>
-    /// Container for the parameters to the SearchUsers operation. Searches users in an Connect
+    /// Container for the parameters to the SearchUsers operation. Searches users in a Connect
     /// Customer instance, with optional filtering. <note> <para> <c>AfterContactWorkTimeLimit</c>
     /// is returned in milliseconds. </para> </note>
     /// </summary>

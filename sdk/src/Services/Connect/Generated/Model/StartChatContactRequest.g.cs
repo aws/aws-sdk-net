@@ -328,8 +328,8 @@ namespace Amazon.Connect.Model
         /// <summary>
         /// Gets and sets the property RelatedContactId. 
         /// <para>
-        /// The unique identifier for an Connect Customer contact. This identifier is related
-        /// to the chat starting.
+        /// The unique identifier for a Connect Customer contact. This identifier is related to
+        /// the chat starting.
         /// </para>
         ///  <note> 
         /// <para>

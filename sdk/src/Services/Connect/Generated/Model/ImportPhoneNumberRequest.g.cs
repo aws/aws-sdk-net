@@ -32,7 +32,7 @@ namespace Amazon.Connect.Model
     /// <summary>
     /// Container for the parameters to the ImportPhoneNumber operation. Imports a claimed
     /// phone number from an external service, such as Amazon Web Services End User Messaging,
-    /// into an Connect Customer instance. You can call this API only in the same Amazon Web
+    /// into a Connect Customer instance. You can call this API only in the same Amazon Web
     /// Services Region where the Connect Customer instance was created. <important> <para>
     /// Call the <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_DescribePhoneNumber.html">DescribePhoneNumber</a>
     /// API to verify the status of a previous <c>ImportPhoneNumber</c> operation. </para>

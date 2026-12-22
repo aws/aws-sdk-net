@@ -30,8 +30,8 @@ using Amazon.Runtime.Internal;
 namespace Amazon.Connect.Model
 {
     /// <summary>
-    /// Container for the parameters to the SearchQueues operation. Searches queues in an
-    /// Connect Customer instance, with optional filtering.
+    /// Container for the parameters to the SearchQueues operation. Searches queues in a Connect
+    /// Customer instance, with optional filtering.
     /// </summary>
     public partial class SearchQueuesRequest : AmazonConnectRequest
     {

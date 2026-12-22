@@ -31,7 +31,7 @@ namespace Amazon.Connect.Model
 {
     /// <summary>
     /// Container for the parameters to the CreateIntegrationAssociation operation. Creates
-    /// an Amazon Web Services resource association with an Connect Customer instance.
+    /// an Amazon Web Services resource association with a Connect Customer instance.
     /// </summary>
     public partial class CreateIntegrationAssociationRequest : AmazonConnectRequest
     {

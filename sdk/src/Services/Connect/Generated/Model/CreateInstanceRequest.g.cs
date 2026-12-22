@@ -31,12 +31,12 @@ namespace Amazon.Connect.Model
 {
     /// <summary>
     /// Container for the parameters to the CreateInstance operation. This API is in preview
-    /// release for Connect Customer and is subject to change. <para> Initiates an Connect
+    /// release for Connect Customer and is subject to change. <para> Initiates a Connect
     /// Customer instance with all the supported channels enabled. It does not attach any
     /// storage, such as Amazon Simple Storage Service (Amazon S3) or Amazon Kinesis. It also
     /// does not allow for any configurations on features, such as Contact Lens for Connect
     /// Customer. </para> <para> For more information, see <a href="https://docs.aws.amazon.com/connect/latest/adminguide/amazon-connect-instances.html">Create
-    /// an Connect Customer instance</a> in the <i>Connect Customer Administrator Guide</i>.
+    /// a Connect Customer instance</a> in the <i>Connect Customer Administrator Guide</i>.
     /// </para> <para> Connect Customer enforces a limit on the total number of instances
     /// that you can create or delete in 30 days. If you exceed this limit, you will get an
     /// error message indicating there has been an excessive number of attempts at creating

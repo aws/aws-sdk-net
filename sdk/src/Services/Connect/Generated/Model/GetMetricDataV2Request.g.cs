@@ -3328,7 +3328,7 @@ namespace Amazon.Connect.Model
         /// Gets and sets the property ResourceArn. 
         /// <para>
         /// The Amazon Resource Name (ARN) of the resource. This includes the <c>instanceId</c>
-        /// an Connect Customer instance.
+        /// a Connect Customer instance.
         /// </para>
         /// </summary>
         [AWSProperty(Required = true)]

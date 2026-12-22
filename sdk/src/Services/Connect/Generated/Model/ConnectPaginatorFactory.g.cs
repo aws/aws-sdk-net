@@ -81,6 +81,22 @@ namespace Amazon.Connect.Model
         }
 
         /// <summary>
+        /// Paginator for ListAnalyticsDashboards operation
+        /// </summary>
+        public IListAnalyticsDashboardsPaginator ListAnalyticsDashboards(ListAnalyticsDashboardsRequest request)
+        {
+            return new ListAnalyticsDashboardsPaginator(this.client, request);
+        }
+
+        /// <summary>
+        /// Paginator for ListAnalyticsWidgets operation
+        /// </summary>
+        public IListAnalyticsWidgetsPaginator ListAnalyticsWidgets(ListAnalyticsWidgetsRequest request)
+        {
+            return new ListAnalyticsWidgetsPaginator(this.client, request);
+        }
+
+        /// <summary>
         /// Paginator for ListApprovedOrigins operation
         /// </summary>
         public IListApprovedOriginsPaginator ListApprovedOrigins(ListApprovedOriginsRequest request)
@@ -598,6 +614,22 @@ namespace Amazon.Connect.Model
         public ISearchAgentStatusesPaginator SearchAgentStatuses(SearchAgentStatusesRequest request)
         {
             return new SearchAgentStatusesPaginator(this.client, request);
+        }
+
+        /// <summary>
+        /// Paginator for SearchAnalyticsDashboards operation
+        /// </summary>
+        public ISearchAnalyticsDashboardsPaginator SearchAnalyticsDashboards(SearchAnalyticsDashboardsRequest request)
+        {
+            return new SearchAnalyticsDashboardsPaginator(this.client, request);
+        }
+
+        /// <summary>
+        /// Paginator for SearchAnalyticsWidgets operation
+        /// </summary>
+        public ISearchAnalyticsWidgetsPaginator SearchAnalyticsWidgets(SearchAnalyticsWidgetsRequest request)
+        {
+            return new SearchAnalyticsWidgetsPaginator(this.client, request);
         }
 
         /// <summary>

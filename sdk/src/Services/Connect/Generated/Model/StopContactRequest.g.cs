@@ -34,8 +34,13 @@ namespace Amazon.Connect.Model
     /// Use this API to stop queued callbacks. It does not work for voice contacts that use
     /// the following initiation methods: <ul> <li> <para> DISCONNECT </para> </li> <li> <para>
     /// TRANSFER </para> </li> <li> <para> QUEUE_TRANSFER </para> </li> <li> <para> EXTERNAL_OUTBOUND
-    /// </para> </li> <li> <para> MONITOR </para> </li> </ul> <para> Chat and task contacts
-    /// can be terminated in any state, regardless of initiation method. </para>
+    /// </para> </li> <li> <para> MONITOR </para> </li> </ul> <para> For voice contacts that
+    /// use these initiation methods, <c>StopContact</c> returns <c>InvalidRequestException</c>.
+    /// If the contact has already disconnected, <c>StopContact</c> may result in receiving
+    /// its contact record more than once. For more information, see <i>Important things to
+    /// know</i> in <a href="https://docs.aws.amazon.com/connect/latest/adminguide/ctr-data-model.html">Data
+    /// model for contact records</a>. </para> <para> You can end chat and task contacts in
+    /// any state, regardless of initiation method. </para>
     /// </summary>
     public partial class StopContactRequest : AmazonConnectRequest
     {

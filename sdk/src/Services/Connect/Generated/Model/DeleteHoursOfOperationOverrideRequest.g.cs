@@ -31,7 +31,7 @@ namespace Amazon.Connect.Model
 {
     /// <summary>
     /// Container for the parameters to the DeleteHoursOfOperationOverride operation. Deletes
-    /// an hours of operation override in an Connect Customer hours of operation resource.
+    /// an hours of operation override in a Connect Customer hours of operation resource.
     /// </summary>
     public partial class DeleteHoursOfOperationOverrideRequest : AmazonConnectRequest
     {

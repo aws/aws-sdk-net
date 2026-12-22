@@ -69,6 +69,18 @@ namespace Amazon.Connect.Model
         IListAgentStatusesPaginator ListAgentStatuses(ListAgentStatusesRequest request);
 
         /// <summary>
+        /// Paginator for ListAnalyticsDashboards operation
+        /// </summary>
+        [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
+        IListAnalyticsDashboardsPaginator ListAnalyticsDashboards(ListAnalyticsDashboardsRequest request);
+
+        /// <summary>
+        /// Paginator for ListAnalyticsWidgets operation
+        /// </summary>
+        [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
+        IListAnalyticsWidgetsPaginator ListAnalyticsWidgets(ListAnalyticsWidgetsRequest request);
+
+        /// <summary>
         /// Paginator for ListApprovedOrigins operation
         /// </summary>
         [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
@@ -457,6 +469,18 @@ namespace Amazon.Connect.Model
         /// </summary>
         [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
         ISearchAgentStatusesPaginator SearchAgentStatuses(SearchAgentStatusesRequest request);
+
+        /// <summary>
+        /// Paginator for SearchAnalyticsDashboards operation
+        /// </summary>
+        [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
+        ISearchAnalyticsDashboardsPaginator SearchAnalyticsDashboards(SearchAnalyticsDashboardsRequest request);
+
+        /// <summary>
+        /// Paginator for SearchAnalyticsWidgets operation
+        /// </summary>
+        [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
+        ISearchAnalyticsWidgetsPaginator SearchAnalyticsWidgets(SearchAnalyticsWidgetsRequest request);
 
         /// <summary>
         /// Paginator for SearchAvailablePhoneNumbers operation

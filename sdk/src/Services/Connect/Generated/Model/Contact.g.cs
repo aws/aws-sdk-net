@@ -50,7 +50,8 @@ namespace Amazon.Connect.Model
         /// <summary>
         /// Gets and sets the property AgentInfo. 
         /// <para>
-        /// Information about the agent who accepted the contact.
+        /// This field contains information about the agent who connected to the contact or, for
+        /// outbound campaign contacts in preview dialing mode, the agent who accepted the contact.
         /// </para>
         /// </summary>
         public AgentInfo AgentInfo { get; set; }

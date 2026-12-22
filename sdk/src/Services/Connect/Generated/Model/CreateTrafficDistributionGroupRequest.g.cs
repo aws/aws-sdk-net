@@ -31,7 +31,7 @@ namespace Amazon.Connect.Model
 {
     /// <summary>
     /// Container for the parameters to the CreateTrafficDistributionGroup operation. Creates
-    /// a traffic distribution group given an Connect Customer instance that has been replicated.
+    /// a traffic distribution group given a Connect Customer instance that has been replicated.
     /// <note> <para> The <c>SignInConfig</c> distribution is available only on a default
     /// <c>TrafficDistributionGroup</c> (see the <c>IsDefault</c> parameter in the <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_TrafficDistributionGroup.html">TrafficDistributionGroup</a>
     /// data type). If you call <c>UpdateTrafficDistribution</c> with a modified <c>SignInConfig</c>

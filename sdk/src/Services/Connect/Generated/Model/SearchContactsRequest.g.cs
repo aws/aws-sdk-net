@@ -31,7 +31,7 @@ namespace Amazon.Connect.Model
 {
     /// <summary>
     /// Container for the parameters to the SearchContacts operation. Searches contacts in
-    /// an Connect Customer instance.
+    /// a Connect Customer instance.
     /// </summary>
     public partial class SearchContactsRequest : AmazonConnectRequest
     {

@@ -444,7 +444,7 @@ namespace Amazon.Connect
         /// 
         ///  
         /// <para>
-        /// Associates an approved origin to an Connect Customer instance.
+        /// Associates an approved origin to a Connect Customer instance.
         /// </para>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the AssociateApprovedOrigin service method.</param>
@@ -495,7 +495,7 @@ namespace Amazon.Connect
         /// 
         ///  
         /// <para>
-        /// Associates an approved origin to an Connect Customer instance.
+        /// Associates an approved origin to a Connect Customer instance.
         /// </para>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the AssociateApprovedOrigin service method.</param>
@@ -910,7 +910,7 @@ namespace Amazon.Connect
 
 #if NETFRAMEWORK
         /// <summary>
-        /// Associates an email address alias with an existing email address in an Connect Customer
+        /// Associates an email address alias with an existing email address in a Connect Customer
         /// instance. This creates a forwarding relationship where emails sent to the alias email
         /// address are automatically forwarded to the primary email address. 
         /// 
@@ -986,7 +986,7 @@ namespace Amazon.Connect
         ///  <ul> <li> 
         /// <para>
         ///  <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_DisassociateEmailAddressAlias.html">DisassociateEmailAddressAlias</a>:
-        /// Removes the alias association between two email addresses in an Connect Customer instance.
+        /// Removes the alias association between two email addresses in a Connect Customer instance.
         /// </para>
         ///  </li> <li> 
         /// <para>
@@ -1062,7 +1062,7 @@ namespace Amazon.Connect
 #endif
 
         /// <summary>
-        /// Associates an email address alias with an existing email address in an Connect Customer
+        /// Associates an email address alias with an existing email address in a Connect Customer
         /// instance. This creates a forwarding relationship where emails sent to the alias email
         /// address are automatically forwarded to the primary email address. 
         /// 
@@ -1138,7 +1138,7 @@ namespace Amazon.Connect
         ///  <ul> <li> 
         /// <para>
         ///  <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_DisassociateEmailAddressAlias.html">DisassociateEmailAddressAlias</a>:
-        /// Removes the alias association between two email addresses in an Connect Customer instance.
+        /// Removes the alias association between two email addresses in a Connect Customer instance.
         /// </para>
         ///  </li> <li> 
         /// <para>
@@ -3628,6 +3628,194 @@ namespace Amazon.Connect
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Creates an analytics dashboard for the specified Connect Customer instance. A dashboard
+        /// contains data segments, optional filters and filter options, and a list of widgets.
+        /// Each widget is either a link to a saved analytics widget or an inline widget that
+        /// is defined in the dashboard itself.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateAnalyticsDashboard service method.</param>
+        /// <returns>The response from the CreateAnalyticsDashboard service method, as returned by Connect.</returns>
+        /// <exception cref="Amazon.Connect.Model.AccessDeniedException">
+        /// You do not have sufficient permissions to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.InternalServiceException">
+        /// Request processing failed because of an error or failure with the service.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.InvalidParameterException">
+        /// One or more of the specified parameters are not valid.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.InvalidRequestException">
+        /// The request is not valid.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.LimitExceededException">
+        /// The allowed limit for the resource has been exceeded.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.ResourceConflictException">
+        /// A resource already has that name.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.ResourceNotFoundException">
+        /// The specified resource was not found.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.ThrottlingException">
+        /// The throttling limit has been exceeded.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/CreateAnalyticsDashboard">REST API Reference for CreateAnalyticsDashboard Operation</seealso>
+        public virtual CreateAnalyticsDashboardResponse CreateAnalyticsDashboard(CreateAnalyticsDashboardRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = CreateAnalyticsDashboardRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = CreateAnalyticsDashboardResponseUnmarshaller.Instance;
+
+            return Invoke<CreateAnalyticsDashboardResponse>(request, options);
+        }
+#else
+        internal virtual CreateAnalyticsDashboardResponse CreateAnalyticsDashboard(CreateAnalyticsDashboardRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = CreateAnalyticsDashboardRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = CreateAnalyticsDashboardResponseUnmarshaller.Instance;
+
+            return Invoke<CreateAnalyticsDashboardResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Creates an analytics dashboard for the specified Connect Customer instance. A dashboard
+        /// contains data segments, optional filters and filter options, and a list of widgets.
+        /// Each widget is either a link to a saved analytics widget or an inline widget that
+        /// is defined in the dashboard itself.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateAnalyticsDashboard service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the CreateAnalyticsDashboard service method, as returned by Connect.</returns>
+        /// <exception cref="Amazon.Connect.Model.AccessDeniedException">
+        /// You do not have sufficient permissions to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.InternalServiceException">
+        /// Request processing failed because of an error or failure with the service.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.InvalidParameterException">
+        /// One or more of the specified parameters are not valid.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.InvalidRequestException">
+        /// The request is not valid.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.LimitExceededException">
+        /// The allowed limit for the resource has been exceeded.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.ResourceConflictException">
+        /// A resource already has that name.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.ResourceNotFoundException">
+        /// The specified resource was not found.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.ThrottlingException">
+        /// The throttling limit has been exceeded.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/CreateAnalyticsDashboard">REST API Reference for CreateAnalyticsDashboard Operation</seealso>
+        public virtual Task<CreateAnalyticsDashboardResponse> CreateAnalyticsDashboardAsync(CreateAnalyticsDashboardRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = CreateAnalyticsDashboardRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = CreateAnalyticsDashboardResponseUnmarshaller.Instance;
+
+            return InvokeAsync<CreateAnalyticsDashboardResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Creates an analytics widget for the specified Connect Customer instance. A widget
+        /// defines the metrics, groupings, data segments, filters, and presentation of a visualization.
+        /// You can link a saved widget from one or more dashboards.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateAnalyticsWidget service method.</param>
+        /// <returns>The response from the CreateAnalyticsWidget service method, as returned by Connect.</returns>
+        /// <exception cref="Amazon.Connect.Model.AccessDeniedException">
+        /// You do not have sufficient permissions to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.InternalServiceException">
+        /// Request processing failed because of an error or failure with the service.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.InvalidRequestException">
+        /// The request is not valid.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.LimitExceededException">
+        /// The allowed limit for the resource has been exceeded.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.ResourceConflictException">
+        /// A resource already has that name.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.ResourceNotFoundException">
+        /// The specified resource was not found.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.ThrottlingException">
+        /// The throttling limit has been exceeded.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/CreateAnalyticsWidget">REST API Reference for CreateAnalyticsWidget Operation</seealso>
+        public virtual CreateAnalyticsWidgetResponse CreateAnalyticsWidget(CreateAnalyticsWidgetRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = CreateAnalyticsWidgetRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = CreateAnalyticsWidgetResponseUnmarshaller.Instance;
+
+            return Invoke<CreateAnalyticsWidgetResponse>(request, options);
+        }
+#else
+        internal virtual CreateAnalyticsWidgetResponse CreateAnalyticsWidget(CreateAnalyticsWidgetRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = CreateAnalyticsWidgetRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = CreateAnalyticsWidgetResponseUnmarshaller.Instance;
+
+            return Invoke<CreateAnalyticsWidgetResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Creates an analytics widget for the specified Connect Customer instance. A widget
+        /// defines the metrics, groupings, data segments, filters, and presentation of a visualization.
+        /// You can link a saved widget from one or more dashboards.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateAnalyticsWidget service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the CreateAnalyticsWidget service method, as returned by Connect.</returns>
+        /// <exception cref="Amazon.Connect.Model.AccessDeniedException">
+        /// You do not have sufficient permissions to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.InternalServiceException">
+        /// Request processing failed because of an error or failure with the service.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.InvalidRequestException">
+        /// The request is not valid.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.LimitExceededException">
+        /// The allowed limit for the resource has been exceeded.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.ResourceConflictException">
+        /// A resource already has that name.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.ResourceNotFoundException">
+        /// The specified resource was not found.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.ThrottlingException">
+        /// The throttling limit has been exceeded.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/CreateAnalyticsWidget">REST API Reference for CreateAnalyticsWidget Operation</seealso>
+        public virtual Task<CreateAnalyticsWidgetResponse> CreateAnalyticsWidgetAsync(CreateAnalyticsWidgetRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = CreateAnalyticsWidgetRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = CreateAnalyticsWidgetResponseUnmarshaller.Instance;
+
+            return InvokeAsync<CreateAnalyticsWidgetResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Creates an attached file for a completed voice contact by copying a recording from
         /// a source S3 URI into Connect Customer managed storage. Use this API to attach voice
         /// recordings to contacts for downstream processing such as conversational analytics.
@@ -5148,7 +5336,7 @@ namespace Amazon.Connect
 
 #if NETFRAMEWORK
         /// <summary>
-        /// Creates an hours of operation override in an Connect Customer hours of operation resource.
+        /// Creates an hours of operation override in a Connect Customer hours of operation resource.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the CreateHoursOfOperationOverride service method.</param>
         /// <returns>The response from the CreateHoursOfOperationOverride service method, as returned by Connect.</returns>
@@ -5194,7 +5382,7 @@ namespace Amazon.Connect
 #endif
 
         /// <summary>
-        /// Creates an hours of operation override in an Connect Customer hours of operation resource.
+        /// Creates an hours of operation override in a Connect Customer hours of operation resource.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the CreateHoursOfOperationOverride service method.</param>
         /// <param name="cancellationToken">
@@ -5238,7 +5426,7 @@ namespace Amazon.Connect
         /// 
         ///  
         /// <para>
-        /// Initiates an Connect Customer instance with all the supported channels enabled. It
+        /// Initiates a Connect Customer instance with all the supported channels enabled. It
         /// does not attach any storage, such as Amazon Simple Storage Service (Amazon S3) or
         /// Amazon Kinesis. It also does not allow for any configurations on features, such as
         /// Contact Lens for Connect Customer. 
@@ -5246,7 +5434,7 @@ namespace Amazon.Connect
         ///  
         /// <para>
         /// For more information, see <a href="https://docs.aws.amazon.com/connect/latest/adminguide/amazon-connect-instances.html">Create
-        /// an Connect Customer instance</a> in the <i>Connect Customer Administrator Guide</i>.
+        /// a Connect Customer instance</a> in the <i>Connect Customer Administrator Guide</i>.
         /// </para>
         ///  
         /// <para>
@@ -5299,7 +5487,7 @@ namespace Amazon.Connect
         /// 
         ///  
         /// <para>
-        /// Initiates an Connect Customer instance with all the supported channels enabled. It
+        /// Initiates a Connect Customer instance with all the supported channels enabled. It
         /// does not attach any storage, such as Amazon Simple Storage Service (Amazon S3) or
         /// Amazon Kinesis. It also does not allow for any configurations on features, such as
         /// Contact Lens for Connect Customer. 
@@ -5307,7 +5495,7 @@ namespace Amazon.Connect
         ///  
         /// <para>
         /// For more information, see <a href="https://docs.aws.amazon.com/connect/latest/adminguide/amazon-connect-instances.html">Create
-        /// an Connect Customer instance</a> in the <i>Connect Customer Administrator Guide</i>.
+        /// a Connect Customer instance</a> in the <i>Connect Customer Administrator Guide</i>.
         /// </para>
         ///  
         /// <para>
@@ -5350,7 +5538,7 @@ namespace Amazon.Connect
 
 #if NETFRAMEWORK
         /// <summary>
-        /// Creates an Amazon Web Services resource association with an Connect Customer instance.
+        /// Creates an Amazon Web Services resource association with a Connect Customer instance.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the CreateIntegrationAssociation service method.</param>
         /// <returns>The response from the CreateIntegrationAssociation service method, as returned by Connect.</returns>
@@ -5390,7 +5578,7 @@ namespace Amazon.Connect
 #endif
 
         /// <summary>
-        /// Creates an Amazon Web Services resource association with an Connect Customer instance.
+        /// Creates an Amazon Web Services resource association with a Connect Customer instance.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the CreateIntegrationAssociation service method.</param>
         /// <param name="cancellationToken">
@@ -6810,7 +6998,7 @@ namespace Amazon.Connect
 
 #if NETFRAMEWORK
         /// <summary>
-        /// Creates a traffic distribution group given an Connect Customer instance that has been
+        /// Creates a traffic distribution group given a Connect Customer instance that has been
         /// replicated.
         /// 
         ///  <note> 
@@ -6875,7 +7063,7 @@ namespace Amazon.Connect
 #endif
 
         /// <summary>
-        /// Creates a traffic distribution group given an Connect Customer instance that has been
+        /// Creates a traffic distribution group given a Connect Customer instance that has been
         /// replicated.
         /// 
         ///  <note> 
@@ -7978,6 +8166,180 @@ namespace Amazon.Connect
             options.ResponseUnmarshaller = DeleteAllEntitySessionsResponseUnmarshaller.Instance;
 
             return InvokeAsync<DeleteAllEntitySessionsResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Deletes an analytics dashboard from the specified Connect Customer instance.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteAnalyticsDashboard service method.</param>
+        /// <returns>The response from the DeleteAnalyticsDashboard service method, as returned by Connect.</returns>
+        /// <exception cref="Amazon.Connect.Model.AccessDeniedException">
+        /// You do not have sufficient permissions to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.InternalServiceException">
+        /// Request processing failed because of an error or failure with the service.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.InvalidParameterException">
+        /// One or more of the specified parameters are not valid.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.InvalidRequestException">
+        /// The request is not valid.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.ResourceConflictException">
+        /// A resource already has that name.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.ResourceNotFoundException">
+        /// The specified resource was not found.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.ThrottlingException">
+        /// The throttling limit has been exceeded.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/DeleteAnalyticsDashboard">REST API Reference for DeleteAnalyticsDashboard Operation</seealso>
+        public virtual DeleteAnalyticsDashboardResponse DeleteAnalyticsDashboard(DeleteAnalyticsDashboardRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DeleteAnalyticsDashboardRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DeleteAnalyticsDashboardResponseUnmarshaller.Instance;
+
+            return Invoke<DeleteAnalyticsDashboardResponse>(request, options);
+        }
+#else
+        internal virtual DeleteAnalyticsDashboardResponse DeleteAnalyticsDashboard(DeleteAnalyticsDashboardRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DeleteAnalyticsDashboardRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DeleteAnalyticsDashboardResponseUnmarshaller.Instance;
+
+            return Invoke<DeleteAnalyticsDashboardResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Deletes an analytics dashboard from the specified Connect Customer instance.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteAnalyticsDashboard service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the DeleteAnalyticsDashboard service method, as returned by Connect.</returns>
+        /// <exception cref="Amazon.Connect.Model.AccessDeniedException">
+        /// You do not have sufficient permissions to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.InternalServiceException">
+        /// Request processing failed because of an error or failure with the service.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.InvalidParameterException">
+        /// One or more of the specified parameters are not valid.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.InvalidRequestException">
+        /// The request is not valid.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.ResourceConflictException">
+        /// A resource already has that name.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.ResourceNotFoundException">
+        /// The specified resource was not found.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.ThrottlingException">
+        /// The throttling limit has been exceeded.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/DeleteAnalyticsDashboard">REST API Reference for DeleteAnalyticsDashboard Operation</seealso>
+        public virtual Task<DeleteAnalyticsDashboardResponse> DeleteAnalyticsDashboardAsync(DeleteAnalyticsDashboardRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DeleteAnalyticsDashboardRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DeleteAnalyticsDashboardResponseUnmarshaller.Instance;
+
+            return InvokeAsync<DeleteAnalyticsDashboardResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Deletes an analytics widget from the specified Connect Customer instance. This operation
+        /// fails with <c>ResourceInUseException</c> if the widget is linked from a dashboard.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteAnalyticsWidget service method.</param>
+        /// <returns>The response from the DeleteAnalyticsWidget service method, as returned by Connect.</returns>
+        /// <exception cref="Amazon.Connect.Model.AccessDeniedException">
+        /// You do not have sufficient permissions to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.InternalServiceException">
+        /// Request processing failed because of an error or failure with the service.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.InvalidRequestException">
+        /// The request is not valid.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.ResourceInUseException">
+        /// That resource is already in use (for example, you're trying to add a record with the
+        /// same name as an existing record). If you are trying to delete a resource (for example,
+        /// DeleteHoursOfOperation or DeletePredefinedAttribute), remove its reference from related
+        /// resources and then try again.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.ResourceNotFoundException">
+        /// The specified resource was not found.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.ThrottlingException">
+        /// The throttling limit has been exceeded.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/DeleteAnalyticsWidget">REST API Reference for DeleteAnalyticsWidget Operation</seealso>
+        public virtual DeleteAnalyticsWidgetResponse DeleteAnalyticsWidget(DeleteAnalyticsWidgetRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DeleteAnalyticsWidgetRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DeleteAnalyticsWidgetResponseUnmarshaller.Instance;
+
+            return Invoke<DeleteAnalyticsWidgetResponse>(request, options);
+        }
+#else
+        internal virtual DeleteAnalyticsWidgetResponse DeleteAnalyticsWidget(DeleteAnalyticsWidgetRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DeleteAnalyticsWidgetRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DeleteAnalyticsWidgetResponseUnmarshaller.Instance;
+
+            return Invoke<DeleteAnalyticsWidgetResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Deletes an analytics widget from the specified Connect Customer instance. This operation
+        /// fails with <c>ResourceInUseException</c> if the widget is linked from a dashboard.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteAnalyticsWidget service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the DeleteAnalyticsWidget service method, as returned by Connect.</returns>
+        /// <exception cref="Amazon.Connect.Model.AccessDeniedException">
+        /// You do not have sufficient permissions to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.InternalServiceException">
+        /// Request processing failed because of an error or failure with the service.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.InvalidRequestException">
+        /// The request is not valid.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.ResourceInUseException">
+        /// That resource is already in use (for example, you're trying to add a record with the
+        /// same name as an existing record). If you are trying to delete a resource (for example,
+        /// DeleteHoursOfOperation or DeletePredefinedAttribute), remove its reference from related
+        /// resources and then try again.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.ResourceNotFoundException">
+        /// The specified resource was not found.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.ThrottlingException">
+        /// The throttling limit has been exceeded.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/DeleteAnalyticsWidget">REST API Reference for DeleteAnalyticsWidget Operation</seealso>
+        public virtual Task<DeleteAnalyticsWidgetResponse> DeleteAnalyticsWidgetAsync(DeleteAnalyticsWidgetRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DeleteAnalyticsWidgetRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DeleteAnalyticsWidgetResponseUnmarshaller.Instance;
+
+            return InvokeAsync<DeleteAnalyticsWidgetResponse>(request, options, cancellationToken);
         }
 
 #if NETFRAMEWORK
@@ -9252,7 +9614,7 @@ namespace Amazon.Connect
 
 #if NETFRAMEWORK
         /// <summary>
-        /// Deletes an hours of operation override in an Connect Customer hours of operation resource.
+        /// Deletes an hours of operation override in a Connect Customer hours of operation resource.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the DeleteHoursOfOperationOverride service method.</param>
         /// <returns>The response from the DeleteHoursOfOperationOverride service method, as returned by Connect.</returns>
@@ -9292,7 +9654,7 @@ namespace Amazon.Connect
 #endif
 
         /// <summary>
-        /// Deletes an hours of operation override in an Connect Customer hours of operation resource.
+        /// Deletes an hours of operation override in a Connect Customer hours of operation resource.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the DeleteHoursOfOperationOverride service method.</param>
         /// <param name="cancellationToken">
@@ -9416,7 +9778,7 @@ namespace Amazon.Connect
 
 #if NETFRAMEWORK
         /// <summary>
-        /// Deletes an Amazon Web Services resource association from an Connect Customer instance.
+        /// Deletes an Amazon Web Services resource association from a Connect Customer instance.
         /// The association must not have any use cases associated with it.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the DeleteIntegrationAssociation service method.</param>
@@ -9454,7 +9816,7 @@ namespace Amazon.Connect
 #endif
 
         /// <summary>
-        /// Deletes an Amazon Web Services resource association from an Connect Customer instance.
+        /// Deletes an Amazon Web Services resource association from a Connect Customer instance.
         /// The association must not have any use cases associated with it.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the DeleteIntegrationAssociation service method.</param>
@@ -11554,6 +11916,158 @@ namespace Amazon.Connect
             options.ResponseUnmarshaller = DescribeAgentStatusResponseUnmarshaller.Instance;
 
             return InvokeAsync<DescribeAgentStatusResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Retrieves the full definition of an analytics dashboard in the specified Connect Customer
+        /// instance.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DescribeAnalyticsDashboard service method.</param>
+        /// <returns>The response from the DescribeAnalyticsDashboard service method, as returned by Connect.</returns>
+        /// <exception cref="Amazon.Connect.Model.AccessDeniedException">
+        /// You do not have sufficient permissions to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.InternalServiceException">
+        /// Request processing failed because of an error or failure with the service.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.InvalidRequestException">
+        /// The request is not valid.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.ResourceNotFoundException">
+        /// The specified resource was not found.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.ThrottlingException">
+        /// The throttling limit has been exceeded.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/DescribeAnalyticsDashboard">REST API Reference for DescribeAnalyticsDashboard Operation</seealso>
+        public virtual DescribeAnalyticsDashboardResponse DescribeAnalyticsDashboard(DescribeAnalyticsDashboardRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DescribeAnalyticsDashboardRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DescribeAnalyticsDashboardResponseUnmarshaller.Instance;
+
+            return Invoke<DescribeAnalyticsDashboardResponse>(request, options);
+        }
+#else
+        internal virtual DescribeAnalyticsDashboardResponse DescribeAnalyticsDashboard(DescribeAnalyticsDashboardRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DescribeAnalyticsDashboardRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DescribeAnalyticsDashboardResponseUnmarshaller.Instance;
+
+            return Invoke<DescribeAnalyticsDashboardResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Retrieves the full definition of an analytics dashboard in the specified Connect Customer
+        /// instance.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DescribeAnalyticsDashboard service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the DescribeAnalyticsDashboard service method, as returned by Connect.</returns>
+        /// <exception cref="Amazon.Connect.Model.AccessDeniedException">
+        /// You do not have sufficient permissions to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.InternalServiceException">
+        /// Request processing failed because of an error or failure with the service.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.InvalidRequestException">
+        /// The request is not valid.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.ResourceNotFoundException">
+        /// The specified resource was not found.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.ThrottlingException">
+        /// The throttling limit has been exceeded.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/DescribeAnalyticsDashboard">REST API Reference for DescribeAnalyticsDashboard Operation</seealso>
+        public virtual Task<DescribeAnalyticsDashboardResponse> DescribeAnalyticsDashboardAsync(DescribeAnalyticsDashboardRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DescribeAnalyticsDashboardRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DescribeAnalyticsDashboardResponseUnmarshaller.Instance;
+
+            return InvokeAsync<DescribeAnalyticsDashboardResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Retrieves the full definition of an analytics widget in the specified Connect Customer
+        /// instance.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DescribeAnalyticsWidget service method.</param>
+        /// <returns>The response from the DescribeAnalyticsWidget service method, as returned by Connect.</returns>
+        /// <exception cref="Amazon.Connect.Model.AccessDeniedException">
+        /// You do not have sufficient permissions to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.InternalServiceException">
+        /// Request processing failed because of an error or failure with the service.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.InvalidRequestException">
+        /// The request is not valid.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.ResourceNotFoundException">
+        /// The specified resource was not found.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.ThrottlingException">
+        /// The throttling limit has been exceeded.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/DescribeAnalyticsWidget">REST API Reference for DescribeAnalyticsWidget Operation</seealso>
+        public virtual DescribeAnalyticsWidgetResponse DescribeAnalyticsWidget(DescribeAnalyticsWidgetRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DescribeAnalyticsWidgetRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DescribeAnalyticsWidgetResponseUnmarshaller.Instance;
+
+            return Invoke<DescribeAnalyticsWidgetResponse>(request, options);
+        }
+#else
+        internal virtual DescribeAnalyticsWidgetResponse DescribeAnalyticsWidget(DescribeAnalyticsWidgetRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DescribeAnalyticsWidgetRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DescribeAnalyticsWidgetResponseUnmarshaller.Instance;
+
+            return Invoke<DescribeAnalyticsWidgetResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Retrieves the full definition of an analytics widget in the specified Connect Customer
+        /// instance.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DescribeAnalyticsWidget service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the DescribeAnalyticsWidget service method, as returned by Connect.</returns>
+        /// <exception cref="Amazon.Connect.Model.AccessDeniedException">
+        /// You do not have sufficient permissions to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.InternalServiceException">
+        /// Request processing failed because of an error or failure with the service.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.InvalidRequestException">
+        /// The request is not valid.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.ResourceNotFoundException">
+        /// The specified resource was not found.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.ThrottlingException">
+        /// The throttling limit has been exceeded.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/DescribeAnalyticsWidget">REST API Reference for DescribeAnalyticsWidget Operation</seealso>
+        public virtual Task<DescribeAnalyticsWidgetResponse> DescribeAnalyticsWidgetAsync(DescribeAnalyticsWidgetRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DescribeAnalyticsWidgetRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DescribeAnalyticsWidgetResponseUnmarshaller.Instance;
+
+            return InvokeAsync<DescribeAnalyticsWidgetResponse>(request, options, cancellationToken);
         }
 
 #if NETFRAMEWORK
@@ -14427,9 +14941,9 @@ namespace Amazon.Connect
         ///  
         /// <para>
         /// The view identifier can contain an optional qualifier, for example, <c>&lt;view-id&gt;:$SAVED</c>,
-        /// which is either an actual version number or an Connect Customer managed qualifier
-        /// <c>$SAVED | $LATEST</c>. If it is not supplied, then <c>$LATEST</c> is assumed for
-        /// customer managed views and an error is returned if there is no published content available.
+        /// which is either an actual version number or a Connect Customer managed qualifier <c>$SAVED
+        /// | $LATEST</c>. If it is not supplied, then <c>$LATEST</c> is assumed for customer
+        /// managed views and an error is returned if there is no published content available.
         /// Version 1 is assumed for Amazon Web Services managed views.
         /// </para>
         /// </summary>
@@ -14487,9 +15001,9 @@ namespace Amazon.Connect
         ///  
         /// <para>
         /// The view identifier can contain an optional qualifier, for example, <c>&lt;view-id&gt;:$SAVED</c>,
-        /// which is either an actual version number or an Connect Customer managed qualifier
-        /// <c>$SAVED | $LATEST</c>. If it is not supplied, then <c>$LATEST</c> is assumed for
-        /// customer managed views and an error is returned if there is no published content available.
+        /// which is either an actual version number or a Connect Customer managed qualifier <c>$SAVED
+        /// | $LATEST</c>. If it is not supplied, then <c>$LATEST</c> is assumed for customer
+        /// managed views and an error is returned if there is no published content available.
         /// Version 1 is assumed for Amazon Web Services managed views.
         /// </para>
         /// </summary>
@@ -14920,7 +15434,7 @@ namespace Amazon.Connect
 
 #if NETFRAMEWORK
         /// <summary>
-        /// Removes the alias association between two email addresses in an Connect Customer instance.
+        /// Removes the alias association between two email addresses in a Connect Customer instance.
         /// After disassociation, emails sent to the former alias email address are no longer
         /// forwarded to the primary email address. Both email addresses continue to exist independently
         /// and can receive emails directly.
@@ -15001,7 +15515,7 @@ namespace Amazon.Connect
         ///  <ul> <li> 
         /// <para>
         ///  <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_AssociateEmailAddressAlias.html">AssociateEmailAddressAlias</a>:
-        /// Associates an email address alias with an existing email address in an Connect Customer
+        /// Associates an email address alias with an existing email address in a Connect Customer
         /// instance.
         /// </para>
         ///  </li> <li> 
@@ -15075,7 +15589,7 @@ namespace Amazon.Connect
 #endif
 
         /// <summary>
-        /// Removes the alias association between two email addresses in an Connect Customer instance.
+        /// Removes the alias association between two email addresses in a Connect Customer instance.
         /// After disassociation, emails sent to the former alias email address are no longer
         /// forwarded to the primary email address. Both email addresses continue to exist independently
         /// and can receive emails directly.
@@ -15156,7 +15670,7 @@ namespace Amazon.Connect
         ///  <ul> <li> 
         /// <para>
         ///  <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_AssociateEmailAddressAlias.html">AssociateEmailAddressAlias</a>:
-        /// Associates an email address alias with an existing email address in an Connect Customer
+        /// Associates an email address alias with an existing email address in a Connect Customer
         /// instance.
         /// </para>
         ///  </li> <li> 
@@ -18231,8 +18745,8 @@ namespace Amazon.Connect
 #if NETFRAMEWORK
         /// <summary>
         /// Imports a claimed phone number from an external service, such as Amazon Web Services
-        /// End User Messaging, into an Connect Customer instance. You can call this API only
-        /// in the same Amazon Web Services Region where the Connect Customer instance was created.
+        /// End User Messaging, into a Connect Customer instance. You can call this API only in
+        /// the same Amazon Web Services Region where the Connect Customer instance was created.
         /// 
         ///  <important> 
         /// <para>
@@ -18305,8 +18819,8 @@ namespace Amazon.Connect
 
         /// <summary>
         /// Imports a claimed phone number from an external service, such as Amazon Web Services
-        /// End User Messaging, into an Connect Customer instance. You can call this API only
-        /// in the same Amazon Web Services Region where the Connect Customer instance was created.
+        /// End User Messaging, into a Connect Customer instance. You can call this API only in
+        /// the same Amazon Web Services Region where the Connect Customer instance was created.
         /// 
         ///  <important> 
         /// <para>
@@ -18520,6 +19034,90 @@ namespace Amazon.Connect
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Retrieves a paginated list of analytics dashboard summaries for the specified Connect
+        /// Customer instance. Use pagination to ensure that the operation returns quickly and
+        /// successfully.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListAnalyticsDashboards service method.</param>
+        /// <returns>The response from the ListAnalyticsDashboards service method, as returned by Connect.</returns>
+        /// <exception cref="Amazon.Connect.Model.AccessDeniedException">
+        /// You do not have sufficient permissions to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.InternalServiceException">
+        /// Request processing failed because of an error or failure with the service.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.InvalidParameterException">
+        /// One or more of the specified parameters are not valid.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.InvalidRequestException">
+        /// The request is not valid.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.ResourceNotFoundException">
+        /// The specified resource was not found.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.ThrottlingException">
+        /// The throttling limit has been exceeded.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/ListAnalyticsDashboards">REST API Reference for ListAnalyticsDashboards Operation</seealso>
+        public virtual ListAnalyticsDashboardsResponse ListAnalyticsDashboards(ListAnalyticsDashboardsRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListAnalyticsDashboardsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListAnalyticsDashboardsResponseUnmarshaller.Instance;
+
+            return Invoke<ListAnalyticsDashboardsResponse>(request, options);
+        }
+#else
+        internal virtual ListAnalyticsDashboardsResponse ListAnalyticsDashboards(ListAnalyticsDashboardsRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListAnalyticsDashboardsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListAnalyticsDashboardsResponseUnmarshaller.Instance;
+
+            return Invoke<ListAnalyticsDashboardsResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Retrieves a paginated list of analytics dashboard summaries for the specified Connect
+        /// Customer instance. Use pagination to ensure that the operation returns quickly and
+        /// successfully.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListAnalyticsDashboards service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the ListAnalyticsDashboards service method, as returned by Connect.</returns>
+        /// <exception cref="Amazon.Connect.Model.AccessDeniedException">
+        /// You do not have sufficient permissions to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.InternalServiceException">
+        /// Request processing failed because of an error or failure with the service.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.InvalidParameterException">
+        /// One or more of the specified parameters are not valid.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.InvalidRequestException">
+        /// The request is not valid.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.ResourceNotFoundException">
+        /// The specified resource was not found.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.ThrottlingException">
+        /// The throttling limit has been exceeded.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/ListAnalyticsDashboards">REST API Reference for ListAnalyticsDashboards Operation</seealso>
+        public virtual Task<ListAnalyticsDashboardsResponse> ListAnalyticsDashboardsAsync(ListAnalyticsDashboardsRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListAnalyticsDashboardsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListAnalyticsDashboardsResponseUnmarshaller.Instance;
+
+            return InvokeAsync<ListAnalyticsDashboardsResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Lists the association status of requested dataset ID for a given Connect Customer
         /// instance.
         /// </summary>
@@ -18668,6 +19266,84 @@ namespace Amazon.Connect
             options.ResponseUnmarshaller = ListAnalyticsDataLakeDataSetsResponseUnmarshaller.Instance;
 
             return InvokeAsync<ListAnalyticsDataLakeDataSetsResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Retrieves a paginated list of analytics widget summaries for the specified Connect
+        /// Customer instance. Use pagination to ensure that the operation returns quickly and
+        /// successfully.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListAnalyticsWidgets service method.</param>
+        /// <returns>The response from the ListAnalyticsWidgets service method, as returned by Connect.</returns>
+        /// <exception cref="Amazon.Connect.Model.AccessDeniedException">
+        /// You do not have sufficient permissions to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.InternalServiceException">
+        /// Request processing failed because of an error or failure with the service.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.InvalidRequestException">
+        /// The request is not valid.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.ResourceNotFoundException">
+        /// The specified resource was not found.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.ThrottlingException">
+        /// The throttling limit has been exceeded.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/ListAnalyticsWidgets">REST API Reference for ListAnalyticsWidgets Operation</seealso>
+        public virtual ListAnalyticsWidgetsResponse ListAnalyticsWidgets(ListAnalyticsWidgetsRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListAnalyticsWidgetsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListAnalyticsWidgetsResponseUnmarshaller.Instance;
+
+            return Invoke<ListAnalyticsWidgetsResponse>(request, options);
+        }
+#else
+        internal virtual ListAnalyticsWidgetsResponse ListAnalyticsWidgets(ListAnalyticsWidgetsRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListAnalyticsWidgetsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListAnalyticsWidgetsResponseUnmarshaller.Instance;
+
+            return Invoke<ListAnalyticsWidgetsResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Retrieves a paginated list of analytics widget summaries for the specified Connect
+        /// Customer instance. Use pagination to ensure that the operation returns quickly and
+        /// successfully.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListAnalyticsWidgets service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the ListAnalyticsWidgets service method, as returned by Connect.</returns>
+        /// <exception cref="Amazon.Connect.Model.AccessDeniedException">
+        /// You do not have sufficient permissions to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.InternalServiceException">
+        /// Request processing failed because of an error or failure with the service.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.InvalidRequestException">
+        /// The request is not valid.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.ResourceNotFoundException">
+        /// The specified resource was not found.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.ThrottlingException">
+        /// The throttling limit has been exceeded.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/ListAnalyticsWidgets">REST API Reference for ListAnalyticsWidgets Operation</seealso>
+        public virtual Task<ListAnalyticsWidgetsResponse> ListAnalyticsWidgetsAsync(ListAnalyticsWidgetsRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListAnalyticsWidgetsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListAnalyticsWidgetsResponseUnmarshaller.Instance;
+
+            return InvokeAsync<ListAnalyticsWidgetsResponse>(request, options, cancellationToken);
         }
 
 #if NETFRAMEWORK
@@ -25002,7 +25678,7 @@ namespace Amazon.Connect
 
 #if NETFRAMEWORK
         /// <summary>
-        /// Releases a phone number previously claimed to an Connect Customer instance or traffic
+        /// Releases a phone number previously claimed to a Connect Customer instance or traffic
         /// distribution group. You can call this API only in the Amazon Web Services Region where
         /// the number was claimed.
         /// 
@@ -25086,7 +25762,7 @@ namespace Amazon.Connect
 #endif
 
         /// <summary>
-        /// Releases a phone number previously claimed to an Connect Customer instance or traffic
+        /// Releases a phone number previously claimed to a Connect Customer instance or traffic
         /// distribution group. You can call this API only in the Amazon Web Services Region where
         /// the number was claimed.
         /// 
@@ -25164,13 +25840,13 @@ namespace Amazon.Connect
 
 #if NETFRAMEWORK
         /// <summary>
-        /// Replicates an Connect Customer instance in the specified Amazon Web Services Region
+        /// Replicates a Connect Customer instance in the specified Amazon Web Services Region
         /// and copies configuration information for Connect Customer resources across Amazon
         /// Web Services Regions. 
         /// 
         ///  
         /// <para>
-        /// For more information about replicating an Connect Customer instance, see <a href="https://docs.aws.amazon.com/connect/latest/adminguide/create-replica-connect-instance.html">Create
+        /// For more information about replicating a Connect Customer instance, see <a href="https://docs.aws.amazon.com/connect/latest/adminguide/create-replica-connect-instance.html">Create
         /// a replica of your existing Connect Customer instance</a> in the <i>Connect Customer
         /// Administrator Guide</i>.
         /// </para>
@@ -25222,13 +25898,13 @@ namespace Amazon.Connect
 #endif
 
         /// <summary>
-        /// Replicates an Connect Customer instance in the specified Amazon Web Services Region
+        /// Replicates a Connect Customer instance in the specified Amazon Web Services Region
         /// and copies configuration information for Connect Customer resources across Amazon
         /// Web Services Regions. 
         /// 
         ///  
         /// <para>
-        /// For more information about replicating an Connect Customer instance, see <a href="https://docs.aws.amazon.com/connect/latest/adminguide/create-replica-connect-instance.html">Create
+        /// For more information about replicating a Connect Customer instance, see <a href="https://docs.aws.amazon.com/connect/latest/adminguide/create-replica-connect-instance.html">Create
         /// a replica of your existing Connect Customer instance</a> in the <i>Connect Customer
         /// Administrator Guide</i>.
         /// </para>
@@ -25452,7 +26128,7 @@ namespace Amazon.Connect
 
 #if NETFRAMEWORK
         /// <summary>
-        /// Searches AgentStatuses in an Connect Customer instance, with optional filtering.
+        /// Searches AgentStatuses in a Connect Customer instance, with optional filtering.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the SearchAgentStatuses service method.</param>
         /// <returns>The response from the SearchAgentStatuses service method, as returned by Connect.</returns>
@@ -25492,7 +26168,7 @@ namespace Amazon.Connect
 #endif
 
         /// <summary>
-        /// Searches AgentStatuses in an Connect Customer instance, with optional filtering.
+        /// Searches AgentStatuses in a Connect Customer instance, with optional filtering.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the SearchAgentStatuses service method.</param>
         /// <param name="cancellationToken">
@@ -25522,6 +26198,162 @@ namespace Amazon.Connect
             options.ResponseUnmarshaller = SearchAgentStatusesResponseUnmarshaller.Instance;
 
             return InvokeAsync<SearchAgentStatusesResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Searches for analytics dashboards in the specified Connect Customer instance using
+        /// search criteria and optional tag-based filters. Use pagination to ensure that the
+        /// operation returns quickly and successfully.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the SearchAnalyticsDashboards service method.</param>
+        /// <returns>The response from the SearchAnalyticsDashboards service method, as returned by Connect.</returns>
+        /// <exception cref="Amazon.Connect.Model.AccessDeniedException">
+        /// You do not have sufficient permissions to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.InternalServiceException">
+        /// Request processing failed because of an error or failure with the service.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.InvalidRequestException">
+        /// The request is not valid.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.ResourceNotFoundException">
+        /// The specified resource was not found.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.ThrottlingException">
+        /// The throttling limit has been exceeded.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/SearchAnalyticsDashboards">REST API Reference for SearchAnalyticsDashboards Operation</seealso>
+        public virtual SearchAnalyticsDashboardsResponse SearchAnalyticsDashboards(SearchAnalyticsDashboardsRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = SearchAnalyticsDashboardsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = SearchAnalyticsDashboardsResponseUnmarshaller.Instance;
+
+            return Invoke<SearchAnalyticsDashboardsResponse>(request, options);
+        }
+#else
+        internal virtual SearchAnalyticsDashboardsResponse SearchAnalyticsDashboards(SearchAnalyticsDashboardsRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = SearchAnalyticsDashboardsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = SearchAnalyticsDashboardsResponseUnmarshaller.Instance;
+
+            return Invoke<SearchAnalyticsDashboardsResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Searches for analytics dashboards in the specified Connect Customer instance using
+        /// search criteria and optional tag-based filters. Use pagination to ensure that the
+        /// operation returns quickly and successfully.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the SearchAnalyticsDashboards service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the SearchAnalyticsDashboards service method, as returned by Connect.</returns>
+        /// <exception cref="Amazon.Connect.Model.AccessDeniedException">
+        /// You do not have sufficient permissions to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.InternalServiceException">
+        /// Request processing failed because of an error or failure with the service.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.InvalidRequestException">
+        /// The request is not valid.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.ResourceNotFoundException">
+        /// The specified resource was not found.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.ThrottlingException">
+        /// The throttling limit has been exceeded.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/SearchAnalyticsDashboards">REST API Reference for SearchAnalyticsDashboards Operation</seealso>
+        public virtual Task<SearchAnalyticsDashboardsResponse> SearchAnalyticsDashboardsAsync(SearchAnalyticsDashboardsRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = SearchAnalyticsDashboardsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = SearchAnalyticsDashboardsResponseUnmarshaller.Instance;
+
+            return InvokeAsync<SearchAnalyticsDashboardsResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Searches for analytics widgets in the specified Connect Customer instance using search
+        /// criteria and optional tag-based filters. Use pagination to ensure that the operation
+        /// returns quickly and successfully.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the SearchAnalyticsWidgets service method.</param>
+        /// <returns>The response from the SearchAnalyticsWidgets service method, as returned by Connect.</returns>
+        /// <exception cref="Amazon.Connect.Model.AccessDeniedException">
+        /// You do not have sufficient permissions to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.InternalServiceException">
+        /// Request processing failed because of an error or failure with the service.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.InvalidRequestException">
+        /// The request is not valid.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.ResourceNotFoundException">
+        /// The specified resource was not found.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.ThrottlingException">
+        /// The throttling limit has been exceeded.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/SearchAnalyticsWidgets">REST API Reference for SearchAnalyticsWidgets Operation</seealso>
+        public virtual SearchAnalyticsWidgetsResponse SearchAnalyticsWidgets(SearchAnalyticsWidgetsRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = SearchAnalyticsWidgetsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = SearchAnalyticsWidgetsResponseUnmarshaller.Instance;
+
+            return Invoke<SearchAnalyticsWidgetsResponse>(request, options);
+        }
+#else
+        internal virtual SearchAnalyticsWidgetsResponse SearchAnalyticsWidgets(SearchAnalyticsWidgetsRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = SearchAnalyticsWidgetsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = SearchAnalyticsWidgetsResponseUnmarshaller.Instance;
+
+            return Invoke<SearchAnalyticsWidgetsResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Searches for analytics widgets in the specified Connect Customer instance using search
+        /// criteria and optional tag-based filters. Use pagination to ensure that the operation
+        /// returns quickly and successfully.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the SearchAnalyticsWidgets service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the SearchAnalyticsWidgets service method, as returned by Connect.</returns>
+        /// <exception cref="Amazon.Connect.Model.AccessDeniedException">
+        /// You do not have sufficient permissions to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.InternalServiceException">
+        /// Request processing failed because of an error or failure with the service.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.InvalidRequestException">
+        /// The request is not valid.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.ResourceNotFoundException">
+        /// The specified resource was not found.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.ThrottlingException">
+        /// The throttling limit has been exceeded.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/SearchAnalyticsWidgets">REST API Reference for SearchAnalyticsWidgets Operation</seealso>
+        public virtual Task<SearchAnalyticsWidgetsResponse> SearchAnalyticsWidgetsAsync(SearchAnalyticsWidgetsRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = SearchAnalyticsWidgetsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = SearchAnalyticsWidgetsResponseUnmarshaller.Instance;
+
+            return InvokeAsync<SearchAnalyticsWidgetsResponse>(request, options, cancellationToken);
         }
 
 #if NETFRAMEWORK
@@ -25600,7 +26432,7 @@ namespace Amazon.Connect
 
 #if NETFRAMEWORK
         /// <summary>
-        /// Searches contact evaluations in an Connect Customer instance, with optional filtering.
+        /// Searches contact evaluations in a Connect Customer instance, with optional filtering.
         /// 
         /// 
         ///  
@@ -25673,7 +26505,7 @@ namespace Amazon.Connect
 #endif
 
         /// <summary>
-        /// Searches contact evaluations in an Connect Customer instance, with optional filtering.
+        /// Searches contact evaluations in a Connect Customer instance, with optional filtering.
         /// 
         /// 
         ///  
@@ -25740,7 +26572,7 @@ namespace Amazon.Connect
 
 #if NETFRAMEWORK
         /// <summary>
-        /// Searches the flow modules in an Connect Customer instance, with optional filtering.
+        /// Searches the flow modules in a Connect Customer instance, with optional filtering.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the SearchContactFlowModules service method.</param>
         /// <returns>The response from the SearchContactFlowModules service method, as returned by Connect.</returns>
@@ -25780,7 +26612,7 @@ namespace Amazon.Connect
 #endif
 
         /// <summary>
-        /// Searches the flow modules in an Connect Customer instance, with optional filtering.
+        /// Searches the flow modules in a Connect Customer instance, with optional filtering.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the SearchContactFlowModules service method.</param>
         /// <param name="cancellationToken">
@@ -25814,7 +26646,7 @@ namespace Amazon.Connect
 
 #if NETFRAMEWORK
         /// <summary>
-        /// Searches the flows in an Connect Customer instance, with optional filtering.
+        /// Searches the flows in a Connect Customer instance, with optional filtering.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the SearchContactFlows service method.</param>
         /// <returns>The response from the SearchContactFlows service method, as returned by Connect.</returns>
@@ -25854,7 +26686,7 @@ namespace Amazon.Connect
 #endif
 
         /// <summary>
-        /// Searches the flows in an Connect Customer instance, with optional filtering.
+        /// Searches the flows in a Connect Customer instance, with optional filtering.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the SearchContactFlows service method.</param>
         /// <param name="cancellationToken">
@@ -25888,7 +26720,7 @@ namespace Amazon.Connect
 
 #if NETFRAMEWORK
         /// <summary>
-        /// Searches contacts in an Connect Customer instance.
+        /// Searches contacts in a Connect Customer instance.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the SearchContacts service method.</param>
         /// <returns>The response from the SearchContacts service method, as returned by Connect.</returns>
@@ -25928,7 +26760,7 @@ namespace Amazon.Connect
 #endif
 
         /// <summary>
-        /// Searches contacts in an Connect Customer instance.
+        /// Searches contacts in a Connect Customer instance.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the SearchContacts service method.</param>
         /// <param name="cancellationToken">
@@ -26120,7 +26952,7 @@ namespace Amazon.Connect
 
 #if NETFRAMEWORK
         /// <summary>
-        /// Searches evaluation forms in an Connect Customer instance, with optional filtering.
+        /// Searches evaluation forms in a Connect Customer instance, with optional filtering.
         /// 
         ///  
         /// <para>
@@ -26197,7 +27029,7 @@ namespace Amazon.Connect
 #endif
 
         /// <summary>
-        /// Searches evaluation forms in an Connect Customer instance, with optional filtering.
+        /// Searches evaluation forms in a Connect Customer instance, with optional filtering.
         /// 
         ///  
         /// <para>
@@ -26342,7 +27174,7 @@ namespace Amazon.Connect
 
 #if NETFRAMEWORK
         /// <summary>
-        /// Searches the hours of operation in an Connect Customer instance, with optional filtering.
+        /// Searches the hours of operation in a Connect Customer instance, with optional filtering.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the SearchHoursOfOperations service method.</param>
         /// <returns>The response from the SearchHoursOfOperations service method, as returned by Connect.</returns>
@@ -26382,7 +27214,7 @@ namespace Amazon.Connect
 #endif
 
         /// <summary>
-        /// Searches the hours of operation in an Connect Customer instance, with optional filtering.
+        /// Searches the hours of operation in a Connect Customer instance, with optional filtering.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the SearchHoursOfOperations service method.</param>
         /// <param name="cancellationToken">
@@ -26706,7 +27538,7 @@ namespace Amazon.Connect
 
 #if NETFRAMEWORK
         /// <summary>
-        /// Searches prompts in an Connect Customer instance, with optional filtering.
+        /// Searches prompts in a Connect Customer instance, with optional filtering.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the SearchPrompts service method.</param>
         /// <returns>The response from the SearchPrompts service method, as returned by Connect.</returns>
@@ -26746,7 +27578,7 @@ namespace Amazon.Connect
 #endif
 
         /// <summary>
-        /// Searches prompts in an Connect Customer instance, with optional filtering.
+        /// Searches prompts in a Connect Customer instance, with optional filtering.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the SearchPrompts service method.</param>
         /// <param name="cancellationToken">
@@ -26780,7 +27612,7 @@ namespace Amazon.Connect
 
 #if NETFRAMEWORK
         /// <summary>
-        /// Searches queues in an Connect Customer instance, with optional filtering.
+        /// Searches queues in a Connect Customer instance, with optional filtering.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the SearchQueues service method.</param>
         /// <returns>The response from the SearchQueues service method, as returned by Connect.</returns>
@@ -26820,7 +27652,7 @@ namespace Amazon.Connect
 #endif
 
         /// <summary>
-        /// Searches queues in an Connect Customer instance, with optional filtering.
+        /// Searches queues in a Connect Customer instance, with optional filtering.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the SearchQueues service method.</param>
         /// <param name="cancellationToken">
@@ -26854,7 +27686,7 @@ namespace Amazon.Connect
 
 #if NETFRAMEWORK
         /// <summary>
-        /// Searches quick connects in an Connect Customer instance, with optional filtering.
+        /// Searches quick connects in a Connect Customer instance, with optional filtering.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the SearchQuickConnects service method.</param>
         /// <returns>The response from the SearchQuickConnects service method, as returned by Connect.</returns>
@@ -26894,7 +27726,7 @@ namespace Amazon.Connect
 #endif
 
         /// <summary>
-        /// Searches quick connects in an Connect Customer instance, with optional filtering.
+        /// Searches quick connects in a Connect Customer instance, with optional filtering.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the SearchQuickConnects service method.</param>
         /// <param name="cancellationToken">
@@ -26928,7 +27760,7 @@ namespace Amazon.Connect
 
 #if NETFRAMEWORK
         /// <summary>
-        /// Searches tags used in an Connect Customer instance using optional search criteria.
+        /// Searches tags used in a Connect Customer instance using optional search criteria.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the SearchResourceTags service method.</param>
         /// <returns>The response from the SearchResourceTags service method, as returned by Connect.</returns>
@@ -26972,7 +27804,7 @@ namespace Amazon.Connect
 #endif
 
         /// <summary>
-        /// Searches tags used in an Connect Customer instance using optional search criteria.
+        /// Searches tags used in a Connect Customer instance using optional search criteria.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the SearchResourceTags service method.</param>
         /// <param name="cancellationToken">
@@ -27010,7 +27842,7 @@ namespace Amazon.Connect
 
 #if NETFRAMEWORK
         /// <summary>
-        /// Searches routing profiles in an Connect Customer instance, with optional filtering.
+        /// Searches routing profiles in a Connect Customer instance, with optional filtering.
         /// 
         ///  <note> 
         /// <para>
@@ -27059,7 +27891,7 @@ namespace Amazon.Connect
 #endif
 
         /// <summary>
-        /// Searches routing profiles in an Connect Customer instance, with optional filtering.
+        /// Searches routing profiles in a Connect Customer instance, with optional filtering.
         /// 
         ///  <note> 
         /// <para>
@@ -27102,7 +27934,7 @@ namespace Amazon.Connect
 
 #if NETFRAMEWORK
         /// <summary>
-        /// Searches rules in an Connect Customer instance, with optional filtering.
+        /// Searches rules in a Connect Customer instance, with optional filtering.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the SearchRules service method.</param>
         /// <returns>The response from the SearchRules service method, as returned by Connect.</returns>
@@ -27145,7 +27977,7 @@ namespace Amazon.Connect
 #endif
 
         /// <summary>
-        /// Searches rules in an Connect Customer instance, with optional filtering.
+        /// Searches rules in a Connect Customer instance, with optional filtering.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the SearchRules service method.</param>
         /// <param name="cancellationToken">
@@ -27182,7 +28014,7 @@ namespace Amazon.Connect
 
 #if NETFRAMEWORK
         /// <summary>
-        /// Searches security profiles in an Connect Customer instance, with optional filtering.
+        /// Searches security profiles in a Connect Customer instance, with optional filtering.
         /// 
         ///  
         /// <para>
@@ -27230,7 +28062,7 @@ namespace Amazon.Connect
 #endif
 
         /// <summary>
-        /// Searches security profiles in an Connect Customer instance, with optional filtering.
+        /// Searches security profiles in a Connect Customer instance, with optional filtering.
         /// 
         ///  
         /// <para>
@@ -27352,7 +28184,7 @@ namespace Amazon.Connect
 
 #if NETFRAMEWORK
         /// <summary>
-        /// Searches UserHierarchyGroups in an Connect Customer instance, with optional filtering.
+        /// Searches UserHierarchyGroups in a Connect Customer instance, with optional filtering.
         /// 
         ///  <important> 
         /// <para>
@@ -27399,7 +28231,7 @@ namespace Amazon.Connect
 #endif
 
         /// <summary>
-        /// Searches UserHierarchyGroups in an Connect Customer instance, with optional filtering.
+        /// Searches UserHierarchyGroups in a Connect Customer instance, with optional filtering.
         /// 
         ///  <important> 
         /// <para>
@@ -27440,7 +28272,7 @@ namespace Amazon.Connect
 
 #if NETFRAMEWORK
         /// <summary>
-        /// Searches users in an Connect Customer instance, with optional filtering. 
+        /// Searches users in a Connect Customer instance, with optional filtering. 
         /// 
         ///  <note> 
         /// <para>
@@ -27486,7 +28318,7 @@ namespace Amazon.Connect
 #endif
 
         /// <summary>
-        /// Searches users in an Connect Customer instance, with optional filtering. 
+        /// Searches users in a Connect Customer instance, with optional filtering. 
         /// 
         ///  <note> 
         /// <para>
@@ -30157,7 +30989,15 @@ namespace Amazon.Connect
         /// </para>
         ///  </li> </ul> 
         /// <para>
-        /// Chat and task contacts can be terminated in any state, regardless of initiation method.
+        /// For voice contacts that use these initiation methods, <c>StopContact</c> returns <c>InvalidRequestException</c>.
+        /// If the contact has already disconnected, <c>StopContact</c> may result in receiving
+        /// its contact record more than once. For more information, see <i>Important things to
+        /// know</i> in <a href="https://docs.aws.amazon.com/connect/latest/adminguide/ctr-data-model.html">Data
+        /// model for contact records</a>.
+        /// </para>
+        ///  
+        /// <para>
+        /// You can end chat and task contacts in any state, regardless of initiation method.
         /// </para>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the StopContact service method.</param>
@@ -30229,7 +31069,15 @@ namespace Amazon.Connect
         /// </para>
         ///  </li> </ul> 
         /// <para>
-        /// Chat and task contacts can be terminated in any state, regardless of initiation method.
+        /// For voice contacts that use these initiation methods, <c>StopContact</c> returns <c>InvalidRequestException</c>.
+        /// If the contact has already disconnected, <c>StopContact</c> may result in receiving
+        /// its contact record more than once. For more information, see <i>Important things to
+        /// know</i> in <a href="https://docs.aws.amazon.com/connect/latest/adminguide/ctr-data-model.html">Data
+        /// model for contact records</a>.
+        /// </para>
+        ///  
+        /// <para>
+        /// You can end chat and task contacts in any state, regardless of initiation method.
         /// </para>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the StopContact service method.</param>
@@ -31380,6 +32228,350 @@ namespace Amazon.Connect
             options.ResponseUnmarshaller = UpdateAgentStatusResponseUnmarshaller.Instance;
 
             return InvokeAsync<UpdateAgentStatusResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Updates the content of an analytics dashboard in the specified Connect Customer instance:
+        /// its data segments, filters, filter options, template, and widgets. To update the name,
+        /// description, status, or owner, use <c>UpdateAnalyticsDashboardMetadata</c>.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the UpdateAnalyticsDashboardContent service method.</param>
+        /// <returns>The response from the UpdateAnalyticsDashboardContent service method, as returned by Connect.</returns>
+        /// <exception cref="Amazon.Connect.Model.AccessDeniedException">
+        /// You do not have sufficient permissions to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.InternalServiceException">
+        /// Request processing failed because of an error or failure with the service.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.InvalidParameterException">
+        /// One or more of the specified parameters are not valid.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.InvalidRequestException">
+        /// The request is not valid.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.ResourceConflictException">
+        /// A resource already has that name.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.ResourceNotFoundException">
+        /// The specified resource was not found.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.ThrottlingException">
+        /// The throttling limit has been exceeded.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/UpdateAnalyticsDashboardContent">REST API Reference for UpdateAnalyticsDashboardContent Operation</seealso>
+        public virtual UpdateAnalyticsDashboardContentResponse UpdateAnalyticsDashboardContent(UpdateAnalyticsDashboardContentRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = UpdateAnalyticsDashboardContentRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = UpdateAnalyticsDashboardContentResponseUnmarshaller.Instance;
+
+            return Invoke<UpdateAnalyticsDashboardContentResponse>(request, options);
+        }
+#else
+        internal virtual UpdateAnalyticsDashboardContentResponse UpdateAnalyticsDashboardContent(UpdateAnalyticsDashboardContentRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = UpdateAnalyticsDashboardContentRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = UpdateAnalyticsDashboardContentResponseUnmarshaller.Instance;
+
+            return Invoke<UpdateAnalyticsDashboardContentResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Updates the content of an analytics dashboard in the specified Connect Customer instance:
+        /// its data segments, filters, filter options, template, and widgets. To update the name,
+        /// description, status, or owner, use <c>UpdateAnalyticsDashboardMetadata</c>.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the UpdateAnalyticsDashboardContent service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the UpdateAnalyticsDashboardContent service method, as returned by Connect.</returns>
+        /// <exception cref="Amazon.Connect.Model.AccessDeniedException">
+        /// You do not have sufficient permissions to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.InternalServiceException">
+        /// Request processing failed because of an error or failure with the service.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.InvalidParameterException">
+        /// One or more of the specified parameters are not valid.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.InvalidRequestException">
+        /// The request is not valid.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.ResourceConflictException">
+        /// A resource already has that name.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.ResourceNotFoundException">
+        /// The specified resource was not found.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.ThrottlingException">
+        /// The throttling limit has been exceeded.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/UpdateAnalyticsDashboardContent">REST API Reference for UpdateAnalyticsDashboardContent Operation</seealso>
+        public virtual Task<UpdateAnalyticsDashboardContentResponse> UpdateAnalyticsDashboardContentAsync(UpdateAnalyticsDashboardContentRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = UpdateAnalyticsDashboardContentRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = UpdateAnalyticsDashboardContentResponseUnmarshaller.Instance;
+
+            return InvokeAsync<UpdateAnalyticsDashboardContentResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Updates the name, description, status, and owner of an analytics dashboard in the
+        /// specified Connect Customer instance. To update the widgets, filters, or data segments,
+        /// use <c>UpdateAnalyticsDashboardContent</c>.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the UpdateAnalyticsDashboardMetadata service method.</param>
+        /// <returns>The response from the UpdateAnalyticsDashboardMetadata service method, as returned by Connect.</returns>
+        /// <exception cref="Amazon.Connect.Model.AccessDeniedException">
+        /// You do not have sufficient permissions to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.DuplicateResourceException">
+        /// A resource with the specified name already exists.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.InternalServiceException">
+        /// Request processing failed because of an error or failure with the service.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.InvalidParameterException">
+        /// One or more of the specified parameters are not valid.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.InvalidRequestException">
+        /// The request is not valid.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.ResourceNotFoundException">
+        /// The specified resource was not found.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.ThrottlingException">
+        /// The throttling limit has been exceeded.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/UpdateAnalyticsDashboardMetadata">REST API Reference for UpdateAnalyticsDashboardMetadata Operation</seealso>
+        public virtual UpdateAnalyticsDashboardMetadataResponse UpdateAnalyticsDashboardMetadata(UpdateAnalyticsDashboardMetadataRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = UpdateAnalyticsDashboardMetadataRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = UpdateAnalyticsDashboardMetadataResponseUnmarshaller.Instance;
+
+            return Invoke<UpdateAnalyticsDashboardMetadataResponse>(request, options);
+        }
+#else
+        internal virtual UpdateAnalyticsDashboardMetadataResponse UpdateAnalyticsDashboardMetadata(UpdateAnalyticsDashboardMetadataRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = UpdateAnalyticsDashboardMetadataRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = UpdateAnalyticsDashboardMetadataResponseUnmarshaller.Instance;
+
+            return Invoke<UpdateAnalyticsDashboardMetadataResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Updates the name, description, status, and owner of an analytics dashboard in the
+        /// specified Connect Customer instance. To update the widgets, filters, or data segments,
+        /// use <c>UpdateAnalyticsDashboardContent</c>.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the UpdateAnalyticsDashboardMetadata service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the UpdateAnalyticsDashboardMetadata service method, as returned by Connect.</returns>
+        /// <exception cref="Amazon.Connect.Model.AccessDeniedException">
+        /// You do not have sufficient permissions to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.DuplicateResourceException">
+        /// A resource with the specified name already exists.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.InternalServiceException">
+        /// Request processing failed because of an error or failure with the service.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.InvalidParameterException">
+        /// One or more of the specified parameters are not valid.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.InvalidRequestException">
+        /// The request is not valid.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.ResourceNotFoundException">
+        /// The specified resource was not found.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.ThrottlingException">
+        /// The throttling limit has been exceeded.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/UpdateAnalyticsDashboardMetadata">REST API Reference for UpdateAnalyticsDashboardMetadata Operation</seealso>
+        public virtual Task<UpdateAnalyticsDashboardMetadataResponse> UpdateAnalyticsDashboardMetadataAsync(UpdateAnalyticsDashboardMetadataRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = UpdateAnalyticsDashboardMetadataRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = UpdateAnalyticsDashboardMetadataResponseUnmarshaller.Instance;
+
+            return InvokeAsync<UpdateAnalyticsDashboardMetadataResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Updates the presentation and metric configuration of an analytics widget in the specified
+        /// Connect Customer instance. To update the name, description, or status, use <c>UpdateAnalyticsWidgetMetadata</c>.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the UpdateAnalyticsWidgetContent service method.</param>
+        /// <returns>The response from the UpdateAnalyticsWidgetContent service method, as returned by Connect.</returns>
+        /// <exception cref="Amazon.Connect.Model.AccessDeniedException">
+        /// You do not have sufficient permissions to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.InternalServiceException">
+        /// Request processing failed because of an error or failure with the service.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.InvalidRequestException">
+        /// The request is not valid.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.ResourceConflictException">
+        /// A resource already has that name.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.ResourceNotFoundException">
+        /// The specified resource was not found.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.ThrottlingException">
+        /// The throttling limit has been exceeded.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/UpdateAnalyticsWidgetContent">REST API Reference for UpdateAnalyticsWidgetContent Operation</seealso>
+        public virtual UpdateAnalyticsWidgetContentResponse UpdateAnalyticsWidgetContent(UpdateAnalyticsWidgetContentRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = UpdateAnalyticsWidgetContentRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = UpdateAnalyticsWidgetContentResponseUnmarshaller.Instance;
+
+            return Invoke<UpdateAnalyticsWidgetContentResponse>(request, options);
+        }
+#else
+        internal virtual UpdateAnalyticsWidgetContentResponse UpdateAnalyticsWidgetContent(UpdateAnalyticsWidgetContentRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = UpdateAnalyticsWidgetContentRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = UpdateAnalyticsWidgetContentResponseUnmarshaller.Instance;
+
+            return Invoke<UpdateAnalyticsWidgetContentResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Updates the presentation and metric configuration of an analytics widget in the specified
+        /// Connect Customer instance. To update the name, description, or status, use <c>UpdateAnalyticsWidgetMetadata</c>.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the UpdateAnalyticsWidgetContent service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the UpdateAnalyticsWidgetContent service method, as returned by Connect.</returns>
+        /// <exception cref="Amazon.Connect.Model.AccessDeniedException">
+        /// You do not have sufficient permissions to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.InternalServiceException">
+        /// Request processing failed because of an error or failure with the service.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.InvalidRequestException">
+        /// The request is not valid.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.ResourceConflictException">
+        /// A resource already has that name.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.ResourceNotFoundException">
+        /// The specified resource was not found.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.ThrottlingException">
+        /// The throttling limit has been exceeded.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/UpdateAnalyticsWidgetContent">REST API Reference for UpdateAnalyticsWidgetContent Operation</seealso>
+        public virtual Task<UpdateAnalyticsWidgetContentResponse> UpdateAnalyticsWidgetContentAsync(UpdateAnalyticsWidgetContentRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = UpdateAnalyticsWidgetContentRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = UpdateAnalyticsWidgetContentResponseUnmarshaller.Instance;
+
+            return InvokeAsync<UpdateAnalyticsWidgetContentResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Updates the name, description, and status of an analytics widget in the specified
+        /// Connect Customer instance. To update the presentation or the metrics, use <c>UpdateAnalyticsWidgetContent</c>.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the UpdateAnalyticsWidgetMetadata service method.</param>
+        /// <returns>The response from the UpdateAnalyticsWidgetMetadata service method, as returned by Connect.</returns>
+        /// <exception cref="Amazon.Connect.Model.AccessDeniedException">
+        /// You do not have sufficient permissions to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.DuplicateResourceException">
+        /// A resource with the specified name already exists.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.InternalServiceException">
+        /// Request processing failed because of an error or failure with the service.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.InvalidRequestException">
+        /// The request is not valid.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.ResourceNotFoundException">
+        /// The specified resource was not found.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.ThrottlingException">
+        /// The throttling limit has been exceeded.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/UpdateAnalyticsWidgetMetadata">REST API Reference for UpdateAnalyticsWidgetMetadata Operation</seealso>
+        public virtual UpdateAnalyticsWidgetMetadataResponse UpdateAnalyticsWidgetMetadata(UpdateAnalyticsWidgetMetadataRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = UpdateAnalyticsWidgetMetadataRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = UpdateAnalyticsWidgetMetadataResponseUnmarshaller.Instance;
+
+            return Invoke<UpdateAnalyticsWidgetMetadataResponse>(request, options);
+        }
+#else
+        internal virtual UpdateAnalyticsWidgetMetadataResponse UpdateAnalyticsWidgetMetadata(UpdateAnalyticsWidgetMetadataRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = UpdateAnalyticsWidgetMetadataRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = UpdateAnalyticsWidgetMetadataResponseUnmarshaller.Instance;
+
+            return Invoke<UpdateAnalyticsWidgetMetadataResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Updates the name, description, and status of an analytics widget in the specified
+        /// Connect Customer instance. To update the presentation or the metrics, use <c>UpdateAnalyticsWidgetContent</c>.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the UpdateAnalyticsWidgetMetadata service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the UpdateAnalyticsWidgetMetadata service method, as returned by Connect.</returns>
+        /// <exception cref="Amazon.Connect.Model.AccessDeniedException">
+        /// You do not have sufficient permissions to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.DuplicateResourceException">
+        /// A resource with the specified name already exists.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.InternalServiceException">
+        /// Request processing failed because of an error or failure with the service.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.InvalidRequestException">
+        /// The request is not valid.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.ResourceNotFoundException">
+        /// The specified resource was not found.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.ThrottlingException">
+        /// The throttling limit has been exceeded.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/UpdateAnalyticsWidgetMetadata">REST API Reference for UpdateAnalyticsWidgetMetadata Operation</seealso>
+        public virtual Task<UpdateAnalyticsWidgetMetadataResponse> UpdateAnalyticsWidgetMetadataAsync(UpdateAnalyticsWidgetMetadataRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = UpdateAnalyticsWidgetMetadataRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = UpdateAnalyticsWidgetMetadataResponseUnmarshaller.Instance;
+
+            return InvokeAsync<UpdateAnalyticsWidgetMetadataResponse>(request, options, cancellationToken);
         }
 
 #if NETFRAMEWORK

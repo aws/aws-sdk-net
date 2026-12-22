@@ -395,6 +395,190 @@ namespace Amazon.Connect
     }
 
     /// <summary>
+    /// Constants used for properties of type AnalyticsBooleanConditionComparison.
+    /// </summary>
+    public class AnalyticsBooleanConditionComparison : ConstantClass
+    {
+        /// <summary>
+        /// Constant IS_FALSE for AnalyticsBooleanConditionComparison
+        /// </summary>
+        public static readonly AnalyticsBooleanConditionComparison IS_FALSE = new AnalyticsBooleanConditionComparison("IS_FALSE");
+
+        /// <summary>
+        /// Constant IS_TRUE for AnalyticsBooleanConditionComparison
+        /// </summary>
+        public static readonly AnalyticsBooleanConditionComparison IS_TRUE = new AnalyticsBooleanConditionComparison("IS_TRUE");
+
+        /// <summary>
+        /// Constructs a custom AnalyticsBooleanConditionComparison for a value not among the defined constants.
+        /// </summary>
+        public AnalyticsBooleanConditionComparison(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static AnalyticsBooleanConditionComparison FindValue(string value)
+        {
+            return FindValue<AnalyticsBooleanConditionComparison>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator AnalyticsBooleanConditionComparison(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type AnalyticsDashboardStatus.
+    /// </summary>
+    public class AnalyticsDashboardStatus : ConstantClass
+    {
+        /// <summary>
+        /// Constant PUBLISHED for AnalyticsDashboardStatus
+        /// </summary>
+        public static readonly AnalyticsDashboardStatus PUBLISHED = new AnalyticsDashboardStatus("PUBLISHED");
+
+        /// <summary>
+        /// Constant SAVED for AnalyticsDashboardStatus
+        /// </summary>
+        public static readonly AnalyticsDashboardStatus SAVED = new AnalyticsDashboardStatus("SAVED");
+
+        /// <summary>
+        /// Constructs a custom AnalyticsDashboardStatus for a value not among the defined constants.
+        /// </summary>
+        public AnalyticsDashboardStatus(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static AnalyticsDashboardStatus FindValue(string value)
+        {
+            return FindValue<AnalyticsDashboardStatus>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator AnalyticsDashboardStatus(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type AnalyticsDashboardType.
+    /// </summary>
+    public class AnalyticsDashboardType : ConstantClass
+    {
+        /// <summary>
+        /// Constant AWS_MANAGED for AnalyticsDashboardType
+        /// </summary>
+        public static readonly AnalyticsDashboardType AWS_MANAGED = new AnalyticsDashboardType("AWS_MANAGED");
+
+        /// <summary>
+        /// Constant CUSTOMER_MANAGED for AnalyticsDashboardType
+        /// </summary>
+        public static readonly AnalyticsDashboardType CUSTOMER_MANAGED = new AnalyticsDashboardType("CUSTOMER_MANAGED");
+
+        /// <summary>
+        /// Constructs a custom AnalyticsDashboardType for a value not among the defined constants.
+        /// </summary>
+        public AnalyticsDashboardType(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static AnalyticsDashboardType FindValue(string value)
+        {
+            return FindValue<AnalyticsDashboardType>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator AnalyticsDashboardType(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type AnalyticsMetricConditionComparison.
+    /// </summary>
+    public class AnalyticsMetricConditionComparison : ConstantClass
+    {
+        /// <summary>
+        /// Constant EQUAL for AnalyticsMetricConditionComparison
+        /// </summary>
+        public static readonly AnalyticsMetricConditionComparison EQUAL = new AnalyticsMetricConditionComparison("EQUAL");
+
+        /// <summary>
+        /// Constant GREATER for AnalyticsMetricConditionComparison
+        /// </summary>
+        public static readonly AnalyticsMetricConditionComparison GREATER = new AnalyticsMetricConditionComparison("GREATER");
+
+        /// <summary>
+        /// Constant GREATER_OR_EQUAL for AnalyticsMetricConditionComparison
+        /// </summary>
+        public static readonly AnalyticsMetricConditionComparison GREATER_OR_EQUAL = new AnalyticsMetricConditionComparison("GREATER_OR_EQUAL");
+
+        /// <summary>
+        /// Constant LESSER for AnalyticsMetricConditionComparison
+        /// </summary>
+        public static readonly AnalyticsMetricConditionComparison LESSER = new AnalyticsMetricConditionComparison("LESSER");
+
+        /// <summary>
+        /// Constant LESSER_OR_EQUAL for AnalyticsMetricConditionComparison
+        /// </summary>
+        public static readonly AnalyticsMetricConditionComparison LESSER_OR_EQUAL = new AnalyticsMetricConditionComparison("LESSER_OR_EQUAL");
+
+        /// <summary>
+        /// Constant NOT_APPLICABLE for AnalyticsMetricConditionComparison
+        /// </summary>
+        public static readonly AnalyticsMetricConditionComparison NOT_APPLICABLE = new AnalyticsMetricConditionComparison("NOT_APPLICABLE");
+
+        /// <summary>
+        /// Constructs a custom AnalyticsMetricConditionComparison for a value not among the defined constants.
+        /// </summary>
+        public AnalyticsMetricConditionComparison(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static AnalyticsMetricConditionComparison FindValue(string value)
+        {
+            return FindValue<AnalyticsMetricConditionComparison>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator AnalyticsMetricConditionComparison(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
     /// Constants used for properties of type AnalyticsMode.
     /// </summary>
     public class AnalyticsMode : ConstantClass
@@ -440,6 +624,282 @@ namespace Amazon.Connect
         /// <param name="value">The string value to convert to the constant class.</param>
         /// <returns></returns>
         public static implicit operator AnalyticsMode(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type AnalyticsNumberConditionComparison.
+    /// </summary>
+    public class AnalyticsNumberConditionComparison : ConstantClass
+    {
+        /// <summary>
+        /// Constant BETWEEN for AnalyticsNumberConditionComparison
+        /// </summary>
+        public static readonly AnalyticsNumberConditionComparison BETWEEN = new AnalyticsNumberConditionComparison("BETWEEN");
+
+        /// <summary>
+        /// Constant EQUAL for AnalyticsNumberConditionComparison
+        /// </summary>
+        public static readonly AnalyticsNumberConditionComparison EQUAL = new AnalyticsNumberConditionComparison("EQUAL");
+
+        /// <summary>
+        /// Constant GREATER for AnalyticsNumberConditionComparison
+        /// </summary>
+        public static readonly AnalyticsNumberConditionComparison GREATER = new AnalyticsNumberConditionComparison("GREATER");
+
+        /// <summary>
+        /// Constant GREATER_OR_EQUAL for AnalyticsNumberConditionComparison
+        /// </summary>
+        public static readonly AnalyticsNumberConditionComparison GREATER_OR_EQUAL = new AnalyticsNumberConditionComparison("GREATER_OR_EQUAL");
+
+        /// <summary>
+        /// Constant LESSER for AnalyticsNumberConditionComparison
+        /// </summary>
+        public static readonly AnalyticsNumberConditionComparison LESSER = new AnalyticsNumberConditionComparison("LESSER");
+
+        /// <summary>
+        /// Constant LESSER_OR_EQUAL for AnalyticsNumberConditionComparison
+        /// </summary>
+        public static readonly AnalyticsNumberConditionComparison LESSER_OR_EQUAL = new AnalyticsNumberConditionComparison("LESSER_OR_EQUAL");
+
+        /// <summary>
+        /// Constructs a custom AnalyticsNumberConditionComparison for a value not among the defined constants.
+        /// </summary>
+        public AnalyticsNumberConditionComparison(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static AnalyticsNumberConditionComparison FindValue(string value)
+        {
+            return FindValue<AnalyticsNumberConditionComparison>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator AnalyticsNumberConditionComparison(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type AnalyticsStringConditionComparison.
+    /// </summary>
+    public class AnalyticsStringConditionComparison : ConstantClass
+    {
+        /// <summary>
+        /// Constant MATCHES_ANY for AnalyticsStringConditionComparison
+        /// </summary>
+        public static readonly AnalyticsStringConditionComparison MATCHES_ANY = new AnalyticsStringConditionComparison("MATCHES_ANY");
+
+        /// <summary>
+        /// Constant NOT_EXISTS for AnalyticsStringConditionComparison
+        /// </summary>
+        public static readonly AnalyticsStringConditionComparison NOT_EXISTS = new AnalyticsStringConditionComparison("NOT_EXISTS");
+
+        /// <summary>
+        /// Constructs a custom AnalyticsStringConditionComparison for a value not among the defined constants.
+        /// </summary>
+        public AnalyticsStringConditionComparison(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static AnalyticsStringConditionComparison FindValue(string value)
+        {
+            return FindValue<AnalyticsStringConditionComparison>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator AnalyticsStringConditionComparison(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type AnalyticsWidgetSortDirection.
+    /// </summary>
+    public class AnalyticsWidgetSortDirection : ConstantClass
+    {
+        /// <summary>
+        /// Constant ASC for AnalyticsWidgetSortDirection
+        /// </summary>
+        public static readonly AnalyticsWidgetSortDirection ASC = new AnalyticsWidgetSortDirection("ASC");
+
+        /// <summary>
+        /// Constant DESC for AnalyticsWidgetSortDirection
+        /// </summary>
+        public static readonly AnalyticsWidgetSortDirection DESC = new AnalyticsWidgetSortDirection("DESC");
+
+        /// <summary>
+        /// Constructs a custom AnalyticsWidgetSortDirection for a value not among the defined constants.
+        /// </summary>
+        public AnalyticsWidgetSortDirection(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static AnalyticsWidgetSortDirection FindValue(string value)
+        {
+            return FindValue<AnalyticsWidgetSortDirection>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator AnalyticsWidgetSortDirection(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type AnalyticsWidgetStatus.
+    /// </summary>
+    public class AnalyticsWidgetStatus : ConstantClass
+    {
+        /// <summary>
+        /// Constant PUBLISHED for AnalyticsWidgetStatus
+        /// </summary>
+        public static readonly AnalyticsWidgetStatus PUBLISHED = new AnalyticsWidgetStatus("PUBLISHED");
+
+        /// <summary>
+        /// Constant SAVED for AnalyticsWidgetStatus
+        /// </summary>
+        public static readonly AnalyticsWidgetStatus SAVED = new AnalyticsWidgetStatus("SAVED");
+
+        /// <summary>
+        /// Constructs a custom AnalyticsWidgetStatus for a value not among the defined constants.
+        /// </summary>
+        public AnalyticsWidgetStatus(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static AnalyticsWidgetStatus FindValue(string value)
+        {
+            return FindValue<AnalyticsWidgetStatus>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator AnalyticsWidgetStatus(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type AnalyticsWidgetType.
+    /// </summary>
+    public class AnalyticsWidgetType : ConstantClass
+    {
+        /// <summary>
+        /// Constant AWS_MANAGED for AnalyticsWidgetType
+        /// </summary>
+        public static readonly AnalyticsWidgetType AWS_MANAGED = new AnalyticsWidgetType("AWS_MANAGED");
+
+        /// <summary>
+        /// Constant CUSTOMER_MANAGED for AnalyticsWidgetType
+        /// </summary>
+        public static readonly AnalyticsWidgetType CUSTOMER_MANAGED = new AnalyticsWidgetType("CUSTOMER_MANAGED");
+
+        /// <summary>
+        /// Constructs a custom AnalyticsWidgetType for a value not among the defined constants.
+        /// </summary>
+        public AnalyticsWidgetType(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static AnalyticsWidgetType FindValue(string value)
+        {
+            return FindValue<AnalyticsWidgetType>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator AnalyticsWidgetType(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type AnalyticsWidgetUnit.
+    /// </summary>
+    public class AnalyticsWidgetUnit : ConstantClass
+    {
+        /// <summary>
+        /// Constant DAYS for AnalyticsWidgetUnit
+        /// </summary>
+        public static readonly AnalyticsWidgetUnit DAYS = new AnalyticsWidgetUnit("DAYS");
+
+        /// <summary>
+        /// Constant HOURS for AnalyticsWidgetUnit
+        /// </summary>
+        public static readonly AnalyticsWidgetUnit HOURS = new AnalyticsWidgetUnit("HOURS");
+
+        /// <summary>
+        /// Constant MINUTES for AnalyticsWidgetUnit
+        /// </summary>
+        public static readonly AnalyticsWidgetUnit MINUTES = new AnalyticsWidgetUnit("MINUTES");
+
+        /// <summary>
+        /// Constant SECONDS for AnalyticsWidgetUnit
+        /// </summary>
+        public static readonly AnalyticsWidgetUnit SECONDS = new AnalyticsWidgetUnit("SECONDS");
+
+        /// <summary>
+        /// Constructs a custom AnalyticsWidgetUnit for a value not among the defined constants.
+        /// </summary>
+        public AnalyticsWidgetUnit(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static AnalyticsWidgetUnit FindValue(string value)
+        {
+            return FindValue<AnalyticsWidgetUnit>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator AnalyticsWidgetUnit(string value)
         {
             return FindValue(value);
         }
@@ -6927,6 +7387,52 @@ namespace Amazon.Connect
         /// <param name="value">The string value to convert to the constant class.</param>
         /// <returns></returns>
         public static implicit operator MetricStatus(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type MetricThresholdComparison.
+    /// </summary>
+    public class MetricThresholdComparison : ConstantClass
+    {
+        /// <summary>
+        /// Constant GREATER for MetricThresholdComparison
+        /// </summary>
+        public static readonly MetricThresholdComparison GREATER = new MetricThresholdComparison("GREATER");
+
+        /// <summary>
+        /// Constant LESSER for MetricThresholdComparison
+        /// </summary>
+        public static readonly MetricThresholdComparison LESSER = new MetricThresholdComparison("LESSER");
+
+        /// <summary>
+        /// Constant LESSER_OR_EQUAL for MetricThresholdComparison
+        /// </summary>
+        public static readonly MetricThresholdComparison LESSER_OR_EQUAL = new MetricThresholdComparison("LESSER_OR_EQUAL");
+
+        /// <summary>
+        /// Constructs a custom MetricThresholdComparison for a value not among the defined constants.
+        /// </summary>
+        public MetricThresholdComparison(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static MetricThresholdComparison FindValue(string value)
+        {
+            return FindValue<MetricThresholdComparison>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator MetricThresholdComparison(string value)
         {
             return FindValue(value);
         }

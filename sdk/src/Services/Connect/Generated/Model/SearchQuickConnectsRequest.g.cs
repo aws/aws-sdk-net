@@ -31,7 +31,7 @@ namespace Amazon.Connect.Model
 {
     /// <summary>
     /// Container for the parameters to the SearchQuickConnects operation. Searches quick
-    /// connects in an Connect Customer instance, with optional filtering.
+    /// connects in a Connect Customer instance, with optional filtering.
     /// </summary>
     public partial class SearchQuickConnectsRequest : AmazonConnectRequest
     {

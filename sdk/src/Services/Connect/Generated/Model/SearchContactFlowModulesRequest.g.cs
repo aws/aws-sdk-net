@@ -31,7 +31,7 @@ namespace Amazon.Connect.Model
 {
     /// <summary>
     /// Container for the parameters to the SearchContactFlowModules operation. Searches the
-    /// flow modules in an Connect Customer instance, with optional filtering.
+    /// flow modules in a Connect Customer instance, with optional filtering.
     /// </summary>
     public partial class SearchContactFlowModulesRequest : AmazonConnectRequest
     {

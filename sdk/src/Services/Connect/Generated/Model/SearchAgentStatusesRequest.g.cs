@@ -31,7 +31,7 @@ namespace Amazon.Connect.Model
 {
     /// <summary>
     /// Container for the parameters to the SearchAgentStatuses operation. Searches AgentStatuses
-    /// in an Connect Customer instance, with optional filtering.
+    /// in a Connect Customer instance, with optional filtering.
     /// </summary>
     public partial class SearchAgentStatusesRequest : AmazonConnectRequest
     {
