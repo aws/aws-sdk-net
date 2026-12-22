@@ -15,7 +15,7 @@
     <dependencies>
       <group targetFramework="netstandard2.0">
         <dependency id="AWSSDK.Core" version="4.1.100.2" />
-        <dependency id="log4net" version="3.3.0" />
+        <dependency id="log4net" version="3.6.0" />
       </group>
     </dependencies>
   </metadata>
