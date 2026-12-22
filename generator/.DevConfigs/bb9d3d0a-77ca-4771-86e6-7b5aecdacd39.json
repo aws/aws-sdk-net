@@ -1,0 +1,11 @@
+{
+  "extensions": [
+    {
+      "extensionName": "Extensions.Logging.Log4NetAdaptor",
+      "type": "patch",
+      "changeLogMessages": [
+        "Update the minimum version of log4net to 3.6.0 to address GHSA-g956-ph29-3vq5, GHSA-r5vq-477m-wcfc, GHSA-r886-mf8r-26c7, GHSA-j8mm-w573-8v6c, GHSA-wf3f-44xg-jxj3, GHSA-834f-w75c-wxm6, GHSA-jqh7-qm7m-vcgg, and GHSA-qwr2-h49j-j5m8."
+      ]
+    }
+  ]
+}
