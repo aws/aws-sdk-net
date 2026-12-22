@@ -97,6 +97,28 @@ namespace Amazon.MPA.Model
         internal bool IsSetCreationTime() => this.CreationTime.HasValue;
 
         /// <summary>
+        /// Gets and sets the property DeletionFailureDetails. 
+        /// <para>
+        /// An array of <c>DeletionFailureDetail</c> objects. Contains details about the services
+        /// that prevented the team from being deleted. Returned only when the team's status code
+        /// is <c>DELETE_FAILED_VALIDATION</c>.
+        /// </para>
+        /// <para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
+        /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
+        /// </summary>
+        [AWSProperty(Max = 100)]
+        public List<DeletionFailureDetail> DeletionFailureDetails { get; set; } = AWSConfigs.InitializeCollections ? new List<DeletionFailureDetail>() : null;
+
+        /// <summary>
+        /// Checks to see if the DeletionFailureDetails property is set.
+        /// </summary>
+        internal bool IsSetDeletionFailureDetails() => this.DeletionFailureDetails != null && (this.DeletionFailureDetails.Count > 0 || !AWSConfigs.InitializeCollections);
+
+        /// <summary>
         /// Gets and sets the property Description. 
         /// <para>
         /// Description for the team.

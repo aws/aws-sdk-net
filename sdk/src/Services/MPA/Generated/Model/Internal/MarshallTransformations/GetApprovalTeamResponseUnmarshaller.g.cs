@@ -80,6 +80,13 @@ namespace Amazon.MPA.Model.Internal.MarshallTransformations
                     continue;
                 }
 
+                if (context.TestExpression("DeletionFailureDetails", targetDepth, ref reader))
+                {
+                    var unmarshaller = new JsonListUnmarshaller<DeletionFailureDetail, DeletionFailureDetailUnmarshaller>(DeletionFailureDetailUnmarshaller.Instance);
+                    unmarshalledObject.DeletionFailureDetails = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
                 if (context.TestExpression("Description", targetDepth, ref reader))
                 {
                     var unmarshaller = StringUnmarshaller.Instance;

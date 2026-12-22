@@ -165,6 +165,11 @@ namespace Amazon.MPA
         public static readonly ApprovalTeamStatusCode DELETE_PENDING_APPROVAL = new ApprovalTeamStatusCode("DELETE_PENDING_APPROVAL");
 
         /// <summary>
+        /// Constant DELETE_PENDING_LOCKING for ApprovalTeamStatusCode
+        /// </summary>
+        public static readonly ApprovalTeamStatusCode DELETE_PENDING_LOCKING = new ApprovalTeamStatusCode("DELETE_PENDING_LOCKING");
+
+        /// <summary>
         /// Constant FAILED_ACTIVATION for ApprovalTeamStatusCode
         /// </summary>
         public static readonly ApprovalTeamStatusCode FAILED_ACTIVATION = new ApprovalTeamStatusCode("FAILED_ACTIVATION");

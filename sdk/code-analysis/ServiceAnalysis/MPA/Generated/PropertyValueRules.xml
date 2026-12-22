@@ -338,6 +338,10 @@
     <max>1000</max>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.MPA.Model.DeletionFailureDetail.ServiceName</property>
+    <max>1000</max>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.MPA.Model.Filter.Value</property>
     <max>1000</max>
   </property-value-rule>
