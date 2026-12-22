@@ -51,26 +51,28 @@ namespace Amazon.Account.Model
         /// <summary>
         /// Gets and sets the property VerificationStatus. 
         /// <para>
-        /// The verification status of the phone number in the primary contact information associated
-        /// with an Amazon Web Services account. Valid values:
+        /// The verification status of the primary contact phone number that is currently associated
+        /// with the account. Valid values:
         /// </para>
         ///  <ul> <li> 
         /// <para>
-        ///  <c>PENDING</c> – A one-time passcode has been sent and is waiting to be submitted.
+        ///  <c>VERIFIED</c>: The phone number currently on file is verified.
         /// </para>
         ///  </li> <li> 
         /// <para>
-        ///  <c>VERIFIED</c> – The phone number has been verified.
+        ///  <c>UNVERIFIED</c>: The phone number currently on file isn't verified. If you change
+        /// the phone number, the status describes the new number.
         /// </para>
         ///  </li> <li> 
         /// <para>
-        ///  <c>UNVERIFIED</c> – The phone number has not been verified.
+        ///  <c>NOT_SUPPORTED</c>: Phone number verification isn't available for this account.
         /// </para>
-        ///  </li> <li> 
+        ///  </li> </ul> 
         /// <para>
-        ///  <c>NOT_SUPPORTED</c> – Phone number verification isn't available for this account.
+        /// This operation doesn't return <c>PENDING</c>. After you call <a>SendPhoneNumberVerification</a>,
+        /// the status remains <c>UNVERIFIED</c> until <a>VerifyPhoneNumber</a> succeeds. In partitions
+        /// where phone number verification isn't offered, the response doesn't include this field.
         /// </para>
-        ///  </li> </ul>
         /// </summary>
         public PhoneNumberVerificationStatus VerificationStatus { get; set; }
 

@@ -53,13 +53,19 @@ namespace Amazon.Account.Model
         /// This operation can only be called from the management account or the delegated administrator
         /// account of an organization for a member account.
         /// </para>
+        ///  
+        /// <para>
+        /// The <c>AccountId</c> is optional. If you omit it, the operation returns the primary
+        /// email address of the calling account. Omitting <c>AccountId</c> is supported when
+        /// the caller is the management account of an organization that has multi-party approval
+        /// enabled.
+        /// </para>
         ///  <note> 
         /// <para>
         /// The management account can't specify its own <c>AccountId</c>.
         /// </para>
         ///  </note>
         /// </summary>
-        [AWSProperty(Required = true)]
         public string AccountId { get; set; }
 
         /// <summary>

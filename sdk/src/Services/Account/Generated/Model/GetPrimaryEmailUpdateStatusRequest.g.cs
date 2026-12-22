@@ -32,7 +32,7 @@ namespace Amazon.Account.Model
     /// <summary>
     /// Container for the parameters to the GetPrimaryEmailUpdateStatus operation. Retrieves
     /// the status of the most recent primary email update for the specified account. For
-    /// complete details about how to update the primary email address, see <a href="https://docs.aws.amazon.com/accounts/latest/reference/manage-acct-update-root-user-email.html">Update
+    /// more information about updating the primary email address, see <a href="https://docs.aws.amazon.com/accounts/latest/reference/manage-acct-update-root-user-email.html">Update
     /// the primary email address for your AWS account</a>.
     /// </summary>
     public partial class GetPrimaryEmailUpdateStatusRequest : AmazonAccountRequest
@@ -54,6 +54,11 @@ namespace Amazon.Account.Model
         /// <para>
         /// This operation can only be called from the management account or the delegated administrator
         /// account of an organization for a member account.
+        /// </para>
+        ///  
+        /// <para>
+        /// The <c>AccountId</c> is optional. If you omit it, the operation returns the status
+        /// of the most recent primary email update request for the calling account.
         /// </para>
         ///  <note> 
         /// <para>

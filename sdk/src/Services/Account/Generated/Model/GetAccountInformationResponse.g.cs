@@ -99,10 +99,6 @@ namespace Amazon.Account.Model
         /// lifecycle. Use this information to manage account access, automate workflows, or trigger
         /// actions based on account state changes.
         /// </para>
-        ///  
-        /// <para>
-        /// Valid values: <c>PENDING_ACTIVATION | ACTIVE | SUSPENDED | CLOSED</c> 
-        /// </para>
         /// </summary>
         public AccountState AccountState { get; set; }
 

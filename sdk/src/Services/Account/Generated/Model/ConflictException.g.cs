@@ -31,9 +31,28 @@ namespace Amazon.Account.Model
 {
     /// <summary>
     /// The request could not be processed because of a conflict in the current status of
-    /// the resource. For example, this happens if you try to enable a Region that is currently
-    /// being disabled (in a status of DISABLING) or if you try to change an account’s root
-    /// user email to an email address which is already in use.
+    /// the resource. This happens in cases such as the following:
+    /// 
+    ///  <ul> <li> 
+    /// <para>
+    /// You try to enable a Region that is currently being disabled (in a status of DISABLING).
+    /// </para>
+    ///  </li> <li> 
+    /// <para>
+    /// You try to change an account’s root user email to an email address that is already
+    /// in use.
+    /// </para>
+    ///  </li> <li> 
+    /// <para>
+    /// The primary contact phone number changes after you call <c>SendPhoneNumberVerification</c>
+    /// and before you call <c>VerifyPhoneNumber</c>.
+    /// </para>
+    ///  </li> <li> 
+    /// <para>
+    /// You call <c>PutMpaConfiguration</c> or <c>DeleteMpaConfiguration</c> while the account
+    /// has a pending multi-party approval configuration request.
+    /// </para>
+    ///  </li> </ul>
     /// </summary>
 #if !NETSTANDARD
     [Serializable]

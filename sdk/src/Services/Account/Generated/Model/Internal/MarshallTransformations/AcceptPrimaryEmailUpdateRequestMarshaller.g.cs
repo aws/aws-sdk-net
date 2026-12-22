@@ -83,6 +83,11 @@ namespace Amazon.Account.Model.Internal.MarshallTransformations
                 context.Writer.WritePropertyName("PrimaryEmail");
                 context.Writer.WriteStringValue(publicRequest.PrimaryEmail);
             }
+            if (publicRequest.IsSetRequesterComment())
+            {
+                context.Writer.WritePropertyName("RequesterComment");
+                context.Writer.WriteStringValue(publicRequest.RequesterComment);
+            }
 
             writer.WriteEndObject();
             writer.Flush();

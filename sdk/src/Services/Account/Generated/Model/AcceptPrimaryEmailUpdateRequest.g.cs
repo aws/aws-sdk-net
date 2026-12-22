@@ -54,13 +54,18 @@ namespace Amazon.Account.Model
         /// This operation can only be called from the management account or the delegated administrator
         /// account of an organization for a member account.
         /// </para>
+        ///  
+        /// <para>
+        /// The <c>AccountId</c> is optional. If you omit it, the operation applies to the calling
+        /// account. Omitting <c>AccountId</c> is supported when the caller is the management
+        /// account of an organization that has multi-party approval enabled.
+        /// </para>
         ///  <note> 
         /// <para>
         /// The management account can't specify its own <c>AccountId</c>.
         /// </para>
         ///  </note>
         /// </summary>
-        [AWSProperty(Required = true)]
         public string AccountId { get; set; }
 
         /// <summary>
@@ -97,5 +102,21 @@ namespace Amazon.Account.Model
         /// Checks to see if the PrimaryEmail property is set.
         /// </summary>
         internal bool IsSetPrimaryEmail() => this.PrimaryEmail != null;
+
+        /// <summary>
+        /// Gets and sets the property RequesterComment. 
+        /// <para>
+        /// An optional comment, up to 200 characters. When multi-party approval protects the
+        /// account, accepting the update starts an approval session for the associated team,
+        /// and the approvers see this comment with the approval request.
+        /// </para>
+        /// </summary>
+        [AWSProperty(Sensitive = true, Max = 200)]
+        public string RequesterComment { get; set; }
+
+        /// <summary>
+        /// Checks to see if the RequesterComment property is set.
+        /// </summary>
+        internal bool IsSetRequesterComment() => this.RequesterComment != null;
     }
 }

@@ -35,9 +35,24 @@ namespace Amazon.Account.Model
     public partial class GetPrimaryEmailUpdateStatusResponse : AmazonWebServiceResponse
     {
         /// <summary>
+        /// Gets and sets the property MpaStatus. 
+        /// <para>
+        /// The approval session for the primary email update, with its Amazon Resource Name (ARN)
+        /// and status. This member is present only when the update required multi-party approval.
+        /// </para>
+        /// </summary>
+        public PrimaryEmailMpaStatus MpaStatus { get; set; }
+
+        /// <summary>
+        /// Checks to see if the MpaStatus property is set.
+        /// </summary>
+        internal bool IsSetMpaStatus() => this.MpaStatus != null;
+
+        /// <summary>
         /// Gets and sets the property Status. 
         /// <para>
-        /// The status of the most recent primary email update request.
+        /// The status of the most recent primary email update request. A status of <c>PENDING_APPROVAL</c>
+        /// means the update is waiting for approval from the account's multi-party approval team.
         /// </para>
         /// </summary>
         [AWSProperty(Required = true)]

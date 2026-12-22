@@ -35,9 +35,30 @@ namespace Amazon.Account.Model
     public partial class AcceptPrimaryEmailUpdateResponse : AmazonWebServiceResponse
     {
         /// <summary>
+        /// Gets and sets the property MpaSessionArn. 
+        /// <para>
+        /// The Amazon Resource Name (ARN) of the approval session started for the associated
+        /// team. This member is present only when the update requires approval. When the update
+        /// requires approval, the <c>Status</c> is <c>PENDING_APPROVAL</c> and the primary email
+        /// address changes only after the session is approved.
+        /// </para>
+        /// </summary>
+        [AWSProperty(Min = 20, Max = 2048)]
+        public string MpaSessionArn { get; set; }
+
+        /// <summary>
+        /// Checks to see if the MpaSessionArn property is set.
+        /// </summary>
+        internal bool IsSetMpaSessionArn() => this.MpaSessionArn != null;
+
+        /// <summary>
         /// Gets and sets the property Status. 
         /// <para>
-        /// Retrieves the status of the accepted primary email update request.
+        /// Retrieves the status of the accepted primary email update request. When the account
+        /// is protected by multi-party approval, accepting the update starts an approval session
+        /// and the status is <c>PENDING_APPROVAL</c>, which means the update is waiting for approval
+        /// from the account's multi-party approval team. The primary email address changes only
+        /// after the approval session is approved.
         /// </para>
         /// </summary>
         public PrimaryEmailUpdateStatus Status { get; set; }

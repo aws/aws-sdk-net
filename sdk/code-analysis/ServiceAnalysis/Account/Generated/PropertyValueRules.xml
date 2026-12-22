@@ -14,8 +14,28 @@
     <max>64</max>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.Account.Model.AcceptPrimaryEmailUpdateRequest.RequesterComment</property>
+    <max>200</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Account.Model.AcceptPrimaryEmailUpdateResponse.MpaSessionArn</property>
+    <min>20</min>
+    <max>2048</max>
+    <pattern>^arn:aws(-[^:]+)?:mpa:[a-z0-9-]{1,20}:[0-9]{12}:session/[a-zA-Z0-9._-]+/[a-zA-Z0-9_-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.Account.Model.DeleteAlternateContactRequest.AccountId</property>
     <pattern>^\d{12}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Account.Model.DeleteMpaConfigurationRequest.RequesterComment</property>
+    <max>200</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Account.Model.DeleteMpaConfigurationResponse.MpaSessionArn</property>
+    <min>20</min>
+    <max>2048</max>
+    <pattern>^arn:aws(-[^:]+)?:mpa:[a-z0-9-]{1,20}:[0-9]{12}:session/[a-zA-Z0-9._-]+/[a-zA-Z0-9_-]+$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.Account.Model.DisableRegionRequest.AccountId</property>
@@ -64,6 +84,12 @@
   <property-value-rule>
     <property>Amazon.Account.Model.GetGovCloudAccountInformationResponse.GovCloudAccountId</property>
     <pattern>^\d{12}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Account.Model.GetMpaConfigurationResponse.MpaApprovalTeamArn</property>
+    <min>20</min>
+    <max>2048</max>
+    <pattern>^arn:aws(-[^:]+)?:mpa:[a-z0-9-]{1,20}:[0-9]{12}:approval-team/[a-zA-Z0-9._-]+$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.Account.Model.GetPrimaryEmailRequest.AccountId</property>
@@ -146,6 +172,28 @@
     <pattern>^\d{12}$</pattern>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.Account.Model.PutMpaConfigurationRequest.MpaApprovalTeamArn</property>
+    <min>20</min>
+    <max>2048</max>
+    <pattern>^arn:aws(-[^:]+)?:mpa:[a-z0-9-]{1,20}:[0-9]{12}:approval-team/[a-zA-Z0-9._-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Account.Model.PutMpaConfigurationRequest.RequesterComment</property>
+    <max>200</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Account.Model.PutMpaConfigurationResponse.CurrentTeamSessionArn</property>
+    <min>20</min>
+    <max>2048</max>
+    <pattern>^arn:aws(-[^:]+)?:mpa:[a-z0-9-]{1,20}:[0-9]{12}:session/[a-zA-Z0-9._-]+/[a-zA-Z0-9_-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Account.Model.PutMpaConfigurationResponse.NewTeamSessionArn</property>
+    <min>20</min>
+    <max>2048</max>
+    <pattern>^arn:aws(-[^:]+)?:mpa:[a-z0-9-]{1,20}:[0-9]{12}:session/[a-zA-Z0-9._-]+/[a-zA-Z0-9_-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.Account.Model.SendPhoneNumberVerificationRequest.AccountId</property>
     <pattern>^\d{12}$</pattern>
   </property-value-rule>
@@ -187,6 +235,24 @@
     <property>Amazon.Account.Model.AlternateContact.Title</property>
     <min>1</min>
     <max>50</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Account.Model.ConfigurationRequestDetails.CurrentTeamSessionArn</property>
+    <min>20</min>
+    <max>2048</max>
+    <pattern>^arn:aws(-[^:]+)?:mpa:[a-z0-9-]{1,20}:[0-9]{12}:session/[a-zA-Z0-9._-]+/[a-zA-Z0-9_-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Account.Model.ConfigurationRequestDetails.NewTeamSessionArn</property>
+    <min>20</min>
+    <max>2048</max>
+    <pattern>^arn:aws(-[^:]+)?:mpa:[a-z0-9-]{1,20}:[0-9]{12}:session/[a-zA-Z0-9._-]+/[a-zA-Z0-9_-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Account.Model.ConfigurationRequestDetails.RequestedTeamArn</property>
+    <min>20</min>
+    <max>2048</max>
+    <pattern>^arn:aws(-[^:]+)?:mpa:[a-z0-9-]{1,20}:[0-9]{12}:approval-team/[a-zA-Z0-9._-]+$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.Account.Model.ContactInformation.AddressLine1</property>
@@ -248,6 +314,12 @@
     <property>Amazon.Account.Model.ContactInformation.WebsiteUrl</property>
     <min>1</min>
     <max>256</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Account.Model.PrimaryEmailMpaStatus.SessionArn</property>
+    <min>20</min>
+    <max>2048</max>
+    <pattern>^arn:aws(-[^:]+)?:mpa:[a-z0-9-]{1,20}:[0-9]{12}:session/[a-zA-Z0-9._-]+/[a-zA-Z0-9_-]+$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.Account.Model.Region.RegionName</property>

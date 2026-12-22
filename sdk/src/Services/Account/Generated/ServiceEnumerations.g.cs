@@ -170,6 +170,47 @@ namespace Amazon.Account
     }
 
     /// <summary>
+    /// Constants used for properties of type Operation.
+    /// </summary>
+    public class Operation : ConstantClass
+    {
+        /// <summary>
+        /// Constant DeleteMpaConfiguration for Operation
+        /// </summary>
+        public static readonly Operation DeleteMpaConfiguration = new Operation("DeleteMpaConfiguration");
+
+        /// <summary>
+        /// Constant PutMpaConfiguration for Operation
+        /// </summary>
+        public static readonly Operation PutMpaConfiguration = new Operation("PutMpaConfiguration");
+
+        /// <summary>
+        /// Constructs a custom Operation for a value not among the defined constants.
+        /// </summary>
+        public Operation(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static Operation FindValue(string value)
+        {
+            return FindValue<Operation>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator Operation(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
     /// Constants used for properties of type PhoneNumberVerificationStatus.
     /// </summary>
     public class PhoneNumberVerificationStatus : ConstantClass
@@ -221,6 +262,57 @@ namespace Amazon.Account
     }
 
     /// <summary>
+    /// Constants used for properties of type PrimaryEmailMpaSessionStatus.
+    /// </summary>
+    public class PrimaryEmailMpaSessionStatus : ConstantClass
+    {
+        /// <summary>
+        /// Constant APPROVED for PrimaryEmailMpaSessionStatus
+        /// </summary>
+        public static readonly PrimaryEmailMpaSessionStatus APPROVED = new PrimaryEmailMpaSessionStatus("APPROVED");
+
+        /// <summary>
+        /// Constant CANCELLED for PrimaryEmailMpaSessionStatus
+        /// </summary>
+        public static readonly PrimaryEmailMpaSessionStatus CANCELLED = new PrimaryEmailMpaSessionStatus("CANCELLED");
+
+        /// <summary>
+        /// Constant FAILED for PrimaryEmailMpaSessionStatus
+        /// </summary>
+        public static readonly PrimaryEmailMpaSessionStatus FAILED = new PrimaryEmailMpaSessionStatus("FAILED");
+
+        /// <summary>
+        /// Constant PENDING_APPROVAL for PrimaryEmailMpaSessionStatus
+        /// </summary>
+        public static readonly PrimaryEmailMpaSessionStatus PENDING_APPROVAL = new PrimaryEmailMpaSessionStatus("PENDING_APPROVAL");
+
+        /// <summary>
+        /// Constructs a custom PrimaryEmailMpaSessionStatus for a value not among the defined constants.
+        /// </summary>
+        public PrimaryEmailMpaSessionStatus(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static PrimaryEmailMpaSessionStatus FindValue(string value)
+        {
+            return FindValue<PrimaryEmailMpaSessionStatus>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator PrimaryEmailMpaSessionStatus(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
     /// Constants used for properties of type PrimaryEmailUpdateStatus.
     /// </summary>
     public class PrimaryEmailUpdateStatus : ConstantClass
@@ -246,6 +338,11 @@ namespace Amazon.Account
         public static readonly PrimaryEmailUpdateStatus PENDING = new PrimaryEmailUpdateStatus("PENDING");
 
         /// <summary>
+        /// Constant PENDING_APPROVAL for PrimaryEmailUpdateStatus
+        /// </summary>
+        public static readonly PrimaryEmailUpdateStatus PENDING_APPROVAL = new PrimaryEmailUpdateStatus("PENDING_APPROVAL");
+
+        /// <summary>
         /// Constructs a custom PrimaryEmailUpdateStatus for a value not among the defined constants.
         /// </summary>
         public PrimaryEmailUpdateStatus(string value) : base(value) { }
@@ -266,6 +363,42 @@ namespace Amazon.Account
         /// <param name="value">The string value to convert to the constant class.</param>
         /// <returns></returns>
         public static implicit operator PrimaryEmailUpdateStatus(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type ProtectedActionsVersion.
+    /// </summary>
+    public class ProtectedActionsVersion : ConstantClass
+    {
+        /// <summary>
+        /// Constant V1 for ProtectedActionsVersion
+        /// </summary>
+        public static readonly ProtectedActionsVersion V1 = new ProtectedActionsVersion("V1");
+
+        /// <summary>
+        /// Constructs a custom ProtectedActionsVersion for a value not among the defined constants.
+        /// </summary>
+        public ProtectedActionsVersion(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static ProtectedActionsVersion FindValue(string value)
+        {
+            return FindValue<ProtectedActionsVersion>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator ProtectedActionsVersion(string value)
         {
             return FindValue(value);
         }
@@ -322,6 +455,57 @@ namespace Amazon.Account
         /// <param name="value">The string value to convert to the constant class.</param>
         /// <returns></returns>
         public static implicit operator RegionOptStatus(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type RequestStatus.
+    /// </summary>
+    public class RequestStatus : ConstantClass
+    {
+        /// <summary>
+        /// Constant APPROVED for RequestStatus
+        /// </summary>
+        public static readonly RequestStatus APPROVED = new RequestStatus("APPROVED");
+
+        /// <summary>
+        /// Constant CANCELLED for RequestStatus
+        /// </summary>
+        public static readonly RequestStatus CANCELLED = new RequestStatus("CANCELLED");
+
+        /// <summary>
+        /// Constant FAILED for RequestStatus
+        /// </summary>
+        public static readonly RequestStatus FAILED = new RequestStatus("FAILED");
+
+        /// <summary>
+        /// Constant PENDING for RequestStatus
+        /// </summary>
+        public static readonly RequestStatus PENDING = new RequestStatus("PENDING");
+
+        /// <summary>
+        /// Constructs a custom RequestStatus for a value not among the defined constants.
+        /// </summary>
+        public RequestStatus(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static RequestStatus FindValue(string value)
+        {
+            return FindValue<RequestStatus>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator RequestStatus(string value)
         {
             return FindValue(value);
         }

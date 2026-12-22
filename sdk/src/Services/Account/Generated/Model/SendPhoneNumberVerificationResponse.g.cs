@@ -37,26 +37,10 @@ namespace Amazon.Account.Model
         /// <summary>
         /// Gets and sets the property Status. 
         /// <para>
-        /// The verification status of the phone number in the primary contact information after
-        /// the one-time passcode is sent. Valid values:
+        /// The verification status of the phone number. On a successful call, the value is <c>PENDING</c>:
+        /// a verification code has been sent to the account's primary contact phone number and
+        /// is awaiting entry through <a>VerifyPhoneNumber</a>.
         /// </para>
-        ///  <ul> <li> 
-        /// <para>
-        ///  <c>PENDING</c> – A one-time passcode has been sent and is waiting to be submitted.
-        /// </para>
-        ///  </li> <li> 
-        /// <para>
-        ///  <c>VERIFIED</c> – The phone number has been verified.
-        /// </para>
-        ///  </li> <li> 
-        /// <para>
-        ///  <c>UNVERIFIED</c> – The phone number has not been verified.
-        /// </para>
-        ///  </li> <li> 
-        /// <para>
-        ///  <c>NOT_SUPPORTED</c> – Phone number verification isn't available for this account.
-        /// </para>
-        ///  </li> </ul>
         /// </summary>
         public PhoneNumberVerificationStatus Status { get; set; }
 

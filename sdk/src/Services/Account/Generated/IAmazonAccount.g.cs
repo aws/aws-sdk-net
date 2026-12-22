@@ -30,7 +30,18 @@ namespace Amazon.Account
     /// <summary>
     /// <para>Interface for accessing Account</para>
     ///
-    /// Operations for Amazon Web Services Account Management
+    /// Amazon Web Services Account Management provides operations to view and modify the
+    /// settings of an Amazon Web Services account. You can manage the account name and the
+    /// primary contact information, and verify the contact phone number. You can also set
+    /// the alternate contacts for billing, operations, and security. You can update the primary
+    /// email address and control the Amazon Web Services Regions available to the account.
+    /// 
+    ///  
+    /// <para>
+    /// By default, an operation applies to the account that calls it. If you are in an Organizations
+    /// management account or a delegated administrator account, you can specify the account
+    /// ID of a member account in the same organization.
+    /// </para>
     /// </summary>
     public partial interface IAmazonAccount : IAmazonService, IDisposable
     {
@@ -53,9 +64,28 @@ namespace Amazon.Account
         /// </exception>
         /// <exception cref="Amazon.Account.Model.ConflictException">
         /// The request could not be processed because of a conflict in the current status of
-        /// the resource. For example, this happens if you try to enable a Region that is currently
-        /// being disabled (in a status of DISABLING) or if you try to change an account’s root
-        /// user email to an email address which is already in use.
+        /// the resource. This happens in cases such as the following:
+        /// 
+        ///  <ul> <li> 
+        /// <para>
+        /// You try to enable a Region that is currently being disabled (in a status of DISABLING).
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// You try to change an account’s root user email to an email address that is already
+        /// in use.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// The primary contact phone number changes after you call <c>SendPhoneNumberVerification</c>
+        /// and before you call <c>VerifyPhoneNumber</c>.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// You call <c>PutMpaConfiguration</c> or <c>DeleteMpaConfiguration</c> while the account
+        /// has a pending multi-party approval configuration request.
+        /// </para>
+        ///  </li> </ul>
         /// </exception>
         /// <exception cref="Amazon.Account.Model.InternalServerException">
         /// The operation failed because of an error internal to Amazon Web Services. Try your
@@ -91,9 +121,28 @@ namespace Amazon.Account
         /// </exception>
         /// <exception cref="Amazon.Account.Model.ConflictException">
         /// The request could not be processed because of a conflict in the current status of
-        /// the resource. For example, this happens if you try to enable a Region that is currently
-        /// being disabled (in a status of DISABLING) or if you try to change an account’s root
-        /// user email to an email address which is already in use.
+        /// the resource. This happens in cases such as the following:
+        /// 
+        ///  <ul> <li> 
+        /// <para>
+        /// You try to enable a Region that is currently being disabled (in a status of DISABLING).
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// You try to change an account’s root user email to an email address that is already
+        /// in use.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// The primary contact phone number changes after you call <c>SendPhoneNumberVerification</c>
+        /// and before you call <c>VerifyPhoneNumber</c>.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// You call <c>PutMpaConfiguration</c> or <c>DeleteMpaConfiguration</c> while the account
+        /// has a pending multi-party approval configuration request.
+        /// </para>
+        ///  </li> </ul>
         /// </exception>
         /// <exception cref="Amazon.Account.Model.InternalServerException">
         /// The operation failed because of an error internal to Amazon Web Services. Try your
@@ -201,6 +250,113 @@ namespace Amazon.Account
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Removes multi-party approval from the calling management account. This operation starts
+        /// an approval session for the currently associated team and returns an HTTP 202 response.
+        /// Multi-party approval stays in effect for your account until the team approves the
+        /// session.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteMpaConfiguration service method.</param>
+        /// <returns>The response from the DeleteMpaConfiguration service method, as returned by Account.</returns>
+        /// <exception cref="Amazon.Account.Model.AccessDeniedException">
+        /// The operation failed because the calling identity doesn't have the minimum required
+        /// permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Account.Model.ConflictException">
+        /// The request could not be processed because of a conflict in the current status of
+        /// the resource. This happens in cases such as the following:
+        /// 
+        ///  <ul> <li> 
+        /// <para>
+        /// You try to enable a Region that is currently being disabled (in a status of DISABLING).
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// You try to change an account’s root user email to an email address that is already
+        /// in use.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// The primary contact phone number changes after you call <c>SendPhoneNumberVerification</c>
+        /// and before you call <c>VerifyPhoneNumber</c>.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// You call <c>PutMpaConfiguration</c> or <c>DeleteMpaConfiguration</c> while the account
+        /// has a pending multi-party approval configuration request.
+        /// </para>
+        ///  </li> </ul>
+        /// </exception>
+        /// <exception cref="Amazon.Account.Model.InternalServerException">
+        /// The operation failed because of an error internal to Amazon Web Services. Try your
+        /// operation again later.
+        /// </exception>
+        /// <exception cref="Amazon.Account.Model.TooManyRequestsException">
+        /// The operation failed because it was called too frequently and exceeded a throttle
+        /// limit.
+        /// </exception>
+        /// <exception cref="Amazon.Account.Model.ValidationException">
+        /// The operation failed because one of the input parameters was invalid.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/account-2021-02-01/DeleteMpaConfiguration">REST API Reference for DeleteMpaConfiguration Operation</seealso>
+        DeleteMpaConfigurationResponse DeleteMpaConfiguration(DeleteMpaConfigurationRequest request);
+#endif
+
+        /// <summary>
+        /// Removes multi-party approval from the calling management account. This operation starts
+        /// an approval session for the currently associated team and returns an HTTP 202 response.
+        /// Multi-party approval stays in effect for your account until the team approves the
+        /// session.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteMpaConfiguration service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the DeleteMpaConfiguration service method, as returned by Account.</returns>
+        /// <exception cref="Amazon.Account.Model.AccessDeniedException">
+        /// The operation failed because the calling identity doesn't have the minimum required
+        /// permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Account.Model.ConflictException">
+        /// The request could not be processed because of a conflict in the current status of
+        /// the resource. This happens in cases such as the following:
+        /// 
+        ///  <ul> <li> 
+        /// <para>
+        /// You try to enable a Region that is currently being disabled (in a status of DISABLING).
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// You try to change an account’s root user email to an email address that is already
+        /// in use.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// The primary contact phone number changes after you call <c>SendPhoneNumberVerification</c>
+        /// and before you call <c>VerifyPhoneNumber</c>.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// You call <c>PutMpaConfiguration</c> or <c>DeleteMpaConfiguration</c> while the account
+        /// has a pending multi-party approval configuration request.
+        /// </para>
+        ///  </li> </ul>
+        /// </exception>
+        /// <exception cref="Amazon.Account.Model.InternalServerException">
+        /// The operation failed because of an error internal to Amazon Web Services. Try your
+        /// operation again later.
+        /// </exception>
+        /// <exception cref="Amazon.Account.Model.TooManyRequestsException">
+        /// The operation failed because it was called too frequently and exceeded a throttle
+        /// limit.
+        /// </exception>
+        /// <exception cref="Amazon.Account.Model.ValidationException">
+        /// The operation failed because one of the input parameters was invalid.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/account-2021-02-01/DeleteMpaConfiguration">REST API Reference for DeleteMpaConfiguration Operation</seealso>
+        Task<DeleteMpaConfigurationResponse> DeleteMpaConfigurationAsync(DeleteMpaConfigurationRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Disables (opts-out) a particular Region for an account.
         /// 
         ///  <note> 
@@ -218,9 +374,28 @@ namespace Amazon.Account
         /// </exception>
         /// <exception cref="Amazon.Account.Model.ConflictException">
         /// The request could not be processed because of a conflict in the current status of
-        /// the resource. For example, this happens if you try to enable a Region that is currently
-        /// being disabled (in a status of DISABLING) or if you try to change an account’s root
-        /// user email to an email address which is already in use.
+        /// the resource. This happens in cases such as the following:
+        /// 
+        ///  <ul> <li> 
+        /// <para>
+        /// You try to enable a Region that is currently being disabled (in a status of DISABLING).
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// You try to change an account’s root user email to an email address that is already
+        /// in use.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// The primary contact phone number changes after you call <c>SendPhoneNumberVerification</c>
+        /// and before you call <c>VerifyPhoneNumber</c>.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// You call <c>PutMpaConfiguration</c> or <c>DeleteMpaConfiguration</c> while the account
+        /// has a pending multi-party approval configuration request.
+        /// </para>
+        ///  </li> </ul>
         /// </exception>
         /// <exception cref="Amazon.Account.Model.InternalServerException">
         /// The operation failed because of an error internal to Amazon Web Services. Try your
@@ -258,9 +433,28 @@ namespace Amazon.Account
         /// </exception>
         /// <exception cref="Amazon.Account.Model.ConflictException">
         /// The request could not be processed because of a conflict in the current status of
-        /// the resource. For example, this happens if you try to enable a Region that is currently
-        /// being disabled (in a status of DISABLING) or if you try to change an account’s root
-        /// user email to an email address which is already in use.
+        /// the resource. This happens in cases such as the following:
+        /// 
+        ///  <ul> <li> 
+        /// <para>
+        /// You try to enable a Region that is currently being disabled (in a status of DISABLING).
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// You try to change an account’s root user email to an email address that is already
+        /// in use.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// The primary contact phone number changes after you call <c>SendPhoneNumberVerification</c>
+        /// and before you call <c>VerifyPhoneNumber</c>.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// You call <c>PutMpaConfiguration</c> or <c>DeleteMpaConfiguration</c> while the account
+        /// has a pending multi-party approval configuration request.
+        /// </para>
+        ///  </li> </ul>
         /// </exception>
         /// <exception cref="Amazon.Account.Model.InternalServerException">
         /// The operation failed because of an error internal to Amazon Web Services. Try your
@@ -288,9 +482,28 @@ namespace Amazon.Account
         /// </exception>
         /// <exception cref="Amazon.Account.Model.ConflictException">
         /// The request could not be processed because of a conflict in the current status of
-        /// the resource. For example, this happens if you try to enable a Region that is currently
-        /// being disabled (in a status of DISABLING) or if you try to change an account’s root
-        /// user email to an email address which is already in use.
+        /// the resource. This happens in cases such as the following:
+        /// 
+        ///  <ul> <li> 
+        /// <para>
+        /// You try to enable a Region that is currently being disabled (in a status of DISABLING).
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// You try to change an account’s root user email to an email address that is already
+        /// in use.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// The primary contact phone number changes after you call <c>SendPhoneNumberVerification</c>
+        /// and before you call <c>VerifyPhoneNumber</c>.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// You call <c>PutMpaConfiguration</c> or <c>DeleteMpaConfiguration</c> while the account
+        /// has a pending multi-party approval configuration request.
+        /// </para>
+        ///  </li> </ul>
         /// </exception>
         /// <exception cref="Amazon.Account.Model.InternalServerException">
         /// The operation failed because of an error internal to Amazon Web Services. Try your
@@ -321,9 +534,28 @@ namespace Amazon.Account
         /// </exception>
         /// <exception cref="Amazon.Account.Model.ConflictException">
         /// The request could not be processed because of a conflict in the current status of
-        /// the resource. For example, this happens if you try to enable a Region that is currently
-        /// being disabled (in a status of DISABLING) or if you try to change an account’s root
-        /// user email to an email address which is already in use.
+        /// the resource. This happens in cases such as the following:
+        /// 
+        ///  <ul> <li> 
+        /// <para>
+        /// You try to enable a Region that is currently being disabled (in a status of DISABLING).
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// You try to change an account’s root user email to an email address that is already
+        /// in use.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// The primary contact phone number changes after you call <c>SendPhoneNumberVerification</c>
+        /// and before you call <c>VerifyPhoneNumber</c>.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// You call <c>PutMpaConfiguration</c> or <c>DeleteMpaConfiguration</c> while the account
+        /// has a pending multi-party approval configuration request.
+        /// </para>
+        ///  </li> </ul>
         /// </exception>
         /// <exception cref="Amazon.Account.Model.InternalServerException">
         /// The operation failed because of an error internal to Amazon Web Services. Try your
@@ -621,6 +853,55 @@ namespace Amazon.Account
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Returns the multi-party approval configuration of the calling account, which must
+        /// be the management account of an organization. A call from any other account returns
+        /// an <c>AccessDeniedException</c>.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetMpaConfiguration service method.</param>
+        /// <returns>The response from the GetMpaConfiguration service method, as returned by Account.</returns>
+        /// <exception cref="Amazon.Account.Model.AccessDeniedException">
+        /// The operation failed because the calling identity doesn't have the minimum required
+        /// permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Account.Model.InternalServerException">
+        /// The operation failed because of an error internal to Amazon Web Services. Try your
+        /// operation again later.
+        /// </exception>
+        /// <exception cref="Amazon.Account.Model.TooManyRequestsException">
+        /// The operation failed because it was called too frequently and exceeded a throttle
+        /// limit.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/account-2021-02-01/GetMpaConfiguration">REST API Reference for GetMpaConfiguration Operation</seealso>
+        GetMpaConfigurationResponse GetMpaConfiguration(GetMpaConfigurationRequest request);
+#endif
+
+        /// <summary>
+        /// Returns the multi-party approval configuration of the calling account, which must
+        /// be the management account of an organization. A call from any other account returns
+        /// an <c>AccessDeniedException</c>.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetMpaConfiguration service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the GetMpaConfiguration service method, as returned by Account.</returns>
+        /// <exception cref="Amazon.Account.Model.AccessDeniedException">
+        /// The operation failed because the calling identity doesn't have the minimum required
+        /// permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Account.Model.InternalServerException">
+        /// The operation failed because of an error internal to Amazon Web Services. Try your
+        /// operation again later.
+        /// </exception>
+        /// <exception cref="Amazon.Account.Model.TooManyRequestsException">
+        /// The operation failed because it was called too frequently and exceeded a throttle
+        /// limit.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/account-2021-02-01/GetMpaConfiguration">REST API Reference for GetMpaConfiguration Operation</seealso>
+        Task<GetMpaConfigurationResponse> GetMpaConfigurationAsync(GetMpaConfigurationRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Retrieves the primary email address for the specified account.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the GetPrimaryEmail service method.</param>
@@ -679,7 +960,7 @@ namespace Amazon.Account
 #if NETFRAMEWORK
         /// <summary>
         /// Retrieves the status of the most recent primary email update for the specified account.
-        /// For complete details about how to update the primary email address, see <a href="https://docs.aws.amazon.com/accounts/latest/reference/manage-acct-update-root-user-email.html">Update
+        /// For more information about updating the primary email address, see <a href="https://docs.aws.amazon.com/accounts/latest/reference/manage-acct-update-root-user-email.html">Update
         /// the primary email address for your AWS account</a>.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the GetPrimaryEmailUpdateStatus service method.</param>
@@ -708,7 +989,7 @@ namespace Amazon.Account
 
         /// <summary>
         /// Retrieves the status of the most recent primary email update for the specified account.
-        /// For complete details about how to update the primary email address, see <a href="https://docs.aws.amazon.com/accounts/latest/reference/manage-acct-update-root-user-email.html">Update
+        /// For more information about updating the primary email address, see <a href="https://docs.aws.amazon.com/accounts/latest/reference/manage-acct-update-root-user-email.html">Update
         /// the primary email address for your AWS account</a>.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the GetPrimaryEmailUpdateStatus service method.</param>
@@ -981,6 +1262,11 @@ namespace Amazon.Account
         /// 
         ///  
         /// <para>
+        /// Changing the phone number doesn't send a verification code. To verify the new phone
+        /// number, call <a>SendPhoneNumberVerification</a>.
+        /// </para>
+        ///  
+        /// <para>
         /// For complete details about how to use the primary contact operations, see <a href="https://docs.aws.amazon.com/accounts/latest/reference/manage-acct-update-contact-primary.html">Update
         /// the primary contact for your Amazon Web Services account</a>.
         /// </para>
@@ -1009,6 +1295,11 @@ namespace Amazon.Account
         /// <summary>
         /// Updates the primary contact information of an Amazon Web Services account.
         /// 
+        ///  
+        /// <para>
+        /// Changing the phone number doesn't send a verification code. To verify the new phone
+        /// number, call <a>SendPhoneNumberVerification</a>.
+        /// </para>
         ///  
         /// <para>
         /// For complete details about how to use the primary contact operations, see <a href="https://docs.aws.amazon.com/accounts/latest/reference/manage-acct-update-contact-primary.html">Update
@@ -1040,9 +1331,149 @@ namespace Amazon.Account
 
 #if NETFRAMEWORK
         /// <summary>
-        /// Sends a one-time passcode to the phone number in the primary contact information of
-        /// an Amazon Web Services account. Use <a>VerifyPhoneNumber</a> to submit the passcode
-        /// and complete the verification.
+        /// Enables multi-party approval for the calling management account, or changes its approval
+        /// team. The operation starts the required approval sessions and returns an HTTP 202
+        /// response. The change takes effect only after every session is approved.
+        /// 
+        ///  
+        /// <para>
+        /// To enable multi-party approval, the new team must approve. To change the team, both
+        /// the new team and the currently associated team must approve.
+        /// </para>
+        ///  
+        /// <para>
+        /// Each approval session lasts 24 hours. If a session is rejected or expires, the configuration
+        /// doesn't change. The account can have only one pending configuration request at a time.
+        /// </para>
+        ///  
+        /// <para>
+        /// When multi-party approval isn't yet enabled, the request must come from the root user
+        /// of the management account.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the PutMpaConfiguration service method.</param>
+        /// <returns>The response from the PutMpaConfiguration service method, as returned by Account.</returns>
+        /// <exception cref="Amazon.Account.Model.AccessDeniedException">
+        /// The operation failed because the calling identity doesn't have the minimum required
+        /// permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Account.Model.ConflictException">
+        /// The request could not be processed because of a conflict in the current status of
+        /// the resource. This happens in cases such as the following:
+        /// 
+        ///  <ul> <li> 
+        /// <para>
+        /// You try to enable a Region that is currently being disabled (in a status of DISABLING).
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// You try to change an account’s root user email to an email address that is already
+        /// in use.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// The primary contact phone number changes after you call <c>SendPhoneNumberVerification</c>
+        /// and before you call <c>VerifyPhoneNumber</c>.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// You call <c>PutMpaConfiguration</c> or <c>DeleteMpaConfiguration</c> while the account
+        /// has a pending multi-party approval configuration request.
+        /// </para>
+        ///  </li> </ul>
+        /// </exception>
+        /// <exception cref="Amazon.Account.Model.InternalServerException">
+        /// The operation failed because of an error internal to Amazon Web Services. Try your
+        /// operation again later.
+        /// </exception>
+        /// <exception cref="Amazon.Account.Model.TooManyRequestsException">
+        /// The operation failed because it was called too frequently and exceeded a throttle
+        /// limit.
+        /// </exception>
+        /// <exception cref="Amazon.Account.Model.ValidationException">
+        /// The operation failed because one of the input parameters was invalid.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/account-2021-02-01/PutMpaConfiguration">REST API Reference for PutMpaConfiguration Operation</seealso>
+        PutMpaConfigurationResponse PutMpaConfiguration(PutMpaConfigurationRequest request);
+#endif
+
+        /// <summary>
+        /// Enables multi-party approval for the calling management account, or changes its approval
+        /// team. The operation starts the required approval sessions and returns an HTTP 202
+        /// response. The change takes effect only after every session is approved.
+        /// 
+        ///  
+        /// <para>
+        /// To enable multi-party approval, the new team must approve. To change the team, both
+        /// the new team and the currently associated team must approve.
+        /// </para>
+        ///  
+        /// <para>
+        /// Each approval session lasts 24 hours. If a session is rejected or expires, the configuration
+        /// doesn't change. The account can have only one pending configuration request at a time.
+        /// </para>
+        ///  
+        /// <para>
+        /// When multi-party approval isn't yet enabled, the request must come from the root user
+        /// of the management account.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the PutMpaConfiguration service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the PutMpaConfiguration service method, as returned by Account.</returns>
+        /// <exception cref="Amazon.Account.Model.AccessDeniedException">
+        /// The operation failed because the calling identity doesn't have the minimum required
+        /// permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Account.Model.ConflictException">
+        /// The request could not be processed because of a conflict in the current status of
+        /// the resource. This happens in cases such as the following:
+        /// 
+        ///  <ul> <li> 
+        /// <para>
+        /// You try to enable a Region that is currently being disabled (in a status of DISABLING).
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// You try to change an account’s root user email to an email address that is already
+        /// in use.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// The primary contact phone number changes after you call <c>SendPhoneNumberVerification</c>
+        /// and before you call <c>VerifyPhoneNumber</c>.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// You call <c>PutMpaConfiguration</c> or <c>DeleteMpaConfiguration</c> while the account
+        /// has a pending multi-party approval configuration request.
+        /// </para>
+        ///  </li> </ul>
+        /// </exception>
+        /// <exception cref="Amazon.Account.Model.InternalServerException">
+        /// The operation failed because of an error internal to Amazon Web Services. Try your
+        /// operation again later.
+        /// </exception>
+        /// <exception cref="Amazon.Account.Model.TooManyRequestsException">
+        /// The operation failed because it was called too frequently and exceeded a throttle
+        /// limit.
+        /// </exception>
+        /// <exception cref="Amazon.Account.Model.ValidationException">
+        /// The operation failed because one of the input parameters was invalid.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/account-2021-02-01/PutMpaConfiguration">REST API Reference for PutMpaConfiguration Operation</seealso>
+        Task<PutMpaConfigurationResponse> PutMpaConfigurationAsync(PutMpaConfigurationRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Sends a one-time passcode (OTP) by SMS to the primary contact phone number that is
+        /// currently associated with the specified Amazon Web Services account, to begin verifying
+        /// that phone number. You do not supply a phone number in the request; the operation
+        /// uses the number currently on file for the account. To use this operation, you must
+        /// have the <c>account:SendPhoneNumberVerification</c> IAM permission. After the code
+        /// is delivered, call <a>VerifyPhoneNumber</a> with that code to complete verification.
         /// 
         ///  
         /// <para>
@@ -1058,9 +1489,28 @@ namespace Amazon.Account
         /// </exception>
         /// <exception cref="Amazon.Account.Model.ConflictException">
         /// The request could not be processed because of a conflict in the current status of
-        /// the resource. For example, this happens if you try to enable a Region that is currently
-        /// being disabled (in a status of DISABLING) or if you try to change an account’s root
-        /// user email to an email address which is already in use.
+        /// the resource. This happens in cases such as the following:
+        /// 
+        ///  <ul> <li> 
+        /// <para>
+        /// You try to enable a Region that is currently being disabled (in a status of DISABLING).
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// You try to change an account’s root user email to an email address that is already
+        /// in use.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// The primary contact phone number changes after you call <c>SendPhoneNumberVerification</c>
+        /// and before you call <c>VerifyPhoneNumber</c>.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// You call <c>PutMpaConfiguration</c> or <c>DeleteMpaConfiguration</c> while the account
+        /// has a pending multi-party approval configuration request.
+        /// </para>
+        ///  </li> </ul>
         /// </exception>
         /// <exception cref="Amazon.Account.Model.InternalServerException">
         /// The operation failed because of an error internal to Amazon Web Services. Try your
@@ -1081,9 +1531,12 @@ namespace Amazon.Account
 #endif
 
         /// <summary>
-        /// Sends a one-time passcode to the phone number in the primary contact information of
-        /// an Amazon Web Services account. Use <a>VerifyPhoneNumber</a> to submit the passcode
-        /// and complete the verification.
+        /// Sends a one-time passcode (OTP) by SMS to the primary contact phone number that is
+        /// currently associated with the specified Amazon Web Services account, to begin verifying
+        /// that phone number. You do not supply a phone number in the request; the operation
+        /// uses the number currently on file for the account. To use this operation, you must
+        /// have the <c>account:SendPhoneNumberVerification</c> IAM permission. After the code
+        /// is delivered, call <a>VerifyPhoneNumber</a> with that code to complete verification.
         /// 
         ///  
         /// <para>
@@ -1102,9 +1555,28 @@ namespace Amazon.Account
         /// </exception>
         /// <exception cref="Amazon.Account.Model.ConflictException">
         /// The request could not be processed because of a conflict in the current status of
-        /// the resource. For example, this happens if you try to enable a Region that is currently
-        /// being disabled (in a status of DISABLING) or if you try to change an account’s root
-        /// user email to an email address which is already in use.
+        /// the resource. This happens in cases such as the following:
+        /// 
+        ///  <ul> <li> 
+        /// <para>
+        /// You try to enable a Region that is currently being disabled (in a status of DISABLING).
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// You try to change an account’s root user email to an email address that is already
+        /// in use.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// The primary contact phone number changes after you call <c>SendPhoneNumberVerification</c>
+        /// and before you call <c>VerifyPhoneNumber</c>.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// You call <c>PutMpaConfiguration</c> or <c>DeleteMpaConfiguration</c> while the account
+        /// has a pending multi-party approval configuration request.
+        /// </para>
+        ///  </li> </ul>
         /// </exception>
         /// <exception cref="Amazon.Account.Model.InternalServerException">
         /// The operation failed because of an error internal to Amazon Web Services. Try your
@@ -1135,9 +1607,28 @@ namespace Amazon.Account
         /// </exception>
         /// <exception cref="Amazon.Account.Model.ConflictException">
         /// The request could not be processed because of a conflict in the current status of
-        /// the resource. For example, this happens if you try to enable a Region that is currently
-        /// being disabled (in a status of DISABLING) or if you try to change an account’s root
-        /// user email to an email address which is already in use.
+        /// the resource. This happens in cases such as the following:
+        /// 
+        ///  <ul> <li> 
+        /// <para>
+        /// You try to enable a Region that is currently being disabled (in a status of DISABLING).
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// You try to change an account’s root user email to an email address that is already
+        /// in use.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// The primary contact phone number changes after you call <c>SendPhoneNumberVerification</c>
+        /// and before you call <c>VerifyPhoneNumber</c>.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// You call <c>PutMpaConfiguration</c> or <c>DeleteMpaConfiguration</c> while the account
+        /// has a pending multi-party approval configuration request.
+        /// </para>
+        ///  </li> </ul>
         /// </exception>
         /// <exception cref="Amazon.Account.Model.InternalServerException">
         /// The operation failed because of an error internal to Amazon Web Services. Try your
@@ -1171,9 +1662,28 @@ namespace Amazon.Account
         /// </exception>
         /// <exception cref="Amazon.Account.Model.ConflictException">
         /// The request could not be processed because of a conflict in the current status of
-        /// the resource. For example, this happens if you try to enable a Region that is currently
-        /// being disabled (in a status of DISABLING) or if you try to change an account’s root
-        /// user email to an email address which is already in use.
+        /// the resource. This happens in cases such as the following:
+        /// 
+        ///  <ul> <li> 
+        /// <para>
+        /// You try to enable a Region that is currently being disabled (in a status of DISABLING).
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// You try to change an account’s root user email to an email address that is already
+        /// in use.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// The primary contact phone number changes after you call <c>SendPhoneNumberVerification</c>
+        /// and before you call <c>VerifyPhoneNumber</c>.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// You call <c>PutMpaConfiguration</c> or <c>DeleteMpaConfiguration</c> while the account
+        /// has a pending multi-party approval configuration request.
+        /// </para>
+        ///  </li> </ul>
         /// </exception>
         /// <exception cref="Amazon.Account.Model.InternalServerException">
         /// The operation failed because of an error internal to Amazon Web Services. Try your
@@ -1194,10 +1704,19 @@ namespace Amazon.Account
 
 #if NETFRAMEWORK
         /// <summary>
-        /// Verifies the phone number in the primary contact information of an Amazon Web Services
-        /// account by submitting the one-time passcode that <a>SendPhoneNumberVerification</a>
-        /// sent to that phone number.
+        /// Completes verification of the primary contact phone number for the specified Amazon
+        /// Web Services account by submitting the one-time passcode (OTP) that was delivered
+        /// by <a>SendPhoneNumberVerification</a>. You do not supply a phone number in the request;
+        /// the operation verifies the number that the code was sent to. To use this operation,
+        /// you must have the <c>account:VerifyPhoneNumber</c> IAM permission.
         /// 
+        ///  
+        /// <para>
+        /// If the primary contact phone number changes after you call <a>SendPhoneNumberVerification</a>,
+        /// this operation returns a <c>ConflictException</c>. Call <a>SendPhoneNumberVerification</a>
+        /// again to send a code to the current phone number. If the code is incorrect or has
+        /// expired, request a new code and try again.
+        /// </para>
         ///  
         /// <para>
         /// For complete details about how to use the primary contact operations, see <a href="https://docs.aws.amazon.com/accounts/latest/reference/manage-acct-update-contact-primary.html">Update
@@ -1212,9 +1731,28 @@ namespace Amazon.Account
         /// </exception>
         /// <exception cref="Amazon.Account.Model.ConflictException">
         /// The request could not be processed because of a conflict in the current status of
-        /// the resource. For example, this happens if you try to enable a Region that is currently
-        /// being disabled (in a status of DISABLING) or if you try to change an account’s root
-        /// user email to an email address which is already in use.
+        /// the resource. This happens in cases such as the following:
+        /// 
+        ///  <ul> <li> 
+        /// <para>
+        /// You try to enable a Region that is currently being disabled (in a status of DISABLING).
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// You try to change an account’s root user email to an email address that is already
+        /// in use.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// The primary contact phone number changes after you call <c>SendPhoneNumberVerification</c>
+        /// and before you call <c>VerifyPhoneNumber</c>.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// You call <c>PutMpaConfiguration</c> or <c>DeleteMpaConfiguration</c> while the account
+        /// has a pending multi-party approval configuration request.
+        /// </para>
+        ///  </li> </ul>
         /// </exception>
         /// <exception cref="Amazon.Account.Model.InternalServerException">
         /// The operation failed because of an error internal to Amazon Web Services. Try your
@@ -1235,10 +1773,19 @@ namespace Amazon.Account
 #endif
 
         /// <summary>
-        /// Verifies the phone number in the primary contact information of an Amazon Web Services
-        /// account by submitting the one-time passcode that <a>SendPhoneNumberVerification</a>
-        /// sent to that phone number.
+        /// Completes verification of the primary contact phone number for the specified Amazon
+        /// Web Services account by submitting the one-time passcode (OTP) that was delivered
+        /// by <a>SendPhoneNumberVerification</a>. You do not supply a phone number in the request;
+        /// the operation verifies the number that the code was sent to. To use this operation,
+        /// you must have the <c>account:VerifyPhoneNumber</c> IAM permission.
         /// 
+        ///  
+        /// <para>
+        /// If the primary contact phone number changes after you call <a>SendPhoneNumberVerification</a>,
+        /// this operation returns a <c>ConflictException</c>. Call <a>SendPhoneNumberVerification</a>
+        /// again to send a code to the current phone number. If the code is incorrect or has
+        /// expired, request a new code and try again.
+        /// </para>
         ///  
         /// <para>
         /// For complete details about how to use the primary contact operations, see <a href="https://docs.aws.amazon.com/accounts/latest/reference/manage-acct-update-contact-primary.html">Update
@@ -1256,9 +1803,28 @@ namespace Amazon.Account
         /// </exception>
         /// <exception cref="Amazon.Account.Model.ConflictException">
         /// The request could not be processed because of a conflict in the current status of
-        /// the resource. For example, this happens if you try to enable a Region that is currently
-        /// being disabled (in a status of DISABLING) or if you try to change an account’s root
-        /// user email to an email address which is already in use.
+        /// the resource. This happens in cases such as the following:
+        /// 
+        ///  <ul> <li> 
+        /// <para>
+        /// You try to enable a Region that is currently being disabled (in a status of DISABLING).
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// You try to change an account’s root user email to an email address that is already
+        /// in use.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// The primary contact phone number changes after you call <c>SendPhoneNumberVerification</c>
+        /// and before you call <c>VerifyPhoneNumber</c>.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// You call <c>PutMpaConfiguration</c> or <c>DeleteMpaConfiguration</c> while the account
+        /// has a pending multi-party approval configuration request.
+        /// </para>
+        ///  </li> </ul>
         /// </exception>
         /// <exception cref="Amazon.Account.Model.InternalServerException">
         /// The operation failed because of an error internal to Amazon Web Services. Try your
