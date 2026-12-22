@@ -33,7 +33,7 @@ namespace Amazon.RestJsonProtocol.Model
     /// Container for the parameters to the OmitsNullSerializesEmptyString operation. Omits
     /// null, but serializes empty string value.
     /// </summary>
-    public partial class OmitsNullSerializesEmptyStringRequest : AmazonRestJsonProtocolRequest
+    public partial class OmitsNullSerializesEmptyStringRequest : AmazonRestJsonProtocolRequest, Amazon.Runtime.Serde.ISerializableStruct
     {
         /// <summary>
         /// Gets and sets the property EmptyString.
@@ -54,5 +54,46 @@ namespace Amazon.RestJsonProtocol.Model
         /// Checks to see if the NullValue property is set.
         /// </summary>
         internal bool IsSetNullValue() => this.NullValue != null;
+
+        internal static readonly Amazon.Runtime.Serde.Internal.StructureSchema ShapeSchema = new Amazon.Runtime.Serde.Internal.StructureSchema("OmitsNullSerializesEmptyStringInput")
+        {
+            Create = static () => new OmitsNullSerializesEmptyStringRequest(),
+            Members =
+            [
+                new("emptyString", Amazon.Runtime.Serde.Internal.Prelude.String) { Http = new() { Query = "Empty" } },
+                new("nullValue", Amazon.Runtime.Serde.Internal.Prelude.String) { Http = new() { Query = "Null" } },
+            ],
+        };
+
+        Amazon.Runtime.Serde.Internal.StructureSchema Amazon.Runtime.Serde.ISerializableStruct.Schema => ShapeSchema;
+
+        void Amazon.Runtime.Serde.ISerializableStruct.Write(Amazon.Runtime.Serde.ShapeWriter writer)
+        {
+            if (IsSetEmptyString())
+            {
+                writer.WriteString(ShapeSchema.Member(0), EmptyString);
+            }
+            if (IsSetNullValue())
+            {
+                writer.WriteString(ShapeSchema.Member(1), NullValue);
+            }
+        }
+
+        void Amazon.Runtime.Serde.ISerializableStruct.ReadMember(int index, Amazon.Runtime.Serde.ShapeReader reader)
+        {
+            switch (index)
+            {
+                case 0: EmptyString = reader.ReadString(ShapeSchema.Member(0)); break;
+                case 1: NullValue = reader.ReadString(ShapeSchema.Member(1)); break;
+            }
+        }
+
+        internal static readonly Amazon.Runtime.Serde.Internal.OperationSchema OperationSchema = new("OmitsNullSerializesEmptyString")
+        {
+            Service = Amazon.RestJsonProtocol.Internal.AmazonRestJsonProtocolServiceSchema.Service,
+            Input = ShapeSchema,
+            Output = Amazon.RestJsonProtocol.Model.OmitsNullSerializesEmptyStringResponse.ShapeSchema,
+            Http = new("GET", "/OmitsNullSerializesEmptyString"),
+        };
     }
 }

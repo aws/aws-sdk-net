@@ -49,7 +49,9 @@ namespace AWSSDK.ProtocolTests.RestJson
         [TestCategory("ProtocolTest")]
         [TestCategory("RequestTest")]
         [TestCategory("RestJson")]
-        public async Task DocumentTypeAsMapValueInputRequest()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task DocumentTypeAsMapValueInputRequest(bool useGeneratedMarshallers)
         {
             // Arrange
             var request = new DocumentTypeAsMapValueRequest
@@ -82,7 +84,7 @@ namespace AWSSDK.ProtocolTests.RestJson
             {
                 ContentType = "application/json",
                 Body = Encoding.UTF8.GetBytes("{}"),
-            });
+            }, useGeneratedMarshallers);
 
             // Act
             await client.DocumentTypeAsMapValueAsync(request).ConfigureAwait(false);
@@ -103,7 +105,9 @@ namespace AWSSDK.ProtocolTests.RestJson
         [TestCategory("ProtocolTest")]
         [TestCategory("ResponseTest")]
         [TestCategory("RestJson")]
-        public async Task DocumentTypeAsMapValueOutputResponse()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task DocumentTypeAsMapValueOutputResponse(bool useGeneratedMarshallers)
         {
             // Arrange
             var config = new AmazonRestJsonProtocolConfig
@@ -119,7 +123,7 @@ namespace AWSSDK.ProtocolTests.RestJson
                 Body = Encoding.ASCII.GetBytes("{\n    \"docValuedMap\": {\n        \"foo\": { \"f\": 1, \"o\": 2 },\n        \"bar\": [ \"b\", \"a\", \"r\" ],\n        \"baz\": \"BAZ\"\n    }\n}"),
             };
             mockResponse.Headers["Content-Type"] = "application/json";
-            MockHttpClientUtils.InjectMockHttp(client, mockResponse);
+            MockHttpClientUtils.InjectMockHttp(client, mockResponse, useGeneratedMarshallers);
 
             // Act
             var actualResponse = await client.DocumentTypeAsMapValueAsync(new DocumentTypeAsMapValueRequest()).ConfigureAwait(false);

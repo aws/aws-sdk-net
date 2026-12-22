@@ -48,7 +48,9 @@ namespace AWSSDK.ProtocolTests.RestJson
         [TestCategory("ProtocolTest")]
         [TestCategory("RequestTest")]
         [TestCategory("RestJson")]
-        public async Task RestJsonNullAndEmptyHeadersRequest()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task RestJsonNullAndEmptyHeadersRequest(bool useGeneratedMarshallers)
         {
             // Arrange
             var request = new NullAndEmptyHeadersClientRequest
@@ -70,7 +72,7 @@ namespace AWSSDK.ProtocolTests.RestJson
             {
                 ContentType = "application/json",
                 Body = Encoding.UTF8.GetBytes("{}"),
-            });
+            }, useGeneratedMarshallers);
 
             // Act
             await client.NullAndEmptyHeadersClientAsync(request).ConfigureAwait(false);

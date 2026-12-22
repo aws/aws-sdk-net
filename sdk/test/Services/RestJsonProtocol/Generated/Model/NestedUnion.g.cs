@@ -32,7 +32,7 @@ namespace Amazon.RestJsonProtocol.Model
     /// <summary>
     /// A union used to test unions nested inside unions.
     /// </summary>
-    public partial class NestedUnion
+    public partial class NestedUnion : Amazon.Runtime.Serde.ISerializableStruct
     {
         /// <summary>
         /// Gets and sets the property StringValue.
@@ -43,5 +43,32 @@ namespace Amazon.RestJsonProtocol.Model
         /// Checks to see if the StringValue property is set.
         /// </summary>
         internal bool IsSetStringValue() => this.StringValue != null;
+
+        internal static readonly Amazon.Runtime.Serde.Internal.StructureSchema ShapeSchema = new Amazon.Runtime.Serde.Internal.UnionSchema("NestedUnion")
+        {
+            Create = static () => new NestedUnion(),
+            Members =
+            [
+                new("stringValue", Amazon.Runtime.Serde.Internal.Prelude.String),
+            ],
+        };
+
+        Amazon.Runtime.Serde.Internal.StructureSchema Amazon.Runtime.Serde.ISerializableStruct.Schema => ShapeSchema;
+
+        void Amazon.Runtime.Serde.ISerializableStruct.Write(Amazon.Runtime.Serde.ShapeWriter writer)
+        {
+            if (IsSetStringValue())
+            {
+                writer.WriteString(ShapeSchema.Member(0), StringValue);
+            }
+        }
+
+        void Amazon.Runtime.Serde.ISerializableStruct.ReadMember(int index, Amazon.Runtime.Serde.ShapeReader reader)
+        {
+            switch (index)
+            {
+                case 0: StringValue = reader.ReadString(ShapeSchema.Member(0)); break;
+            }
+        }
     }
 }

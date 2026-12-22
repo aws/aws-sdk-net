@@ -140,22 +140,24 @@ namespace AWSSDK.UnitTests
         [TestMethod]
         [TestCategory("UnitTest")]
         [TestCategory("Runtime")]
-        public void AnEmptyBodyLeavesTheStructureUntouched()
+        [DataRow("\"true\"", true)]
+        [DataRow("\"false\"", false)]
+        [DataRow("\"\"", null)]
+        public void ABooleanAsTextIsParsedAndAnEmptyOneIsNull(string json, bool? expected)
         {
-            var order = new Order { Id = "kept" };
+            var order = Read<Order>("{\"paid\":" + json + "}");
 
-            Assert.IsFalse(Codec.CreateReader(new MemoryStream()).TryReadInto(order));
-            Assert.AreEqual("kept", order.Id);
+            Assert.AreEqual(expected, order.Paid);
         }
 
         [TestMethod]
         [TestCategory("UnitTest")]
         [TestCategory("Runtime")]
-        public void ANullBodyLeavesTheStructureUntouched()
+        public void AnEmptyBodyLeavesTheStructureUntouched()
         {
             var order = new Order { Id = "kept" };
 
-            Assert.IsFalse(Codec.CreateReader(new MemoryStream(Encoding.UTF8.GetBytes("null"))).TryReadInto(order));
+            Assert.IsFalse(Codec.CreateReader(new MemoryStream()).TryReadInto(order));
             Assert.AreEqual("kept", order.Id);
         }
 
@@ -175,9 +177,10 @@ namespace AWSSDK.UnitTests
         [TestMethod]
         [TestCategory("UnitTest")]
         [TestCategory("Runtime")]
+        [DataRow("null")]
         [DataRow("1 ")]
         [DataRow("true")]
-        public void ANumberOrBooleanBodyThrows(string body)
+        public void ANullNumberOrBooleanBodyThrows(string body)
         {
             Assert.ThrowsExactly<Amazon.Runtime.AmazonClientException>(() => Codec.CreateReader(new MemoryStream(Encoding.UTF8.GetBytes(body))).TryReadInto(new Order()));
         }

@@ -33,7 +33,7 @@ namespace Amazon.RestJsonProtocol.Model
     /// Container for the parameters to the DocumentType operation. This example serializes
     /// a document as part of the payload.
     /// </summary>
-    public partial class DocumentTypeRequest : AmazonRestJsonProtocolRequest
+    public partial class DocumentTypeRequest : AmazonRestJsonProtocolRequest, Amazon.Runtime.Serde.ISerializableStruct
     {
         /// <summary>
         /// Gets and sets the property DocumentValue.
@@ -54,5 +54,46 @@ namespace Amazon.RestJsonProtocol.Model
         /// Checks to see if the StringValue property is set.
         /// </summary>
         internal bool IsSetStringValue() => this.StringValue != null;
+
+        internal static readonly Amazon.Runtime.Serde.Internal.StructureSchema ShapeSchema = new Amazon.Runtime.Serde.Internal.StructureSchema("DocumentTypeInputOutput")
+        {
+            Create = static () => new DocumentTypeRequest(),
+            Members =
+            [
+                new("documentValue", Amazon.Runtime.Serde.Internal.Prelude.Document),
+                new("stringValue", Amazon.Runtime.Serde.Internal.Prelude.String),
+            ],
+        };
+
+        Amazon.Runtime.Serde.Internal.StructureSchema Amazon.Runtime.Serde.ISerializableStruct.Schema => ShapeSchema;
+
+        void Amazon.Runtime.Serde.ISerializableStruct.Write(Amazon.Runtime.Serde.ShapeWriter writer)
+        {
+            if (IsSetDocumentValue())
+            {
+                writer.WriteDocument(ShapeSchema.Member(0), DocumentValue);
+            }
+            if (IsSetStringValue())
+            {
+                writer.WriteString(ShapeSchema.Member(1), StringValue);
+            }
+        }
+
+        void Amazon.Runtime.Serde.ISerializableStruct.ReadMember(int index, Amazon.Runtime.Serde.ShapeReader reader)
+        {
+            switch (index)
+            {
+                case 0: DocumentValue = reader.ReadDocument(ShapeSchema.Member(0)); break;
+                case 1: StringValue = reader.ReadString(ShapeSchema.Member(1)); break;
+            }
+        }
+
+        internal static readonly Amazon.Runtime.Serde.Internal.OperationSchema OperationSchema = new("DocumentType")
+        {
+            Service = Amazon.RestJsonProtocol.Internal.AmazonRestJsonProtocolServiceSchema.Service,
+            Input = ShapeSchema,
+            Output = Amazon.RestJsonProtocol.Model.DocumentTypeResponse.ShapeSchema,
+            Http = new("PUT", "/DocumentType"),
+        };
     }
 }

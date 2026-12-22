@@ -34,7 +34,7 @@ namespace Amazon.RestJsonProtocol.Model
     /// empty lists. Because empty strings are serilized as `Foo=`, empty lists cannot also
     /// be serialized as `Foo=` and instead must be omitted.
     /// </summary>
-    public partial class OmitsSerializingEmptyListsRequest : AmazonRestJsonProtocolRequest
+    public partial class OmitsSerializingEmptyListsRequest : AmazonRestJsonProtocolRequest, Amazon.Runtime.Serde.ISerializableStruct
     {
         /// <summary>
         /// Gets and sets the property QueryBooleanList.
@@ -147,5 +147,100 @@ namespace Amazon.RestJsonProtocol.Model
         /// Checks to see if the QueryTimestampList property is set.
         /// </summary>
         internal bool IsSetQueryTimestampList() => this.QueryTimestampList != null && (this.QueryTimestampList.Count > 0 || !AWSConfigs.InitializeCollections);
+
+        internal static readonly Amazon.Runtime.Serde.Internal.StructureSchema ShapeSchema = new Amazon.Runtime.Serde.Internal.StructureSchema("OmitsSerializingEmptyListsInput")
+        {
+            Create = static () => new OmitsSerializingEmptyListsRequest(),
+            Members =
+            [
+                new("queryBooleanList", new Amazon.Runtime.Serde.Internal.ListSchema<bool>("BooleanList", Amazon.Runtime.Serde.Internal.Prelude.Boolean)) { Http = new() { Query = "BooleanList" } },
+                new("queryDoubleList", new Amazon.Runtime.Serde.Internal.ListSchema<double>("DoubleList", Amazon.Runtime.Serde.Internal.Prelude.Double)) { Http = new() { Query = "DoubleList" } },
+                new("queryEnumList", new Amazon.Runtime.Serde.Internal.ListSchema<string>("FooEnumList", Amazon.Runtime.Serde.Internal.Prelude.String)) { Http = new() { Query = "EnumList" } },
+                new("queryIntegerEnumList", new Amazon.Runtime.Serde.Internal.ListSchema<int>("IntegerEnumList", Amazon.Runtime.Serde.Internal.Prelude.Integer)) { Http = new() { Query = "IntegerEnumList" } },
+                new("queryIntegerList", new Amazon.Runtime.Serde.Internal.ListSchema<int>("IntegerList", Amazon.Runtime.Serde.Internal.Prelude.Integer)) { Http = new() { Query = "IntegerList" } },
+                new("queryStringList", new Amazon.Runtime.Serde.Internal.ListSchema<string>("StringList", Amazon.Runtime.Serde.Internal.Prelude.String)) { Http = new() { Query = "StringList" } },
+                new("queryTimestampList", new Amazon.Runtime.Serde.Internal.ListSchema<DateTime>("TimestampList", Amazon.Runtime.Serde.Internal.Prelude.Timestamp)) { Http = new() { Query = "TimestampList" } },
+            ],
+        };
+
+        Amazon.Runtime.Serde.Internal.StructureSchema Amazon.Runtime.Serde.ISerializableStruct.Schema => ShapeSchema;
+
+        void Amazon.Runtime.Serde.ISerializableStruct.Write(Amazon.Runtime.Serde.ShapeWriter writer)
+        {
+            if (IsSetQueryBooleanList())
+            {
+                var element0 = ShapeSchema.Member(0).ListMember;
+                writer.WriteStartList(ShapeSchema.Member(0), QueryBooleanList.Count);
+                foreach (var item0 in QueryBooleanList)
+                {
+                    writer.WriteBoolean(element0, item0);
+                }
+                writer.WriteEndList();
+            }
+            if (IsSetQueryDoubleList())
+            {
+                writer.WriteDoubleList(ShapeSchema.Member(1), QueryDoubleList);
+            }
+            if (IsSetQueryEnumList())
+            {
+                writer.WriteStringList(ShapeSchema.Member(2), QueryEnumList);
+            }
+            if (IsSetQueryIntegerEnumList())
+            {
+                var element0 = ShapeSchema.Member(3).ListMember;
+                writer.WriteStartList(ShapeSchema.Member(3), QueryIntegerEnumList.Count);
+                foreach (var item0 in QueryIntegerEnumList)
+                {
+                    writer.WriteInteger(element0, item0);
+                }
+                writer.WriteEndList();
+            }
+            if (IsSetQueryIntegerList())
+            {
+                var element0 = ShapeSchema.Member(4).ListMember;
+                writer.WriteStartList(ShapeSchema.Member(4), QueryIntegerList.Count);
+                foreach (var item0 in QueryIntegerList)
+                {
+                    writer.WriteInteger(element0, item0);
+                }
+                writer.WriteEndList();
+            }
+            if (IsSetQueryStringList())
+            {
+                writer.WriteStringList(ShapeSchema.Member(5), QueryStringList);
+            }
+            if (IsSetQueryTimestampList())
+            {
+                var element0 = ShapeSchema.Member(6).ListMember;
+                writer.WriteStartList(ShapeSchema.Member(6), QueryTimestampList.Count);
+                foreach (var item0 in QueryTimestampList)
+                {
+                    writer.WriteTimestamp(element0, item0);
+                }
+                writer.WriteEndList();
+            }
+        }
+
+        void Amazon.Runtime.Serde.ISerializableStruct.ReadMember(int index, Amazon.Runtime.Serde.ShapeReader reader)
+        {
+            switch (index)
+            {
+                case 0: QueryBooleanList = reader.ReadList<bool>(ShapeSchema.Member(0)); break;
+                case 1: QueryDoubleList = reader.ReadList<double>(ShapeSchema.Member(1)); break;
+                case 2: QueryEnumList = reader.ReadList<string>(ShapeSchema.Member(2)); break;
+                case 3: QueryIntegerEnumList = reader.ReadList<int>(ShapeSchema.Member(3)); break;
+                case 4: QueryIntegerList = reader.ReadList<int>(ShapeSchema.Member(4)); break;
+                case 5: QueryStringList = reader.ReadList<string>(ShapeSchema.Member(5)); break;
+                case 6: QueryTimestampList = reader.ReadList<DateTime>(ShapeSchema.Member(6)); break;
+            }
+        }
+
+        internal static readonly Amazon.Runtime.Serde.Internal.OperationSchema OperationSchema = new("OmitsSerializingEmptyLists")
+        {
+            Service = Amazon.RestJsonProtocol.Internal.AmazonRestJsonProtocolServiceSchema.Service,
+            Input = ShapeSchema,
+            Output = Amazon.RestJsonProtocol.Model.OmitsSerializingEmptyListsResponse.ShapeSchema,
+            Http = new("POST", "/OmitsSerializingEmptyLists"),
+        };
     }
 }

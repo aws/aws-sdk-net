@@ -32,7 +32,7 @@ namespace Amazon.RestJsonProtocol.Model
     /// <summary>
     /// Container for the parameters to the QueryPrecedence operation.
     /// </summary>
-    public partial class QueryPrecedenceRequest : AmazonRestJsonProtocolRequest
+    public partial class QueryPrecedenceRequest : AmazonRestJsonProtocolRequest, Amazon.Runtime.Serde.ISerializableStruct
     {
         /// <summary>
         /// Gets and sets the property Baz.
@@ -59,5 +59,46 @@ namespace Amazon.RestJsonProtocol.Model
         /// Checks to see if the Foo property is set.
         /// </summary>
         internal bool IsSetFoo() => this.Foo != null;
+
+        internal static readonly Amazon.Runtime.Serde.Internal.StructureSchema ShapeSchema = new Amazon.Runtime.Serde.Internal.StructureSchema("QueryPrecedenceInput")
+        {
+            Create = static () => new QueryPrecedenceRequest(),
+            Members =
+            [
+                new("baz", new Amazon.Runtime.Serde.Internal.MapSchema<string>("StringMap", Amazon.Runtime.Serde.Internal.Prelude.String)) { Http = new() { QueryParams = true } },
+                new("foo", Amazon.Runtime.Serde.Internal.Prelude.String) { Http = new() { Query = "bar" } },
+            ],
+        };
+
+        Amazon.Runtime.Serde.Internal.StructureSchema Amazon.Runtime.Serde.ISerializableStruct.Schema => ShapeSchema;
+
+        void Amazon.Runtime.Serde.ISerializableStruct.Write(Amazon.Runtime.Serde.ShapeWriter writer)
+        {
+            if (IsSetBaz())
+            {
+                writer.WriteStringMap(ShapeSchema.Member(0), Baz);
+            }
+            if (IsSetFoo())
+            {
+                writer.WriteString(ShapeSchema.Member(1), Foo);
+            }
+        }
+
+        void Amazon.Runtime.Serde.ISerializableStruct.ReadMember(int index, Amazon.Runtime.Serde.ShapeReader reader)
+        {
+            switch (index)
+            {
+                case 0: Baz = reader.ReadMap<string>(ShapeSchema.Member(0)); break;
+                case 1: Foo = reader.ReadString(ShapeSchema.Member(1)); break;
+            }
+        }
+
+        internal static readonly Amazon.Runtime.Serde.Internal.OperationSchema OperationSchema = new("QueryPrecedence")
+        {
+            Service = Amazon.RestJsonProtocol.Internal.AmazonRestJsonProtocolServiceSchema.Service,
+            Input = ShapeSchema,
+            Output = Amazon.RestJsonProtocol.Model.QueryPrecedenceResponse.ShapeSchema,
+            Http = new("POST", "/Precedence"),
+        };
     }
 }

@@ -17,6 +17,7 @@ using AWSSDK.ProtocolTests.Utils;
 using Amazon.JSONRPC10;
 using Amazon.JsonProtocol;
 using Amazon.QueryCompatibleJSONRPC10;
+using Amazon.RestJsonProtocol;
 using Amazon.Runtime;
 using Amazon.Runtime.Serde.Protocols;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
@@ -37,6 +38,7 @@ namespace AWSSDK.ProtocolTests
             AssertProtocol<AwsJson10Protocol>(new AmazonJSONRPC10Client(MockHttpClientUtils.TestCredentials, new AmazonJSONRPC10Config { ServiceURL = MockHttpClientUtils.TestServiceUrl }));
             AssertProtocol<AwsJson11Protocol>(new AmazonJsonProtocolClient(MockHttpClientUtils.TestCredentials, new AmazonJsonProtocolConfig { ServiceURL = MockHttpClientUtils.TestServiceUrl }));
             AssertProtocol<AwsJson10Protocol>(new AmazonQueryCompatibleJSONRPC10Client(MockHttpClientUtils.TestCredentials, new AmazonQueryCompatibleJSONRPC10Config { ServiceURL = MockHttpClientUtils.TestServiceUrl }));
+            AssertProtocol<RestJson1Protocol>(new AmazonRestJsonProtocolClient(MockHttpClientUtils.TestCredentials, new AmazonRestJsonProtocolConfig { ServiceURL = MockHttpClientUtils.TestServiceUrl }));
         }
 
         [TestMethod]

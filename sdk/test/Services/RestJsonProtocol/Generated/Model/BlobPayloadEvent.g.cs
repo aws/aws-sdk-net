@@ -31,7 +31,7 @@ namespace Amazon.RestJsonProtocol.Model
 {
     /// <summary>
     /// </summary>
-    public partial class BlobPayloadEvent : Amazon.Runtime.EventStreams.IEventStreamEvent
+    public partial class BlobPayloadEvent : Amazon.Runtime.EventStreams.IEventStreamEvent, Amazon.Runtime.Serde.ISerializableStruct
     {
         /// <summary>
         /// Gets and sets the property Payload.
@@ -42,5 +42,32 @@ namespace Amazon.RestJsonProtocol.Model
         /// Checks to see if the Payload property is set.
         /// </summary>
         internal bool IsSetPayload() => this.Payload != null;
+
+        internal static readonly Amazon.Runtime.Serde.Internal.StructureSchema ShapeSchema = new Amazon.Runtime.Serde.Internal.StructureSchema("BlobPayloadEvent")
+        {
+            Create = static () => new BlobPayloadEvent(),
+            Members =
+            [
+                new("payload", Amazon.Runtime.Serde.Internal.Prelude.Blob),
+            ],
+        };
+
+        Amazon.Runtime.Serde.Internal.StructureSchema Amazon.Runtime.Serde.ISerializableStruct.Schema => ShapeSchema;
+
+        void Amazon.Runtime.Serde.ISerializableStruct.Write(Amazon.Runtime.Serde.ShapeWriter writer)
+        {
+            if (IsSetPayload())
+            {
+                writer.WriteBlob(ShapeSchema.Member(0), Payload);
+            }
+        }
+
+        void Amazon.Runtime.Serde.ISerializableStruct.ReadMember(int index, Amazon.Runtime.Serde.ShapeReader reader)
+        {
+            switch (index)
+            {
+                case 0: Payload = reader.ReadBlob(ShapeSchema.Member(0)); break;
+            }
+        }
     }
 }

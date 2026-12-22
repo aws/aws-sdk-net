@@ -32,13 +32,13 @@ public class ProtocolResolverTests
     [Theory]
     [InlineData(AWSProtocol.AwsJson1_0, "AwsJson10Protocol")]
     [InlineData(AWSProtocol.AwsJson1_1, "AwsJson11Protocol")]
+    [InlineData(AWSProtocol.RestJson1, "RestJson1Protocol")]
     public void ClientProtocolClass_NamesTheCoreClassOfAnImplementedProtocol(AWSProtocol protocol, string expected)
     {
         Assert.Equal(expected, ProtocolResolver.ClientProtocolClass(protocol));
     }
 
     [Theory]
-    [InlineData(AWSProtocol.RestJson1)]
     [InlineData(AWSProtocol.RpcV2Cbor)]
     [InlineData(AWSProtocol.RestXml)]
     [InlineData(AWSProtocol.AwsQuery)]

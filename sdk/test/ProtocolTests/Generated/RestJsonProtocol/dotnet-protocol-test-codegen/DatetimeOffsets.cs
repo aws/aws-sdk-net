@@ -49,7 +49,9 @@ namespace AWSSDK.ProtocolTests.RestJson
         [TestCategory("ProtocolTest")]
         [TestCategory("ResponseTest")]
         [TestCategory("RestJson")]
-        public async Task RestJsonDateTimeWithNegativeOffsetResponse()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task RestJsonDateTimeWithNegativeOffsetResponse(bool useGeneratedMarshallers)
         {
             // Arrange
             var config = new AmazonRestJsonProtocolConfig
@@ -64,7 +66,7 @@ namespace AWSSDK.ProtocolTests.RestJson
                 StatusCode = (HttpStatusCode)Enum.ToObject(typeof(HttpStatusCode), 200),
                 Body = Encoding.ASCII.GetBytes("      {\n          \"datetime\": \"2019-12-16T22:48:18-01:00\"\n      }\n"),
             };
-            MockHttpClientUtils.InjectMockHttp(client, mockResponse);
+            MockHttpClientUtils.InjectMockHttp(client, mockResponse, useGeneratedMarshallers);
 
             // Act
             var actualResponse = await client.DatetimeOffsetsAsync(new DatetimeOffsetsRequest()).ConfigureAwait(false);
@@ -86,7 +88,9 @@ namespace AWSSDK.ProtocolTests.RestJson
         [TestCategory("ProtocolTest")]
         [TestCategory("ResponseTest")]
         [TestCategory("RestJson")]
-        public async Task RestJsonDateTimeWithPositiveOffsetResponse()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task RestJsonDateTimeWithPositiveOffsetResponse(bool useGeneratedMarshallers)
         {
             // Arrange
             var config = new AmazonRestJsonProtocolConfig
@@ -101,7 +105,7 @@ namespace AWSSDK.ProtocolTests.RestJson
                 StatusCode = (HttpStatusCode)Enum.ToObject(typeof(HttpStatusCode), 200),
                 Body = Encoding.ASCII.GetBytes("      {\n          \"datetime\": \"2019-12-17T00:48:18+01:00\"\n      }\n"),
             };
-            MockHttpClientUtils.InjectMockHttp(client, mockResponse);
+            MockHttpClientUtils.InjectMockHttp(client, mockResponse, useGeneratedMarshallers);
 
             // Act
             var actualResponse = await client.DatetimeOffsetsAsync(new DatetimeOffsetsRequest()).ConfigureAwait(false);

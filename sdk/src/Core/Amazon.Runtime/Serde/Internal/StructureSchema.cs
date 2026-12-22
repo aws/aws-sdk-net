@@ -16,6 +16,7 @@
 using System;
 using System.Collections.Generic;
 using Amazon.Runtime.Serde;
+using Amazon.Runtime.Serde.Internal.HttpBindings;
 
 namespace Amazon.Runtime.Serde.Internal
 {
@@ -28,6 +29,8 @@ namespace Amazon.Runtime.Serde.Internal
         private readonly MemberSchema[] _members = Array.Empty<MemberSchema>();
         private ulong[] _nameKeys;
         private ulong[] _jsonNameKeys;
+        private HttpBindingInfo _httpRequestBindings;
+        private HttpBindingInfo _httpResponseBindings;
 
         public StructureSchema(string name) : base(name, ShapeType.Structure) { }
 
@@ -72,6 +75,12 @@ namespace Amazon.Runtime.Serde.Internal
 
         /// <summary>Each member's <c>jsonName</c>, or its name when it has none, packed into a key. Built on first use.</summary>
         public ReadOnlySpan<ulong> JsonNameKeys => _jsonNameKeys ?? (_jsonNameKeys = BuildKeys(jsonNames: true));
+
+        /// <summary>How the HTTP binding protocols route this structure's members when it is an operation input; built on first use.</summary>
+        internal HttpBindingInfo HttpRequestBindings => _httpRequestBindings ??= HttpBindingInfo.Create(this);
+
+        /// <summary>How the HTTP binding protocols route this structure's members when it is an operation output or an error; built on first use.</summary>
+        internal HttpBindingInfo HttpResponseBindings => _httpResponseBindings ??= HttpBindingInfo.CreateForResponse(this);
 
         private ulong[] BuildKeys(bool jsonNames)
         {

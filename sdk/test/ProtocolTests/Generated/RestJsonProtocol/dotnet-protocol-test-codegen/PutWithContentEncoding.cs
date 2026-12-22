@@ -48,7 +48,9 @@ namespace AWSSDK.ProtocolTests.RestJson
         [TestCategory("ProtocolTest")]
         [TestCategory("RequestTest")]
         [TestCategory("RestJson")]
-        public async Task SDKAppliedContentEncoding_restJson1Request()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task SDKAppliedContentEncoding_restJson1Request(bool useGeneratedMarshallers)
         {
             // Arrange
             var request = new PutWithContentEncodingRequest
@@ -66,7 +68,7 @@ namespace AWSSDK.ProtocolTests.RestJson
             {
                 ContentType = "application/json",
                 Body = Encoding.UTF8.GetBytes("{}"),
-            });
+            }, useGeneratedMarshallers);
 
             // Act
             await client.PutWithContentEncodingAsync(request).ConfigureAwait(false);
@@ -88,7 +90,9 @@ namespace AWSSDK.ProtocolTests.RestJson
         [TestCategory("ProtocolTest")]
         [TestCategory("RequestTest")]
         [TestCategory("RestJson")]
-        public async Task SDKAppendedGzipAfterProvidedEncoding_restJson1Request()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task SDKAppendedGzipAfterProvidedEncoding_restJson1Request(bool useGeneratedMarshallers)
         {
             // Arrange
             var request = new PutWithContentEncodingRequest
@@ -107,7 +111,7 @@ namespace AWSSDK.ProtocolTests.RestJson
             {
                 ContentType = "application/json",
                 Body = Encoding.UTF8.GetBytes("{}"),
-            });
+            }, useGeneratedMarshallers);
 
             // Act
             await client.PutWithContentEncodingAsync(request).ConfigureAwait(false);

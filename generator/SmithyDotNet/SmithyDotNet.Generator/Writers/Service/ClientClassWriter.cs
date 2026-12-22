@@ -2,6 +2,7 @@ using SmithyDotNet.Generator.Generation;
 using SmithyDotNet.Generator.Generation.Customizations;
 using SmithyDotNet.Generator.Generation.Operations;
 using SmithyDotNet.Generator.Model.Shapes;
+using SmithyDotNet.Generator.Writers.Schemas;
 
 namespace SmithyDotNet.Generator.Writers.Service;
 
@@ -503,7 +504,7 @@ public sealed class ClientClassWriter(GenerationContext context, string modelFil
         writer.WriteLine("var options = new Amazon.Runtime.Internal.InvokeOptions();");
         writer.WriteLine($"options.RequestMarshaller = {operation.Name}RequestMarshaller.Instance;");
         writer.WriteLine($"options.ResponseUnmarshaller = {operation.Name}ResponseUnmarshaller.Instance;");
-        if (context.UsesSchemaSerde)
+        if (OperationSchemaWriter.UsesSchema(context, operation))
         {
             writer.WriteLine($"options.OperationSchema = {context.Namespace}.Model.{operation.Name}Request.OperationSchema;");
         }

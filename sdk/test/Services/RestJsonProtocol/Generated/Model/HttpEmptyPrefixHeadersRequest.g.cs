@@ -33,7 +33,7 @@ namespace Amazon.RestJsonProtocol.Model
     /// Container for the parameters to the HttpEmptyPrefixHeaders operation. Clients that
     /// perform this test extract all headers from the response.
     /// </summary>
-    public partial class HttpEmptyPrefixHeadersRequest : AmazonRestJsonProtocolRequest
+    public partial class HttpEmptyPrefixHeadersRequest : AmazonRestJsonProtocolRequest, Amazon.Runtime.Serde.ISerializableStruct
     {
         /// <summary>
         /// Gets and sets the property PrefixHeaders.
@@ -60,5 +60,46 @@ namespace Amazon.RestJsonProtocol.Model
         /// Checks to see if the SpecificHeader property is set.
         /// </summary>
         internal bool IsSetSpecificHeader() => this.SpecificHeader != null;
+
+        internal static readonly Amazon.Runtime.Serde.Internal.StructureSchema ShapeSchema = new Amazon.Runtime.Serde.Internal.StructureSchema("HttpEmptyPrefixHeadersInput")
+        {
+            Create = static () => new HttpEmptyPrefixHeadersRequest(),
+            Members =
+            [
+                new("prefixHeaders", new Amazon.Runtime.Serde.Internal.MapSchema<string>("StringMap", Amazon.Runtime.Serde.Internal.Prelude.String)) { Http = new() { PrefixHeaders = "" } },
+                new("specificHeader", Amazon.Runtime.Serde.Internal.Prelude.String) { Http = new() { Header = "hello" } },
+            ],
+        };
+
+        Amazon.Runtime.Serde.Internal.StructureSchema Amazon.Runtime.Serde.ISerializableStruct.Schema => ShapeSchema;
+
+        void Amazon.Runtime.Serde.ISerializableStruct.Write(Amazon.Runtime.Serde.ShapeWriter writer)
+        {
+            if (IsSetPrefixHeaders())
+            {
+                writer.WriteStringMap(ShapeSchema.Member(0), PrefixHeaders);
+            }
+            if (IsSetSpecificHeader())
+            {
+                writer.WriteString(ShapeSchema.Member(1), SpecificHeader);
+            }
+        }
+
+        void Amazon.Runtime.Serde.ISerializableStruct.ReadMember(int index, Amazon.Runtime.Serde.ShapeReader reader)
+        {
+            switch (index)
+            {
+                case 0: PrefixHeaders = reader.ReadMap<string>(ShapeSchema.Member(0)); break;
+                case 1: SpecificHeader = reader.ReadString(ShapeSchema.Member(1)); break;
+            }
+        }
+
+        internal static readonly Amazon.Runtime.Serde.Internal.OperationSchema OperationSchema = new("HttpEmptyPrefixHeaders")
+        {
+            Service = Amazon.RestJsonProtocol.Internal.AmazonRestJsonProtocolServiceSchema.Service,
+            Input = ShapeSchema,
+            Output = Amazon.RestJsonProtocol.Model.HttpEmptyPrefixHeadersResponse.ShapeSchema,
+            Http = new("GET", "/HttpEmptyPrefixHeaders"),
+        };
     }
 }

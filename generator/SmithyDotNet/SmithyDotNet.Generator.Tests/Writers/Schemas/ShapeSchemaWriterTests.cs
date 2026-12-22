@@ -67,6 +67,25 @@ public class ShapeSchemaWriterTests
     }
 
     [Fact]
+    public void EventStreamOperationHasNoSchemaAndStaysOnTheMarshallers()
+    {
+        // The request and response of an operation with an event stream have no schema and no OperationSchema, so the
+        // pipeline sends the operation through the generated marshallers.
+        var model = "Codegen/EventStreams/event-stream-output-model.json";
+        var context = TestModels.SchemaSerdeContext(model);
+        var operation = context.Operations.First(candidate => candidate.Output.Id.Name == "ConverseStreamResponse");
+        var writer = new OperationWriter(context, Path.GetFileName(model));
+
+        foreach (var source in new[] { writer.WriteRequest(operation, TestContext.Current.CancellationToken), writer.WriteResponse(operation, TestContext.Current.CancellationToken) })
+        {
+            Assert.DoesNotContain("ISerializableStruct", source);
+            Assert.DoesNotContain("ShapeSchema", source);
+            Assert.DoesNotContain("OperationSchema", source);
+        }
+        Assert.DoesNotContain("options.OperationSchema", new ClientClassWriter(context, Path.GetFileName(model)).Write(TestContext.Current.CancellationToken));
+    }
+
+    [Fact]
     public void UnlistedServiceEmitsNoSchema()
     {
         var context = TestModels.Context("Schemas/schema-model.json");
@@ -79,7 +98,6 @@ public class ShapeSchemaWriterTests
     [InlineData("Schemas/schema-model.json", "Clashing", "'Clashing' declares a member named ShapeSchema, which its generated schema field would collide with.")]
     [InlineData("Schemas/schema-model.json", "ShapeSchema", "'ShapeSchema' declares a member named ShapeSchema, which its generated schema field would collide with.")]
     [InlineData("Schemas/schema-model.json", "HidesAmazon", "'HidesAmazon' declares a member named Amazon, which would hide the Amazon namespace in its generated schema code.")]
-    [InlineData("Codegen/EventStreams/event-stream-output-model.json", "ConverseStreamResponse", "'ConverseStreamResponse.stream' is an event stream, which schema serde does not support.")]
     public void GenerationFails(string model, string shape, string message)
     {
         var context = TestModels.SchemaSerdeContext(model);

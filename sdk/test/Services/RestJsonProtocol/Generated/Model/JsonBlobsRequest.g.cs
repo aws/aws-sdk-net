@@ -32,7 +32,7 @@ namespace Amazon.RestJsonProtocol.Model
     /// <summary>
     /// Container for the parameters to the JsonBlobs operation. Blobs are base64 encoded
     /// </summary>
-    public partial class JsonBlobsRequest : AmazonRestJsonProtocolRequest
+    public partial class JsonBlobsRequest : AmazonRestJsonProtocolRequest, Amazon.Runtime.Serde.ISerializableStruct
     {
         /// <summary>
         /// Gets and sets the property Data.
@@ -43,5 +43,40 @@ namespace Amazon.RestJsonProtocol.Model
         /// Checks to see if the Data property is set.
         /// </summary>
         internal bool IsSetData() => this.Data != null;
+
+        internal static readonly Amazon.Runtime.Serde.Internal.StructureSchema ShapeSchema = new Amazon.Runtime.Serde.Internal.StructureSchema("JsonBlobsInputOutput")
+        {
+            Create = static () => new JsonBlobsRequest(),
+            Members =
+            [
+                new("data", Amazon.Runtime.Serde.Internal.Prelude.Blob),
+            ],
+        };
+
+        Amazon.Runtime.Serde.Internal.StructureSchema Amazon.Runtime.Serde.ISerializableStruct.Schema => ShapeSchema;
+
+        void Amazon.Runtime.Serde.ISerializableStruct.Write(Amazon.Runtime.Serde.ShapeWriter writer)
+        {
+            if (IsSetData())
+            {
+                writer.WriteBlob(ShapeSchema.Member(0), Data);
+            }
+        }
+
+        void Amazon.Runtime.Serde.ISerializableStruct.ReadMember(int index, Amazon.Runtime.Serde.ShapeReader reader)
+        {
+            switch (index)
+            {
+                case 0: Data = reader.ReadBlob(ShapeSchema.Member(0)); break;
+            }
+        }
+
+        internal static readonly Amazon.Runtime.Serde.Internal.OperationSchema OperationSchema = new("JsonBlobs")
+        {
+            Service = Amazon.RestJsonProtocol.Internal.AmazonRestJsonProtocolServiceSchema.Service,
+            Input = ShapeSchema,
+            Output = Amazon.RestJsonProtocol.Model.JsonBlobsResponse.ShapeSchema,
+            Http = new("POST", "/JsonBlobs"),
+        };
     }
 }

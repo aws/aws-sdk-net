@@ -33,7 +33,7 @@ namespace Amazon.RestJsonProtocol.Model
     /// Container for the parameters to the DocumentTypeAsPayload operation. This example
     /// serializes a document as the entire HTTP payload.
     /// </summary>
-    public partial class DocumentTypeAsPayloadRequest : AmazonRestJsonProtocolRequest
+    public partial class DocumentTypeAsPayloadRequest : AmazonRestJsonProtocolRequest, Amazon.Runtime.Serde.ISerializableStruct
     {
         /// <summary>
         /// Gets and sets the property DocumentValue.
@@ -44,5 +44,40 @@ namespace Amazon.RestJsonProtocol.Model
         /// Checks to see if the DocumentValue property is set.
         /// </summary>
         internal bool IsSetDocumentValue() => !this.DocumentValue.IsNull();
+
+        internal static readonly Amazon.Runtime.Serde.Internal.StructureSchema ShapeSchema = new Amazon.Runtime.Serde.Internal.StructureSchema("DocumentTypeAsPayloadInputOutput")
+        {
+            Create = static () => new DocumentTypeAsPayloadRequest(),
+            Members =
+            [
+                new("documentValue", Amazon.Runtime.Serde.Internal.Prelude.Document) { Http = new() { Payload = true } },
+            ],
+        };
+
+        Amazon.Runtime.Serde.Internal.StructureSchema Amazon.Runtime.Serde.ISerializableStruct.Schema => ShapeSchema;
+
+        void Amazon.Runtime.Serde.ISerializableStruct.Write(Amazon.Runtime.Serde.ShapeWriter writer)
+        {
+            if (IsSetDocumentValue())
+            {
+                writer.WriteDocument(ShapeSchema.Member(0), DocumentValue);
+            }
+        }
+
+        void Amazon.Runtime.Serde.ISerializableStruct.ReadMember(int index, Amazon.Runtime.Serde.ShapeReader reader)
+        {
+            switch (index)
+            {
+                case 0: DocumentValue = reader.ReadDocument(ShapeSchema.Member(0)); break;
+            }
+        }
+
+        internal static readonly Amazon.Runtime.Serde.Internal.OperationSchema OperationSchema = new("DocumentTypeAsPayload")
+        {
+            Service = Amazon.RestJsonProtocol.Internal.AmazonRestJsonProtocolServiceSchema.Service,
+            Input = ShapeSchema,
+            Output = Amazon.RestJsonProtocol.Model.DocumentTypeAsPayloadResponse.ShapeSchema,
+            Http = new("PUT", "/DocumentTypeAsPayload"),
+        };
     }
 }

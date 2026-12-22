@@ -48,7 +48,9 @@ namespace AWSSDK.ProtocolTests.RestJson
         [TestCategory("ProtocolTest")]
         [TestCategory("RequestTest")]
         [TestCategory("RestJson")]
-        public async Task RestJsonSparseJsonMapsRequest()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task RestJsonSparseJsonMapsRequest(bool useGeneratedMarshallers)
         {
             // Arrange
             var request = new SparseJsonMapsRequest
@@ -77,7 +79,7 @@ namespace AWSSDK.ProtocolTests.RestJson
             {
                 ContentType = "application/json",
                 Body = Encoding.UTF8.GetBytes("{}"),
-            });
+            }, useGeneratedMarshallers);
 
             // Act
             await client.SparseJsonMapsAsync(request).ConfigureAwait(false);
@@ -98,7 +100,9 @@ namespace AWSSDK.ProtocolTests.RestJson
         [TestCategory("ProtocolTest")]
         [TestCategory("RequestTest")]
         [TestCategory("RestJson")]
-        public async Task RestJsonSerializesSparseNullMapValuesRequest()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task RestJsonSerializesSparseNullMapValuesRequest(bool useGeneratedMarshallers)
         {
             // Arrange
             var request = new SparseJsonMapsRequest
@@ -135,7 +139,7 @@ namespace AWSSDK.ProtocolTests.RestJson
             {
                 ContentType = "application/json",
                 Body = Encoding.UTF8.GetBytes("{}"),
-            });
+            }, useGeneratedMarshallers);
 
             // Act
             await client.SparseJsonMapsAsync(request).ConfigureAwait(false);
@@ -157,7 +161,9 @@ namespace AWSSDK.ProtocolTests.RestJson
         [TestCategory("ProtocolTest")]
         [TestCategory("RequestTest")]
         [TestCategory("RestJson")]
-        public async Task RestJsonSerializesZeroValuesInSparseMapsRequest()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task RestJsonSerializesZeroValuesInSparseMapsRequest(bool useGeneratedMarshallers)
         {
             // Arrange
             var request = new SparseJsonMapsRequest
@@ -184,7 +190,7 @@ namespace AWSSDK.ProtocolTests.RestJson
             {
                 ContentType = "application/json",
                 Body = Encoding.UTF8.GetBytes("{}"),
-            });
+            }, useGeneratedMarshallers);
 
             // Act
             await client.SparseJsonMapsAsync(request).ConfigureAwait(false);
@@ -205,7 +211,9 @@ namespace AWSSDK.ProtocolTests.RestJson
         [TestCategory("ProtocolTest")]
         [TestCategory("RequestTest")]
         [TestCategory("RestJson")]
-        public async Task RestJsonSerializesSparseSetMapRequest()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task RestJsonSerializesSparseSetMapRequest(bool useGeneratedMarshallers)
         {
             // Arrange
             var request = new SparseJsonMapsRequest
@@ -234,7 +242,7 @@ namespace AWSSDK.ProtocolTests.RestJson
             {
                 ContentType = "application/json",
                 Body = Encoding.UTF8.GetBytes("{}"),
-            });
+            }, useGeneratedMarshallers);
 
             // Act
             await client.SparseJsonMapsAsync(request).ConfigureAwait(false);
@@ -255,7 +263,9 @@ namespace AWSSDK.ProtocolTests.RestJson
         [TestCategory("ProtocolTest")]
         [TestCategory("RequestTest")]
         [TestCategory("RestJson")]
-        public async Task RestJsonSerializesSparseSetMapAndRetainsNullRequest()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task RestJsonSerializesSparseSetMapAndRetainsNullRequest(bool useGeneratedMarshallers)
         {
             // Arrange
             var request = new SparseJsonMapsRequest
@@ -285,7 +295,7 @@ namespace AWSSDK.ProtocolTests.RestJson
             {
                 ContentType = "application/json",
                 Body = Encoding.UTF8.GetBytes("{}"),
-            });
+            }, useGeneratedMarshallers);
 
             // Act
             await client.SparseJsonMapsAsync(request).ConfigureAwait(false);
@@ -306,7 +316,9 @@ namespace AWSSDK.ProtocolTests.RestJson
         [TestCategory("ProtocolTest")]
         [TestCategory("ResponseTest")]
         [TestCategory("RestJson")]
-        public async Task RestJsonSparseJsonMapsResponse()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task RestJsonSparseJsonMapsResponse(bool useGeneratedMarshallers)
         {
             // Arrange
             var config = new AmazonRestJsonProtocolConfig
@@ -322,7 +334,7 @@ namespace AWSSDK.ProtocolTests.RestJson
                 Body = Encoding.ASCII.GetBytes("{\n    \"sparseStructMap\": {\n        \"foo\": {\n            \"hi\": \"there\"\n        },\n        \"baz\": {\n            \"hi\": \"bye\"\n        }\n   }\n}"),
             };
             mockResponse.Headers["Content-Type"] = "application/json";
-            MockHttpClientUtils.InjectMockHttp(client, mockResponse);
+            MockHttpClientUtils.InjectMockHttp(client, mockResponse, useGeneratedMarshallers);
 
             // Act
             var actualResponse = await client.SparseJsonMapsAsync(new SparseJsonMapsRequest()).ConfigureAwait(false);
@@ -354,7 +366,9 @@ namespace AWSSDK.ProtocolTests.RestJson
         [TestCategory("ProtocolTest")]
         [TestCategory("ResponseTest")]
         [TestCategory("RestJson")]
-        public async Task RestJsonDeserializesSparseNullMapValuesResponse()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task RestJsonDeserializesSparseNullMapValuesResponse(bool useGeneratedMarshallers)
         {
             // Arrange
             var config = new AmazonRestJsonProtocolConfig
@@ -370,7 +384,7 @@ namespace AWSSDK.ProtocolTests.RestJson
                 Body = Encoding.ASCII.GetBytes("{\n    \"sparseBooleanMap\": {\n        \"x\": null\n    },\n    \"sparseNumberMap\": {\n        \"x\": null\n    },\n    \"sparseStringMap\": {\n        \"x\": null\n    },\n    \"sparseStructMap\": {\n        \"x\": null\n    }\n}"),
             };
             mockResponse.Headers["Content-Type"] = "application/json";
-            MockHttpClientUtils.InjectMockHttp(client, mockResponse);
+            MockHttpClientUtils.InjectMockHttp(client, mockResponse, useGeneratedMarshallers);
 
             // Act
             var actualResponse = await client.SparseJsonMapsAsync(new SparseJsonMapsRequest()).ConfigureAwait(false);
@@ -411,7 +425,9 @@ namespace AWSSDK.ProtocolTests.RestJson
         [TestCategory("ProtocolTest")]
         [TestCategory("ResponseTest")]
         [TestCategory("RestJson")]
-        public async Task RestJsonDeserializesZeroValuesInSparseMapsResponse()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task RestJsonDeserializesZeroValuesInSparseMapsResponse(bool useGeneratedMarshallers)
         {
             // Arrange
             var config = new AmazonRestJsonProtocolConfig
@@ -427,7 +443,7 @@ namespace AWSSDK.ProtocolTests.RestJson
                 Body = Encoding.ASCII.GetBytes("{\n    \"sparseNumberMap\": {\n        \"x\": 0\n    },\n    \"sparseBooleanMap\": {\n        \"x\": false\n    }\n}"),
             };
             mockResponse.Headers["Content-Type"] = "application/json";
-            MockHttpClientUtils.InjectMockHttp(client, mockResponse);
+            MockHttpClientUtils.InjectMockHttp(client, mockResponse, useGeneratedMarshallers);
 
             // Act
             var actualResponse = await client.SparseJsonMapsAsync(new SparseJsonMapsRequest()).ConfigureAwait(false);
@@ -457,7 +473,9 @@ namespace AWSSDK.ProtocolTests.RestJson
         [TestCategory("ProtocolTest")]
         [TestCategory("ResponseTest")]
         [TestCategory("RestJson")]
-        public async Task RestJsonDeserializesSparseSetMapResponse()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task RestJsonDeserializesSparseSetMapResponse(bool useGeneratedMarshallers)
         {
             // Arrange
             var config = new AmazonRestJsonProtocolConfig
@@ -473,7 +491,7 @@ namespace AWSSDK.ProtocolTests.RestJson
                 Body = Encoding.ASCII.GetBytes("{\n    \"sparseSetMap\": {\n        \"x\": [],\n        \"y\": [\"a\", \"b\"]\n    }\n}"),
             };
             mockResponse.Headers["Content-Type"] = "application/json";
-            MockHttpClientUtils.InjectMockHttp(client, mockResponse);
+            MockHttpClientUtils.InjectMockHttp(client, mockResponse, useGeneratedMarshallers);
 
             // Act
             var actualResponse = await client.SparseJsonMapsAsync(new SparseJsonMapsRequest()).ConfigureAwait(false);
@@ -505,7 +523,9 @@ namespace AWSSDK.ProtocolTests.RestJson
         [TestCategory("ProtocolTest")]
         [TestCategory("ResponseTest")]
         [TestCategory("RestJson")]
-        public async Task RestJsonDeserializesSparseSetMapAndRetainsNullResponse()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task RestJsonDeserializesSparseSetMapAndRetainsNullResponse(bool useGeneratedMarshallers)
         {
             // Arrange
             var config = new AmazonRestJsonProtocolConfig
@@ -521,7 +541,7 @@ namespace AWSSDK.ProtocolTests.RestJson
                 Body = Encoding.ASCII.GetBytes("{\n    \"sparseSetMap\": {\n        \"x\": [],\n        \"y\": [\"a\", \"b\"],\n        \"z\": null\n    }\n}"),
             };
             mockResponse.Headers["Content-Type"] = "application/json";
-            MockHttpClientUtils.InjectMockHttp(client, mockResponse);
+            MockHttpClientUtils.InjectMockHttp(client, mockResponse, useGeneratedMarshallers);
 
             // Act
             var actualResponse = await client.SparseJsonMapsAsync(new SparseJsonMapsRequest()).ConfigureAwait(false);

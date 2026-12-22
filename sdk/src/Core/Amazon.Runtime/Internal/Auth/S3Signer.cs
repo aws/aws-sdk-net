@@ -219,16 +219,17 @@ namespace Amazon.Runtime.Internal.Auth
             // during request preprocessing (where it would have been removed from ResourcePath)
             var sb = new StringBuilder(request.CanonicalResourcePrefix);
             sb.Append(!string.IsNullOrEmpty(request.ResourcePath)
-                                ? AWSSDKUtils.ResolveResourcePathV2(request.ResourcePath, request.PathResources)
+                                ? AWSSDKUtils.ResolveResourcePathV2(request.ResourcePath, DefaultRequest.PathResourcesOrNull(request))
                                 : "/");
 
             // form up the set of all subresources and specific query parameters that must be 
             // included in the canonical resource, then append them ordered by key to the 
             // canonicalization
             var resourcesToSign = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
-            if (request.SubResources.Count > 0)
+            var subResources = DefaultRequest.SubResourcesOrNull(request);
+            if (subResources?.Count > 0)
             {
-                foreach (var subResource in request.SubResources)
+                foreach (var subResource in subResources)
                 {
                     if (!SubResourcesSigningExclusion.Contains(subResource.Key))
                     {
@@ -237,9 +238,10 @@ namespace Amazon.Runtime.Internal.Auth
                 }
             }
 
-            if (request.Parameters.Count > 0)
+            var parameterCollection = DefaultRequest.ParameterCollectionOrNull(request);
+            if (parameterCollection?.Count > 0)
             {
-                var parameters = request.ParameterCollection.GetSortedParametersList();
+                var parameters = parameterCollection.GetSortedParametersList();
                 foreach (var parameter in parameters)
                 {
                     if (parameter.Value != null && SignableParameters.Contains(parameter.Key))

@@ -47,7 +47,9 @@ namespace AWSSDK.ProtocolTests.RestJson
         [TestCategory("ProtocolTest")]
         [TestCategory("RequestTest")]
         [TestCategory("RestJson")]
-        public async Task RestJsonHttpWithEmptyStructurePayloadRequest()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task RestJsonHttpWithEmptyStructurePayloadRequest(bool useGeneratedMarshallers)
         {
             // Arrange
             var request = new TestPayloadStructureRequest
@@ -64,7 +66,7 @@ namespace AWSSDK.ProtocolTests.RestJson
             {
                 ContentType = "application/json",
                 Body = Encoding.UTF8.GetBytes("{}"),
-            });
+            }, useGeneratedMarshallers);
 
             // Act
             await client.TestPayloadStructureAsync(request).ConfigureAwait(false);
@@ -86,7 +88,9 @@ namespace AWSSDK.ProtocolTests.RestJson
         [TestCategory("ProtocolTest")]
         [TestCategory("RequestTest")]
         [TestCategory("RestJson")]
-        public async Task RestJsonTestPayloadStructureRequest()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task RestJsonTestPayloadStructureRequest(bool useGeneratedMarshallers)
         {
             // Arrange
             var request = new TestPayloadStructureRequest
@@ -107,7 +111,7 @@ namespace AWSSDK.ProtocolTests.RestJson
             {
                 ContentType = "application/json",
                 Body = Encoding.UTF8.GetBytes("{}"),
-            });
+            }, useGeneratedMarshallers);
 
             // Act
             await client.TestPayloadStructureAsync(request).ConfigureAwait(false);
@@ -129,7 +133,9 @@ namespace AWSSDK.ProtocolTests.RestJson
         [TestCategory("ProtocolTest")]
         [TestCategory("RequestTest")]
         [TestCategory("RestJson")]
-        public async Task RestJsonHttpWithHeadersButNoPayloadRequest()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task RestJsonHttpWithHeadersButNoPayloadRequest(bool useGeneratedMarshallers)
         {
             // Arrange
             var request = new TestPayloadStructureRequest
@@ -147,7 +153,7 @@ namespace AWSSDK.ProtocolTests.RestJson
             {
                 ContentType = "application/json",
                 Body = Encoding.UTF8.GetBytes("{}"),
-            });
+            }, useGeneratedMarshallers);
 
             // Act
             await client.TestPayloadStructureAsync(request).ConfigureAwait(false);

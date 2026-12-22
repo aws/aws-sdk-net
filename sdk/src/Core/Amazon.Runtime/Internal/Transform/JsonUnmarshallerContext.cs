@@ -50,7 +50,8 @@ namespace Amazon.Runtime.Internal.Transform
         private Stream baseStream;
         // Created lazily on first Peek() call.
         private StreamReader streamReader = null;
-        private JsonPathStack stack = new JsonPathStack();
+        // Created when the first token is read: a context whose body isn't read token by token never needs it.
+        private JsonPathStack stack;
         private JsonTokenType? currentToken = null;
         private bool disposed = false;
         private bool wasPeeked = false;
@@ -211,7 +212,7 @@ namespace Amazon.Runtime.Internal.Transform
         {
             get
             {
-                return this.stack.CurrentDepth;
+                return this.stack?.CurrentDepth ?? 0;
             }
         }
 
@@ -227,7 +228,7 @@ namespace Amazon.Runtime.Internal.Transform
         {
             get
             {
-                return this.stack.CurrentPath;
+                return this.stack?.CurrentPath ?? string.Empty;
             }
         }
 
@@ -398,6 +399,8 @@ namespace Amazon.Runtime.Internal.Transform
         {
             if (!currentToken.HasValue) return;
 
+            var stack = this.stack ??= new JsonPathStack();
+
             if (currentToken.Value == JsonTokenType.StartObject || currentToken.Value == JsonTokenType.StartArray)
             {
                 // Push '/' for object start and array start.
@@ -464,7 +467,7 @@ namespace Amazon.Runtime.Internal.Transform
                         baseStream = null;
                     }
 
-                    stack.Dispose();
+                    stack?.Dispose();
                 }
                 disposed = true;
             }

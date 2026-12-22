@@ -47,7 +47,9 @@ namespace AWSSDK.ProtocolTests.RestJson
         [TestCategory("ProtocolTest")]
         [TestCategory("RequestTest")]
         [TestCategory("RestJson")]
-        public async Task RestJsonSupportsNaNFloatLabelsRequest()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task RestJsonSupportsNaNFloatLabelsRequest(bool useGeneratedMarshallers)
         {
             // Arrange
             var request = new HttpRequestWithFloatLabelsRequest
@@ -66,7 +68,7 @@ namespace AWSSDK.ProtocolTests.RestJson
             {
                 ContentType = "application/json",
                 Body = Encoding.UTF8.GetBytes("{}"),
-            });
+            }, useGeneratedMarshallers);
 
             // Act
             await client.HttpRequestWithFloatLabelsAsync(request).ConfigureAwait(false);
@@ -84,7 +86,9 @@ namespace AWSSDK.ProtocolTests.RestJson
         [TestCategory("ProtocolTest")]
         [TestCategory("RequestTest")]
         [TestCategory("RestJson")]
-        public async Task RestJsonSupportsInfinityFloatLabelsRequest()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task RestJsonSupportsInfinityFloatLabelsRequest(bool useGeneratedMarshallers)
         {
             // Arrange
             var request = new HttpRequestWithFloatLabelsRequest
@@ -103,7 +107,7 @@ namespace AWSSDK.ProtocolTests.RestJson
             {
                 ContentType = "application/json",
                 Body = Encoding.UTF8.GetBytes("{}"),
-            });
+            }, useGeneratedMarshallers);
 
             // Act
             await client.HttpRequestWithFloatLabelsAsync(request).ConfigureAwait(false);
@@ -121,7 +125,9 @@ namespace AWSSDK.ProtocolTests.RestJson
         [TestCategory("ProtocolTest")]
         [TestCategory("RequestTest")]
         [TestCategory("RestJson")]
-        public async Task RestJsonSupportsNegativeInfinityFloatLabelsRequest()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task RestJsonSupportsNegativeInfinityFloatLabelsRequest(bool useGeneratedMarshallers)
         {
             // Arrange
             var request = new HttpRequestWithFloatLabelsRequest
@@ -140,7 +146,7 @@ namespace AWSSDK.ProtocolTests.RestJson
             {
                 ContentType = "application/json",
                 Body = Encoding.UTF8.GetBytes("{}"),
-            });
+            }, useGeneratedMarshallers);
 
             // Act
             await client.HttpRequestWithFloatLabelsAsync(request).ConfigureAwait(false);

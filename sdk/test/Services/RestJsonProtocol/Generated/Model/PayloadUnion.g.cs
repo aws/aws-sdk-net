@@ -31,7 +31,7 @@ namespace Amazon.RestJsonProtocol.Model
 {
     /// <summary>
     /// </summary>
-    public partial class PayloadUnion
+    public partial class PayloadUnion : Amazon.Runtime.Serde.ISerializableStruct
     {
         /// <summary>
         /// Gets and sets the property UnionMember.
@@ -42,5 +42,32 @@ namespace Amazon.RestJsonProtocol.Model
         /// Checks to see if the UnionMember property is set.
         /// </summary>
         internal bool IsSetUnionMember() => this.UnionMember != null;
+
+        internal static readonly Amazon.Runtime.Serde.Internal.StructureSchema ShapeSchema = new Amazon.Runtime.Serde.Internal.UnionSchema("PayloadUnion")
+        {
+            Create = static () => new PayloadUnion(),
+            Members =
+            [
+                new("unionMember", Amazon.Runtime.Serde.Internal.Prelude.String),
+            ],
+        };
+
+        Amazon.Runtime.Serde.Internal.StructureSchema Amazon.Runtime.Serde.ISerializableStruct.Schema => ShapeSchema;
+
+        void Amazon.Runtime.Serde.ISerializableStruct.Write(Amazon.Runtime.Serde.ShapeWriter writer)
+        {
+            if (IsSetUnionMember())
+            {
+                writer.WriteString(ShapeSchema.Member(0), UnionMember);
+            }
+        }
+
+        void Amazon.Runtime.Serde.ISerializableStruct.ReadMember(int index, Amazon.Runtime.Serde.ShapeReader reader)
+        {
+            switch (index)
+            {
+                case 0: UnionMember = reader.ReadString(ShapeSchema.Member(0)); break;
+            }
+        }
     }
 }

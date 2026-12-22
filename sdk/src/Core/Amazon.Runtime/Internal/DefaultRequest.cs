@@ -34,13 +34,15 @@ namespace Amazon.Runtime.Internal
     /// </summary>
     public class DefaultRequest : IRequest
     {
-        readonly ParameterCollection parametersCollection;
-        readonly IDictionary<string, string> parametersFacade;
         readonly IDictionary<string, string> headers = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
-        readonly IDictionary<string, string> trailingHeaders = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
-        readonly IDictionary<string, string> subResources = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
-        readonly IDictionary<string, string> pathResources = new Dictionary<string, string>(StringComparer.Ordinal);
-        readonly List<EventStreamHeader> eventHeaders = new List<EventStreamHeader>();
+        // Created on first use: many requests have no parameters, subresources or path resources, and few have
+        // trailing headers or event headers.
+        ParameterCollection parametersCollection;
+        IDictionary<string, string> parametersFacade;
+        IDictionary<string, string> subResources;
+        IDictionary<string, string> pathResources;
+        IDictionary<string, string> trailingHeaders;
+        List<EventStreamHeader> eventHeaders;
 
         Uri endpoint;
         string endpointString;
@@ -71,12 +73,8 @@ namespace Amazon.Runtime.Internal
 
             this.serviceName = serviceName;
             this.originalRequest = request;
-            this.requestName = this.originalRequest.GetType().Name;
             this.SignatureVersion = ((Amazon.Runtime.Internal.IAmazonWebServiceRequest)this.originalRequest).SignatureVersion;
             this.HostPrefix = string.Empty;
-
-            parametersCollection = new ParameterCollection();
-            parametersFacade = new ParametersDictionaryFacade(parametersCollection);
         }
 
         /// <inheritdoc/>
@@ -105,7 +103,7 @@ namespace Amazon.Runtime.Internal
         /// </summary>
         public string RequestName
         {
-            get { return this.requestName; }
+            get { return this.requestName ??= this.originalRequest.GetType().Name; }
         }
 
 
@@ -168,7 +166,7 @@ namespace Amazon.Runtime.Internal
         {
             get
             {
-                return this.eventHeaders;
+                return this.eventHeaders ??= new List<EventStreamHeader>();
             }
         }
 
@@ -180,7 +178,7 @@ namespace Amazon.Runtime.Internal
         {
             get
             {
-                return this.parametersFacade;
+                return this.parametersFacade ??= new ParametersDictionaryFacade(ParameterCollection);
             }
         }
 
@@ -191,7 +189,7 @@ namespace Amazon.Runtime.Internal
         {
             get
             {
-                return this.parametersCollection;
+                return this.parametersCollection ??= new ParameterCollection();
             }
         }
 
@@ -205,7 +203,7 @@ namespace Amazon.Runtime.Internal
         {
             get
             {
-                return this.subResources;
+                return this.subResources ??= new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
             }
         }
 
@@ -279,7 +277,7 @@ namespace Amazon.Runtime.Internal
         {
             get
             {
-                return this.pathResources;
+                return this.pathResources ??= new Dictionary<string, string>(StringComparer.Ordinal);
             }
         }
 
@@ -544,7 +542,20 @@ namespace Amazon.Runtime.Internal
         /// Returns a dictionary of the trailing headers included
         /// after this request's content.
         /// </summary>
-        public IDictionary<string, string> TrailingHeaders => this.trailingHeaders;
+        public IDictionary<string, string> TrailingHeaders => this.trailingHeaders ??= new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+
+        // The request's collection, or null when a DefaultRequest has never created it, so reading doesn't create it.
+        internal static IDictionary<string, string> TrailingHeadersOrNull(IRequest request) =>
+            request is DefaultRequest defaultRequest ? defaultRequest.trailingHeaders : request.TrailingHeaders;
+
+        internal static ParameterCollection ParameterCollectionOrNull(IRequest request) =>
+            request is DefaultRequest defaultRequest ? defaultRequest.parametersCollection : request.ParameterCollection;
+
+        internal static IDictionary<string, string> SubResourcesOrNull(IRequest request) =>
+            request is DefaultRequest defaultRequest ? defaultRequest.subResources : request.SubResources;
+
+        internal static IDictionary<string, string> PathResourcesOrNull(IRequest request) =>
+            request is DefaultRequest defaultRequest ? defaultRequest.pathResources : request.PathResources;
 
         /// <summary>
         /// The selected compression algorithm to be used to compress the payload of the request.

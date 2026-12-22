@@ -47,7 +47,9 @@ namespace AWSSDK.ProtocolTests.RestJson
         [TestCategory("ProtocolTest")]
         [TestCategory("RequestTest")]
         [TestCategory("RestJson")]
-        public async Task RestJsonHostWithPathRequest()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task RestJsonHostWithPathRequest(bool useGeneratedMarshallers)
         {
             // Arrange
             var request = new HostWithPathOperationRequest
@@ -64,7 +66,7 @@ namespace AWSSDK.ProtocolTests.RestJson
             {
                 ContentType = "application/json",
                 Body = Encoding.UTF8.GetBytes("{}"),
-            });
+            }, useGeneratedMarshallers);
 
             // Act
             await client.HostWithPathOperationAsync(request).ConfigureAwait(false);

@@ -49,6 +49,7 @@ namespace Amazon.RestJsonProtocol
         {
             base.ServiceId = "Rest Json Protocol";
             this.AuthenticationServiceName = "restjson";
+            this.Protocol = new Amazon.Runtime.Serde.Protocols.RestJson1Protocol();
         }
 
         /// <summary>

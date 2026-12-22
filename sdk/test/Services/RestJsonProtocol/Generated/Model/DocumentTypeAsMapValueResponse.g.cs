@@ -32,7 +32,7 @@ namespace Amazon.RestJsonProtocol.Model
     /// <summary>
     /// This is the response object from the DocumentTypeAsMapValue operation.
     /// </summary>
-    public partial class DocumentTypeAsMapValueResponse : AmazonWebServiceResponse
+    public partial class DocumentTypeAsMapValueResponse : AmazonWebServiceResponse, Amazon.Runtime.Serde.ISerializableStruct
     {
         /// <summary>
         /// Gets and sets the property DocValuedMap.
@@ -49,5 +49,39 @@ namespace Amazon.RestJsonProtocol.Model
         /// Checks to see if the DocValuedMap property is set.
         /// </summary>
         internal bool IsSetDocValuedMap() => this.DocValuedMap != null && (this.DocValuedMap.Count > 0 || !AWSConfigs.InitializeCollections);
+
+        internal static readonly Amazon.Runtime.Serde.Internal.StructureSchema ShapeSchema = new Amazon.Runtime.Serde.Internal.StructureSchema("DocumentTypeAsMapValueInputOutput")
+        {
+            Create = static () => new DocumentTypeAsMapValueResponse(),
+            Members =
+            [
+                new("docValuedMap", new Amazon.Runtime.Serde.Internal.MapSchema<Amazon.Runtime.Documents.Document>("DocumentValuedMap", Amazon.Runtime.Serde.Internal.Prelude.Document)),
+            ],
+        };
+
+        Amazon.Runtime.Serde.Internal.StructureSchema Amazon.Runtime.Serde.ISerializableStruct.Schema => ShapeSchema;
+
+        void Amazon.Runtime.Serde.ISerializableStruct.Write(Amazon.Runtime.Serde.ShapeWriter writer)
+        {
+            if (IsSetDocValuedMap())
+            {
+                var value0 = ShapeSchema.Member(0).MapValue;
+                writer.WriteStartMap(ShapeSchema.Member(0), DocValuedMap.Count);
+                foreach (var entry0 in DocValuedMap)
+                {
+                    writer.WriteKey(entry0.Key);
+                    writer.WriteDocument(value0, entry0.Value);
+                }
+                writer.WriteEndMap();
+            }
+        }
+
+        void Amazon.Runtime.Serde.ISerializableStruct.ReadMember(int index, Amazon.Runtime.Serde.ShapeReader reader)
+        {
+            switch (index)
+            {
+                case 0: DocValuedMap = reader.ReadMap<Amazon.Runtime.Documents.Document>(ShapeSchema.Member(0)); break;
+            }
+        }
     }
 }

@@ -48,7 +48,9 @@ namespace AWSSDK.ProtocolTests.RestJson
         [TestCategory("ProtocolTest")]
         [TestCategory("RequestTest")]
         [TestCategory("RestJson")]
-        public async Task RestJsonRecursiveShapesRequest()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task RestJsonRecursiveShapesRequest(bool useGeneratedMarshallers)
         {
             // Arrange
             var request = new RecursiveShapesRequest
@@ -81,7 +83,7 @@ namespace AWSSDK.ProtocolTests.RestJson
             {
                 ContentType = "application/json",
                 Body = Encoding.UTF8.GetBytes("{}"),
-            });
+            }, useGeneratedMarshallers);
 
             // Act
             await client.RecursiveShapesAsync(request).ConfigureAwait(false);
@@ -102,7 +104,9 @@ namespace AWSSDK.ProtocolTests.RestJson
         [TestCategory("ProtocolTest")]
         [TestCategory("ResponseTest")]
         [TestCategory("RestJson")]
-        public async Task RestJsonRecursiveShapesResponse()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task RestJsonRecursiveShapesResponse(bool useGeneratedMarshallers)
         {
             // Arrange
             var config = new AmazonRestJsonProtocolConfig
@@ -118,7 +122,7 @@ namespace AWSSDK.ProtocolTests.RestJson
                 Body = Encoding.ASCII.GetBytes("{\n    \"nested\": {\n        \"foo\": \"Foo1\",\n        \"nested\": {\n            \"bar\": \"Bar1\",\n            \"recursiveMember\": {\n                \"foo\": \"Foo2\",\n                \"nested\": {\n                    \"bar\": \"Bar2\"\n                }\n            }\n        }\n    }\n}"),
             };
             mockResponse.Headers["Content-Type"] = "application/json";
-            MockHttpClientUtils.InjectMockHttp(client, mockResponse);
+            MockHttpClientUtils.InjectMockHttp(client, mockResponse, useGeneratedMarshallers);
 
             // Act
             var actualResponse = await client.RecursiveShapesAsync(new RecursiveShapesRequest()).ConfigureAwait(false);

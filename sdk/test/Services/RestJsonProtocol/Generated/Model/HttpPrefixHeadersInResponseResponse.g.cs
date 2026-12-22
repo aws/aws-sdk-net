@@ -32,7 +32,7 @@ namespace Amazon.RestJsonProtocol.Model
     /// <summary>
     /// This is the response object from the HttpPrefixHeadersInResponse operation.
     /// </summary>
-    public partial class HttpPrefixHeadersInResponseResponse : AmazonWebServiceResponse
+    public partial class HttpPrefixHeadersInResponseResponse : AmazonWebServiceResponse, Amazon.Runtime.Serde.ISerializableStruct
     {
         /// <summary>
         /// Gets and sets the property PrefixHeaders.
@@ -49,5 +49,32 @@ namespace Amazon.RestJsonProtocol.Model
         /// Checks to see if the PrefixHeaders property is set.
         /// </summary>
         internal bool IsSetPrefixHeaders() => this.PrefixHeaders != null && (this.PrefixHeaders.Count > 0 || !AWSConfigs.InitializeCollections);
+
+        internal static readonly Amazon.Runtime.Serde.Internal.StructureSchema ShapeSchema = new Amazon.Runtime.Serde.Internal.StructureSchema("HttpPrefixHeadersInResponseOutput")
+        {
+            Create = static () => new HttpPrefixHeadersInResponseResponse(),
+            Members =
+            [
+                new("prefixHeaders", new Amazon.Runtime.Serde.Internal.MapSchema<string>("StringMap", Amazon.Runtime.Serde.Internal.Prelude.String)) { Http = new() { PrefixHeaders = "" } },
+            ],
+        };
+
+        Amazon.Runtime.Serde.Internal.StructureSchema Amazon.Runtime.Serde.ISerializableStruct.Schema => ShapeSchema;
+
+        void Amazon.Runtime.Serde.ISerializableStruct.Write(Amazon.Runtime.Serde.ShapeWriter writer)
+        {
+            if (IsSetPrefixHeaders())
+            {
+                writer.WriteStringMap(ShapeSchema.Member(0), PrefixHeaders);
+            }
+        }
+
+        void Amazon.Runtime.Serde.ISerializableStruct.ReadMember(int index, Amazon.Runtime.Serde.ShapeReader reader)
+        {
+            switch (index)
+            {
+                case 0: PrefixHeaders = reader.ReadMap<string>(ShapeSchema.Member(0)); break;
+            }
+        }
     }
 }

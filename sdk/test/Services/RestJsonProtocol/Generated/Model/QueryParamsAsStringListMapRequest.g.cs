@@ -32,7 +32,7 @@ namespace Amazon.RestJsonProtocol.Model
     /// <summary>
     /// Container for the parameters to the QueryParamsAsStringListMap operation.
     /// </summary>
-    public partial class QueryParamsAsStringListMapRequest : AmazonRestJsonProtocolRequest
+    public partial class QueryParamsAsStringListMapRequest : AmazonRestJsonProtocolRequest, Amazon.Runtime.Serde.ISerializableStruct
     {
         /// <summary>
         /// Gets and sets the property Foo.
@@ -59,5 +59,53 @@ namespace Amazon.RestJsonProtocol.Model
         /// Checks to see if the Qux property is set.
         /// </summary>
         internal bool IsSetQux() => this.Qux != null;
+
+        internal static readonly Amazon.Runtime.Serde.Internal.StructureSchema ShapeSchema = new Amazon.Runtime.Serde.Internal.StructureSchema("QueryParamsAsStringListMapInput")
+        {
+            Create = static () => new QueryParamsAsStringListMapRequest(),
+            Members =
+            [
+                new("foo", new Amazon.Runtime.Serde.Internal.MapSchema<List<string>>("StringListMap", new Amazon.Runtime.Serde.Internal.ListSchema<string>("StringList", Amazon.Runtime.Serde.Internal.Prelude.String))) { Http = new() { QueryParams = true } },
+                new("qux", Amazon.Runtime.Serde.Internal.Prelude.String) { Http = new() { Query = "corge" } },
+            ],
+        };
+
+        Amazon.Runtime.Serde.Internal.StructureSchema Amazon.Runtime.Serde.ISerializableStruct.Schema => ShapeSchema;
+
+        void Amazon.Runtime.Serde.ISerializableStruct.Write(Amazon.Runtime.Serde.ShapeWriter writer)
+        {
+            if (IsSetFoo())
+            {
+                var value0 = ShapeSchema.Member(0).MapValue;
+                writer.WriteStartMap(ShapeSchema.Member(0), Foo.Count);
+                foreach (var entry0 in Foo)
+                {
+                    writer.WriteKey(entry0.Key);
+                    writer.WriteStringList(value0, entry0.Value);
+                }
+                writer.WriteEndMap();
+            }
+            if (IsSetQux())
+            {
+                writer.WriteString(ShapeSchema.Member(1), Qux);
+            }
+        }
+
+        void Amazon.Runtime.Serde.ISerializableStruct.ReadMember(int index, Amazon.Runtime.Serde.ShapeReader reader)
+        {
+            switch (index)
+            {
+                case 0: Foo = reader.ReadMap<List<string>>(ShapeSchema.Member(0)); break;
+                case 1: Qux = reader.ReadString(ShapeSchema.Member(1)); break;
+            }
+        }
+
+        internal static readonly Amazon.Runtime.Serde.Internal.OperationSchema OperationSchema = new("QueryParamsAsStringListMap")
+        {
+            Service = Amazon.RestJsonProtocol.Internal.AmazonRestJsonProtocolServiceSchema.Service,
+            Input = ShapeSchema,
+            Output = Amazon.RestJsonProtocol.Model.QueryParamsAsStringListMapResponse.ShapeSchema,
+            Http = new("POST", "/StringListMap"),
+        };
     }
 }

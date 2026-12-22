@@ -26,5 +26,11 @@ namespace Amazon.Runtime.Serde.Codecs.Json
         /// awsJson doesn't. Writing and reading use the same name.
         /// </summary>
         public bool UseJsonName { get; init; }
+
+        /// <summary>
+        /// Leave out of an output's or error's body object the members a response binds to its headers or status code, as a
+        /// protocol with HTTP bindings reads them from there. Nested structures and a payload structure read every member.
+        /// </summary>
+        internal bool SkipsResponseBoundMembers { get; init; }
     }
 }

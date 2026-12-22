@@ -42,47 +42,38 @@ namespace Amazon.Runtime.Serde.Codecs.Json
     {
         private readonly Stream _stream;
         private readonly int _maxDepth;
-        private readonly TimestampFormat _defaultTimestampFormat;
+        // A byte, so the reader stays small; TimestampFormat has few values.
+        private readonly byte _defaultTimestampFormat;
         private readonly bool _useJsonName;
+        private readonly bool _skipsResponseBoundMembers;
 
-        // The value of the member being read.
-        private bool? _boolean;
-        private sbyte _byte;
-        private short _short;
-        private int _integer;
-        private long _long;
-        private float _float;
-        private double _double;
-        private BigInteger _bigInteger;
-        private BigDecimal _bigDecimal;
-        private string _string;
-        private MemoryStream _blob;
-        private DateTime _timestamp;
-        private Document _document;
-        private ISerializableStruct _struct;
-        private IList _list;
-        private IDictionary _map;
+        // The value of the member being read, in two fields so the reader stays small: an integer type, a boolean (-1 for
+        // none), a timestamp (DateTime.ToBinary) or the bits of a float or double; or any other value, the rare big
+        // numbers and documents boxed.
+        private long _integral;
+        private object _reference;
 
         /// <summary>A reader for one body, read once.</summary>
-        public JsonShapeReader(Stream stream, int maxDepth, TimestampFormat defaultTimestampFormat, bool useJsonName = false)
+        public JsonShapeReader(Stream stream, int maxDepth, TimestampFormat defaultTimestampFormat, bool useJsonName = false, bool skipsResponseBoundMembers = false)
         {
             _stream = stream;
             _maxDepth = maxDepth;
-            _defaultTimestampFormat = defaultTimestampFormat;
+            _defaultTimestampFormat = (byte)defaultTimestampFormat;
             _useJsonName = useJsonName;
+            _skipsResponseBoundMembers = skipsResponseBoundMembers;
         }
 
         public override void ReadInto(ISerializableStruct target) => TryReadInto(target);
 
-        // False for an empty or null body, which leaves the target untouched. An array or string at the root is skipped
-        // and reads as an empty structure, as the generated unmarshallers read one; a number or boolean throws.
+        // False for an empty body, which leaves the target untouched. An array or string at the root is skipped and reads
+        // as an empty structure, as the generated unmarshallers read one; null, a number or a boolean throws.
         // (An empty body is detected before the first Read, which rejects an empty final block.)
         public override bool TryReadInto(ISerializableStruct target)
         {
             var reader = Open();
             try
             {
-                if (reader.Reader.IsFinalBlock || !reader.Read() || reader.TokenType == JsonTokenType.Null)
+                if (reader.Reader.IsFinalBlock || !reader.Read())
                 {
                     return false;
                 }
@@ -93,7 +84,7 @@ namespace Amazon.Runtime.Serde.Codecs.Json
                 }
                 else
                 {
-                    ReadMembers(ref reader, target);
+                    ReadMembers(ref reader, target, root: true);
                 }
                 return true;
             }
@@ -114,6 +105,11 @@ namespace Amazon.Runtime.Serde.Codecs.Json
                     return false;
                 }
                 reader.Read();
+                // As the generated unmarshallers, a null body is not a document.
+                if (reader.TokenType == JsonTokenType.Null)
+                {
+                    throw new AmazonClientException("Expected a JSON value but found null.");
+                }
                 document = ReadDocument(ref reader);
                 return true;
             }
@@ -131,8 +127,8 @@ namespace Amazon.Runtime.Serde.Codecs.Json
 
         #region Walking the body
 
-        // On the structure's start token; consumes through its end.
-        private void ReadMembers(ref StreamingUtf8JsonReader reader, ISerializableStruct target)
+        // On the structure's start token; consumes through its end. The root is the body's own object.
+        private void ReadMembers(ref StreamingUtf8JsonReader reader, ISerializableStruct target, bool root)
         {
             Expect(ref reader, JsonTokenType.StartObject);
             var schema = target.Schema;
@@ -146,10 +142,19 @@ namespace Amazon.Runtime.Serde.Codecs.Json
                     Skip(ref reader);
                     continue;
                 }
+                if (root && IsReadFromHttpMessage(schema.Member(index)))
+                {
+                    Skip(ref reader);
+                    continue;
+                }
                 ReadValue(ref reader, schema.Member(index));
                 target.ReadMember(index, this);
             }
         }
+
+        // A member of an output or error that the protocol reads from the response's headers or status code. HTTP binding
+        // traits apply only to the top-level structure, so nested members are always read from the body.
+        private bool IsReadFromHttpMessage(MemberSchema member) => _skipsResponseBoundMembers && member.Http.BindsToResponseMessage;
 
         // The index of the member the current property name matches, or -1.
         private static int IndexOf(ref StreamingUtf8JsonReader reader, StructureSchema schema, bool useJsonName)
@@ -204,53 +209,53 @@ namespace Amazon.Runtime.Serde.Codecs.Json
             switch (member.Target.Type)
             {
                 case ShapeType.Boolean:
-                    _boolean = ReadBoolean(ref reader);
+                    _integral = ReadBoolean(ref reader) is bool flag ? (flag ? 1 : 0) : -1;
                     break;
                 case ShapeType.Integer:
-                    _integer = ReadInt32(ref reader);
+                    _integral = ReadInt32(ref reader);
                     break;
                 case ShapeType.Long:
-                    _long = ReadInt64(ref reader);
+                    _integral = ReadInt64(ref reader);
                     break;
                 case ShapeType.Float:
-                    _float = ReadSingle(ref reader);
+                    _integral = BitConverter.DoubleToInt64Bits(ReadSingle(ref reader));
                     break;
                 case ShapeType.Double:
-                    _double = ReadDouble(ref reader);
+                    _integral = BitConverter.DoubleToInt64Bits(ReadDouble(ref reader));
                     break;
                 case ShapeType.String:
-                    _string = ReadText(ref reader);
+                    _reference = ReadText(ref reader);
                     break;
                 case ShapeType.Blob:
-                    _blob = ReadBlob(ref reader);
+                    _reference = ReadBlob(ref reader);
                     break;
                 case ShapeType.Timestamp:
-                    _timestamp = ReadTimestamp(ref reader, member);
+                    _integral = ReadTimestamp(ref reader, member).ToBinary();
                     break;
                 case ShapeType.Structure:
                 case ShapeType.Union:
-                    _struct = ReadStruct(ref reader, (StructureSchema)member.Target);
+                    _reference = ReadStruct(ref reader, (StructureSchema)member.Target);
                     break;
                 case ShapeType.List:
-                    _list = ReadList(ref reader, (ListSchema)member.Target);
+                    _reference = ReadList(ref reader, (ListSchema)member.Target);
                     break;
                 case ShapeType.Map:
-                    _map = ReadMap(ref reader, (MapSchema)member.Target);
+                    _reference = ReadMap(ref reader, (MapSchema)member.Target);
                     break;
                 case ShapeType.Byte:
-                    _byte = ReadSByte(ref reader);
+                    _integral = ReadSByte(ref reader);
                     break;
                 case ShapeType.Short:
-                    _short = ReadInt16(ref reader);
+                    _integral = ReadInt16(ref reader);
                     break;
                 case ShapeType.BigInteger:
-                    _bigInteger = ReadBigInteger(ref reader);
+                    _reference = ReadBigInteger(ref reader);
                     break;
                 case ShapeType.BigDecimal:
-                    _bigDecimal = ReadBigDecimal(ref reader);
+                    _reference = ReadBigDecimal(ref reader);
                     break;
                 case ShapeType.Document:
-                    _document = ReadDocument(ref reader);
+                    _reference = ReadDocument(ref reader);
                     break;
                 default:
                     throw new NotSupportedException($"JsonShapeReader does not read {member.Target.Type} values.");
@@ -269,7 +274,7 @@ namespace Amazon.Runtime.Serde.Codecs.Json
                 Skip(ref reader);
                 return value;
             }
-            ReadMembers(ref reader, value);
+            ReadMembers(ref reader, value, root: false);
             return value;
         }
 
@@ -349,22 +354,15 @@ namespace Amazon.Runtime.Serde.Codecs.Json
         // The value ReadValue read, as an object.
         private object Value(MemberSchema member) => member.Target.Type switch
         {
-            ShapeType.Boolean => _boolean ?? false,
-            ShapeType.Integer => _integer,
-            ShapeType.Long => _long,
-            ShapeType.Float => _float,
-            ShapeType.Double => _double,
-            ShapeType.String => _string,
-            ShapeType.Blob => _blob,
-            ShapeType.Timestamp => _timestamp,
-            ShapeType.Structure or ShapeType.Union => _struct,
-            ShapeType.List => _list,
-            ShapeType.Byte => _byte,
-            ShapeType.Short => _short,
-            ShapeType.BigInteger => _bigInteger,
-            ShapeType.BigDecimal => _bigDecimal,
-            ShapeType.Document => _document,
-            _ => _map,
+            ShapeType.Boolean => _integral == 1,
+            ShapeType.Integer => (int)_integral,
+            ShapeType.Long => _integral,
+            ShapeType.Float => (float)Floating,
+            ShapeType.Double => Floating,
+            ShapeType.Timestamp => DateTime.FromBinary(_integral),
+            ShapeType.Byte => (sbyte)_integral,
+            ShapeType.Short => (short)_integral,
+            _ => _reference,
         };
 
         // True on the next element of a list; false after consuming its end.
@@ -559,7 +557,7 @@ namespace Amazon.Runtime.Serde.Codecs.Json
         // As DateTimeUnmarshaller and DateTimeEpochLongMillisecondsUnmarshaller read them.
         private DateTime ReadTimestamp(ref StreamingUtf8JsonReader reader, MemberSchema member)
         {
-            var format = member.TimestampFormat ?? _defaultTimestampFormat;
+            var format = member.TimestampFormat ?? (TimestampFormat)_defaultTimestampFormat;
             if (format == TimestampFormat.EpochMilliseconds)
                 return AWSSDKUtils.EPOCH_START.AddMilliseconds(ReadInt64(ref reader));
             if (reader.TokenType == JsonTokenType.Number && reader.TryGetDecimal(out decimal seconds))
@@ -571,37 +569,39 @@ namespace Amazon.Runtime.Serde.Codecs.Json
 
         #region The model's Read calls
 
-        public override bool? ReadBoolean(MemberSchema member) => _boolean;
+        public override bool? ReadBoolean(MemberSchema member) => _integral < 0 ? (bool?)null : _integral == 1;
 
-        public override int? ReadInteger(MemberSchema member) => _integer;
+        public override int? ReadInteger(MemberSchema member) => (int)_integral;
 
-        public override long? ReadLong(MemberSchema member) => _long;
+        public override long? ReadLong(MemberSchema member) => _integral;
 
-        public override float? ReadFloat(MemberSchema member) => _float;
+        public override float? ReadFloat(MemberSchema member) => (float)Floating;
 
-        public override double? ReadDouble(MemberSchema member) => _double;
+        public override double? ReadDouble(MemberSchema member) => Floating;
 
-        public override string ReadString(MemberSchema member) => _string;
+        private double Floating => BitConverter.Int64BitsToDouble(_integral);
 
-        public override MemoryStream ReadBlob(MemberSchema member) => _blob;
+        public override string ReadString(MemberSchema member) => (string)_reference;
 
-        public override DateTime? ReadTimestamp(MemberSchema member) => _timestamp;
+        public override MemoryStream ReadBlob(MemberSchema member) => (MemoryStream)_reference;
 
-        public override T ReadStruct<T>(MemberSchema member) => (T)_struct;
+        public override DateTime? ReadTimestamp(MemberSchema member) => DateTime.FromBinary(_integral);
 
-        public override List<T> ReadList<T>(MemberSchema member) => (List<T>)_list;
+        public override T ReadStruct<T>(MemberSchema member) => (T)_reference;
 
-        public override Dictionary<string, TValue> ReadMap<TValue>(MemberSchema member) => (Dictionary<string, TValue>)_map;
+        public override List<T> ReadList<T>(MemberSchema member) => (List<T>)_reference;
 
-        public override sbyte? ReadByte(MemberSchema member) => _byte;
+        public override Dictionary<string, TValue> ReadMap<TValue>(MemberSchema member) => (Dictionary<string, TValue>)_reference;
 
-        public override short? ReadShort(MemberSchema member) => _short;
+        public override sbyte? ReadByte(MemberSchema member) => (sbyte)_integral;
 
-        public override BigInteger? ReadBigInteger(MemberSchema member) => _bigInteger;
+        public override short? ReadShort(MemberSchema member) => (short)_integral;
 
-        public override BigDecimal? ReadBigDecimal(MemberSchema member) => _bigDecimal;
+        public override BigInteger? ReadBigInteger(MemberSchema member) => (BigInteger)_reference;
 
-        public override Document ReadDocument(MemberSchema member) => _document;
+        public override BigDecimal? ReadBigDecimal(MemberSchema member) => (BigDecimal)_reference;
+
+        public override Document ReadDocument(MemberSchema member) => (Document)_reference;
 
         #endregion
     }

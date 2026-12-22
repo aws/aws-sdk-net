@@ -27,6 +27,7 @@ namespace Amazon.Runtime.Serde.Internal
         private string _target;
         private string _rpcV2Path;
         private string _queryResultName;
+        private HttpUriLabel[] _requestLabels;
 
         public OperationSchema(string name)
         {
@@ -71,6 +72,20 @@ namespace Amazon.Runtime.Serde.Internal
 
         /// <summary>The <c>http</c> trait, or null for an operation without one (RPC protocols ignore it).</summary>
         public HttpTrait Http { get; init; }
+
+        /// <summary>The URI label each input member bound to one fills, by member index; built on first use.</summary>
+        internal HttpUriLabel[] RequestLabels => _requestLabels ??= ResolveRequestLabels();
+
+        private HttpUriLabel[] ResolveRequestLabels()
+        {
+            var labels = new HttpUriLabel[Input.MemberCount];
+            foreach (var member in Input.HttpRequestBindings.Labels)
+            {
+                labels[member.Index] = Http.FindLabel(member.Name)
+                    ?? throw new AmazonClientException($"{Name} binds '{member.Name}' to a label, but '{Http.UriPattern}' has no {{{member.Name}}}.");
+            }
+            return labels;
+        }
 
         /// <summary>
         /// The <c>endpoint</c> trait's host prefix, such as <c>{AccountId}.</c>, or null. The generator leaves it out when the

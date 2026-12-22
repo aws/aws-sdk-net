@@ -32,7 +32,23 @@ namespace Amazon.RestJsonProtocol.Model
     /// <summary>
     /// This is the response object from the ConstantAndVariableQueryString operation.
     /// </summary>
-    public partial class ConstantAndVariableQueryStringResponse : AmazonWebServiceResponse
+    public partial class ConstantAndVariableQueryStringResponse : AmazonWebServiceResponse, Amazon.Runtime.Serde.ISerializableStruct
     {
+
+        internal static readonly Amazon.Runtime.Serde.Internal.StructureSchema ShapeSchema = new Amazon.Runtime.Serde.Internal.StructureSchema("Unit")
+        {
+            Create = static () => new ConstantAndVariableQueryStringResponse(),
+            Namespace = "smithy.api",
+        };
+
+        Amazon.Runtime.Serde.Internal.StructureSchema Amazon.Runtime.Serde.ISerializableStruct.Schema => ShapeSchema;
+
+        void Amazon.Runtime.Serde.ISerializableStruct.Write(Amazon.Runtime.Serde.ShapeWriter writer)
+        {
+        }
+
+        void Amazon.Runtime.Serde.ISerializableStruct.ReadMember(int index, Amazon.Runtime.Serde.ShapeReader reader)
+        {
+        }
     }
 }

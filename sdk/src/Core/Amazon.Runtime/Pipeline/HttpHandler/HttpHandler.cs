@@ -311,6 +311,10 @@ namespace Amazon.Runtime.Internal
 
         private static void SetMetrics(IRequestContext requestContext)
         {
+            // Skips reading the values when metrics are off, which AddProperty would discard.
+            if (!requestContext.Metrics.IsEnabled)
+                return;
+
             requestContext.Metrics.AddProperty(Metric.ServiceName, requestContext.Request.ServiceName);
             requestContext.Metrics.AddProperty(Metric.ServiceEndpoint, requestContext.Request.Endpoint);
             requestContext.Metrics.AddProperty(Metric.MethodName, requestContext.Request.RequestName);
@@ -594,7 +598,7 @@ namespace Amazon.Runtime.Internal
             var requestHasConfigForChunkStream = wrappedRequest.UseChunkEncoding && (wrappedRequest.AWS4SignerResult != null || wrappedRequest.AWS4aSignerResult != null);
             var hasTransferEncodingHeader = wrappedRequest.Headers.ContainsKey(HeaderKeys.TransferEncodingHeader);
             var isTransferEncodingHeaderChunked = hasTransferEncodingHeader && wrappedRequest.Headers[HeaderKeys.TransferEncodingHeader] == "chunked";
-            var hasTrailingHeaders = wrappedRequest.TrailingHeaders?.Count > 0;
+            var hasTrailingHeaders = DefaultRequest.TrailingHeadersOrNull(wrappedRequest)?.Count > 0;
 
             // The goal of this logic is to wrap the request's ContentStream with:
             //   ChunkedUploadWrapperStream - if using chunked signing (with or without trailing checksums)

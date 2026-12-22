@@ -24,11 +24,11 @@ public static class ShapeSchemaWriter
     public const string TraitMemberValuesName = $"{Serde}.Internal.ITraitMemberValues";
 
     /// <summary>
-    /// A class's base list: <paramref name="baseClass"/>, plus the interface for a service that uses schema serde, and
+    /// A class's base list: <paramref name="baseClass"/>, plus the interface for a class that has a schema, and
     /// <see cref="TraitMemberValuesName"/> for a request that exposes member values.
     /// </summary>
-    public static string BaseList(GenerationContext context, string baseClass, bool exposesTraitMemberValues = false) =>
-        !context.UsesSchemaSerde ? baseClass : exposesTraitMemberValues ? $"{baseClass}, {InterfaceName}, {TraitMemberValuesName}" : $"{baseClass}, {InterfaceName}";
+    public static string BaseList(bool usesSchema, string baseClass, bool exposesTraitMemberValues = false) =>
+        !usesSchema ? baseClass : exposesTraitMemberValues ? $"{baseClass}, {InterfaceName}, {TraitMemberValuesName}" : $"{baseClass}, {InterfaceName}";
 
     /// <summary>
     /// A structure, union, or operation request or response class. <paramref name="members"/> are the members read and
@@ -77,10 +77,6 @@ public static class ShapeSchemaWriter
 
     private static void Write(CodeWriter writer, GenerationContext context, StructureShape shape, string className, IReadOnlyList<Member> members, IReadOnlyList<Member> properties, string fieldType, string creation, SchemaInitializer traits)
     {
-        if (members.FirstOrDefault(member => member.Type.IsEventStream) is { } eventStream)
-        {
-            throw new GeneratorException($"'{className}.{eventStream.ModeledName}' is an event stream, which schema serde does not support.");
-        }
         RequireNoMemberNamed(FieldName, className, members);
         RequireNoMemberNamedAmazon(className, members);
 

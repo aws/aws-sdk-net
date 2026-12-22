@@ -32,7 +32,32 @@ namespace Amazon.RestJsonProtocol.Model
     /// <summary>
     /// Container for the parameters to the EndpointOperation operation.
     /// </summary>
-    public partial class EndpointOperationRequest : AmazonRestJsonProtocolRequest
+    public partial class EndpointOperationRequest : AmazonRestJsonProtocolRequest, Amazon.Runtime.Serde.ISerializableStruct
     {
+
+        internal static readonly Amazon.Runtime.Serde.Internal.StructureSchema ShapeSchema = new Amazon.Runtime.Serde.Internal.StructureSchema("Unit")
+        {
+            Create = static () => new EndpointOperationRequest(),
+            Namespace = "smithy.api",
+        };
+
+        Amazon.Runtime.Serde.Internal.StructureSchema Amazon.Runtime.Serde.ISerializableStruct.Schema => ShapeSchema;
+
+        void Amazon.Runtime.Serde.ISerializableStruct.Write(Amazon.Runtime.Serde.ShapeWriter writer)
+        {
+        }
+
+        void Amazon.Runtime.Serde.ISerializableStruct.ReadMember(int index, Amazon.Runtime.Serde.ShapeReader reader)
+        {
+        }
+
+        internal static readonly Amazon.Runtime.Serde.Internal.OperationSchema OperationSchema = new("EndpointOperation")
+        {
+            Service = Amazon.RestJsonProtocol.Internal.AmazonRestJsonProtocolServiceSchema.Service,
+            Input = ShapeSchema,
+            Output = Amazon.RestJsonProtocol.Model.EndpointOperationResponse.ShapeSchema,
+            Http = new("POST", "/EndpointOperation"),
+            HostPrefix = new Amazon.Runtime.Serde.Internal.HostPrefixTrait(literals: ["foo."], labels: []),
+        };
     }
 }

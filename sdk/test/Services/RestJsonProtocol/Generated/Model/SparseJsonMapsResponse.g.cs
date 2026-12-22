@@ -32,7 +32,7 @@ namespace Amazon.RestJsonProtocol.Model
     /// <summary>
     /// This is the response object from the SparseJsonMaps operation.
     /// </summary>
-    public partial class SparseJsonMapsResponse : AmazonWebServiceResponse
+    public partial class SparseJsonMapsResponse : AmazonWebServiceResponse, Amazon.Runtime.Serde.ISerializableStruct
     {
         /// <summary>
         /// Gets and sets the property SparseBooleanMap.
@@ -113,5 +113,126 @@ namespace Amazon.RestJsonProtocol.Model
         /// Checks to see if the SparseStructMap property is set.
         /// </summary>
         internal bool IsSetSparseStructMap() => this.SparseStructMap != null && (this.SparseStructMap.Count > 0 || !AWSConfigs.InitializeCollections);
+
+        internal static readonly Amazon.Runtime.Serde.Internal.StructureSchema ShapeSchema = new Amazon.Runtime.Serde.Internal.StructureSchema("SparseJsonMapsInputOutput")
+        {
+            Create = static () => new SparseJsonMapsResponse(),
+            Members =
+            [
+                new("sparseBooleanMap", new Amazon.Runtime.Serde.Internal.MapSchema<bool?>("SparseBooleanMap", Amazon.Runtime.Serde.Internal.Prelude.Boolean) { Sparse = true }),
+                new("sparseNumberMap", new Amazon.Runtime.Serde.Internal.MapSchema<int?>("SparseNumberMap", Amazon.Runtime.Serde.Internal.Prelude.Integer) { Sparse = true }),
+                new("sparseSetMap", new Amazon.Runtime.Serde.Internal.MapSchema<List<string>>("SparseSetMap", new Amazon.Runtime.Serde.Internal.ListSchema<string>("StringSet", Amazon.Runtime.Serde.Internal.Prelude.String)) { Sparse = true }),
+                new("sparseStringMap", new Amazon.Runtime.Serde.Internal.MapSchema<string>("SparseStringMap", Amazon.Runtime.Serde.Internal.Prelude.String) { Sparse = true }),
+                new("sparseStructMap", new Amazon.Runtime.Serde.Internal.MapSchema<GreetingStruct>("SparseStructMap", Amazon.RestJsonProtocol.Model.GreetingStruct.ShapeSchema) { Sparse = true }),
+            ],
+        };
+
+        Amazon.Runtime.Serde.Internal.StructureSchema Amazon.Runtime.Serde.ISerializableStruct.Schema => ShapeSchema;
+
+        void Amazon.Runtime.Serde.ISerializableStruct.Write(Amazon.Runtime.Serde.ShapeWriter writer)
+        {
+            if (IsSetSparseBooleanMap())
+            {
+                var value0 = ShapeSchema.Member(0).MapValue;
+                writer.WriteStartMap(ShapeSchema.Member(0), SparseBooleanMap.Count);
+                foreach (var entry0 in SparseBooleanMap)
+                {
+                    writer.WriteKey(entry0.Key);
+                    if (entry0.Value.HasValue)
+                    {
+                        writer.WriteBoolean(value0, entry0.Value.Value);
+                    }
+                    else
+                    {
+                        writer.WriteNull(value0);
+                    }
+                }
+                writer.WriteEndMap();
+            }
+            if (IsSetSparseNumberMap())
+            {
+                var value0 = ShapeSchema.Member(1).MapValue;
+                writer.WriteStartMap(ShapeSchema.Member(1), SparseNumberMap.Count);
+                foreach (var entry0 in SparseNumberMap)
+                {
+                    writer.WriteKey(entry0.Key);
+                    if (entry0.Value.HasValue)
+                    {
+                        writer.WriteInteger(value0, entry0.Value.Value);
+                    }
+                    else
+                    {
+                        writer.WriteNull(value0);
+                    }
+                }
+                writer.WriteEndMap();
+            }
+            if (IsSetSparseSetMap())
+            {
+                var value0 = ShapeSchema.Member(2).MapValue;
+                writer.WriteStartMap(ShapeSchema.Member(2), SparseSetMap.Count);
+                foreach (var entry0 in SparseSetMap)
+                {
+                    writer.WriteKey(entry0.Key);
+                    if (entry0.Value != null)
+                    {
+                        writer.WriteStringList(value0, entry0.Value);
+                    }
+                    else
+                    {
+                        writer.WriteNull(value0);
+                    }
+                }
+                writer.WriteEndMap();
+            }
+            if (IsSetSparseStringMap())
+            {
+                var value0 = ShapeSchema.Member(3).MapValue;
+                writer.WriteStartMap(ShapeSchema.Member(3), SparseStringMap.Count);
+                foreach (var entry0 in SparseStringMap)
+                {
+                    writer.WriteKey(entry0.Key);
+                    if (entry0.Value != null)
+                    {
+                        writer.WriteString(value0, entry0.Value);
+                    }
+                    else
+                    {
+                        writer.WriteNull(value0);
+                    }
+                }
+                writer.WriteEndMap();
+            }
+            if (IsSetSparseStructMap())
+            {
+                var value0 = ShapeSchema.Member(4).MapValue;
+                writer.WriteStartMap(ShapeSchema.Member(4), SparseStructMap.Count);
+                foreach (var entry0 in SparseStructMap)
+                {
+                    writer.WriteKey(entry0.Key);
+                    if (entry0.Value != null)
+                    {
+                        writer.WriteStruct(value0, entry0.Value);
+                    }
+                    else
+                    {
+                        writer.WriteNull(value0);
+                    }
+                }
+                writer.WriteEndMap();
+            }
+        }
+
+        void Amazon.Runtime.Serde.ISerializableStruct.ReadMember(int index, Amazon.Runtime.Serde.ShapeReader reader)
+        {
+            switch (index)
+            {
+                case 0: SparseBooleanMap = reader.ReadMap<bool?>(ShapeSchema.Member(0)); break;
+                case 1: SparseNumberMap = reader.ReadMap<int?>(ShapeSchema.Member(1)); break;
+                case 2: SparseSetMap = reader.ReadMap<List<string>>(ShapeSchema.Member(2)); break;
+                case 3: SparseStringMap = reader.ReadMap<string>(ShapeSchema.Member(3)); break;
+                case 4: SparseStructMap = reader.ReadMap<GreetingStruct>(ShapeSchema.Member(4)); break;
+            }
+        }
     }
 }

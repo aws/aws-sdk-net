@@ -48,7 +48,9 @@ namespace AWSSDK.ProtocolTests.RestJson
         [TestCategory("ProtocolTest")]
         [TestCategory("RequestTest")]
         [TestCategory("RestJson")]
-        public async Task HttpQueryParamsOnlyRequestRequest()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task HttpQueryParamsOnlyRequestRequest(bool useGeneratedMarshallers)
         {
             // Arrange
             var request = new HttpQueryParamsOnlyOperationRequest
@@ -71,7 +73,7 @@ namespace AWSSDK.ProtocolTests.RestJson
             {
                 ContentType = "application/json",
                 Body = Encoding.UTF8.GetBytes("{}"),
-            });
+            }, useGeneratedMarshallers);
 
             // Act
             await client.HttpQueryParamsOnlyOperationAsync(request).ConfigureAwait(false);
@@ -93,7 +95,9 @@ namespace AWSSDK.ProtocolTests.RestJson
         [TestCategory("ProtocolTest")]
         [TestCategory("RequestTest")]
         [TestCategory("RestJson")]
-        public async Task HttpQueryParamsOnlyEmptyRequestRequest()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task HttpQueryParamsOnlyEmptyRequestRequest(bool useGeneratedMarshallers)
         {
             // Arrange
             var request = new HttpQueryParamsOnlyOperationRequest
@@ -114,7 +118,7 @@ namespace AWSSDK.ProtocolTests.RestJson
             {
                 ContentType = "application/json",
                 Body = Encoding.UTF8.GetBytes("{}"),
-            });
+            }, useGeneratedMarshallers);
 
             // Act
             await client.HttpQueryParamsOnlyOperationAsync(request).ConfigureAwait(false);

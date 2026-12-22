@@ -32,7 +32,7 @@ namespace Amazon.RestJsonProtocol.Model
     /// <summary>
     /// This is the response object from the DocumentTypeAsPayload operation.
     /// </summary>
-    public partial class DocumentTypeAsPayloadResponse : AmazonWebServiceResponse
+    public partial class DocumentTypeAsPayloadResponse : AmazonWebServiceResponse, Amazon.Runtime.Serde.ISerializableStruct
     {
         /// <summary>
         /// Gets and sets the property DocumentValue.
@@ -43,5 +43,32 @@ namespace Amazon.RestJsonProtocol.Model
         /// Checks to see if the DocumentValue property is set.
         /// </summary>
         internal bool IsSetDocumentValue() => !this.DocumentValue.IsNull();
+
+        internal static readonly Amazon.Runtime.Serde.Internal.StructureSchema ShapeSchema = new Amazon.Runtime.Serde.Internal.StructureSchema("DocumentTypeAsPayloadInputOutput")
+        {
+            Create = static () => new DocumentTypeAsPayloadResponse(),
+            Members =
+            [
+                new("documentValue", Amazon.Runtime.Serde.Internal.Prelude.Document) { Http = new() { Payload = true } },
+            ],
+        };
+
+        Amazon.Runtime.Serde.Internal.StructureSchema Amazon.Runtime.Serde.ISerializableStruct.Schema => ShapeSchema;
+
+        void Amazon.Runtime.Serde.ISerializableStruct.Write(Amazon.Runtime.Serde.ShapeWriter writer)
+        {
+            if (IsSetDocumentValue())
+            {
+                writer.WriteDocument(ShapeSchema.Member(0), DocumentValue);
+            }
+        }
+
+        void Amazon.Runtime.Serde.ISerializableStruct.ReadMember(int index, Amazon.Runtime.Serde.ShapeReader reader)
+        {
+            switch (index)
+            {
+                case 0: DocumentValue = reader.ReadDocument(ShapeSchema.Member(0)); break;
+            }
+        }
     }
 }

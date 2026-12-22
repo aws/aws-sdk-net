@@ -34,7 +34,7 @@ namespace Amazon.RestJsonProtocol.Model
 #if !NETSTANDARD
     [Serializable]
 #endif
-    public partial class ErrorEventException : AmazonRestJsonProtocolException
+    public partial class ErrorEventException : AmazonRestJsonProtocolException, Amazon.Runtime.Serde.ISerializableStruct
     {
         /// <summary>
         /// Default constructor for ErrorEventException
@@ -96,5 +96,17 @@ namespace Amazon.RestJsonProtocol.Model
             base.GetObjectData(info, context);
         }
 #endif
+
+        internal static readonly Amazon.Runtime.Serde.Internal.ErrorSchema ShapeSchema = new("ErrorEvent", static response => new ErrorEventException(response.Message, response.InnerException, response.Type, response.Code, response.RequestId, response.StatusCode));
+
+        Amazon.Runtime.Serde.Internal.StructureSchema Amazon.Runtime.Serde.ISerializableStruct.Schema => ShapeSchema;
+
+        void Amazon.Runtime.Serde.ISerializableStruct.Write(Amazon.Runtime.Serde.ShapeWriter writer)
+        {
+        }
+
+        void Amazon.Runtime.Serde.ISerializableStruct.ReadMember(int index, Amazon.Runtime.Serde.ShapeReader reader)
+        {
+        }
     }
 }

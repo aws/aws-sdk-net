@@ -32,7 +32,7 @@ namespace Amazon.RestJsonProtocol.Model
     /// <summary>
     /// Container for the parameters to the RecursiveShapes operation. Recursive shapes
     /// </summary>
-    public partial class RecursiveShapesRequest : AmazonRestJsonProtocolRequest
+    public partial class RecursiveShapesRequest : AmazonRestJsonProtocolRequest, Amazon.Runtime.Serde.ISerializableStruct
     {
         /// <summary>
         /// Gets and sets the property Nested.
@@ -43,5 +43,40 @@ namespace Amazon.RestJsonProtocol.Model
         /// Checks to see if the Nested property is set.
         /// </summary>
         internal bool IsSetNested() => this.Nested != null;
+
+        internal static readonly Amazon.Runtime.Serde.Internal.StructureSchema ShapeSchema = new Amazon.Runtime.Serde.Internal.StructureSchema("RecursiveShapesInputOutput")
+        {
+            Create = static () => new RecursiveShapesRequest(),
+            Members =
+            [
+                new("nested", Amazon.RestJsonProtocol.Model.RecursiveShapesInputOutputNested1.ShapeSchema),
+            ],
+        };
+
+        Amazon.Runtime.Serde.Internal.StructureSchema Amazon.Runtime.Serde.ISerializableStruct.Schema => ShapeSchema;
+
+        void Amazon.Runtime.Serde.ISerializableStruct.Write(Amazon.Runtime.Serde.ShapeWriter writer)
+        {
+            if (IsSetNested())
+            {
+                writer.WriteStruct(ShapeSchema.Member(0), Nested);
+            }
+        }
+
+        void Amazon.Runtime.Serde.ISerializableStruct.ReadMember(int index, Amazon.Runtime.Serde.ShapeReader reader)
+        {
+            switch (index)
+            {
+                case 0: Nested = reader.ReadStruct<RecursiveShapesInputOutputNested1>(ShapeSchema.Member(0)); break;
+            }
+        }
+
+        internal static readonly Amazon.Runtime.Serde.Internal.OperationSchema OperationSchema = new("RecursiveShapes")
+        {
+            Service = Amazon.RestJsonProtocol.Internal.AmazonRestJsonProtocolServiceSchema.Service,
+            Input = ShapeSchema,
+            Output = Amazon.RestJsonProtocol.Model.RecursiveShapesResponse.ShapeSchema,
+            Http = new("PUT", "/RecursiveShapes"),
+        };
     }
 }

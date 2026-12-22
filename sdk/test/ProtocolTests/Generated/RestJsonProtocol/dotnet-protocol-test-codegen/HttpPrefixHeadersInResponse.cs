@@ -48,7 +48,9 @@ namespace AWSSDK.ProtocolTests.RestJson
         [TestCategory("ProtocolTest")]
         [TestCategory("ResponseTest")]
         [TestCategory("RestJson")]
-        public async Task HttpPrefixHeadersResponseResponse()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task HttpPrefixHeadersResponseResponse(bool useGeneratedMarshallers)
         {
             // Arrange
             var config = new AmazonRestJsonProtocolConfig
@@ -65,7 +67,7 @@ namespace AWSSDK.ProtocolTests.RestJson
             };
             mockResponse.Headers["hello"] = "Hello";
             mockResponse.Headers["x-foo"] = "Foo";
-            MockHttpClientUtils.InjectMockHttp(client, mockResponse);
+            MockHttpClientUtils.InjectMockHttp(client, mockResponse, useGeneratedMarshallers);
 
             // Act
             var actualResponse = await client.HttpPrefixHeadersInResponseAsync(new HttpPrefixHeadersInResponseRequest()).ConfigureAwait(false);

@@ -32,7 +32,7 @@ namespace Amazon.RestJsonProtocol.Model
     /// <summary>
     /// This is the response object from the SimpleScalarProperties operation.
     /// </summary>
-    public partial class SimpleScalarPropertiesResponse : AmazonWebServiceResponse
+    public partial class SimpleScalarPropertiesResponse : AmazonWebServiceResponse, Amazon.Runtime.Serde.ISerializableStruct
     {
         /// <summary>
         /// Gets and sets the property ByteValue.
@@ -133,5 +133,86 @@ namespace Amazon.RestJsonProtocol.Model
         /// Checks to see if the TrueBooleanValue property is set.
         /// </summary>
         internal bool IsSetTrueBooleanValue() => this.TrueBooleanValue.HasValue;
+
+        internal static readonly Amazon.Runtime.Serde.Internal.StructureSchema ShapeSchema = new Amazon.Runtime.Serde.Internal.StructureSchema("SimpleScalarPropertiesInputOutput")
+        {
+            Create = static () => new SimpleScalarPropertiesResponse(),
+            Members =
+            [
+                new("byteValue", Amazon.Runtime.Serde.Internal.Prelude.Byte),
+                new("doubleValue", Amazon.Runtime.Serde.Internal.Prelude.Double) { Json = new() { Name = "DoubleDribble" } },
+                new("falseBooleanValue", Amazon.Runtime.Serde.Internal.Prelude.Boolean),
+                new("floatValue", Amazon.Runtime.Serde.Internal.Prelude.Float),
+                new("foo", Amazon.Runtime.Serde.Internal.Prelude.String) { Http = new() { Header = "X-Foo" } },
+                new("integerValue", Amazon.Runtime.Serde.Internal.Prelude.Integer),
+                new("longValue", Amazon.Runtime.Serde.Internal.Prelude.Long),
+                new("shortValue", Amazon.Runtime.Serde.Internal.Prelude.Short),
+                new("stringValue", Amazon.Runtime.Serde.Internal.Prelude.String),
+                new("trueBooleanValue", Amazon.Runtime.Serde.Internal.Prelude.Boolean),
+            ],
+        };
+
+        Amazon.Runtime.Serde.Internal.StructureSchema Amazon.Runtime.Serde.ISerializableStruct.Schema => ShapeSchema;
+
+        void Amazon.Runtime.Serde.ISerializableStruct.Write(Amazon.Runtime.Serde.ShapeWriter writer)
+        {
+            if (IsSetByteValue())
+            {
+                writer.WriteByte(ShapeSchema.Member(0), ByteValue.Value);
+            }
+            if (IsSetDoubleValue())
+            {
+                writer.WriteDouble(ShapeSchema.Member(1), DoubleValue.Value);
+            }
+            if (IsSetFalseBooleanValue())
+            {
+                writer.WriteBoolean(ShapeSchema.Member(2), FalseBooleanValue.Value);
+            }
+            if (IsSetFloatValue())
+            {
+                writer.WriteFloat(ShapeSchema.Member(3), FloatValue.Value);
+            }
+            if (IsSetFoo())
+            {
+                writer.WriteString(ShapeSchema.Member(4), Foo);
+            }
+            if (IsSetIntegerValue())
+            {
+                writer.WriteInteger(ShapeSchema.Member(5), IntegerValue.Value);
+            }
+            if (IsSetLongValue())
+            {
+                writer.WriteLong(ShapeSchema.Member(6), LongValue.Value);
+            }
+            if (IsSetShortValue())
+            {
+                writer.WriteShort(ShapeSchema.Member(7), ShortValue.Value);
+            }
+            if (IsSetStringValue())
+            {
+                writer.WriteString(ShapeSchema.Member(8), StringValue);
+            }
+            if (IsSetTrueBooleanValue())
+            {
+                writer.WriteBoolean(ShapeSchema.Member(9), TrueBooleanValue.Value);
+            }
+        }
+
+        void Amazon.Runtime.Serde.ISerializableStruct.ReadMember(int index, Amazon.Runtime.Serde.ShapeReader reader)
+        {
+            switch (index)
+            {
+                case 0: ByteValue = reader.ReadByte(ShapeSchema.Member(0)); break;
+                case 1: DoubleValue = reader.ReadDouble(ShapeSchema.Member(1)); break;
+                case 2: FalseBooleanValue = reader.ReadBoolean(ShapeSchema.Member(2)); break;
+                case 3: FloatValue = reader.ReadFloat(ShapeSchema.Member(3)); break;
+                case 4: Foo = reader.ReadString(ShapeSchema.Member(4)); break;
+                case 5: IntegerValue = reader.ReadInteger(ShapeSchema.Member(5)); break;
+                case 6: LongValue = reader.ReadLong(ShapeSchema.Member(6)); break;
+                case 7: ShortValue = reader.ReadShort(ShapeSchema.Member(7)); break;
+                case 8: StringValue = reader.ReadString(ShapeSchema.Member(8)); break;
+                case 9: TrueBooleanValue = reader.ReadBoolean(ShapeSchema.Member(9)); break;
+            }
+        }
     }
 }

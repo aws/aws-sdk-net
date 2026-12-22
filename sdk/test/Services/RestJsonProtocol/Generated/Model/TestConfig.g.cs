@@ -31,7 +31,7 @@ namespace Amazon.RestJsonProtocol.Model
 {
     /// <summary>
     /// </summary>
-    public partial class TestConfig
+    public partial class TestConfig : Amazon.Runtime.Serde.ISerializableStruct
     {
         /// <summary>
         /// Gets and sets the property Timeout.
@@ -42,5 +42,32 @@ namespace Amazon.RestJsonProtocol.Model
         /// Checks to see if the Timeout property is set.
         /// </summary>
         internal bool IsSetTimeout() => this.Timeout.HasValue;
+
+        internal static readonly Amazon.Runtime.Serde.Internal.StructureSchema ShapeSchema = new Amazon.Runtime.Serde.Internal.StructureSchema("TestConfig")
+        {
+            Create = static () => new TestConfig(),
+            Members =
+            [
+                new("timeout", Amazon.Runtime.Serde.Internal.Prelude.Integer),
+            ],
+        };
+
+        Amazon.Runtime.Serde.Internal.StructureSchema Amazon.Runtime.Serde.ISerializableStruct.Schema => ShapeSchema;
+
+        void Amazon.Runtime.Serde.ISerializableStruct.Write(Amazon.Runtime.Serde.ShapeWriter writer)
+        {
+            if (IsSetTimeout())
+            {
+                writer.WriteInteger(ShapeSchema.Member(0), Timeout.Value);
+            }
+        }
+
+        void Amazon.Runtime.Serde.ISerializableStruct.ReadMember(int index, Amazon.Runtime.Serde.ShapeReader reader)
+        {
+            switch (index)
+            {
+                case 0: Timeout = reader.ReadInteger(ShapeSchema.Member(0)); break;
+            }
+        }
     }
 }

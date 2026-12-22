@@ -24,55 +24,34 @@ using System.Text;
 using Amazon.Extensions.Numerics;
 using Amazon.Runtime.Documents;
 using Amazon.Runtime.Internal.Util;
-using Amazon.Runtime.Serde;
-using Amazon.Runtime.Serde.Internal;
 using Amazon.Util;
 
 namespace Amazon.Runtime.Serde.Internal.HttpBindings
 {
     /// <summary>
-    /// Reads one value from its text form, the counterpart of <see cref="StringShapeWriter"/> for a response header.
-    /// The HTTP binding reader calls <see cref="Set"/> with the header's value, then the model reads it with the
-    /// method for the member's type.
+    /// Reads the members a response binds to its HTTP message: a header's text, the headers an <c>httpPrefixHeaders</c>
+    /// member collects, the status code, and the <c>httpPayload</c> value the protocol has already read from the body.
+    /// The protocol calls <see cref="Set"/> with the value, then the model reads it with the method for the member's type.
+    /// One instance serves every such member of a response.
     /// </summary>
     /// <remarks>
-    /// Values are converted with the invariant culture: <c>bool.Parse</c>, and <c>DateTime.Parse</c> as UTC for
-    /// <see cref="TimestampFormat.DateTime"/> and <see cref="TimestampFormat.HttpDate"/>. A value that doesn't parse throws a
-    /// <see cref="FormatException"/> or <see cref="OverflowException"/>, which the pipeline wraps.
+    /// Header text is converted with the invariant culture: <c>bool.Parse</c>, and <c>DateTime.Parse</c> as UTC for
+    /// <see cref="TimestampFormat.DateTime"/> and <see cref="TimestampFormat.HttpDate"/>, the default for a timestamp
+    /// member without a format. A header string with a <c>mediaType</c> is base64 of its UTF-8 bytes. A value that
+    /// doesn't parse throws a <see cref="FormatException"/> or <see cref="OverflowException"/>, which the protocol wraps.
     /// A list is read through <see cref="MultiValueHeaderParser"/>, so quoted elements and RFC 822 timestamps with their
-    /// comma work. A structure or document has no text form, and a map only as the headers of <see cref="SetMap"/>.
+    /// comma work.
     /// </remarks>
-    internal sealed class StringShapeReader : ShapeReader
+    internal sealed class HttpMessageReader : ShapeReader
     {
-        private readonly TimestampFormat _defaultTimestampFormat;
-        private readonly bool _base64MediaType;
-        private string _value;
-        private IEnumerable<KeyValuePair<string, string>> _headers;
+        // A header's text, the prefix headers by name, or the payload value: a string, MemoryStream, Stream, structure
+        // or boxed document.
+        private object _value;
 
-        /// <param name="defaultTimestampFormat">Used by a timestamp member without a <c>timestampFormat</c> of its own; <see cref="TimestampFormat.HttpDate"/> for headers.</param>
-        /// <param name="base64MediaType">A string member with a <c>mediaType</c> is base64 of its UTF-8 bytes; see <see cref="StringShapeWriter"/>.</param>
-        public StringShapeReader(TimestampFormat defaultTimestampFormat, bool base64MediaType = false)
-        {
-            _defaultTimestampFormat = defaultTimestampFormat;
-            _base64MediaType = base64MediaType;
-        }
+        /// <summary>The value the next read returns or converts. Null reads as no value.</summary>
+        public void Set(object value) => _value = value;
 
-        /// <summary>The text the next read converts. Null reads as no value.</summary>
-        public void Set(string value)
-        {
-            _value = value;
-            _headers = null;
-        }
-
-        /// <summary>
-        /// The headers an <c>httpPrefixHeaders</c> member collects, as pairs of name (without the prefix) and value. The
-        /// next <see cref="ReadMap{TValue}"/> builds a new dictionary from them.
-        /// </summary>
-        public void SetMap(IEnumerable<KeyValuePair<string, string>> headers)
-        {
-            _value = null;
-            _headers = headers;
-        }
+        private string Text => (string)_value;
 
         public override void ReadInto(ISerializableStruct target)
         {
@@ -81,32 +60,33 @@ namespace Amazon.Runtime.Serde.Internal.HttpBindings
 
         #region Simple types
 
-        public override bool? ReadBoolean(MemberSchema member) => _value == null ? default(bool?) : bool.Parse(_value);
+        public override bool? ReadBoolean(MemberSchema member) => _value == null ? default(bool?) : bool.Parse(Text);
 
-        public override sbyte? ReadByte(MemberSchema member) => _value == null ? default(sbyte?) : ParseByte(_value);
+        public override sbyte? ReadByte(MemberSchema member) => _value == null ? default(sbyte?) : ParseByte(Text);
 
-        public override short? ReadShort(MemberSchema member) => _value == null ? default(short?) : ParseShort(_value);
+        public override short? ReadShort(MemberSchema member) => _value == null ? default(short?) : ParseShort(Text);
 
-        public override int? ReadInteger(MemberSchema member) => _value == null ? default(int?) : ParseInteger(_value);
+        public override int? ReadInteger(MemberSchema member) => _value == null ? default(int?) : ParseInteger(Text);
 
-        public override long? ReadLong(MemberSchema member) => _value == null ? default(long?) : ParseLong(_value);
+        public override long? ReadLong(MemberSchema member) => _value == null ? default(long?) : ParseLong(Text);
 
-        public override float? ReadFloat(MemberSchema member) => _value == null ? default(float?) : ParseFloat(_value);
+        public override float? ReadFloat(MemberSchema member) => _value == null ? default(float?) : ParseFloat(Text);
 
-        public override double? ReadDouble(MemberSchema member) => _value == null ? default(double?) : ParseDouble(_value);
+        public override double? ReadDouble(MemberSchema member) => _value == null ? default(double?) : ParseDouble(Text);
 
-        public override BigInteger? ReadBigInteger(MemberSchema member) => _value == null ? default(BigInteger?) : ParseBigInteger(_value);
+        public override BigInteger? ReadBigInteger(MemberSchema member) => _value == null ? default(BigInteger?) : ParseBigInteger(Text);
 
-        public override BigDecimal? ReadBigDecimal(MemberSchema member) => _value == null ? default(BigDecimal?) : ParseBigDecimal(_value);
+        public override BigDecimal? ReadBigDecimal(MemberSchema member) => _value == null ? default(BigDecimal?) : ParseBigDecimal(Text);
 
         public override string ReadString(MemberSchema member)
         {
-            if (_value != null && _base64MediaType && member?.MediaType != null)
+            // A header string with a media type is base64; a text payload is the text itself.
+            if (_value != null && member.MediaType != null && !member.Http.Payload)
             {
-                return DecodeBase64Text(_value);
+                return DecodeBase64Text(Text);
             }
 
-            return _value;
+            return Text;
         }
 
         private static string DecodeBase64Text(string value)
@@ -115,35 +95,32 @@ namespace Amazon.Runtime.Serde.Internal.HttpBindings
             return Encoding.UTF8.GetString(bytes, 0, bytes.Length);
         }
 
-        public override MemoryStream ReadBlob(MemberSchema member) => _value == null ? null : new MemoryStream(Convert.FromBase64String(_value));
+        public override MemoryStream ReadBlob(MemberSchema member) => _value == null ? null : _value as MemoryStream ?? new MemoryStream(Convert.FromBase64String(Text));
+
+        public override Stream ReadStream(MemberSchema member) => (Stream)_value;
 
         public override DateTime? ReadTimestamp(MemberSchema member)
         {
-            return _value == null ? default(DateTime?) : ParseTimestamp(_value, member?.TimestampFormat ?? _defaultTimestampFormat);
+            return _value == null ? default(DateTime?) : ParseTimestamp(Text, member.TimestampFormat ?? TimestampFormat.HttpDate);
         }
 
-        public override Document ReadDocument(MemberSchema member) => throw new NotSupportedException($"A document cannot be read from a header (member '{member?.Name}').");
+        public override Document ReadDocument(MemberSchema member) => _value is Document document ? document : throw new NotSupportedException($"A document cannot be read from a header (member '{member?.Name}').");
 
         #endregion
 
         #region Aggregates
 
-        public override T ReadStruct<T>(MemberSchema member) => throw new NotSupportedException($"A structure cannot be read from a header (member '{member?.Name}').");
+        public override T ReadStruct<T>(MemberSchema member) => _value is T value ? value : throw new NotSupportedException($"A structure cannot be read from a header (member '{member?.Name}').");
 
         public override Dictionary<string, TValue> ReadMap<TValue>(MemberSchema member)
         {
-            if (_headers == null)
+            if (!(_value is Dictionary<string, string> headers))
             {
                 throw new NotSupportedException($"A map cannot be read from a header, except the headers of httpPrefixHeaders (member '{member?.Name}').");
             }
 
             // The only map a header holds is the prefix headers, by name to value: TValue is string.
-            Dictionary<string, TValue> map = null;
-            foreach (var header in _headers)
-            {
-                (map ?? (map = new Dictionary<string, TValue>()))[header.Key] = (TValue)(object)header.Value;
-            }
-            return map;
+            return (Dictionary<string, TValue>)(object)headers;
         }
 
         /// <summary>
@@ -170,8 +147,8 @@ namespace Amazon.Runtime.Serde.Internal.HttpBindings
             switch (element.Target.Type)
             {
                 case ShapeType.String:
-                    var strings = MultiValueHeaderParser.ToStringList(_value);
-                    if (_base64MediaType && element.MediaType != null)
+                    var strings = MultiValueHeaderParser.ToStringList(Text);
+                    if (element.MediaType != null)
                     {
                         for (var i = 0; i < strings.Count; i++)
                         {
@@ -180,25 +157,25 @@ namespace Amazon.Runtime.Serde.Internal.HttpBindings
                     }
                     return strings;
                 case ShapeType.Boolean:
-                    return ParseList(_value, s => bool.Parse(s));
+                    return ParseList(Text, s => bool.Parse(s));
                 case ShapeType.Byte:
-                    return ParseList(_value, ParseByte);
+                    return ParseList(Text, ParseByte);
                 case ShapeType.Short:
-                    return ParseList(_value, ParseShort);
+                    return ParseList(Text, ParseShort);
                 case ShapeType.Integer:
-                    return ParseList(_value, ParseInteger);
+                    return ParseList(Text, ParseInteger);
                 case ShapeType.Long:
-                    return ParseList(_value, ParseLong);
+                    return ParseList(Text, ParseLong);
                 case ShapeType.Float:
-                    return ParseList(_value, ParseFloat);
+                    return ParseList(Text, ParseFloat);
                 case ShapeType.Double:
-                    return ParseList(_value, ParseDouble);
+                    return ParseList(Text, ParseDouble);
                 case ShapeType.BigInteger:
-                    return ParseList(_value, ParseBigInteger);
+                    return ParseList(Text, ParseBigInteger);
                 case ShapeType.BigDecimal:
-                    return ParseList(_value, ParseBigDecimal);
+                    return ParseList(Text, ParseBigDecimal);
                 case ShapeType.Timestamp:
-                    return ParseTimestampList(_value, element.TimestampFormat ?? member.TimestampFormat ?? _defaultTimestampFormat);
+                    return ParseTimestampList(Text, element.TimestampFormat ?? member.TimestampFormat ?? TimestampFormat.HttpDate);
                 default:
                     throw new NotSupportedException($"A list of {element.Target.Type} cannot be read from a header (member '{member.Name}').");
             }
@@ -247,6 +224,10 @@ namespace Amazon.Runtime.Serde.Internal.HttpBindings
                         : AWSSDKUtils.ConvertFromUnixDecimalEpochSeconds(decimal.Parse(value, NumberStyles.Float, CultureInfo.InvariantCulture));
                 case TimestampFormat.EpochMilliseconds:
                     return AWSSDKUtils.ConvertFromUnixEpochMilliseconds(long.Parse(value, CultureInfo.InvariantCulture));
+                case TimestampFormat.HttpDate when DateTime.TryParseExact(value, "r", CultureInfo.InvariantCulture, DateTimeStyles.None, out var date):
+                    // The exact form of an HTTP date, which the runtime parses much faster; the GMT time it gives is UTC.
+                    // Any other form takes the general parse below.
+                    return DateTime.SpecifyKind(date, DateTimeKind.Utc);
                 default:
                     return DateTime.Parse(value, CultureInfo.InvariantCulture, DateTimeStyles.AssumeUniversal | DateTimeStyles.AdjustToUniversal);
             }

@@ -32,7 +32,7 @@ namespace Amazon.RestJsonProtocol.Model
     /// <summary>
     /// This is the response object from the IgnoreQueryParamsInResponse operation.
     /// </summary>
-    public partial class IgnoreQueryParamsInResponseResponse : AmazonWebServiceResponse
+    public partial class IgnoreQueryParamsInResponseResponse : AmazonWebServiceResponse, Amazon.Runtime.Serde.ISerializableStruct
     {
         /// <summary>
         /// Gets and sets the property Baz.
@@ -43,5 +43,32 @@ namespace Amazon.RestJsonProtocol.Model
         /// Checks to see if the Baz property is set.
         /// </summary>
         internal bool IsSetBaz() => this.Baz != null;
+
+        internal static readonly Amazon.Runtime.Serde.Internal.StructureSchema ShapeSchema = new Amazon.Runtime.Serde.Internal.StructureSchema("IgnoreQueryParamsInResponseOutput")
+        {
+            Create = static () => new IgnoreQueryParamsInResponseResponse(),
+            Members =
+            [
+                new("baz", Amazon.Runtime.Serde.Internal.Prelude.String) { Http = new() { Query = "baz" } },
+            ],
+        };
+
+        Amazon.Runtime.Serde.Internal.StructureSchema Amazon.Runtime.Serde.ISerializableStruct.Schema => ShapeSchema;
+
+        void Amazon.Runtime.Serde.ISerializableStruct.Write(Amazon.Runtime.Serde.ShapeWriter writer)
+        {
+            if (IsSetBaz())
+            {
+                writer.WriteString(ShapeSchema.Member(0), Baz);
+            }
+        }
+
+        void Amazon.Runtime.Serde.ISerializableStruct.ReadMember(int index, Amazon.Runtime.Serde.ShapeReader reader)
+        {
+            switch (index)
+            {
+                case 0: Baz = reader.ReadString(ShapeSchema.Member(0)); break;
+            }
+        }
     }
 }

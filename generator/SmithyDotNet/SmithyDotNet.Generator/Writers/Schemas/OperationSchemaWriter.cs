@@ -99,6 +99,16 @@ internal static class OperationSchemaWriter
     }
 
     /// <summary>
+    /// Whether the operation's request and response carry schemas and the operation an <c>OperationSchema</c>: the service
+    /// is listed, and the operation has no event stream. An event stream operation has none, so it stays on the generated
+    /// marshallers, which the pipeline uses for a request without an operation schema.
+    /// </summary>
+    public static bool UsesSchema(GenerationContext context, Operation operation) =>
+        context.UsesSchemaSerde
+        && !TypeMapper.ResolveMembers(operation.Input, context).Any(member => member.Type.IsEventStream)
+        && !TypeMapper.ResolveMembers(operation.Output, context).Any(member => member.Type.IsEventStream);
+
+    /// <summary>
     /// The input members whose string values the request's traits read, with their schema indexes: the host prefix labels
     /// and the checksum algorithm member. The request hands them out through <c>ITraitMemberValues</c>, so the protocol
     /// does not run the whole <c>Write</c> to find them.

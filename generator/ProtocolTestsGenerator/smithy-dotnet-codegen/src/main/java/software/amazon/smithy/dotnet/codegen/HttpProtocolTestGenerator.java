@@ -74,10 +74,13 @@ public final class HttpProtocolTestGenerator implements Runnable {
     private static final Set<ShapeId> SCHEMA_SERDE_SERVICES = Set.of(
             ShapeId.from("aws.protocoltests.json10#JsonRpc10"),
             ShapeId.from("aws.protocoltests.json#JsonProtocol"),
-            ShapeId.from("aws.protocoltests.json10#QueryCompatibleJsonRpc10")
+            ShapeId.from("aws.protocoltests.json10#QueryCompatibleJsonRpc10"),
+            ShapeId.from("aws.protocoltests.restjson#RestJson")
     );
     private final boolean useMockedClient;
     private final boolean runsOnBothSerdePaths;
+    // Event stream operations have no schema yet, so their tests always run on the generated marshallers.
+    private boolean writingEventStreamTest;
     private final List<String> tagsToSkip = List.of("defaults" , "skip-legacy-conversion");
     private static final ShapeId INITIAL_HTTP_REQUEST = ShapeId.from("smithy.test#InitialHttpRequest");
     private static final ShapeId INITIAL_HTTP_RESPONSE = ShapeId.from("smithy.test#InitialHttpResponse");
@@ -273,7 +276,7 @@ public final class HttpProtocolTestGenerator implements Runnable {
 
     // The argument that passes that parameter on to InjectMockHttp.
     private String serdePathArgument() {
-        return runsOnBothSerdePaths ? ", useGeneratedMarshallers" : "";
+        return runsOnBothSerdePaths && !writingEventStreamTest ? ", useGeneratedMarshallers" : "";
     }
 
     private void WriteRequestTestAttributes(){
@@ -326,7 +329,12 @@ public final class HttpProtocolTestGenerator implements Runnable {
         writer.write("[TestCategory(\"$L\")]", serviceName);
         writer.addImport(serviceName, "System.Threading.Tasks");
         writer.openBlock("public async Task $L$L()\n{", "}", eventStreamTestCase.getId(), testSuffix, () -> {
-            generateEventStreamTestBlock(operation, eventStreamTestCase);
+            writingEventStreamTest = true;
+            try {
+                generateEventStreamTestBlock(operation, eventStreamTestCase);
+            } finally {
+                writingEventStreamTest = false;
+            }
         });
         if (hasInputStream)
             writer.write("#endif");

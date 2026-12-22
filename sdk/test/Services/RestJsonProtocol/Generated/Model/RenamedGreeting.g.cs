@@ -31,7 +31,7 @@ namespace Amazon.RestJsonProtocol.Model
 {
     /// <summary>
     /// </summary>
-    public partial class RenamedGreeting
+    public partial class RenamedGreeting : Amazon.Runtime.Serde.ISerializableStruct
     {
         /// <summary>
         /// Gets and sets the property Salutation.
@@ -42,5 +42,33 @@ namespace Amazon.RestJsonProtocol.Model
         /// Checks to see if the Salutation property is set.
         /// </summary>
         internal bool IsSetSalutation() => this.Salutation != null;
+
+        internal static readonly Amazon.Runtime.Serde.Internal.StructureSchema ShapeSchema = new Amazon.Runtime.Serde.Internal.StructureSchema("GreetingStruct")
+        {
+            Create = static () => new RenamedGreeting(),
+            Namespace = "aws.protocoltests.restjson.nested",
+            Members =
+            [
+                new("salutation", Amazon.Runtime.Serde.Internal.Prelude.String),
+            ],
+        };
+
+        Amazon.Runtime.Serde.Internal.StructureSchema Amazon.Runtime.Serde.ISerializableStruct.Schema => ShapeSchema;
+
+        void Amazon.Runtime.Serde.ISerializableStruct.Write(Amazon.Runtime.Serde.ShapeWriter writer)
+        {
+            if (IsSetSalutation())
+            {
+                writer.WriteString(ShapeSchema.Member(0), Salutation);
+            }
+        }
+
+        void Amazon.Runtime.Serde.ISerializableStruct.ReadMember(int index, Amazon.Runtime.Serde.ShapeReader reader)
+        {
+            switch (index)
+            {
+                case 0: Salutation = reader.ReadString(ShapeSchema.Member(0)); break;
+            }
+        }
     }
 }

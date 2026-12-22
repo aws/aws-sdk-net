@@ -31,7 +31,7 @@ namespace Amazon.RestJsonProtocol.Model
 {
     /// <summary>
     /// </summary>
-    public partial class UnionWithJsonName
+    public partial class UnionWithJsonName : Amazon.Runtime.Serde.ISerializableStruct
     {
         /// <summary>
         /// Gets and sets the property Bar.
@@ -62,5 +62,44 @@ namespace Amazon.RestJsonProtocol.Model
         /// Checks to see if the Foo property is set.
         /// </summary>
         internal bool IsSetFoo() => this.Foo != null;
+
+        internal static readonly Amazon.Runtime.Serde.Internal.StructureSchema ShapeSchema = new Amazon.Runtime.Serde.Internal.UnionSchema("UnionWithJsonName")
+        {
+            Create = static () => new UnionWithJsonName(),
+            Members =
+            [
+                new("bar", Amazon.Runtime.Serde.Internal.Prelude.String),
+                new("baz", Amazon.Runtime.Serde.Internal.Prelude.String) { Json = new() { Name = "_baz" } },
+                new("foo", Amazon.Runtime.Serde.Internal.Prelude.String) { Json = new() { Name = "FOO" } },
+            ],
+        };
+
+        Amazon.Runtime.Serde.Internal.StructureSchema Amazon.Runtime.Serde.ISerializableStruct.Schema => ShapeSchema;
+
+        void Amazon.Runtime.Serde.ISerializableStruct.Write(Amazon.Runtime.Serde.ShapeWriter writer)
+        {
+            if (IsSetBar())
+            {
+                writer.WriteString(ShapeSchema.Member(0), Bar);
+            }
+            if (IsSetBaz())
+            {
+                writer.WriteString(ShapeSchema.Member(1), Baz);
+            }
+            if (IsSetFoo())
+            {
+                writer.WriteString(ShapeSchema.Member(2), Foo);
+            }
+        }
+
+        void Amazon.Runtime.Serde.ISerializableStruct.ReadMember(int index, Amazon.Runtime.Serde.ShapeReader reader)
+        {
+            switch (index)
+            {
+                case 0: Bar = reader.ReadString(ShapeSchema.Member(0)); break;
+                case 1: Baz = reader.ReadString(ShapeSchema.Member(1)); break;
+                case 2: Foo = reader.ReadString(ShapeSchema.Member(2)); break;
+            }
+        }
     }
 }

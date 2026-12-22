@@ -47,7 +47,9 @@ namespace AWSSDK.ProtocolTests.RestJson
         [TestCategory("ProtocolTest")]
         [TestCategory("RequestTest")]
         [TestCategory("RestJson")]
-        public async Task RestJsonAllQueryStringTypesRequest()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task RestJsonAllQueryStringTypesRequest(bool useGeneratedMarshallers)
         {
             // Arrange
             var request = new AllQueryStringTypesRequest
@@ -231,7 +233,7 @@ namespace AWSSDK.ProtocolTests.RestJson
             {
                 ContentType = "application/json",
                 Body = Encoding.UTF8.GetBytes("{}"),
-            });
+            }, useGeneratedMarshallers);
 
             // Act
             await client.AllQueryStringTypesAsync(request).ConfigureAwait(false);
@@ -288,7 +290,9 @@ namespace AWSSDK.ProtocolTests.RestJson
         [TestCategory("ProtocolTest")]
         [TestCategory("RequestTest")]
         [TestCategory("RestJson")]
-        public async Task RestJsonQueryStringMapRequest()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task RestJsonQueryStringMapRequest(bool useGeneratedMarshallers)
         {
             // Arrange
             var request = new AllQueryStringTypesRequest
@@ -317,7 +321,7 @@ namespace AWSSDK.ProtocolTests.RestJson
             {
                 ContentType = "application/json",
                 Body = Encoding.UTF8.GetBytes("{}"),
-            });
+            }, useGeneratedMarshallers);
 
             // Act
             await client.AllQueryStringTypesAsync(request).ConfigureAwait(false);
@@ -338,7 +342,9 @@ namespace AWSSDK.ProtocolTests.RestJson
         [TestCategory("ProtocolTest")]
         [TestCategory("RequestTest")]
         [TestCategory("RestJson")]
-        public async Task RestJsonQueryStringEscapingRequest()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task RestJsonQueryStringEscapingRequest(bool useGeneratedMarshallers)
         {
             // Arrange
             var request = new AllQueryStringTypesRequest
@@ -364,7 +370,7 @@ namespace AWSSDK.ProtocolTests.RestJson
             {
                 ContentType = "application/json",
                 Body = Encoding.UTF8.GetBytes("{}"),
-            });
+            }, useGeneratedMarshallers);
 
             // Act
             await client.AllQueryStringTypesAsync(request).ConfigureAwait(false);
@@ -384,7 +390,9 @@ namespace AWSSDK.ProtocolTests.RestJson
         [TestCategory("ProtocolTest")]
         [TestCategory("RequestTest")]
         [TestCategory("RestJson")]
-        public async Task RestJsonSupportsNaNFloatQueryValuesRequest()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task RestJsonSupportsNaNFloatQueryValuesRequest(bool useGeneratedMarshallers)
         {
             // Arrange
             var request = new AllQueryStringTypesRequest
@@ -415,7 +423,7 @@ namespace AWSSDK.ProtocolTests.RestJson
             {
                 ContentType = "application/json",
                 Body = Encoding.UTF8.GetBytes("{}"),
-            });
+            }, useGeneratedMarshallers);
 
             // Act
             await client.AllQueryStringTypesAsync(request).ConfigureAwait(false);
@@ -436,7 +444,9 @@ namespace AWSSDK.ProtocolTests.RestJson
         [TestCategory("ProtocolTest")]
         [TestCategory("RequestTest")]
         [TestCategory("RestJson")]
-        public async Task RestJsonSupportsInfinityFloatQueryValuesRequest()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task RestJsonSupportsInfinityFloatQueryValuesRequest(bool useGeneratedMarshallers)
         {
             // Arrange
             var request = new AllQueryStringTypesRequest
@@ -467,7 +477,7 @@ namespace AWSSDK.ProtocolTests.RestJson
             {
                 ContentType = "application/json",
                 Body = Encoding.UTF8.GetBytes("{}"),
-            });
+            }, useGeneratedMarshallers);
 
             // Act
             await client.AllQueryStringTypesAsync(request).ConfigureAwait(false);
@@ -488,7 +498,9 @@ namespace AWSSDK.ProtocolTests.RestJson
         [TestCategory("ProtocolTest")]
         [TestCategory("RequestTest")]
         [TestCategory("RestJson")]
-        public async Task RestJsonSupportsNegativeInfinityFloatQueryValuesRequest()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task RestJsonSupportsNegativeInfinityFloatQueryValuesRequest(bool useGeneratedMarshallers)
         {
             // Arrange
             var request = new AllQueryStringTypesRequest
@@ -519,7 +531,7 @@ namespace AWSSDK.ProtocolTests.RestJson
             {
                 ContentType = "application/json",
                 Body = Encoding.UTF8.GetBytes("{}"),
-            });
+            }, useGeneratedMarshallers);
 
             // Act
             await client.AllQueryStringTypesAsync(request).ConfigureAwait(false);
@@ -540,7 +552,9 @@ namespace AWSSDK.ProtocolTests.RestJson
         [TestCategory("ProtocolTest")]
         [TestCategory("RequestTest")]
         [TestCategory("RestJson")]
-        public async Task RestJsonZeroAndFalseQueryValuesRequest()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task RestJsonZeroAndFalseQueryValuesRequest(bool useGeneratedMarshallers)
         {
             // Arrange
             var request = new AllQueryStringTypesRequest
@@ -571,7 +585,7 @@ namespace AWSSDK.ProtocolTests.RestJson
             {
                 ContentType = "application/json",
                 Body = Encoding.UTF8.GetBytes("{}"),
-            });
+            }, useGeneratedMarshallers);
 
             // Act
             await client.AllQueryStringTypesAsync(request).ConfigureAwait(false);

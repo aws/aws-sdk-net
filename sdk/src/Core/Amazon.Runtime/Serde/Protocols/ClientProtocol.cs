@@ -14,11 +14,13 @@
  */
 
 using System;
+using System.IO;
 using System.Net;
 using System.Text;
 using Amazon.Runtime.Internal;
 using Amazon.Runtime.Internal.Transform;
 using Amazon.Runtime.Internal.Util;
+using Amazon.Runtime.Serde.Codecs;
 using Amazon.Runtime.Serde.Internal;
 using Amazon.Util;
 
@@ -91,8 +93,63 @@ namespace Amazon.Runtime.Serde.Protocols
                 ?? throw new AmazonClientException($"{request.GetType().Name} does not expose the input member values its operation needs.");
         }
 
+        /// <summary>
+        /// The request every protocol starts from: the service, the operation's HTTP/2 pin and request compression, and
+        /// the API version header.
+        /// </summary>
+        internal static IRequest CreateRequest(OperationSchema operation, AmazonWebServiceRequest request)
+        {
+            IRequest httpRequest = new DefaultRequest(request, operation.Service.ServiceName);
+#if NET8_0_OR_GREATER
+            if (operation.RequiresHttp2)
+                httpRequest.HttpProtocolVersion = System.Net.HttpVersion.Version20;
+#endif
+            if (operation.RequestCompression != CompressionEncodingAlgorithm.NONE)
+                CompressionAlgorithmUtils.SetCompressionAlgorithm(httpRequest, operation.RequestCompression);
+            httpRequest.Headers[HeaderKeys.XAmzApiVersion] = operation.Service.Version;
+            return httpRequest;
+        }
+
+        /// <summary>
+        /// Applies the operation's traits that don't depend on the body's content: the checksum (only when the request has
+        /// a body to calculate it from), unsigned payload and the host prefix.
+        /// </summary>
+        internal static void ApplyOperationTraits(OperationSchema operation, IRequest httpRequest, ITraitMemberValues values, bool hasBody)
+        {
+            if (hasBody)
+                ApplyChecksum(operation, httpRequest, values);
+            if (operation.UnsignedPayload)
+                httpRequest.DisablePayloadSigning = true;
+            ApplyHostPrefix(operation, httpRequest, values);
+        }
+
+        /// <summary>Sets the request's body to what <paramref name="write"/> writes with the codec's writer.</summary>
+        internal static void WriteBody<TState>(IRequest httpRequest, Codec codec, TState state, Action<ShapeWriter, TState> write)
+        {
+#if !NETFRAMEWORK
+            // Most request bodies fit in 4 KB, so the buffer is rented once instead of growing from 256 bytes.
+            var content = new PooledContentStream(4096);
+            httpRequest.ContentStream = content;
+            using (var writer = codec.CreateWriter(content.BufferWriter))
+            {
+                write(writer, state);
+                writer.Flush();
+            }
+#else
+            using (var content = new MemoryStream())
+            {
+                using (var writer = codec.CreateWriter(content))
+                {
+                    write(writer, state);
+                    writer.Flush();
+                }
+                httpRequest.Content = content.ToArray();
+            }
+#endif
+        }
+
         // The host prefix with its labels filled in; each label is validated first, in member order.
-        internal static void ApplyHostPrefix(OperationSchema operation, IRequest httpRequest, ITraitMemberValues values)
+        private static void ApplyHostPrefix(OperationSchema operation, IRequest httpRequest, ITraitMemberValues values)
         {
             var hostPrefix = operation.HostPrefix;
             if (hostPrefix == null)
@@ -124,7 +181,7 @@ namespace Amazon.Runtime.Serde.Protocols
 
         // The checksum the operation asks for: the algorithm in its input member, else the default one when a checksum is
         // required, else MD5 for httpChecksumRequired. <paramref name="values"/> gives the algorithm member's value.
-        internal static void ApplyChecksum(OperationSchema operation, IRequest httpRequest, ITraitMemberValues values)
+        private static void ApplyChecksum(OperationSchema operation, IRequest httpRequest, ITraitMemberValues values)
         {
             var checksum = operation.HttpChecksum;
             if (checksum?.RequestAlgorithmMember is MemberSchema algorithm)

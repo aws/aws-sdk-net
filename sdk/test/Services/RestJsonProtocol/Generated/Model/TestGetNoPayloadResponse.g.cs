@@ -32,7 +32,7 @@ namespace Amazon.RestJsonProtocol.Model
     /// <summary>
     /// This is the response object from the TestGetNoPayload operation.
     /// </summary>
-    public partial class TestGetNoPayloadResponse : AmazonWebServiceResponse
+    public partial class TestGetNoPayloadResponse : AmazonWebServiceResponse, Amazon.Runtime.Serde.ISerializableStruct
     {
         /// <summary>
         /// Gets and sets the property TestId.
@@ -43,5 +43,32 @@ namespace Amazon.RestJsonProtocol.Model
         /// Checks to see if the TestId property is set.
         /// </summary>
         internal bool IsSetTestId() => this.TestId != null;
+
+        internal static readonly Amazon.Runtime.Serde.Internal.StructureSchema ShapeSchema = new Amazon.Runtime.Serde.Internal.StructureSchema("TestNoPayloadInputOutput")
+        {
+            Create = static () => new TestGetNoPayloadResponse(),
+            Members =
+            [
+                new("testId", Amazon.Runtime.Serde.Internal.Prelude.String) { Http = new() { Header = "X-Amz-Test-Id" } },
+            ],
+        };
+
+        Amazon.Runtime.Serde.Internal.StructureSchema Amazon.Runtime.Serde.ISerializableStruct.Schema => ShapeSchema;
+
+        void Amazon.Runtime.Serde.ISerializableStruct.Write(Amazon.Runtime.Serde.ShapeWriter writer)
+        {
+            if (IsSetTestId())
+            {
+                writer.WriteString(ShapeSchema.Member(0), TestId);
+            }
+        }
+
+        void Amazon.Runtime.Serde.ISerializableStruct.ReadMember(int index, Amazon.Runtime.Serde.ShapeReader reader)
+        {
+            switch (index)
+            {
+                case 0: TestId = reader.ReadString(ShapeSchema.Member(0)); break;
+            }
+        }
     }
 }

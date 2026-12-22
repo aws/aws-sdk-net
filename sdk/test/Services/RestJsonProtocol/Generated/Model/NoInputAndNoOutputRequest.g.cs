@@ -35,7 +35,31 @@ namespace Amazon.RestJsonProtocol.Model
     /// because the operation has no input or output. While this should be rare, code generators
     /// must support this.
     /// </summary>
-    public partial class NoInputAndNoOutputRequest : AmazonRestJsonProtocolRequest
+    public partial class NoInputAndNoOutputRequest : AmazonRestJsonProtocolRequest, Amazon.Runtime.Serde.ISerializableStruct
     {
+
+        internal static readonly Amazon.Runtime.Serde.Internal.StructureSchema ShapeSchema = new Amazon.Runtime.Serde.Internal.StructureSchema("Unit")
+        {
+            Create = static () => new NoInputAndNoOutputRequest(),
+            Namespace = "smithy.api",
+        };
+
+        Amazon.Runtime.Serde.Internal.StructureSchema Amazon.Runtime.Serde.ISerializableStruct.Schema => ShapeSchema;
+
+        void Amazon.Runtime.Serde.ISerializableStruct.Write(Amazon.Runtime.Serde.ShapeWriter writer)
+        {
+        }
+
+        void Amazon.Runtime.Serde.ISerializableStruct.ReadMember(int index, Amazon.Runtime.Serde.ShapeReader reader)
+        {
+        }
+
+        internal static readonly Amazon.Runtime.Serde.Internal.OperationSchema OperationSchema = new("NoInputAndNoOutput")
+        {
+            Service = Amazon.RestJsonProtocol.Internal.AmazonRestJsonProtocolServiceSchema.Service,
+            Input = ShapeSchema,
+            Output = Amazon.RestJsonProtocol.Model.NoInputAndNoOutputResponse.ShapeSchema,
+            Http = new("POST", "/NoInputAndNoOutput"),
+        };
     }
 }

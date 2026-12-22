@@ -32,7 +32,7 @@ namespace Amazon.RestJsonProtocol.Model
     /// <summary>
     /// This is the response object from the FractionalSeconds operation.
     /// </summary>
-    public partial class FractionalSecondsResponse : AmazonWebServiceResponse
+    public partial class FractionalSecondsResponse : AmazonWebServiceResponse, Amazon.Runtime.Serde.ISerializableStruct
     {
         /// <summary>
         /// Gets and sets the property Datetime.
@@ -43,5 +43,32 @@ namespace Amazon.RestJsonProtocol.Model
         /// Checks to see if the Datetime property is set.
         /// </summary>
         internal bool IsSetDatetime() => this.Datetime.HasValue;
+
+        internal static readonly Amazon.Runtime.Serde.Internal.StructureSchema ShapeSchema = new Amazon.Runtime.Serde.Internal.StructureSchema("FractionalSecondsOutput")
+        {
+            Create = static () => new FractionalSecondsResponse(),
+            Members =
+            [
+                new("datetime", Amazon.Runtime.Serde.Internal.Prelude.Timestamp) { TimestampFormat = Amazon.Runtime.Serde.TimestampFormat.DateTime },
+            ],
+        };
+
+        Amazon.Runtime.Serde.Internal.StructureSchema Amazon.Runtime.Serde.ISerializableStruct.Schema => ShapeSchema;
+
+        void Amazon.Runtime.Serde.ISerializableStruct.Write(Amazon.Runtime.Serde.ShapeWriter writer)
+        {
+            if (IsSetDatetime())
+            {
+                writer.WriteTimestamp(ShapeSchema.Member(0), Datetime.Value);
+            }
+        }
+
+        void Amazon.Runtime.Serde.ISerializableStruct.ReadMember(int index, Amazon.Runtime.Serde.ShapeReader reader)
+        {
+            switch (index)
+            {
+                case 0: Datetime = reader.ReadTimestamp(ShapeSchema.Member(0)); break;
+            }
+        }
     }
 }

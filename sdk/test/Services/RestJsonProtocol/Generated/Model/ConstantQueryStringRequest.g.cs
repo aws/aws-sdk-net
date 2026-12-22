@@ -35,7 +35,7 @@ namespace Amazon.RestJsonProtocol.Model
     /// query string parameters are compatible. The fixed query string parameter named "hello"
     /// should in no way conflict with the label, `{hello}`.
     /// </summary>
-    public partial class ConstantQueryStringRequest : AmazonRestJsonProtocolRequest
+    public partial class ConstantQueryStringRequest : AmazonRestJsonProtocolRequest, Amazon.Runtime.Serde.ISerializableStruct
     {
         /// <summary>
         /// Gets and sets the property Hello.
@@ -47,5 +47,40 @@ namespace Amazon.RestJsonProtocol.Model
         /// Checks to see if the Hello property is set.
         /// </summary>
         internal bool IsSetHello() => this.Hello != null;
+
+        internal static readonly Amazon.Runtime.Serde.Internal.StructureSchema ShapeSchema = new Amazon.Runtime.Serde.Internal.StructureSchema("ConstantQueryStringInput")
+        {
+            Create = static () => new ConstantQueryStringRequest(),
+            Members =
+            [
+                new("hello", Amazon.Runtime.Serde.Internal.Prelude.String) { Required = true, PropertyName = "Hello", Http = new() { Label = true } },
+            ],
+        };
+
+        Amazon.Runtime.Serde.Internal.StructureSchema Amazon.Runtime.Serde.ISerializableStruct.Schema => ShapeSchema;
+
+        void Amazon.Runtime.Serde.ISerializableStruct.Write(Amazon.Runtime.Serde.ShapeWriter writer)
+        {
+            if (IsSetHello())
+            {
+                writer.WriteString(ShapeSchema.Member(0), Hello);
+            }
+        }
+
+        void Amazon.Runtime.Serde.ISerializableStruct.ReadMember(int index, Amazon.Runtime.Serde.ShapeReader reader)
+        {
+            switch (index)
+            {
+                case 0: Hello = reader.ReadString(ShapeSchema.Member(0)); break;
+            }
+        }
+
+        internal static readonly Amazon.Runtime.Serde.Internal.OperationSchema OperationSchema = new("ConstantQueryString")
+        {
+            Service = Amazon.RestJsonProtocol.Internal.AmazonRestJsonProtocolServiceSchema.Service,
+            Input = ShapeSchema,
+            Output = Amazon.RestJsonProtocol.Model.ConstantQueryStringResponse.ShapeSchema,
+            Http = new("GET", "/ConstantQueryString/{hello}?foo=bar&hello"),
+        };
     }
 }

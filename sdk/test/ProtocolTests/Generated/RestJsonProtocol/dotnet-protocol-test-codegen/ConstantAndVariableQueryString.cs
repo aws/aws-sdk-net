@@ -47,7 +47,9 @@ namespace AWSSDK.ProtocolTests.RestJson
         [TestCategory("ProtocolTest")]
         [TestCategory("RequestTest")]
         [TestCategory("RestJson")]
-        public async Task RestJsonConstantAndVariableQueryStringMissingOneValueRequest()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task RestJsonConstantAndVariableQueryStringMissingOneValueRequest(bool useGeneratedMarshallers)
         {
             // Arrange
             var request = new ConstantAndVariableQueryStringRequest
@@ -65,7 +67,7 @@ namespace AWSSDK.ProtocolTests.RestJson
             {
                 ContentType = "application/json",
                 Body = Encoding.UTF8.GetBytes("{}"),
-            });
+            }, useGeneratedMarshallers);
 
             // Act
             await client.ConstantAndVariableQueryStringAsync(request).ConfigureAwait(false);
@@ -87,7 +89,9 @@ namespace AWSSDK.ProtocolTests.RestJson
         [TestCategory("ProtocolTest")]
         [TestCategory("RequestTest")]
         [TestCategory("RestJson")]
-        public async Task RestJsonConstantAndVariableQueryStringAllValuesRequest()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task RestJsonConstantAndVariableQueryStringAllValuesRequest(bool useGeneratedMarshallers)
         {
             // Arrange
             var request = new ConstantAndVariableQueryStringRequest
@@ -106,7 +110,7 @@ namespace AWSSDK.ProtocolTests.RestJson
             {
                 ContentType = "application/json",
                 Body = Encoding.UTF8.GetBytes("{}"),
-            });
+            }, useGeneratedMarshallers);
 
             // Act
             await client.ConstantAndVariableQueryStringAsync(request).ConfigureAwait(false);

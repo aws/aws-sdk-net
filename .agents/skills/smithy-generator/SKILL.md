@@ -116,9 +116,12 @@ each request. This is new, so each entry is a convention or a limit.
   reference per group, so a member with none of a group pays nothing for it. Convention.
 - The schema states the model and the protocol applies it: a checksum only with a body, and so on,
   belong to the protocol in Core. Convention.
-- Generation fails for a protocol other than awsJson1_0, awsJson1_1 and restJson1, an event stream
-  member, a `dataTypeSwap`, a member that targets an error shape, and a class or member named
-  `ShapeSchema` or `OperationSchema`. Limit.
+- An operation with an event stream member in its input or output has no schema on its request and
+  response and no `OperationSchema`, so the pipeline sends it through the generated marshallers.
+  Limit.
+- Generation fails for a protocol other than awsJson1_0, awsJson1_1 and restJson1, a `dataTypeSwap`,
+  a member that targets an error shape, and a class or member named `ShapeSchema` or
+  `OperationSchema`. Limit.
 
 ## Documentation
 

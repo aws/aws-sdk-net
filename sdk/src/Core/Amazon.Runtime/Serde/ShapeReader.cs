@@ -40,7 +40,7 @@ namespace Amazon.Runtime.Serde
 
         /// <summary>
         /// Reads the document root into <paramref name="target"/> as <see cref="ReadInto"/> does, and says whether there
-        /// was a body to read. False for an empty or null body, which leaves the target untouched: a structure payload
+        /// was a body to read. False for an empty body, which leaves the target untouched: a structure payload
         /// that isn't in the response stays unset.
         /// </summary>
         public virtual bool TryReadInto(ISerializableStruct target)

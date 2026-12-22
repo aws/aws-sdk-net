@@ -49,7 +49,9 @@ namespace AWSSDK.ProtocolTests.RestJson
         [TestCategory("ProtocolTest")]
         [TestCategory("ResponseTest")]
         [TestCategory("RestJson")]
-        public async Task RestJsonDateTimeWithFractionalSecondsResponse()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task RestJsonDateTimeWithFractionalSecondsResponse(bool useGeneratedMarshallers)
         {
             // Arrange
             var config = new AmazonRestJsonProtocolConfig
@@ -64,7 +66,7 @@ namespace AWSSDK.ProtocolTests.RestJson
                 StatusCode = (HttpStatusCode)Enum.ToObject(typeof(HttpStatusCode), 200),
                 Body = Encoding.ASCII.GetBytes("      {\n          \"datetime\": \"2000-01-02T20:34:56.123Z\"\n      }\n"),
             };
-            MockHttpClientUtils.InjectMockHttp(client, mockResponse);
+            MockHttpClientUtils.InjectMockHttp(client, mockResponse, useGeneratedMarshallers);
 
             // Act
             var actualResponse = await client.FractionalSecondsAsync(new FractionalSecondsRequest()).ConfigureAwait(false);

@@ -48,7 +48,9 @@ namespace AWSSDK.ProtocolTests.RestJson
         [TestCategory("ProtocolTest")]
         [TestCategory("RequestTest")]
         [TestCategory("RestJson")]
-        public async Task RestJsonEndpointTraitRequest()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task RestJsonEndpointTraitRequest(bool useGeneratedMarshallers)
         {
             // Arrange
             var request = new EndpointOperationRequest
@@ -65,7 +67,7 @@ namespace AWSSDK.ProtocolTests.RestJson
             {
                 ContentType = "application/json",
                 Body = Encoding.UTF8.GetBytes("{}"),
-            });
+            }, useGeneratedMarshallers);
 
             // Act
             await client.EndpointOperationAsync(request).ConfigureAwait(false);

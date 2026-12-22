@@ -34,7 +34,7 @@ namespace Amazon.RestJsonProtocol.Model
     /// serializes a payload targeting a structure. This enforces the same requirements as
     /// TestBodyStructure but with the body specified by the @httpPayload trait.
     /// </summary>
-    public partial class TestPayloadStructureRequest : AmazonRestJsonProtocolRequest
+    public partial class TestPayloadStructureRequest : AmazonRestJsonProtocolRequest, Amazon.Runtime.Serde.ISerializableStruct
     {
         /// <summary>
         /// Gets and sets the property PayloadConfig.
@@ -55,5 +55,46 @@ namespace Amazon.RestJsonProtocol.Model
         /// Checks to see if the TestId property is set.
         /// </summary>
         internal bool IsSetTestId() => this.TestId != null;
+
+        internal static readonly Amazon.Runtime.Serde.Internal.StructureSchema ShapeSchema = new Amazon.Runtime.Serde.Internal.StructureSchema("TestPayloadStructureInputOutput")
+        {
+            Create = static () => new TestPayloadStructureRequest(),
+            Members =
+            [
+                new("payloadConfig", Amazon.RestJsonProtocol.Model.PayloadConfig.ShapeSchema) { Http = new() { Payload = true } },
+                new("testId", Amazon.Runtime.Serde.Internal.Prelude.String) { Http = new() { Header = "x-amz-test-id" } },
+            ],
+        };
+
+        Amazon.Runtime.Serde.Internal.StructureSchema Amazon.Runtime.Serde.ISerializableStruct.Schema => ShapeSchema;
+
+        void Amazon.Runtime.Serde.ISerializableStruct.Write(Amazon.Runtime.Serde.ShapeWriter writer)
+        {
+            if (IsSetPayloadConfig())
+            {
+                writer.WriteStruct(ShapeSchema.Member(0), PayloadConfig);
+            }
+            if (IsSetTestId())
+            {
+                writer.WriteString(ShapeSchema.Member(1), TestId);
+            }
+        }
+
+        void Amazon.Runtime.Serde.ISerializableStruct.ReadMember(int index, Amazon.Runtime.Serde.ShapeReader reader)
+        {
+            switch (index)
+            {
+                case 0: PayloadConfig = reader.ReadStruct<PayloadConfig>(ShapeSchema.Member(0)); break;
+                case 1: TestId = reader.ReadString(ShapeSchema.Member(1)); break;
+            }
+        }
+
+        internal static readonly Amazon.Runtime.Serde.Internal.OperationSchema OperationSchema = new("TestPayloadStructure")
+        {
+            Service = Amazon.RestJsonProtocol.Internal.AmazonRestJsonProtocolServiceSchema.Service,
+            Input = ShapeSchema,
+            Output = Amazon.RestJsonProtocol.Model.TestPayloadStructureResponse.ShapeSchema,
+            Http = new("POST", "/payload"),
+        };
     }
 }

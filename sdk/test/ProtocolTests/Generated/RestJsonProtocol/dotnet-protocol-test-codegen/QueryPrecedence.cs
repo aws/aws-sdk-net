@@ -47,7 +47,9 @@ namespace AWSSDK.ProtocolTests.RestJson
         [TestCategory("ProtocolTest")]
         [TestCategory("RequestTest")]
         [TestCategory("RestJson")]
-        public async Task RestJsonQueryPrecedenceRequest()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task RestJsonQueryPrecedenceRequest(bool useGeneratedMarshallers)
         {
             // Arrange
             var request = new QueryPrecedenceRequest
@@ -71,7 +73,7 @@ namespace AWSSDK.ProtocolTests.RestJson
             {
                 ContentType = "application/json",
                 Body = Encoding.UTF8.GetBytes("{}"),
-            });
+            }, useGeneratedMarshallers);
 
             // Act
             await client.QueryPrecedenceAsync(request).ConfigureAwait(false);

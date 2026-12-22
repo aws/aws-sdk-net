@@ -47,7 +47,9 @@ namespace AWSSDK.ProtocolTests.RestJson
         [TestCategory("ProtocolTest")]
         [TestCategory("RequestTest")]
         [TestCategory("RestJson")]
-        public async Task RestJsonHttpPostWithNoModeledBodyRequest()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task RestJsonHttpPostWithNoModeledBodyRequest(bool useGeneratedMarshallers)
         {
             // Arrange
             var request = new TestPostNoPayloadRequest
@@ -64,7 +66,7 @@ namespace AWSSDK.ProtocolTests.RestJson
             {
                 ContentType = "application/json",
                 Body = Encoding.UTF8.GetBytes("{}"),
-            });
+            }, useGeneratedMarshallers);
 
             // Act
             await client.TestPostNoPayloadAsync(request).ConfigureAwait(false);
@@ -83,7 +85,9 @@ namespace AWSSDK.ProtocolTests.RestJson
         [TestCategory("ProtocolTest")]
         [TestCategory("RequestTest")]
         [TestCategory("RestJson")]
-        public async Task RestJsonHttpWithPostHeaderMemberNoModeledBodyRequest()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task RestJsonHttpWithPostHeaderMemberNoModeledBodyRequest(bool useGeneratedMarshallers)
         {
             // Arrange
             var request = new TestPostNoPayloadRequest
@@ -101,7 +105,7 @@ namespace AWSSDK.ProtocolTests.RestJson
             {
                 ContentType = "application/json",
                 Body = Encoding.UTF8.GetBytes("{}"),
-            });
+            }, useGeneratedMarshallers);
 
             // Act
             await client.TestPostNoPayloadAsync(request).ConfigureAwait(false);

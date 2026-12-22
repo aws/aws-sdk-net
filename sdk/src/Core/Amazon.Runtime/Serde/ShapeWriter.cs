@@ -69,7 +69,7 @@ namespace Amazon.Runtime.Serde
         public abstract void WriteStringMap(MemberSchema member, Dictionary<string, string> values);
         public abstract void WriteStructMap<T>(MemberSchema member, Dictionary<string, T> values) where T : ISerializableStruct;
 
-        public void WriteStringList(MemberSchema member, List<string> values)
+        public virtual void WriteStringList(MemberSchema member, List<string> values)
         {
             var element = member.ListMember;
             WriteStartList(member, values.Count);

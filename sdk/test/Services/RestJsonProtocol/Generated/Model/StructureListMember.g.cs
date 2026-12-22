@@ -31,7 +31,7 @@ namespace Amazon.RestJsonProtocol.Model
 {
     /// <summary>
     /// </summary>
-    public partial class StructureListMember
+    public partial class StructureListMember : Amazon.Runtime.Serde.ISerializableStruct
     {
         /// <summary>
         /// Gets and sets the property A.
@@ -52,5 +52,38 @@ namespace Amazon.RestJsonProtocol.Model
         /// Checks to see if the B property is set.
         /// </summary>
         internal bool IsSetB() => this.B != null;
+
+        internal static readonly Amazon.Runtime.Serde.Internal.StructureSchema ShapeSchema = new Amazon.Runtime.Serde.Internal.StructureSchema("StructureListMember")
+        {
+            Create = static () => new StructureListMember(),
+            Members =
+            [
+                new("a", Amazon.Runtime.Serde.Internal.Prelude.String) { Json = new() { Name = "value" } },
+                new("b", Amazon.Runtime.Serde.Internal.Prelude.String) { Json = new() { Name = "other" } },
+            ],
+        };
+
+        Amazon.Runtime.Serde.Internal.StructureSchema Amazon.Runtime.Serde.ISerializableStruct.Schema => ShapeSchema;
+
+        void Amazon.Runtime.Serde.ISerializableStruct.Write(Amazon.Runtime.Serde.ShapeWriter writer)
+        {
+            if (IsSetA())
+            {
+                writer.WriteString(ShapeSchema.Member(0), A);
+            }
+            if (IsSetB())
+            {
+                writer.WriteString(ShapeSchema.Member(1), B);
+            }
+        }
+
+        void Amazon.Runtime.Serde.ISerializableStruct.ReadMember(int index, Amazon.Runtime.Serde.ShapeReader reader)
+        {
+            switch (index)
+            {
+                case 0: A = reader.ReadString(ShapeSchema.Member(0)); break;
+                case 1: B = reader.ReadString(ShapeSchema.Member(1)); break;
+            }
+        }
     }
 }

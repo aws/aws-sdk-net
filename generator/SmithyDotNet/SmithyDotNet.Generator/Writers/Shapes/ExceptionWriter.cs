@@ -72,7 +72,7 @@ public sealed class ExceptionWriter(GenerationContext context, string modelFileN
                 writer.WriteLine(obsolete);
             }
             WriteSerializableAttribute(writer);
-            writer.OpenBlock($"public partial class {className} : {ShapeSchemaWriter.BaseList(context, baseClassName)}", () =>
+            writer.OpenBlock($"public partial class {className} : {ShapeSchemaWriter.BaseList(context.UsesSchemaSerde, baseClassName)}", () =>
             {
                 WriteConstructors(writer, className, withAmazonIds: context.Customizations.Service?.CustomErrorHandling is not null);
                 if (propertyMembers.Count > 0)

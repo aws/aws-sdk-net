@@ -47,7 +47,9 @@ namespace AWSSDK.ProtocolTests.RestJson
         [TestCategory("ProtocolTest")]
         [TestCategory("RequestTest")]
         [TestCategory("RestJson")]
-        public async Task RestJsonInputWithHeadersAndAllParamsRequest()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task RestJsonInputWithHeadersAndAllParamsRequest(bool useGeneratedMarshallers)
         {
             // Arrange
             var request = new HttpRequestWithLabelsRequest
@@ -72,7 +74,7 @@ namespace AWSSDK.ProtocolTests.RestJson
             {
                 ContentType = "application/json",
                 Body = Encoding.UTF8.GetBytes("{}"),
-            });
+            }, useGeneratedMarshallers);
 
             // Act
             await client.HttpRequestWithLabelsAsync(request).ConfigureAwait(false);
@@ -90,7 +92,9 @@ namespace AWSSDK.ProtocolTests.RestJson
         [TestCategory("ProtocolTest")]
         [TestCategory("RequestTest")]
         [TestCategory("RestJson")]
-        public async Task RestJsonHttpRequestLabelEscapingRequest()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task RestJsonHttpRequestLabelEscapingRequest(bool useGeneratedMarshallers)
         {
             // Arrange
             var request = new HttpRequestWithLabelsRequest
@@ -115,7 +119,7 @@ namespace AWSSDK.ProtocolTests.RestJson
             {
                 ContentType = "application/json",
                 Body = Encoding.UTF8.GetBytes("{}"),
-            });
+            }, useGeneratedMarshallers);
 
             // Act
             await client.HttpRequestWithLabelsAsync(request).ConfigureAwait(false);

@@ -49,7 +49,9 @@ namespace AWSSDK.ProtocolTests.RestJson
         [TestCategory("ProtocolTest")]
         [TestCategory("RequestTest")]
         [TestCategory("RestJson")]
-        public async Task DocumentTypeAsPayloadInputRequest()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task DocumentTypeAsPayloadInputRequest(bool useGeneratedMarshallers)
         {
             // Arrange
             var request = new DocumentTypeAsPayloadRequest
@@ -70,7 +72,7 @@ namespace AWSSDK.ProtocolTests.RestJson
             {
                 ContentType = "application/json",
                 Body = Encoding.UTF8.GetBytes("{}"),
-            });
+            }, useGeneratedMarshallers);
 
             // Act
             await client.DocumentTypeAsPayloadAsync(request).ConfigureAwait(false);
@@ -92,7 +94,9 @@ namespace AWSSDK.ProtocolTests.RestJson
         [TestCategory("ProtocolTest")]
         [TestCategory("RequestTest")]
         [TestCategory("RestJson")]
-        public async Task DocumentTypeAsPayloadInputStringRequest()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task DocumentTypeAsPayloadInputStringRequest(bool useGeneratedMarshallers)
         {
             // Arrange
             var request = new DocumentTypeAsPayloadRequest
@@ -110,7 +114,7 @@ namespace AWSSDK.ProtocolTests.RestJson
             {
                 ContentType = "application/json",
                 Body = Encoding.UTF8.GetBytes("{}"),
-            });
+            }, useGeneratedMarshallers);
 
             // Act
             await client.DocumentTypeAsPayloadAsync(request).ConfigureAwait(false);
@@ -131,7 +135,9 @@ namespace AWSSDK.ProtocolTests.RestJson
         [TestCategory("ProtocolTest")]
         [TestCategory("ResponseTest")]
         [TestCategory("RestJson")]
-        public async Task DocumentTypeAsPayloadOutputResponse()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task DocumentTypeAsPayloadOutputResponse(bool useGeneratedMarshallers)
         {
             // Arrange
             var config = new AmazonRestJsonProtocolConfig
@@ -147,7 +153,7 @@ namespace AWSSDK.ProtocolTests.RestJson
                 Body = Encoding.ASCII.GetBytes("{\n    \"foo\": \"bar\"\n}"),
             };
             mockResponse.Headers["Content-Type"] = "application/json";
-            MockHttpClientUtils.InjectMockHttp(client, mockResponse);
+            MockHttpClientUtils.InjectMockHttp(client, mockResponse, useGeneratedMarshallers);
 
             // Act
             var actualResponse = await client.DocumentTypeAsPayloadAsync(new DocumentTypeAsPayloadRequest()).ConfigureAwait(false);
@@ -171,7 +177,9 @@ namespace AWSSDK.ProtocolTests.RestJson
         [TestCategory("ProtocolTest")]
         [TestCategory("ResponseTest")]
         [TestCategory("RestJson")]
-        public async Task DocumentTypeAsPayloadOutputStringResponse()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task DocumentTypeAsPayloadOutputStringResponse(bool useGeneratedMarshallers)
         {
             // Arrange
             var config = new AmazonRestJsonProtocolConfig
@@ -187,7 +195,7 @@ namespace AWSSDK.ProtocolTests.RestJson
                 Body = Encoding.ASCII.GetBytes("\"hello\""),
             };
             mockResponse.Headers["Content-Type"] = "application/json";
-            MockHttpClientUtils.InjectMockHttp(client, mockResponse);
+            MockHttpClientUtils.InjectMockHttp(client, mockResponse, useGeneratedMarshallers);
 
             // Act
             var actualResponse = await client.DocumentTypeAsPayloadAsync(new DocumentTypeAsPayloadRequest()).ConfigureAwait(false);

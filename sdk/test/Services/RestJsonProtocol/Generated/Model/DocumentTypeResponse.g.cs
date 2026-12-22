@@ -32,7 +32,7 @@ namespace Amazon.RestJsonProtocol.Model
     /// <summary>
     /// This is the response object from the DocumentType operation.
     /// </summary>
-    public partial class DocumentTypeResponse : AmazonWebServiceResponse
+    public partial class DocumentTypeResponse : AmazonWebServiceResponse, Amazon.Runtime.Serde.ISerializableStruct
     {
         /// <summary>
         /// Gets and sets the property DocumentValue.
@@ -53,5 +53,38 @@ namespace Amazon.RestJsonProtocol.Model
         /// Checks to see if the StringValue property is set.
         /// </summary>
         internal bool IsSetStringValue() => this.StringValue != null;
+
+        internal static readonly Amazon.Runtime.Serde.Internal.StructureSchema ShapeSchema = new Amazon.Runtime.Serde.Internal.StructureSchema("DocumentTypeInputOutput")
+        {
+            Create = static () => new DocumentTypeResponse(),
+            Members =
+            [
+                new("documentValue", Amazon.Runtime.Serde.Internal.Prelude.Document),
+                new("stringValue", Amazon.Runtime.Serde.Internal.Prelude.String),
+            ],
+        };
+
+        Amazon.Runtime.Serde.Internal.StructureSchema Amazon.Runtime.Serde.ISerializableStruct.Schema => ShapeSchema;
+
+        void Amazon.Runtime.Serde.ISerializableStruct.Write(Amazon.Runtime.Serde.ShapeWriter writer)
+        {
+            if (IsSetDocumentValue())
+            {
+                writer.WriteDocument(ShapeSchema.Member(0), DocumentValue);
+            }
+            if (IsSetStringValue())
+            {
+                writer.WriteString(ShapeSchema.Member(1), StringValue);
+            }
+        }
+
+        void Amazon.Runtime.Serde.ISerializableStruct.ReadMember(int index, Amazon.Runtime.Serde.ShapeReader reader)
+        {
+            switch (index)
+            {
+                case 0: DocumentValue = reader.ReadDocument(ShapeSchema.Member(0)); break;
+                case 1: StringValue = reader.ReadString(ShapeSchema.Member(1)); break;
+            }
+        }
     }
 }

@@ -31,7 +31,7 @@ namespace Amazon.RestJsonProtocol.Model
 {
     /// <summary>
     /// </summary>
-    public partial class RecursiveShapesInputOutputNested1
+    public partial class RecursiveShapesInputOutputNested1 : Amazon.Runtime.Serde.ISerializableStruct
     {
         /// <summary>
         /// Gets and sets the property Foo.
@@ -52,5 +52,38 @@ namespace Amazon.RestJsonProtocol.Model
         /// Checks to see if the Nested property is set.
         /// </summary>
         internal bool IsSetNested() => this.Nested != null;
+
+        internal static readonly Amazon.Runtime.Serde.Internal.StructureSchema ShapeSchema = new Amazon.Runtime.Serde.Internal.StructureSchema("RecursiveShapesInputOutputNested1")
+        {
+            Create = static () => new RecursiveShapesInputOutputNested1(),
+            Members =
+            [
+                new("foo", Amazon.Runtime.Serde.Internal.Prelude.String),
+                new("nested", () => Amazon.RestJsonProtocol.Model.RecursiveShapesInputOutputNested2.ShapeSchema),
+            ],
+        };
+
+        Amazon.Runtime.Serde.Internal.StructureSchema Amazon.Runtime.Serde.ISerializableStruct.Schema => ShapeSchema;
+
+        void Amazon.Runtime.Serde.ISerializableStruct.Write(Amazon.Runtime.Serde.ShapeWriter writer)
+        {
+            if (IsSetFoo())
+            {
+                writer.WriteString(ShapeSchema.Member(0), Foo);
+            }
+            if (IsSetNested())
+            {
+                writer.WriteStruct(ShapeSchema.Member(1), Nested);
+            }
+        }
+
+        void Amazon.Runtime.Serde.ISerializableStruct.ReadMember(int index, Amazon.Runtime.Serde.ShapeReader reader)
+        {
+            switch (index)
+            {
+                case 0: Foo = reader.ReadString(ShapeSchema.Member(0)); break;
+                case 1: Nested = reader.ReadStruct<RecursiveShapesInputOutputNested2>(ShapeSchema.Member(1)); break;
+            }
+        }
     }
 }

@@ -31,7 +31,7 @@ namespace Amazon.RestJsonProtocol.Model
 {
     /// <summary>
     /// </summary>
-    public partial class NestedPayload
+    public partial class NestedPayload : Amazon.Runtime.Serde.ISerializableStruct
     {
         /// <summary>
         /// Gets and sets the property Greeting.
@@ -52,5 +52,38 @@ namespace Amazon.RestJsonProtocol.Model
         /// Checks to see if the Name property is set.
         /// </summary>
         internal bool IsSetName() => this.Name != null;
+
+        internal static readonly Amazon.Runtime.Serde.Internal.StructureSchema ShapeSchema = new Amazon.Runtime.Serde.Internal.StructureSchema("NestedPayload")
+        {
+            Create = static () => new NestedPayload(),
+            Members =
+            [
+                new("greeting", Amazon.Runtime.Serde.Internal.Prelude.String),
+                new("name", Amazon.Runtime.Serde.Internal.Prelude.String),
+            ],
+        };
+
+        Amazon.Runtime.Serde.Internal.StructureSchema Amazon.Runtime.Serde.ISerializableStruct.Schema => ShapeSchema;
+
+        void Amazon.Runtime.Serde.ISerializableStruct.Write(Amazon.Runtime.Serde.ShapeWriter writer)
+        {
+            if (IsSetGreeting())
+            {
+                writer.WriteString(ShapeSchema.Member(0), Greeting);
+            }
+            if (IsSetName())
+            {
+                writer.WriteString(ShapeSchema.Member(1), Name);
+            }
+        }
+
+        void Amazon.Runtime.Serde.ISerializableStruct.ReadMember(int index, Amazon.Runtime.Serde.ShapeReader reader)
+        {
+            switch (index)
+            {
+                case 0: Greeting = reader.ReadString(ShapeSchema.Member(0)); break;
+                case 1: Name = reader.ReadString(ShapeSchema.Member(1)); break;
+            }
+        }
     }
 }

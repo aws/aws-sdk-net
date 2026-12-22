@@ -32,7 +32,7 @@ namespace Amazon.RestJsonProtocol.Model
     /// <summary>
     /// Container for the parameters to the SparseJsonLists operation.
     /// </summary>
-    public partial class SparseJsonListsRequest : AmazonRestJsonProtocolRequest
+    public partial class SparseJsonListsRequest : AmazonRestJsonProtocolRequest, Amazon.Runtime.Serde.ISerializableStruct
     {
         /// <summary>
         /// Gets and sets the property SparseShortList.
@@ -65,5 +65,72 @@ namespace Amazon.RestJsonProtocol.Model
         /// Checks to see if the SparseStringList property is set.
         /// </summary>
         internal bool IsSetSparseStringList() => this.SparseStringList != null && (this.SparseStringList.Count > 0 || !AWSConfigs.InitializeCollections);
+
+        internal static readonly Amazon.Runtime.Serde.Internal.StructureSchema ShapeSchema = new Amazon.Runtime.Serde.Internal.StructureSchema("SparseJsonListsInputOutput")
+        {
+            Create = static () => new SparseJsonListsRequest(),
+            Members =
+            [
+                new("sparseShortList", new Amazon.Runtime.Serde.Internal.ListSchema<short?>("SparseShortList", Amazon.Runtime.Serde.Internal.Prelude.Short) { Sparse = true }),
+                new("sparseStringList", new Amazon.Runtime.Serde.Internal.ListSchema<string>("SparseStringList", Amazon.Runtime.Serde.Internal.Prelude.String) { Sparse = true }),
+            ],
+        };
+
+        Amazon.Runtime.Serde.Internal.StructureSchema Amazon.Runtime.Serde.ISerializableStruct.Schema => ShapeSchema;
+
+        void Amazon.Runtime.Serde.ISerializableStruct.Write(Amazon.Runtime.Serde.ShapeWriter writer)
+        {
+            if (IsSetSparseShortList())
+            {
+                var element0 = ShapeSchema.Member(0).ListMember;
+                writer.WriteStartList(ShapeSchema.Member(0), SparseShortList.Count);
+                foreach (var item0 in SparseShortList)
+                {
+                    if (item0.HasValue)
+                    {
+                        writer.WriteShort(element0, item0.Value);
+                    }
+                    else
+                    {
+                        writer.WriteNull(element0);
+                    }
+                }
+                writer.WriteEndList();
+            }
+            if (IsSetSparseStringList())
+            {
+                var element0 = ShapeSchema.Member(1).ListMember;
+                writer.WriteStartList(ShapeSchema.Member(1), SparseStringList.Count);
+                foreach (var item0 in SparseStringList)
+                {
+                    if (item0 != null)
+                    {
+                        writer.WriteString(element0, item0);
+                    }
+                    else
+                    {
+                        writer.WriteNull(element0);
+                    }
+                }
+                writer.WriteEndList();
+            }
+        }
+
+        void Amazon.Runtime.Serde.ISerializableStruct.ReadMember(int index, Amazon.Runtime.Serde.ShapeReader reader)
+        {
+            switch (index)
+            {
+                case 0: SparseShortList = reader.ReadList<short?>(ShapeSchema.Member(0)); break;
+                case 1: SparseStringList = reader.ReadList<string>(ShapeSchema.Member(1)); break;
+            }
+        }
+
+        internal static readonly Amazon.Runtime.Serde.Internal.OperationSchema OperationSchema = new("SparseJsonLists")
+        {
+            Service = Amazon.RestJsonProtocol.Internal.AmazonRestJsonProtocolServiceSchema.Service,
+            Input = ShapeSchema,
+            Output = Amazon.RestJsonProtocol.Model.SparseJsonListsResponse.ShapeSchema,
+            Http = new("PUT", "/SparseJsonLists"),
+        };
     }
 }

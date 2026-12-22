@@ -225,13 +225,13 @@ namespace Amazon.Runtime.Internal.Auth
             var region = DetermineSigningRegion(clientConfig, clientConfig.RegionEndpointServiceName, request.AlternateEndpoint, request);
             request.DeterminedSigningRegion = region;
             request.Headers[HeaderKeys.XAmzRegionSetHeader] = region;
-            SetXAmzTrailerHeader(request.Headers, request.TrailingHeaders);
+            SetXAmzTrailerHeader(request.Headers, DefaultRequest.TrailingHeadersOrNull(request));
 
             var parametersToCanonicalize = GetParametersToCanonicalize(request);
             var canonicalParameters = CanonicalizeQueryParameters(parametersToCanonicalize);
 
             // If the request should use a fixed x-amz-content-sha256 header value, determine the appropriate one
-            var bodySha = request.TrailingHeaders?.Count > 0
+            var bodySha = DefaultRequest.TrailingHeadersOrNull(request)?.Count > 0
                 ? V4aStreamingBodySha256WithTrailer
                 : V4aStreamingBodySha256;
 
@@ -244,7 +244,7 @@ namespace Amazon.Runtime.Internal.Auth
                                                              sortedHeaders,
                                                              canonicalParameters,
                                                              bodyHash,
-                                                             request.PathResources,
+                                                             DefaultRequest.PathResourcesOrNull(request),
                                                              request.UseDoubleEncoding,
                                                              out var signedHeaderNames);
             metrics?.AddProperty(Metric.CanonicalRequest, canonicalRequest);
@@ -772,7 +772,7 @@ namespace Amazon.Runtime.Internal.Auth
                                                        sortedHeaders,
                                                        canonicalQueryParams,
                                                        ServicesUsingUnsignedPayload.Contains(service) ? UnsignedPayload : EmptyBodySha256,
-                                                       request.PathResources,
+                                                       DefaultRequest.PathResourcesOrNull(request),
                                                        request.UseDoubleEncoding);
             metrics?.AddProperty(Metric.CanonicalRequest, canonicalRequest);
 

@@ -45,7 +45,9 @@ namespace AWSSDK.ProtocolTests.RestJson
         [TestCategory("ProtocolTest")]
         [TestCategory("RequestTest")]
         [TestCategory("RestJson")]
-        public async Task RestJsonStringPayloadRequestRequest()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task RestJsonStringPayloadRequestRequest(bool useGeneratedMarshallers)
         {
             // Arrange
             var request = new HttpStringPayloadRequest
@@ -63,7 +65,7 @@ namespace AWSSDK.ProtocolTests.RestJson
             {
                 ContentType = "application/json",
                 Body = Encoding.UTF8.GetBytes("{}"),
-            });
+            }, useGeneratedMarshallers);
 
             // Act
             await client.HttpStringPayloadAsync(request).ConfigureAwait(false);
@@ -82,7 +84,9 @@ namespace AWSSDK.ProtocolTests.RestJson
         [TestCategory("ProtocolTest")]
         [TestCategory("ResponseTest")]
         [TestCategory("RestJson")]
-        public async Task RestJsonStringPayloadResponseResponse()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task RestJsonStringPayloadResponseResponse(bool useGeneratedMarshallers)
         {
             // Arrange
             var config = new AmazonRestJsonProtocolConfig
@@ -98,7 +102,7 @@ namespace AWSSDK.ProtocolTests.RestJson
                 Body = Encoding.ASCII.GetBytes("rawstring"),
             };
             mockResponse.Headers["Content-Type"] = "text/plain";
-            MockHttpClientUtils.InjectMockHttp(client, mockResponse);
+            MockHttpClientUtils.InjectMockHttp(client, mockResponse, useGeneratedMarshallers);
 
             // Act
             var actualResponse = await client.HttpStringPayloadAsync(new HttpStringPayloadRequest()).ConfigureAwait(false);

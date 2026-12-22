@@ -1,8 +1,9 @@
 {
-  "comment": "The SDK service names (ServiceFolderName, e.g. 'DynamoDBv2') listed here get a schema with Write and ReadMember on each model type and an OperationSchema on each request. When Core has a client protocol for the service's protocol, the generated config also sets ClientConfig.Protocol to it, so the client takes the schema path; setting Protocol to null goes back to the generated marshallers, which are still generated. A name must be a service the generator generates. Remove a name to stop generating schemas for that service. A service listed here that has generated protocol tests must also be in SCHEMA_SERDE_SERVICES in generator/ProtocolTestsGenerator/.../HttpProtocolTestGenerator.java: that is what makes its protocol tests run on both the schema path and the generated marshallers, and the two lists are not checked against each other.",
+  "comment": "The SDK service names (ServiceFolderName, e.g. 'DynamoDBv2') listed here get a schema with Write and ReadMember on each model type and an OperationSchema on each request, except an operation with an event stream, which stays on the generated marshallers. When Core has a client protocol for the service's protocol, the generated config also sets ClientConfig.Protocol to it, so the client takes the schema path; setting Protocol to null goes back to the generated marshallers, which are still generated. A name must be a service the generator generates. Remove a name to stop generating schemas for that service. A service listed here that has generated protocol tests must also be in SCHEMA_SERDE_SERVICES in generator/ProtocolTestsGenerator/.../HttpProtocolTestGenerator.java: that is what makes its protocol tests run on both the schema path and the generated marshallers, and the two lists are not checked against each other.",
   "services": [
     "JSONRPC10",
     "JsonProtocol",
-    "QueryCompatibleJSONRPC10"
+    "QueryCompatibleJSONRPC10",
+    "RestJsonProtocol"
   ]
 }

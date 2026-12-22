@@ -33,7 +33,7 @@ namespace Amazon.RestJsonProtocol.Model
     /// Container for the parameters to the HttpChecksumRequired operation. This example tests
     /// httpChecksumRequired trait
     /// </summary>
-    public partial class HttpChecksumRequiredRequest : AmazonRestJsonProtocolRequest
+    public partial class HttpChecksumRequiredRequest : AmazonRestJsonProtocolRequest, Amazon.Runtime.Serde.ISerializableStruct
     {
         /// <summary>
         /// Gets and sets the property Foo.
@@ -44,5 +44,41 @@ namespace Amazon.RestJsonProtocol.Model
         /// Checks to see if the Foo property is set.
         /// </summary>
         internal bool IsSetFoo() => this.Foo != null;
+
+        internal static readonly Amazon.Runtime.Serde.Internal.StructureSchema ShapeSchema = new Amazon.Runtime.Serde.Internal.StructureSchema("HttpChecksumRequiredInputOutput")
+        {
+            Create = static () => new HttpChecksumRequiredRequest(),
+            Members =
+            [
+                new("foo", Amazon.Runtime.Serde.Internal.Prelude.String),
+            ],
+        };
+
+        Amazon.Runtime.Serde.Internal.StructureSchema Amazon.Runtime.Serde.ISerializableStruct.Schema => ShapeSchema;
+
+        void Amazon.Runtime.Serde.ISerializableStruct.Write(Amazon.Runtime.Serde.ShapeWriter writer)
+        {
+            if (IsSetFoo())
+            {
+                writer.WriteString(ShapeSchema.Member(0), Foo);
+            }
+        }
+
+        void Amazon.Runtime.Serde.ISerializableStruct.ReadMember(int index, Amazon.Runtime.Serde.ShapeReader reader)
+        {
+            switch (index)
+            {
+                case 0: Foo = reader.ReadString(ShapeSchema.Member(0)); break;
+            }
+        }
+
+        internal static readonly Amazon.Runtime.Serde.Internal.OperationSchema OperationSchema = new("HttpChecksumRequired")
+        {
+            Service = Amazon.RestJsonProtocol.Internal.AmazonRestJsonProtocolServiceSchema.Service,
+            Input = ShapeSchema,
+            Output = Amazon.RestJsonProtocol.Model.HttpChecksumRequiredResponse.ShapeSchema,
+            Http = new("POST", "/HttpChecksumRequired"),
+            HttpChecksumRequired = true,
+        };
     }
 }

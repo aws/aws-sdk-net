@@ -35,7 +35,7 @@ namespace Amazon.RestJsonProtocol.Model
 #if !NETSTANDARD
     [Serializable]
 #endif
-    public partial class ComplexErrorException : AmazonRestJsonProtocolException
+    public partial class ComplexErrorException : AmazonRestJsonProtocolException, Amazon.Runtime.Serde.ISerializableStruct
     {
         /// <summary>
         /// Default constructor for ComplexErrorException
@@ -133,5 +133,44 @@ namespace Amazon.RestJsonProtocol.Model
             info.AddValue("TopLevel", this.TopLevel);
         }
 #endif
+
+        internal static readonly Amazon.Runtime.Serde.Internal.ErrorSchema ShapeSchema = new("ComplexError", static response => new ComplexErrorException(response.Message, response.InnerException, response.Type, response.Code, response.RequestId, response.StatusCode))
+        {
+            HttpError = 403,
+            Members =
+            [
+                new("Header", Amazon.Runtime.Serde.Internal.Prelude.String) { Http = new() { Header = "X-Header" } },
+                new("Nested", Amazon.RestJsonProtocol.Model.ComplexNestedErrorData.ShapeSchema),
+                new("TopLevel", Amazon.Runtime.Serde.Internal.Prelude.String),
+            ],
+        };
+
+        Amazon.Runtime.Serde.Internal.StructureSchema Amazon.Runtime.Serde.ISerializableStruct.Schema => ShapeSchema;
+
+        void Amazon.Runtime.Serde.ISerializableStruct.Write(Amazon.Runtime.Serde.ShapeWriter writer)
+        {
+            if (IsSetHeader())
+            {
+                writer.WriteString(ShapeSchema.Member(0), Header);
+            }
+            if (IsSetNested())
+            {
+                writer.WriteStruct(ShapeSchema.Member(1), Nested);
+            }
+            if (IsSetTopLevel())
+            {
+                writer.WriteString(ShapeSchema.Member(2), TopLevel);
+            }
+        }
+
+        void Amazon.Runtime.Serde.ISerializableStruct.ReadMember(int index, Amazon.Runtime.Serde.ShapeReader reader)
+        {
+            switch (index)
+            {
+                case 0: Header = reader.ReadString(ShapeSchema.Member(0)); break;
+                case 1: Nested = reader.ReadStruct<ComplexNestedErrorData>(ShapeSchema.Member(1)); break;
+                case 2: TopLevel = reader.ReadString(ShapeSchema.Member(2)); break;
+            }
+        }
     }
 }

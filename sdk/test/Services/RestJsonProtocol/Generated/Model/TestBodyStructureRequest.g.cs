@@ -34,7 +34,7 @@ namespace Amazon.RestJsonProtocol.Model
     /// serializes a structure in the HTTP body. It should ensure Content-Type: application/json
     /// is used in all requests and that an "empty" body is an empty JSON document ({}).
     /// </summary>
-    public partial class TestBodyStructureRequest : AmazonRestJsonProtocolRequest
+    public partial class TestBodyStructureRequest : AmazonRestJsonProtocolRequest, Amazon.Runtime.Serde.ISerializableStruct
     {
         /// <summary>
         /// Gets and sets the property TestConfig.
@@ -55,5 +55,46 @@ namespace Amazon.RestJsonProtocol.Model
         /// Checks to see if the TestId property is set.
         /// </summary>
         internal bool IsSetTestId() => this.TestId != null;
+
+        internal static readonly Amazon.Runtime.Serde.Internal.StructureSchema ShapeSchema = new Amazon.Runtime.Serde.Internal.StructureSchema("TestBodyStructureInputOutput")
+        {
+            Create = static () => new TestBodyStructureRequest(),
+            Members =
+            [
+                new("testConfig", Amazon.RestJsonProtocol.Model.TestConfig.ShapeSchema),
+                new("testId", Amazon.Runtime.Serde.Internal.Prelude.String) { Http = new() { Header = "x-amz-test-id" } },
+            ],
+        };
+
+        Amazon.Runtime.Serde.Internal.StructureSchema Amazon.Runtime.Serde.ISerializableStruct.Schema => ShapeSchema;
+
+        void Amazon.Runtime.Serde.ISerializableStruct.Write(Amazon.Runtime.Serde.ShapeWriter writer)
+        {
+            if (IsSetTestConfig())
+            {
+                writer.WriteStruct(ShapeSchema.Member(0), TestConfig);
+            }
+            if (IsSetTestId())
+            {
+                writer.WriteString(ShapeSchema.Member(1), TestId);
+            }
+        }
+
+        void Amazon.Runtime.Serde.ISerializableStruct.ReadMember(int index, Amazon.Runtime.Serde.ShapeReader reader)
+        {
+            switch (index)
+            {
+                case 0: TestConfig = reader.ReadStruct<TestConfig>(ShapeSchema.Member(0)); break;
+                case 1: TestId = reader.ReadString(ShapeSchema.Member(1)); break;
+            }
+        }
+
+        internal static readonly Amazon.Runtime.Serde.Internal.OperationSchema OperationSchema = new("TestBodyStructure")
+        {
+            Service = Amazon.RestJsonProtocol.Internal.AmazonRestJsonProtocolServiceSchema.Service,
+            Input = ShapeSchema,
+            Output = Amazon.RestJsonProtocol.Model.TestBodyStructureResponse.ShapeSchema,
+            Http = new("POST", "/body"),
+        };
     }
 }

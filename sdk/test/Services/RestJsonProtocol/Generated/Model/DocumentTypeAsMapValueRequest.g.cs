@@ -33,7 +33,7 @@ namespace Amazon.RestJsonProtocol.Model
     /// Container for the parameters to the DocumentTypeAsMapValue operation. This example
     /// serializes documents as the value of maps.
     /// </summary>
-    public partial class DocumentTypeAsMapValueRequest : AmazonRestJsonProtocolRequest
+    public partial class DocumentTypeAsMapValueRequest : AmazonRestJsonProtocolRequest, Amazon.Runtime.Serde.ISerializableStruct
     {
         /// <summary>
         /// Gets and sets the property DocValuedMap.
@@ -50,5 +50,47 @@ namespace Amazon.RestJsonProtocol.Model
         /// Checks to see if the DocValuedMap property is set.
         /// </summary>
         internal bool IsSetDocValuedMap() => this.DocValuedMap != null && (this.DocValuedMap.Count > 0 || !AWSConfigs.InitializeCollections);
+
+        internal static readonly Amazon.Runtime.Serde.Internal.StructureSchema ShapeSchema = new Amazon.Runtime.Serde.Internal.StructureSchema("DocumentTypeAsMapValueInputOutput")
+        {
+            Create = static () => new DocumentTypeAsMapValueRequest(),
+            Members =
+            [
+                new("docValuedMap", new Amazon.Runtime.Serde.Internal.MapSchema<Amazon.Runtime.Documents.Document>("DocumentValuedMap", Amazon.Runtime.Serde.Internal.Prelude.Document)),
+            ],
+        };
+
+        Amazon.Runtime.Serde.Internal.StructureSchema Amazon.Runtime.Serde.ISerializableStruct.Schema => ShapeSchema;
+
+        void Amazon.Runtime.Serde.ISerializableStruct.Write(Amazon.Runtime.Serde.ShapeWriter writer)
+        {
+            if (IsSetDocValuedMap())
+            {
+                var value0 = ShapeSchema.Member(0).MapValue;
+                writer.WriteStartMap(ShapeSchema.Member(0), DocValuedMap.Count);
+                foreach (var entry0 in DocValuedMap)
+                {
+                    writer.WriteKey(entry0.Key);
+                    writer.WriteDocument(value0, entry0.Value);
+                }
+                writer.WriteEndMap();
+            }
+        }
+
+        void Amazon.Runtime.Serde.ISerializableStruct.ReadMember(int index, Amazon.Runtime.Serde.ShapeReader reader)
+        {
+            switch (index)
+            {
+                case 0: DocValuedMap = reader.ReadMap<Amazon.Runtime.Documents.Document>(ShapeSchema.Member(0)); break;
+            }
+        }
+
+        internal static readonly Amazon.Runtime.Serde.Internal.OperationSchema OperationSchema = new("DocumentTypeAsMapValue")
+        {
+            Service = Amazon.RestJsonProtocol.Internal.AmazonRestJsonProtocolServiceSchema.Service,
+            Input = ShapeSchema,
+            Output = Amazon.RestJsonProtocol.Model.DocumentTypeAsMapValueResponse.ShapeSchema,
+            Http = new("PUT", "/DocumentTypeAsMapValue"),
+        };
     }
 }

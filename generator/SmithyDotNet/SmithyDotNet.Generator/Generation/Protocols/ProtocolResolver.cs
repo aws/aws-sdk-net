@@ -68,6 +68,7 @@ public static class ProtocolResolver
     {
         AWSProtocol.AwsJson1_0 => "AwsJson10Protocol",
         AWSProtocol.AwsJson1_1 => "AwsJson11Protocol",
+        AWSProtocol.RestJson1 => "RestJson1Protocol",
         _ => null,
     };
 }

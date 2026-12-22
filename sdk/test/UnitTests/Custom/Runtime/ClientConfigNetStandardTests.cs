@@ -77,6 +77,7 @@ namespace AWSSDK.UnitTests
             "SigV4aSigningRegionSet",
             "JsonMaxDepth",
             "DisableClockSkewCorrection",
+            "Protocol",
         };
 
         [TestMethod]

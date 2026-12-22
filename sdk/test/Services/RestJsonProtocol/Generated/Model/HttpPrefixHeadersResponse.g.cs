@@ -32,7 +32,7 @@ namespace Amazon.RestJsonProtocol.Model
     /// <summary>
     /// This is the response object from the HttpPrefixHeaders operation.
     /// </summary>
-    public partial class HttpPrefixHeadersResponse : AmazonWebServiceResponse
+    public partial class HttpPrefixHeadersResponse : AmazonWebServiceResponse, Amazon.Runtime.Serde.ISerializableStruct
     {
         /// <summary>
         /// Gets and sets the property Foo.
@@ -59,5 +59,38 @@ namespace Amazon.RestJsonProtocol.Model
         /// Checks to see if the FooMap property is set.
         /// </summary>
         internal bool IsSetFooMap() => this.FooMap != null && (this.FooMap.Count > 0 || !AWSConfigs.InitializeCollections);
+
+        internal static readonly Amazon.Runtime.Serde.Internal.StructureSchema ShapeSchema = new Amazon.Runtime.Serde.Internal.StructureSchema("HttpPrefixHeadersOutput")
+        {
+            Create = static () => new HttpPrefixHeadersResponse(),
+            Members =
+            [
+                new("foo", Amazon.Runtime.Serde.Internal.Prelude.String) { Http = new() { Header = "x-foo" } },
+                new("fooMap", new Amazon.Runtime.Serde.Internal.MapSchema<string>("StringMap", Amazon.Runtime.Serde.Internal.Prelude.String)) { Http = new() { PrefixHeaders = "x-foo-" } },
+            ],
+        };
+
+        Amazon.Runtime.Serde.Internal.StructureSchema Amazon.Runtime.Serde.ISerializableStruct.Schema => ShapeSchema;
+
+        void Amazon.Runtime.Serde.ISerializableStruct.Write(Amazon.Runtime.Serde.ShapeWriter writer)
+        {
+            if (IsSetFoo())
+            {
+                writer.WriteString(ShapeSchema.Member(0), Foo);
+            }
+            if (IsSetFooMap())
+            {
+                writer.WriteStringMap(ShapeSchema.Member(1), FooMap);
+            }
+        }
+
+        void Amazon.Runtime.Serde.ISerializableStruct.ReadMember(int index, Amazon.Runtime.Serde.ShapeReader reader)
+        {
+            switch (index)
+            {
+                case 0: Foo = reader.ReadString(ShapeSchema.Member(0)); break;
+                case 1: FooMap = reader.ReadMap<string>(ShapeSchema.Member(1)); break;
+            }
+        }
     }
 }

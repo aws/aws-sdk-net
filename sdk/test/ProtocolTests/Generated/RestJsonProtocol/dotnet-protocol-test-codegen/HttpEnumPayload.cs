@@ -45,7 +45,9 @@ namespace AWSSDK.ProtocolTests.RestJson
         [TestCategory("ProtocolTest")]
         [TestCategory("RequestTest")]
         [TestCategory("RestJson")]
-        public async Task RestJsonEnumPayloadRequestRequest()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task RestJsonEnumPayloadRequestRequest(bool useGeneratedMarshallers)
         {
             // Arrange
             var request = new HttpEnumPayloadRequest
@@ -63,7 +65,7 @@ namespace AWSSDK.ProtocolTests.RestJson
             {
                 ContentType = "application/json",
                 Body = Encoding.UTF8.GetBytes("{}"),
-            });
+            }, useGeneratedMarshallers);
 
             // Act
             await client.HttpEnumPayloadAsync(request).ConfigureAwait(false);
@@ -81,7 +83,9 @@ namespace AWSSDK.ProtocolTests.RestJson
         [TestCategory("ProtocolTest")]
         [TestCategory("ResponseTest")]
         [TestCategory("RestJson")]
-        public async Task RestJsonEnumPayloadResponseResponse()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task RestJsonEnumPayloadResponseResponse(bool useGeneratedMarshallers)
         {
             // Arrange
             var config = new AmazonRestJsonProtocolConfig
@@ -97,7 +101,7 @@ namespace AWSSDK.ProtocolTests.RestJson
                 Body = Encoding.ASCII.GetBytes("enumvalue"),
             };
             mockResponse.Headers["Content-Type"] = "text/plain";
-            MockHttpClientUtils.InjectMockHttp(client, mockResponse);
+            MockHttpClientUtils.InjectMockHttp(client, mockResponse, useGeneratedMarshallers);
 
             // Act
             var actualResponse = await client.HttpEnumPayloadAsync(new HttpEnumPayloadRequest()).ConfigureAwait(false);

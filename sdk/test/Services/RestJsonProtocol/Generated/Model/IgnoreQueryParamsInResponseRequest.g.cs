@@ -34,7 +34,31 @@ namespace Amazon.RestJsonProtocol.Model
     /// ensures that query string bound request parameters are serialized in the body of responses
     /// if the structure is used in both the request and response.
     /// </summary>
-    public partial class IgnoreQueryParamsInResponseRequest : AmazonRestJsonProtocolRequest
+    public partial class IgnoreQueryParamsInResponseRequest : AmazonRestJsonProtocolRequest, Amazon.Runtime.Serde.ISerializableStruct
     {
+
+        internal static readonly Amazon.Runtime.Serde.Internal.StructureSchema ShapeSchema = new Amazon.Runtime.Serde.Internal.StructureSchema("Unit")
+        {
+            Create = static () => new IgnoreQueryParamsInResponseRequest(),
+            Namespace = "smithy.api",
+        };
+
+        Amazon.Runtime.Serde.Internal.StructureSchema Amazon.Runtime.Serde.ISerializableStruct.Schema => ShapeSchema;
+
+        void Amazon.Runtime.Serde.ISerializableStruct.Write(Amazon.Runtime.Serde.ShapeWriter writer)
+        {
+        }
+
+        void Amazon.Runtime.Serde.ISerializableStruct.ReadMember(int index, Amazon.Runtime.Serde.ShapeReader reader)
+        {
+        }
+
+        internal static readonly Amazon.Runtime.Serde.Internal.OperationSchema OperationSchema = new("IgnoreQueryParamsInResponse")
+        {
+            Service = Amazon.RestJsonProtocol.Internal.AmazonRestJsonProtocolServiceSchema.Service,
+            Input = ShapeSchema,
+            Output = Amazon.RestJsonProtocol.Model.IgnoreQueryParamsInResponseResponse.ShapeSchema,
+            Http = new("GET", "/IgnoreQueryParamsInResponse"),
+        };
     }
 }

@@ -32,7 +32,7 @@ namespace Amazon.RestJsonProtocol.Model
     /// <summary>
     /// Container for the parameters to the HttpRequestWithRegexLiteral operation.
     /// </summary>
-    public partial class HttpRequestWithRegexLiteralRequest : AmazonRestJsonProtocolRequest
+    public partial class HttpRequestWithRegexLiteralRequest : AmazonRestJsonProtocolRequest, Amazon.Runtime.Serde.ISerializableStruct
     {
         /// <summary>
         /// Gets and sets the property Str.
@@ -44,5 +44,40 @@ namespace Amazon.RestJsonProtocol.Model
         /// Checks to see if the Str property is set.
         /// </summary>
         internal bool IsSetStr() => this.Str != null;
+
+        internal static readonly Amazon.Runtime.Serde.Internal.StructureSchema ShapeSchema = new Amazon.Runtime.Serde.Internal.StructureSchema("HttpRequestWithRegexLiteralInput")
+        {
+            Create = static () => new HttpRequestWithRegexLiteralRequest(),
+            Members =
+            [
+                new("str", Amazon.Runtime.Serde.Internal.Prelude.String) { Required = true, PropertyName = "Str", Http = new() { Label = true } },
+            ],
+        };
+
+        Amazon.Runtime.Serde.Internal.StructureSchema Amazon.Runtime.Serde.ISerializableStruct.Schema => ShapeSchema;
+
+        void Amazon.Runtime.Serde.ISerializableStruct.Write(Amazon.Runtime.Serde.ShapeWriter writer)
+        {
+            if (IsSetStr())
+            {
+                writer.WriteString(ShapeSchema.Member(0), Str);
+            }
+        }
+
+        void Amazon.Runtime.Serde.ISerializableStruct.ReadMember(int index, Amazon.Runtime.Serde.ShapeReader reader)
+        {
+            switch (index)
+            {
+                case 0: Str = reader.ReadString(ShapeSchema.Member(0)); break;
+            }
+        }
+
+        internal static readonly Amazon.Runtime.Serde.Internal.OperationSchema OperationSchema = new("HttpRequestWithRegexLiteral")
+        {
+            Service = Amazon.RestJsonProtocol.Internal.AmazonRestJsonProtocolServiceSchema.Service,
+            Input = ShapeSchema,
+            Output = Amazon.RestJsonProtocol.Model.HttpRequestWithRegexLiteralResponse.ShapeSchema,
+            Http = new("GET", "/ReDosLiteral/{str}/(a+)+"),
+        };
     }
 }

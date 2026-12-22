@@ -110,6 +110,7 @@ public class ConfigWriterTests
     [Theory]
     [InlineData("Codegen/awsjson10-model.json", "AwsJson10Protocol")]
     [InlineData("Codegen/awsjson11-model.json", "AwsJson11Protocol")]
+    [InlineData("Auth/cognito-identity-model.json", "RestJson1Protocol")]
     public void ListedServiceDefaultsToItsProtocol(string model, string protocol)
     {
         var config = new ConfigWriter(TestModels.SchemaSerdeContext(model), Path.GetFileName(model), ServiceFileVersion).Write(TestContext.Current.CancellationToken);

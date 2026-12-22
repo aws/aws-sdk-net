@@ -48,7 +48,9 @@ namespace AWSSDK.ProtocolTests.RestJson
         [TestCategory("ProtocolTest")]
         [TestCategory("RequestTest")]
         [TestCategory("RestJson")]
-        public async Task RestJsonSparseListsSerializeNullRequest()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task RestJsonSparseListsSerializeNullRequest(bool useGeneratedMarshallers)
         {
             // Arrange
             var request = new SparseJsonListsRequest
@@ -75,7 +77,7 @@ namespace AWSSDK.ProtocolTests.RestJson
             {
                 ContentType = "application/json",
                 Body = Encoding.UTF8.GetBytes("{}"),
-            });
+            }, useGeneratedMarshallers);
 
             // Act
             await client.SparseJsonListsAsync(request).ConfigureAwait(false);
@@ -96,7 +98,9 @@ namespace AWSSDK.ProtocolTests.RestJson
         [TestCategory("ProtocolTest")]
         [TestCategory("ResponseTest")]
         [TestCategory("RestJson")]
-        public async Task RestJsonSparseListsSerializeNullResponse()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task RestJsonSparseListsSerializeNullResponse(bool useGeneratedMarshallers)
         {
             // Arrange
             var config = new AmazonRestJsonProtocolConfig
@@ -112,7 +116,7 @@ namespace AWSSDK.ProtocolTests.RestJson
                 Body = Encoding.ASCII.GetBytes("{\n    \"sparseStringList\": [\n        null,\n        \"hi\"\n    ],\n    \"sparseShortList\": [\n        null,\n        2\n    ]\n}"),
             };
             mockResponse.Headers["Content-Type"] = "application/json";
-            MockHttpClientUtils.InjectMockHttp(client, mockResponse);
+            MockHttpClientUtils.InjectMockHttp(client, mockResponse, useGeneratedMarshallers);
 
             // Act
             var actualResponse = await client.SparseJsonListsAsync(new SparseJsonListsRequest()).ConfigureAwait(false);

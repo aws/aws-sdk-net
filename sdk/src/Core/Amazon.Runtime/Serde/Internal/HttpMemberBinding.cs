@@ -48,6 +48,9 @@ namespace Amazon.Runtime.Serde.Internal
         /// <summary>The <c>httpResponseCode</c> trait: the member is the HTTP status code of a response.</summary>
         public bool ResponseCode { get; init; }
 
+        /// <summary>Read from a response's headers or status code, not its body.</summary>
+        internal bool BindsToResponseMessage => Header != null || PrefixHeaders != null || ResponseCode;
+
         /// <summary>The <c>hostLabel</c> trait: the member fills <c>{Name}</c> in the operation's host prefix, in addition to its own binding.</summary>
         public bool HostLabel { get; init; }
     }

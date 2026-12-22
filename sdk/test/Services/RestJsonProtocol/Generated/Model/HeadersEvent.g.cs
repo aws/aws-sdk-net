@@ -31,7 +31,7 @@ namespace Amazon.RestJsonProtocol.Model
 {
     /// <summary>
     /// </summary>
-    public partial class HeadersEvent : Amazon.Runtime.EventStreams.IEventStreamEvent
+    public partial class HeadersEvent : Amazon.Runtime.EventStreams.IEventStreamEvent, Amazon.Runtime.Serde.ISerializableStruct
     {
         /// <summary>
         /// Gets and sets the property BlobHeader.
@@ -112,5 +112,74 @@ namespace Amazon.RestJsonProtocol.Model
         /// Checks to see if the TimestampHeader property is set.
         /// </summary>
         internal bool IsSetTimestampHeader() => this.TimestampHeader.HasValue;
+
+        internal static readonly Amazon.Runtime.Serde.Internal.StructureSchema ShapeSchema = new Amazon.Runtime.Serde.Internal.StructureSchema("HeadersEvent")
+        {
+            Create = static () => new HeadersEvent(),
+            Members =
+            [
+                new("blobHeader", Amazon.Runtime.Serde.Internal.Prelude.Blob),
+                new("booleanHeader", Amazon.Runtime.Serde.Internal.Prelude.Boolean),
+                new("byteHeader", Amazon.Runtime.Serde.Internal.Prelude.Byte),
+                new("intHeader", Amazon.Runtime.Serde.Internal.Prelude.Integer),
+                new("longHeader", Amazon.Runtime.Serde.Internal.Prelude.Long),
+                new("shortHeader", Amazon.Runtime.Serde.Internal.Prelude.Short),
+                new("stringHeader", Amazon.Runtime.Serde.Internal.Prelude.String),
+                new("timestampHeader", Amazon.Runtime.Serde.Internal.Prelude.Timestamp) { TimestampFormat = Amazon.Runtime.Serde.TimestampFormat.DateTime },
+            ],
+        };
+
+        Amazon.Runtime.Serde.Internal.StructureSchema Amazon.Runtime.Serde.ISerializableStruct.Schema => ShapeSchema;
+
+        void Amazon.Runtime.Serde.ISerializableStruct.Write(Amazon.Runtime.Serde.ShapeWriter writer)
+        {
+            if (IsSetBlobHeader())
+            {
+                writer.WriteBlob(ShapeSchema.Member(0), BlobHeader);
+            }
+            if (IsSetBooleanHeader())
+            {
+                writer.WriteBoolean(ShapeSchema.Member(1), BooleanHeader.Value);
+            }
+            if (IsSetByteHeader())
+            {
+                writer.WriteByte(ShapeSchema.Member(2), ByteHeader.Value);
+            }
+            if (IsSetIntHeader())
+            {
+                writer.WriteInteger(ShapeSchema.Member(3), IntHeader.Value);
+            }
+            if (IsSetLongHeader())
+            {
+                writer.WriteLong(ShapeSchema.Member(4), LongHeader.Value);
+            }
+            if (IsSetShortHeader())
+            {
+                writer.WriteShort(ShapeSchema.Member(5), ShortHeader.Value);
+            }
+            if (IsSetStringHeader())
+            {
+                writer.WriteString(ShapeSchema.Member(6), StringHeader);
+            }
+            if (IsSetTimestampHeader())
+            {
+                writer.WriteTimestamp(ShapeSchema.Member(7), TimestampHeader.Value);
+            }
+        }
+
+        void Amazon.Runtime.Serde.ISerializableStruct.ReadMember(int index, Amazon.Runtime.Serde.ShapeReader reader)
+        {
+            switch (index)
+            {
+                case 0: BlobHeader = reader.ReadBlob(ShapeSchema.Member(0)); break;
+                case 1: BooleanHeader = reader.ReadBoolean(ShapeSchema.Member(1)); break;
+                case 2: ByteHeader = reader.ReadByte(ShapeSchema.Member(2)); break;
+                case 3: IntHeader = reader.ReadInteger(ShapeSchema.Member(3)); break;
+                case 4: LongHeader = reader.ReadLong(ShapeSchema.Member(4)); break;
+                case 5: ShortHeader = reader.ReadShort(ShapeSchema.Member(5)); break;
+                case 6: StringHeader = reader.ReadString(ShapeSchema.Member(6)); break;
+                case 7: TimestampHeader = reader.ReadTimestamp(ShapeSchema.Member(7)); break;
+            }
+        }
     }
 }

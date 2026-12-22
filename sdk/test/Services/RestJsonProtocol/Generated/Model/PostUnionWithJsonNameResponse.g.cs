@@ -32,7 +32,7 @@ namespace Amazon.RestJsonProtocol.Model
     /// <summary>
     /// This is the response object from the PostUnionWithJsonName operation.
     /// </summary>
-    public partial class PostUnionWithJsonNameResponse : AmazonWebServiceResponse
+    public partial class PostUnionWithJsonNameResponse : AmazonWebServiceResponse, Amazon.Runtime.Serde.ISerializableStruct
     {
         /// <summary>
         /// Gets and sets the property Value.
@@ -44,5 +44,32 @@ namespace Amazon.RestJsonProtocol.Model
         /// Checks to see if the Value property is set.
         /// </summary>
         internal bool IsSetValue() => this.Value != null;
+
+        internal static readonly Amazon.Runtime.Serde.Internal.StructureSchema ShapeSchema = new Amazon.Runtime.Serde.Internal.StructureSchema("PostUnionWithJsonNameOutput")
+        {
+            Create = static () => new PostUnionWithJsonNameResponse(),
+            Members =
+            [
+                new("value", Amazon.RestJsonProtocol.Model.UnionWithJsonName.ShapeSchema) { Required = true },
+            ],
+        };
+
+        Amazon.Runtime.Serde.Internal.StructureSchema Amazon.Runtime.Serde.ISerializableStruct.Schema => ShapeSchema;
+
+        void Amazon.Runtime.Serde.ISerializableStruct.Write(Amazon.Runtime.Serde.ShapeWriter writer)
+        {
+            if (IsSetValue())
+            {
+                writer.WriteStruct(ShapeSchema.Member(0), Value);
+            }
+        }
+
+        void Amazon.Runtime.Serde.ISerializableStruct.ReadMember(int index, Amazon.Runtime.Serde.ShapeReader reader)
+        {
+            switch (index)
+            {
+                case 0: Value = reader.ReadStruct<UnionWithJsonName>(ShapeSchema.Member(0)); break;
+            }
+        }
     }
 }

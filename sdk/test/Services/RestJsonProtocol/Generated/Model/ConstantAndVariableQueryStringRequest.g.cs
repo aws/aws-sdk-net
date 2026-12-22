@@ -35,7 +35,7 @@ namespace Amazon.RestJsonProtocol.Model
     /// query string parameters and variable parameters must both be serialized (implementations
     /// may need to merge them together).
     /// </summary>
-    public partial class ConstantAndVariableQueryStringRequest : AmazonRestJsonProtocolRequest
+    public partial class ConstantAndVariableQueryStringRequest : AmazonRestJsonProtocolRequest, Amazon.Runtime.Serde.ISerializableStruct
     {
         /// <summary>
         /// Gets and sets the property Baz.
@@ -56,5 +56,46 @@ namespace Amazon.RestJsonProtocol.Model
         /// Checks to see if the MaybeSet property is set.
         /// </summary>
         internal bool IsSetMaybeSet() => this.MaybeSet != null;
+
+        internal static readonly Amazon.Runtime.Serde.Internal.StructureSchema ShapeSchema = new Amazon.Runtime.Serde.Internal.StructureSchema("ConstantAndVariableQueryStringInput")
+        {
+            Create = static () => new ConstantAndVariableQueryStringRequest(),
+            Members =
+            [
+                new("baz", Amazon.Runtime.Serde.Internal.Prelude.String) { Http = new() { Query = "baz" } },
+                new("maybeSet", Amazon.Runtime.Serde.Internal.Prelude.String) { Http = new() { Query = "maybeSet" } },
+            ],
+        };
+
+        Amazon.Runtime.Serde.Internal.StructureSchema Amazon.Runtime.Serde.ISerializableStruct.Schema => ShapeSchema;
+
+        void Amazon.Runtime.Serde.ISerializableStruct.Write(Amazon.Runtime.Serde.ShapeWriter writer)
+        {
+            if (IsSetBaz())
+            {
+                writer.WriteString(ShapeSchema.Member(0), Baz);
+            }
+            if (IsSetMaybeSet())
+            {
+                writer.WriteString(ShapeSchema.Member(1), MaybeSet);
+            }
+        }
+
+        void Amazon.Runtime.Serde.ISerializableStruct.ReadMember(int index, Amazon.Runtime.Serde.ShapeReader reader)
+        {
+            switch (index)
+            {
+                case 0: Baz = reader.ReadString(ShapeSchema.Member(0)); break;
+                case 1: MaybeSet = reader.ReadString(ShapeSchema.Member(1)); break;
+            }
+        }
+
+        internal static readonly Amazon.Runtime.Serde.Internal.OperationSchema OperationSchema = new("ConstantAndVariableQueryString")
+        {
+            Service = Amazon.RestJsonProtocol.Internal.AmazonRestJsonProtocolServiceSchema.Service,
+            Input = ShapeSchema,
+            Output = Amazon.RestJsonProtocol.Model.ConstantAndVariableQueryStringResponse.ShapeSchema,
+            Http = new("GET", "/ConstantAndVariableQueryString?foo=bar"),
+        };
     }
 }

@@ -32,7 +32,7 @@ namespace Amazon.RestJsonProtocol.Model
     /// <summary>
     /// This is the response object from the HttpPayloadTraits operation.
     /// </summary>
-    public partial class HttpPayloadTraitsResponse : AmazonWebServiceResponse
+    public partial class HttpPayloadTraitsResponse : AmazonWebServiceResponse, Amazon.Runtime.Serde.ISerializableStruct
     {
         /// <summary>
         /// Gets and sets the property Blob.
@@ -53,5 +53,38 @@ namespace Amazon.RestJsonProtocol.Model
         /// Checks to see if the Foo property is set.
         /// </summary>
         internal bool IsSetFoo() => this.Foo != null;
+
+        internal static readonly Amazon.Runtime.Serde.Internal.StructureSchema ShapeSchema = new Amazon.Runtime.Serde.Internal.StructureSchema("HttpPayloadTraitsInputOutput")
+        {
+            Create = static () => new HttpPayloadTraitsResponse(),
+            Members =
+            [
+                new("blob", Amazon.Runtime.Serde.Internal.Prelude.Blob) { Http = new() { Payload = true } },
+                new("foo", Amazon.Runtime.Serde.Internal.Prelude.String) { Http = new() { Header = "X-Foo" } },
+            ],
+        };
+
+        Amazon.Runtime.Serde.Internal.StructureSchema Amazon.Runtime.Serde.ISerializableStruct.Schema => ShapeSchema;
+
+        void Amazon.Runtime.Serde.ISerializableStruct.Write(Amazon.Runtime.Serde.ShapeWriter writer)
+        {
+            if (IsSetBlob())
+            {
+                writer.WriteBlob(ShapeSchema.Member(0), Blob);
+            }
+            if (IsSetFoo())
+            {
+                writer.WriteString(ShapeSchema.Member(1), Foo);
+            }
+        }
+
+        void Amazon.Runtime.Serde.ISerializableStruct.ReadMember(int index, Amazon.Runtime.Serde.ShapeReader reader)
+        {
+            switch (index)
+            {
+                case 0: Blob = reader.ReadBlob(ShapeSchema.Member(0)); break;
+                case 1: Foo = reader.ReadString(ShapeSchema.Member(1)); break;
+            }
+        }
     }
 }

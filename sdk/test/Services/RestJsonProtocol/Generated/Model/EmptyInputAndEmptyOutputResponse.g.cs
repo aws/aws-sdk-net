@@ -32,7 +32,22 @@ namespace Amazon.RestJsonProtocol.Model
     /// <summary>
     /// This is the response object from the EmptyInputAndEmptyOutput operation.
     /// </summary>
-    public partial class EmptyInputAndEmptyOutputResponse : AmazonWebServiceResponse
+    public partial class EmptyInputAndEmptyOutputResponse : AmazonWebServiceResponse, Amazon.Runtime.Serde.ISerializableStruct
     {
+
+        internal static readonly Amazon.Runtime.Serde.Internal.StructureSchema ShapeSchema = new Amazon.Runtime.Serde.Internal.StructureSchema("EmptyInputAndEmptyOutputOutput")
+        {
+            Create = static () => new EmptyInputAndEmptyOutputResponse(),
+        };
+
+        Amazon.Runtime.Serde.Internal.StructureSchema Amazon.Runtime.Serde.ISerializableStruct.Schema => ShapeSchema;
+
+        void Amazon.Runtime.Serde.ISerializableStruct.Write(Amazon.Runtime.Serde.ShapeWriter writer)
+        {
+        }
+
+        void Amazon.Runtime.Serde.ISerializableStruct.ReadMember(int index, Amazon.Runtime.Serde.ShapeReader reader)
+        {
+        }
     }
 }

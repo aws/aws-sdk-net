@@ -33,7 +33,30 @@ namespace Amazon.RestJsonProtocol.Model
     /// Container for the parameters to the HttpPrefixHeadersInResponse operation. Clients
     /// that perform this test extract all headers from the response.
     /// </summary>
-    public partial class HttpPrefixHeadersInResponseRequest : AmazonRestJsonProtocolRequest
+    public partial class HttpPrefixHeadersInResponseRequest : AmazonRestJsonProtocolRequest, Amazon.Runtime.Serde.ISerializableStruct
     {
+
+        internal static readonly Amazon.Runtime.Serde.Internal.StructureSchema ShapeSchema = new Amazon.Runtime.Serde.Internal.StructureSchema("HttpPrefixHeadersInResponseInput")
+        {
+            Create = static () => new HttpPrefixHeadersInResponseRequest(),
+        };
+
+        Amazon.Runtime.Serde.Internal.StructureSchema Amazon.Runtime.Serde.ISerializableStruct.Schema => ShapeSchema;
+
+        void Amazon.Runtime.Serde.ISerializableStruct.Write(Amazon.Runtime.Serde.ShapeWriter writer)
+        {
+        }
+
+        void Amazon.Runtime.Serde.ISerializableStruct.ReadMember(int index, Amazon.Runtime.Serde.ShapeReader reader)
+        {
+        }
+
+        internal static readonly Amazon.Runtime.Serde.Internal.OperationSchema OperationSchema = new("HttpPrefixHeadersInResponse")
+        {
+            Service = Amazon.RestJsonProtocol.Internal.AmazonRestJsonProtocolServiceSchema.Service,
+            Input = ShapeSchema,
+            Output = Amazon.RestJsonProtocol.Model.HttpPrefixHeadersInResponseResponse.ShapeSchema,
+            Http = new("GET", "/HttpPrefixHeadersResponse"),
+        };
     }
 }

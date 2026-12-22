@@ -48,7 +48,9 @@ namespace AWSSDK.ProtocolTests.RestJson
         [TestCategory("ProtocolTest")]
         [TestCategory("RequestTest")]
         [TestCategory("RestJson")]
-        public async Task RestJsonHttpPayloadWithUnionRequest()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task RestJsonHttpPayloadWithUnionRequest(bool useGeneratedMarshallers)
         {
             // Arrange
             var request = new HttpPayloadWithUnionRequest
@@ -68,7 +70,7 @@ namespace AWSSDK.ProtocolTests.RestJson
             {
                 ContentType = "application/json",
                 Body = Encoding.UTF8.GetBytes("{}"),
-            });
+            }, useGeneratedMarshallers);
 
             // Act
             await client.HttpPayloadWithUnionAsync(request).ConfigureAwait(false);
@@ -90,7 +92,9 @@ namespace AWSSDK.ProtocolTests.RestJson
         [TestCategory("ProtocolTest")]
         [TestCategory("RequestTest")]
         [TestCategory("RestJson")]
-        public async Task RestJsonHttpPayloadWithUnsetUnionRequest()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task RestJsonHttpPayloadWithUnsetUnionRequest(bool useGeneratedMarshallers)
         {
             // Arrange
             var request = new HttpPayloadWithUnionRequest
@@ -107,7 +111,7 @@ namespace AWSSDK.ProtocolTests.RestJson
             {
                 ContentType = "application/json",
                 Body = Encoding.UTF8.GetBytes("{}"),
-            });
+            }, useGeneratedMarshallers);
 
             // Act
             await client.HttpPayloadWithUnionAsync(request).ConfigureAwait(false);
@@ -125,7 +129,9 @@ namespace AWSSDK.ProtocolTests.RestJson
         [TestCategory("ProtocolTest")]
         [TestCategory("ResponseTest")]
         [TestCategory("RestJson")]
-        public async Task RestJsonHttpPayloadWithUnionResponse()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task RestJsonHttpPayloadWithUnionResponse(bool useGeneratedMarshallers)
         {
             // Arrange
             var config = new AmazonRestJsonProtocolConfig
@@ -141,7 +147,7 @@ namespace AWSSDK.ProtocolTests.RestJson
                 Body = Encoding.ASCII.GetBytes("{\n    \"greeting\": \"hello\"\n}"),
             };
             mockResponse.Headers["Content-Type"] = "application/json";
-            MockHttpClientUtils.InjectMockHttp(client, mockResponse);
+            MockHttpClientUtils.InjectMockHttp(client, mockResponse, useGeneratedMarshallers);
 
             // Act
             var actualResponse = await client.HttpPayloadWithUnionAsync(new HttpPayloadWithUnionRequest()).ConfigureAwait(false);
@@ -164,7 +170,9 @@ namespace AWSSDK.ProtocolTests.RestJson
         [TestCategory("ProtocolTest")]
         [TestCategory("ResponseTest")]
         [TestCategory("RestJson")]
-        public async Task RestJsonHttpPayloadWithUnsetUnionResponse()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task RestJsonHttpPayloadWithUnsetUnionResponse(bool useGeneratedMarshallers)
         {
             // Arrange
             var config = new AmazonRestJsonProtocolConfig
@@ -180,7 +188,7 @@ namespace AWSSDK.ProtocolTests.RestJson
                 Body = Encoding.ASCII.GetBytes(""),
             };
             mockResponse.Headers["Content-Length"] = "0";
-            MockHttpClientUtils.InjectMockHttp(client, mockResponse);
+            MockHttpClientUtils.InjectMockHttp(client, mockResponse, useGeneratedMarshallers);
 
             // Act
             var actualResponse = await client.HttpPayloadWithUnionAsync(new HttpPayloadWithUnionRequest()).ConfigureAwait(false);

@@ -51,7 +51,9 @@ namespace AWSSDK.ProtocolTests.RestJson
         [TestCategory("ProtocolTest")]
         [TestCategory("ResponseTest")]
         [TestCategory("RestJson")]
-        public async Task RestJsonGreetingWithErrorsResponse()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task RestJsonGreetingWithErrorsResponse(bool useGeneratedMarshallers)
         {
             // Arrange
             var config = new AmazonRestJsonProtocolConfig
@@ -67,7 +69,7 @@ namespace AWSSDK.ProtocolTests.RestJson
                 Body = Encoding.ASCII.GetBytes("{}"),
             };
             mockResponse.Headers["X-Greeting"] = "Hello";
-            MockHttpClientUtils.InjectMockHttp(client, mockResponse);
+            MockHttpClientUtils.InjectMockHttp(client, mockResponse, useGeneratedMarshallers);
 
             // Act
             var actualResponse = await client.GreetingWithErrorsAsync(new GreetingWithErrorsRequest()).ConfigureAwait(false);
@@ -90,7 +92,9 @@ namespace AWSSDK.ProtocolTests.RestJson
         [TestCategory("ProtocolTest")]
         [TestCategory("ResponseTest")]
         [TestCategory("RestJson")]
-        public async Task RestJsonGreetingWithErrorsNoPayloadResponse()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task RestJsonGreetingWithErrorsNoPayloadResponse(bool useGeneratedMarshallers)
         {
             // Arrange
             var config = new AmazonRestJsonProtocolConfig
@@ -106,7 +110,7 @@ namespace AWSSDK.ProtocolTests.RestJson
                 Body = Encoding.ASCII.GetBytes(""),
             };
             mockResponse.Headers["X-Greeting"] = "Hello";
-            MockHttpClientUtils.InjectMockHttp(client, mockResponse);
+            MockHttpClientUtils.InjectMockHttp(client, mockResponse, useGeneratedMarshallers);
 
             // Act
             var actualResponse = await client.GreetingWithErrorsAsync(new GreetingWithErrorsRequest()).ConfigureAwait(false);
@@ -127,7 +131,9 @@ namespace AWSSDK.ProtocolTests.RestJson
         [TestCategory("ProtocolTest")]
         [TestCategory("ErrorTest")]
         [TestCategory("RestJson")]
-        public async Task RestJsonInvalidGreetingErrorErrorResponse()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task RestJsonInvalidGreetingErrorErrorResponse(bool useGeneratedMarshallers)
         {
             // Arrange
             var config = new AmazonRestJsonProtocolConfig
@@ -144,7 +150,7 @@ namespace AWSSDK.ProtocolTests.RestJson
             };
             mockResponse.Headers["Content-Type"] = "application/json";
             mockResponse.Headers["X-Amzn-Errortype"] = "InvalidGreeting";
-            MockHttpClientUtils.InjectMockHttp(client, mockResponse);
+            MockHttpClientUtils.InjectMockHttp(client, mockResponse, useGeneratedMarshallers);
 
             // Act
             var errorResponse = await Assert.ThrowsExactlyAsync<InvalidGreetingException>(() => client.GreetingWithErrorsAsync(new GreetingWithErrorsRequest())).ConfigureAwait(false);
@@ -160,7 +166,9 @@ namespace AWSSDK.ProtocolTests.RestJson
         [TestCategory("ProtocolTest")]
         [TestCategory("ErrorTest")]
         [TestCategory("RestJson")]
-        public async Task RestJsonComplexErrorWithNoMessageErrorResponse()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task RestJsonComplexErrorWithNoMessageErrorResponse(bool useGeneratedMarshallers)
         {
             // Arrange
             var config = new AmazonRestJsonProtocolConfig
@@ -178,7 +186,7 @@ namespace AWSSDK.ProtocolTests.RestJson
             mockResponse.Headers["Content-Type"] = "application/json";
             mockResponse.Headers["X-Amzn-Errortype"] = "ComplexError";
             mockResponse.Headers["X-Header"] = "Header";
-            MockHttpClientUtils.InjectMockHttp(client, mockResponse);
+            MockHttpClientUtils.InjectMockHttp(client, mockResponse, useGeneratedMarshallers);
 
             // Act
             var errorResponse = await Assert.ThrowsExactlyAsync<ComplexErrorException>(() => client.GreetingWithErrorsAsync(new GreetingWithErrorsRequest())).ConfigureAwait(false);
@@ -191,7 +199,9 @@ namespace AWSSDK.ProtocolTests.RestJson
         [TestCategory("ProtocolTest")]
         [TestCategory("ErrorTest")]
         [TestCategory("RestJson")]
-        public async Task RestJsonEmptyComplexErrorWithNoMessageErrorResponse()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task RestJsonEmptyComplexErrorWithNoMessageErrorResponse(bool useGeneratedMarshallers)
         {
             // Arrange
             var config = new AmazonRestJsonProtocolConfig
@@ -208,7 +218,7 @@ namespace AWSSDK.ProtocolTests.RestJson
             };
             mockResponse.Headers["Content-Type"] = "application/json";
             mockResponse.Headers["X-Amzn-Errortype"] = "ComplexError";
-            MockHttpClientUtils.InjectMockHttp(client, mockResponse);
+            MockHttpClientUtils.InjectMockHttp(client, mockResponse, useGeneratedMarshallers);
 
             // Act
             var errorResponse = await Assert.ThrowsExactlyAsync<ComplexErrorException>(() => client.GreetingWithErrorsAsync(new GreetingWithErrorsRequest())).ConfigureAwait(false);
@@ -225,7 +235,9 @@ namespace AWSSDK.ProtocolTests.RestJson
         [TestCategory("ProtocolTest")]
         [TestCategory("ErrorTest")]
         [TestCategory("RestJson")]
-        public async Task RestJsonFooErrorUsingXAmznErrorTypeErrorResponse()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task RestJsonFooErrorUsingXAmznErrorTypeErrorResponse(bool useGeneratedMarshallers)
         {
             // Arrange
             var config = new AmazonRestJsonProtocolConfig
@@ -241,7 +253,7 @@ namespace AWSSDK.ProtocolTests.RestJson
                 Body = Encoding.ASCII.GetBytes(""),
             };
             mockResponse.Headers["X-Amzn-Errortype"] = "FooError";
-            MockHttpClientUtils.InjectMockHttp(client, mockResponse);
+            MockHttpClientUtils.InjectMockHttp(client, mockResponse, useGeneratedMarshallers);
 
             // Act
             var errorResponse = await Assert.ThrowsExactlyAsync<FooErrorException>(() => client.GreetingWithErrorsAsync(new GreetingWithErrorsRequest())).ConfigureAwait(false);
@@ -262,7 +274,9 @@ namespace AWSSDK.ProtocolTests.RestJson
         [TestCategory("ProtocolTest")]
         [TestCategory("ErrorTest")]
         [TestCategory("RestJson")]
-        public async Task RestJsonFooErrorUsingXAmznErrorTypeWithUriErrorResponse()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task RestJsonFooErrorUsingXAmznErrorTypeWithUriErrorResponse(bool useGeneratedMarshallers)
         {
             // Arrange
             var config = new AmazonRestJsonProtocolConfig
@@ -278,7 +292,7 @@ namespace AWSSDK.ProtocolTests.RestJson
                 Body = Encoding.ASCII.GetBytes(""),
             };
             mockResponse.Headers["X-Amzn-Errortype"] = "FooError:http://internal.amazon.com/coral/com.amazon.coral.validate/";
-            MockHttpClientUtils.InjectMockHttp(client, mockResponse);
+            MockHttpClientUtils.InjectMockHttp(client, mockResponse, useGeneratedMarshallers);
 
             // Act
             var errorResponse = await Assert.ThrowsExactlyAsync<FooErrorException>(() => client.GreetingWithErrorsAsync(new GreetingWithErrorsRequest())).ConfigureAwait(false);
@@ -296,7 +310,9 @@ namespace AWSSDK.ProtocolTests.RestJson
         [TestCategory("ProtocolTest")]
         [TestCategory("ErrorTest")]
         [TestCategory("RestJson")]
-        public async Task RestJsonFooErrorUsingXAmznErrorTypeWithUriAndNamespaceErrorResponse()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task RestJsonFooErrorUsingXAmznErrorTypeWithUriAndNamespaceErrorResponse(bool useGeneratedMarshallers)
         {
             // Arrange
             var config = new AmazonRestJsonProtocolConfig
@@ -312,7 +328,7 @@ namespace AWSSDK.ProtocolTests.RestJson
                 Body = Encoding.ASCII.GetBytes(""),
             };
             mockResponse.Headers["X-Amzn-Errortype"] = "aws.protocoltests.restjson#FooError:http://internal.amazon.com/coral/com.amazon.coral.validate/";
-            MockHttpClientUtils.InjectMockHttp(client, mockResponse);
+            MockHttpClientUtils.InjectMockHttp(client, mockResponse, useGeneratedMarshallers);
 
             // Act
             var errorResponse = await Assert.ThrowsExactlyAsync<FooErrorException>(() => client.GreetingWithErrorsAsync(new GreetingWithErrorsRequest())).ConfigureAwait(false);
@@ -329,7 +345,9 @@ namespace AWSSDK.ProtocolTests.RestJson
         [TestCategory("ProtocolTest")]
         [TestCategory("ErrorTest")]
         [TestCategory("RestJson")]
-        public async Task RestJsonFooErrorUsingXAmznErrorTypeWithUriAndDifferentNamespaceErrorResponse()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task RestJsonFooErrorUsingXAmznErrorTypeWithUriAndDifferentNamespaceErrorResponse(bool useGeneratedMarshallers)
         {
             // Arrange
             var config = new AmazonRestJsonProtocolConfig
@@ -345,7 +363,7 @@ namespace AWSSDK.ProtocolTests.RestJson
                 Body = Encoding.ASCII.GetBytes(""),
             };
             mockResponse.Headers["X-Amzn-Errortype"] = "aws.different.namespace#FooError:http://internal.amazon.com/coral/com.amazon.coral.validate/";
-            MockHttpClientUtils.InjectMockHttp(client, mockResponse);
+            MockHttpClientUtils.InjectMockHttp(client, mockResponse, useGeneratedMarshallers);
 
             // Act
             var errorResponse = await Assert.ThrowsExactlyAsync<FooErrorException>(() => client.GreetingWithErrorsAsync(new GreetingWithErrorsRequest())).ConfigureAwait(false);
@@ -365,7 +383,9 @@ namespace AWSSDK.ProtocolTests.RestJson
         [TestCategory("ProtocolTest")]
         [TestCategory("ErrorTest")]
         [TestCategory("RestJson")]
-        public async Task RestJsonFooErrorUsingCodeErrorResponse()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task RestJsonFooErrorUsingCodeErrorResponse(bool useGeneratedMarshallers)
         {
             // Arrange
             var config = new AmazonRestJsonProtocolConfig
@@ -381,7 +401,7 @@ namespace AWSSDK.ProtocolTests.RestJson
                 Body = Encoding.ASCII.GetBytes("{\n    \"code\": \"FooError\"\n}"),
             };
             mockResponse.Headers["Content-Type"] = "application/json";
-            MockHttpClientUtils.InjectMockHttp(client, mockResponse);
+            MockHttpClientUtils.InjectMockHttp(client, mockResponse, useGeneratedMarshallers);
 
             // Act
             var errorResponse = await Assert.ThrowsExactlyAsync<FooErrorException>(() => client.GreetingWithErrorsAsync(new GreetingWithErrorsRequest())).ConfigureAwait(false);
@@ -399,7 +419,9 @@ namespace AWSSDK.ProtocolTests.RestJson
         [TestCategory("ProtocolTest")]
         [TestCategory("ErrorTest")]
         [TestCategory("RestJson")]
-        public async Task RestJsonFooErrorUsingCodeAndNamespaceErrorResponse()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task RestJsonFooErrorUsingCodeAndNamespaceErrorResponse(bool useGeneratedMarshallers)
         {
             // Arrange
             var config = new AmazonRestJsonProtocolConfig
@@ -415,7 +437,7 @@ namespace AWSSDK.ProtocolTests.RestJson
                 Body = Encoding.ASCII.GetBytes("{\n    \"code\": \"aws.protocoltests.restjson#FooError\"\n}"),
             };
             mockResponse.Headers["Content-Type"] = "application/json";
-            MockHttpClientUtils.InjectMockHttp(client, mockResponse);
+            MockHttpClientUtils.InjectMockHttp(client, mockResponse, useGeneratedMarshallers);
 
             // Act
             var errorResponse = await Assert.ThrowsExactlyAsync<FooErrorException>(() => client.GreetingWithErrorsAsync(new GreetingWithErrorsRequest())).ConfigureAwait(false);
@@ -435,7 +457,9 @@ namespace AWSSDK.ProtocolTests.RestJson
         [TestCategory("ProtocolTest")]
         [TestCategory("ErrorTest")]
         [TestCategory("RestJson")]
-        public async Task RestJsonFooErrorUsingCodeUriAndNamespaceErrorResponse()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task RestJsonFooErrorUsingCodeUriAndNamespaceErrorResponse(bool useGeneratedMarshallers)
         {
             // Arrange
             var config = new AmazonRestJsonProtocolConfig
@@ -451,7 +475,7 @@ namespace AWSSDK.ProtocolTests.RestJson
                 Body = Encoding.ASCII.GetBytes("{\n    \"code\": \"aws.protocoltests.restjson#FooError:http://internal.amazon.com/coral/com.amazon.coral.validate/\"\n}"),
             };
             mockResponse.Headers["Content-Type"] = "application/json";
-            MockHttpClientUtils.InjectMockHttp(client, mockResponse);
+            MockHttpClientUtils.InjectMockHttp(client, mockResponse, useGeneratedMarshallers);
 
             // Act
             var errorResponse = await Assert.ThrowsExactlyAsync<FooErrorException>(() => client.GreetingWithErrorsAsync(new GreetingWithErrorsRequest())).ConfigureAwait(false);
@@ -467,7 +491,9 @@ namespace AWSSDK.ProtocolTests.RestJson
         [TestCategory("ProtocolTest")]
         [TestCategory("ErrorTest")]
         [TestCategory("RestJson")]
-        public async Task RestJsonFooErrorWithDunderTypeErrorResponse()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task RestJsonFooErrorWithDunderTypeErrorResponse(bool useGeneratedMarshallers)
         {
             // Arrange
             var config = new AmazonRestJsonProtocolConfig
@@ -483,7 +509,7 @@ namespace AWSSDK.ProtocolTests.RestJson
                 Body = Encoding.ASCII.GetBytes("{\n    \"__type\": \"FooError\"\n}"),
             };
             mockResponse.Headers["Content-Type"] = "application/json";
-            MockHttpClientUtils.InjectMockHttp(client, mockResponse);
+            MockHttpClientUtils.InjectMockHttp(client, mockResponse, useGeneratedMarshallers);
 
             // Act
             var errorResponse = await Assert.ThrowsExactlyAsync<FooErrorException>(() => client.GreetingWithErrorsAsync(new GreetingWithErrorsRequest())).ConfigureAwait(false);
@@ -501,7 +527,9 @@ namespace AWSSDK.ProtocolTests.RestJson
         [TestCategory("ProtocolTest")]
         [TestCategory("ErrorTest")]
         [TestCategory("RestJson")]
-        public async Task RestJsonFooErrorWithDunderTypeAndNamespaceErrorResponse()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task RestJsonFooErrorWithDunderTypeAndNamespaceErrorResponse(bool useGeneratedMarshallers)
         {
             // Arrange
             var config = new AmazonRestJsonProtocolConfig
@@ -517,7 +545,7 @@ namespace AWSSDK.ProtocolTests.RestJson
                 Body = Encoding.ASCII.GetBytes("{\n    \"__type\": \"aws.protocoltests.restjson#FooError\"\n}"),
             };
             mockResponse.Headers["Content-Type"] = "application/json";
-            MockHttpClientUtils.InjectMockHttp(client, mockResponse);
+            MockHttpClientUtils.InjectMockHttp(client, mockResponse, useGeneratedMarshallers);
 
             // Act
             var errorResponse = await Assert.ThrowsExactlyAsync<FooErrorException>(() => client.GreetingWithErrorsAsync(new GreetingWithErrorsRequest())).ConfigureAwait(false);
@@ -537,7 +565,9 @@ namespace AWSSDK.ProtocolTests.RestJson
         [TestCategory("ProtocolTest")]
         [TestCategory("ErrorTest")]
         [TestCategory("RestJson")]
-        public async Task RestJsonFooErrorWithDunderTypeUriAndNamespaceErrorResponse()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task RestJsonFooErrorWithDunderTypeUriAndNamespaceErrorResponse(bool useGeneratedMarshallers)
         {
             // Arrange
             var config = new AmazonRestJsonProtocolConfig
@@ -553,7 +583,7 @@ namespace AWSSDK.ProtocolTests.RestJson
                 Body = Encoding.ASCII.GetBytes("{\n    \"__type\": \"aws.protocoltests.restjson#FooError:http://internal.amazon.com/coral/com.amazon.coral.validate/\"\n}"),
             };
             mockResponse.Headers["Content-Type"] = "application/json";
-            MockHttpClientUtils.InjectMockHttp(client, mockResponse);
+            MockHttpClientUtils.InjectMockHttp(client, mockResponse, useGeneratedMarshallers);
 
             // Act
             var errorResponse = await Assert.ThrowsExactlyAsync<FooErrorException>(() => client.GreetingWithErrorsAsync(new GreetingWithErrorsRequest())).ConfigureAwait(false);
@@ -573,7 +603,9 @@ namespace AWSSDK.ProtocolTests.RestJson
         [TestCategory("ProtocolTest")]
         [TestCategory("ErrorTest")]
         [TestCategory("RestJson")]
-        public async Task RestJsonFooErrorWithNestedTypePropertyErrorResponse()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task RestJsonFooErrorWithNestedTypePropertyErrorResponse(bool useGeneratedMarshallers)
         {
             // Arrange
             var config = new AmazonRestJsonProtocolConfig
@@ -589,7 +621,7 @@ namespace AWSSDK.ProtocolTests.RestJson
                 Body = Encoding.ASCII.GetBytes("{\n    \"__type\": \"aws.protocoltests.restjson#FooError\",\n    \"ErrorDetails\": [\n      {\n          \"__type\": \"com.amazon.internal#ErrorDetails\",\n          \"reason\": \"Some reason\"\n      }\n    ]\n}"),
             };
             mockResponse.Headers["Content-Type"] = "application/json";
-            MockHttpClientUtils.InjectMockHttp(client, mockResponse);
+            MockHttpClientUtils.InjectMockHttp(client, mockResponse, useGeneratedMarshallers);
 
             // Act
             var errorResponse = await Assert.ThrowsExactlyAsync<FooErrorException>(() => client.GreetingWithErrorsAsync(new GreetingWithErrorsRequest())).ConfigureAwait(false);

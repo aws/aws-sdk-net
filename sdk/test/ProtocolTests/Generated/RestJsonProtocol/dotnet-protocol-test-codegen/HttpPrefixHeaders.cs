@@ -48,7 +48,9 @@ namespace AWSSDK.ProtocolTests.RestJson
         [TestCategory("ProtocolTest")]
         [TestCategory("RequestTest")]
         [TestCategory("RestJson")]
-        public async Task RestJsonHttpPrefixHeadersArePresentRequest()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task RestJsonHttpPrefixHeadersArePresentRequest(bool useGeneratedMarshallers)
         {
             // Arrange
             var request = new HttpPrefixHeadersRequest
@@ -72,7 +74,7 @@ namespace AWSSDK.ProtocolTests.RestJson
             {
                 ContentType = "application/json",
                 Body = Encoding.UTF8.GetBytes("{}"),
-            });
+            }, useGeneratedMarshallers);
 
             // Act
             await client.HttpPrefixHeadersAsync(request).ConfigureAwait(false);
@@ -93,7 +95,9 @@ namespace AWSSDK.ProtocolTests.RestJson
         [TestCategory("ProtocolTest")]
         [TestCategory("RequestTest")]
         [TestCategory("RestJson")]
-        public async Task RestJsonHttpPrefixHeadersAreNotPresentRequest()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task RestJsonHttpPrefixHeadersAreNotPresentRequest(bool useGeneratedMarshallers)
         {
             // Arrange
             var request = new HttpPrefixHeadersRequest
@@ -115,7 +119,7 @@ namespace AWSSDK.ProtocolTests.RestJson
             {
                 ContentType = "application/json",
                 Body = Encoding.UTF8.GetBytes("{}"),
-            });
+            }, useGeneratedMarshallers);
 
             // Act
             await client.HttpPrefixHeadersAsync(request).ConfigureAwait(false);
@@ -134,7 +138,9 @@ namespace AWSSDK.ProtocolTests.RestJson
         [TestCategory("ProtocolTest")]
         [TestCategory("RequestTest")]
         [TestCategory("RestJson")]
-        public async Task RestJsonHttpPrefixEmptyHeadersRequest()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task RestJsonHttpPrefixEmptyHeadersRequest(bool useGeneratedMarshallers)
         {
             // Arrange
             var request = new HttpPrefixHeadersRequest
@@ -156,7 +162,7 @@ namespace AWSSDK.ProtocolTests.RestJson
             {
                 ContentType = "application/json",
                 Body = Encoding.UTF8.GetBytes("{}"),
-            });
+            }, useGeneratedMarshallers);
 
             // Act
             await client.HttpPrefixHeadersAsync(request).ConfigureAwait(false);
@@ -175,7 +181,9 @@ namespace AWSSDK.ProtocolTests.RestJson
         [TestCategory("ProtocolTest")]
         [TestCategory("ResponseTest")]
         [TestCategory("RestJson")]
-        public async Task RestJsonHttpPrefixHeadersArePresentResponse()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task RestJsonHttpPrefixHeadersArePresentResponse(bool useGeneratedMarshallers)
         {
             // Arrange
             var config = new AmazonRestJsonProtocolConfig
@@ -193,7 +201,7 @@ namespace AWSSDK.ProtocolTests.RestJson
             mockResponse.Headers["x-foo"] = "Foo";
             mockResponse.Headers["x-foo-abc"] = "Abc value";
             mockResponse.Headers["x-foo-def"] = "Def value";
-            MockHttpClientUtils.InjectMockHttp(client, mockResponse);
+            MockHttpClientUtils.InjectMockHttp(client, mockResponse, useGeneratedMarshallers);
 
             // Act
             var actualResponse = await client.HttpPrefixHeadersAsync(new HttpPrefixHeadersRequest()).ConfigureAwait(false);

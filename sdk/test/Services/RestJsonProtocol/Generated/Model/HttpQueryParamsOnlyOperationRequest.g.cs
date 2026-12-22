@@ -33,7 +33,7 @@ namespace Amazon.RestJsonProtocol.Model
     /// Container for the parameters to the HttpQueryParamsOnlyOperation operation. This example
     /// tests httpQueryParams when no other query parameters exist.
     /// </summary>
-    public partial class HttpQueryParamsOnlyOperationRequest : AmazonRestJsonProtocolRequest
+    public partial class HttpQueryParamsOnlyOperationRequest : AmazonRestJsonProtocolRequest, Amazon.Runtime.Serde.ISerializableStruct
     {
         /// <summary>
         /// Gets and sets the property QueryMap.
@@ -50,5 +50,40 @@ namespace Amazon.RestJsonProtocol.Model
         /// Checks to see if the QueryMap property is set.
         /// </summary>
         internal bool IsSetQueryMap() => this.QueryMap != null && (this.QueryMap.Count > 0 || !AWSConfigs.InitializeCollections);
+
+        internal static readonly Amazon.Runtime.Serde.Internal.StructureSchema ShapeSchema = new Amazon.Runtime.Serde.Internal.StructureSchema("HttpQueryParamsOnlyInput")
+        {
+            Create = static () => new HttpQueryParamsOnlyOperationRequest(),
+            Members =
+            [
+                new("queryMap", new Amazon.Runtime.Serde.Internal.MapSchema<string>("QueryMap", Amazon.Runtime.Serde.Internal.Prelude.String)) { Http = new() { QueryParams = true } },
+            ],
+        };
+
+        Amazon.Runtime.Serde.Internal.StructureSchema Amazon.Runtime.Serde.ISerializableStruct.Schema => ShapeSchema;
+
+        void Amazon.Runtime.Serde.ISerializableStruct.Write(Amazon.Runtime.Serde.ShapeWriter writer)
+        {
+            if (IsSetQueryMap())
+            {
+                writer.WriteStringMap(ShapeSchema.Member(0), QueryMap);
+            }
+        }
+
+        void Amazon.Runtime.Serde.ISerializableStruct.ReadMember(int index, Amazon.Runtime.Serde.ShapeReader reader)
+        {
+            switch (index)
+            {
+                case 0: QueryMap = reader.ReadMap<string>(ShapeSchema.Member(0)); break;
+            }
+        }
+
+        internal static readonly Amazon.Runtime.Serde.Internal.OperationSchema OperationSchema = new("HttpQueryParamsOnlyOperation")
+        {
+            Service = Amazon.RestJsonProtocol.Internal.AmazonRestJsonProtocolServiceSchema.Service,
+            Input = ShapeSchema,
+            Output = Amazon.RestJsonProtocol.Model.HttpQueryParamsOnlyOperationResponse.ShapeSchema,
+            Http = new("GET", "/http-query-params-only"),
+        };
     }
 }

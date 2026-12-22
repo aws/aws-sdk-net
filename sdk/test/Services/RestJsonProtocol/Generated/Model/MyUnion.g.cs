@@ -32,7 +32,7 @@ namespace Amazon.RestJsonProtocol.Model
     /// <summary>
     /// A union with a representative set of types for members.
     /// </summary>
-    public partial class MyUnion
+    public partial class MyUnion : Amazon.Runtime.Serde.ISerializableStruct
     {
         /// <summary>
         /// Gets and sets the property BlobValue.
@@ -155,5 +155,92 @@ namespace Amazon.RestJsonProtocol.Model
         /// Checks to see if the UnionValue property is set.
         /// </summary>
         internal bool IsSetUnionValue() => this.UnionValue != null;
+
+        internal static readonly Amazon.Runtime.Serde.Internal.StructureSchema ShapeSchema = new Amazon.Runtime.Serde.Internal.UnionSchema("MyUnion")
+        {
+            Create = static () => new MyUnion(),
+            Members =
+            [
+                new("blobValue", Amazon.Runtime.Serde.Internal.Prelude.Blob),
+                new("booleanValue", Amazon.Runtime.Serde.Internal.Prelude.Boolean),
+                new("enumValue", Amazon.Runtime.Serde.Internal.Prelude.String),
+                new("listValue", new Amazon.Runtime.Serde.Internal.ListSchema<string>("StringList", Amazon.Runtime.Serde.Internal.Prelude.String)),
+                new("mapValue", new Amazon.Runtime.Serde.Internal.MapSchema<string>("StringMap", Amazon.Runtime.Serde.Internal.Prelude.String)),
+                new("numberValue", Amazon.Runtime.Serde.Internal.Prelude.Integer),
+                new("renamedStructureValue", Amazon.RestJsonProtocol.Model.RenamedGreeting.ShapeSchema),
+                new("stringValue", Amazon.Runtime.Serde.Internal.Prelude.String),
+                new("structureValue", Amazon.RestJsonProtocol.Model.GreetingStruct.ShapeSchema),
+                new("timestampValue", Amazon.Runtime.Serde.Internal.Prelude.Timestamp),
+                new("unionValue", Amazon.RestJsonProtocol.Model.NestedUnion.ShapeSchema),
+            ],
+        };
+
+        Amazon.Runtime.Serde.Internal.StructureSchema Amazon.Runtime.Serde.ISerializableStruct.Schema => ShapeSchema;
+
+        void Amazon.Runtime.Serde.ISerializableStruct.Write(Amazon.Runtime.Serde.ShapeWriter writer)
+        {
+            if (IsSetBlobValue())
+            {
+                writer.WriteBlob(ShapeSchema.Member(0), BlobValue);
+            }
+            if (IsSetBooleanValue())
+            {
+                writer.WriteBoolean(ShapeSchema.Member(1), BooleanValue.Value);
+            }
+            if (IsSetEnumValue())
+            {
+                writer.WriteString(ShapeSchema.Member(2), EnumValue);
+            }
+            if (IsSetListValue())
+            {
+                writer.WriteStringList(ShapeSchema.Member(3), ListValue);
+            }
+            if (IsSetMapValue())
+            {
+                writer.WriteStringMap(ShapeSchema.Member(4), MapValue);
+            }
+            if (IsSetNumberValue())
+            {
+                writer.WriteInteger(ShapeSchema.Member(5), NumberValue.Value);
+            }
+            if (IsSetRenamedStructureValue())
+            {
+                writer.WriteStruct(ShapeSchema.Member(6), RenamedStructureValue);
+            }
+            if (IsSetStringValue())
+            {
+                writer.WriteString(ShapeSchema.Member(7), StringValue);
+            }
+            if (IsSetStructureValue())
+            {
+                writer.WriteStruct(ShapeSchema.Member(8), StructureValue);
+            }
+            if (IsSetTimestampValue())
+            {
+                writer.WriteTimestamp(ShapeSchema.Member(9), TimestampValue.Value);
+            }
+            if (IsSetUnionValue())
+            {
+                writer.WriteStruct(ShapeSchema.Member(10), UnionValue);
+            }
+        }
+
+        void Amazon.Runtime.Serde.ISerializableStruct.ReadMember(int index, Amazon.Runtime.Serde.ShapeReader reader)
+        {
+            switch (index)
+            {
+                case 0: BlobValue = reader.ReadBlob(ShapeSchema.Member(0)); break;
+                case 1: BooleanValue = reader.ReadBoolean(ShapeSchema.Member(1)); break;
+                case 2: EnumValue = reader.ReadString(ShapeSchema.Member(2)); break;
+                case 3: ListValue = reader.ReadList<string>(ShapeSchema.Member(3)); break;
+                case 4: MapValue = reader.ReadMap<string>(ShapeSchema.Member(4)); break;
+                case 5: NumberValue = reader.ReadInteger(ShapeSchema.Member(5)); break;
+                case 6: RenamedStructureValue = reader.ReadStruct<RenamedGreeting>(ShapeSchema.Member(6)); break;
+                case 7: StringValue = reader.ReadString(ShapeSchema.Member(7)); break;
+                case 8: StructureValue = reader.ReadStruct<GreetingStruct>(ShapeSchema.Member(8)); break;
+                case 9: TimestampValue = reader.ReadTimestamp(ShapeSchema.Member(9)); break;
+                case 10: UnionValue = reader.ReadStruct<NestedUnion>(ShapeSchema.Member(10)); break;
+            }
+        }
     }
 }

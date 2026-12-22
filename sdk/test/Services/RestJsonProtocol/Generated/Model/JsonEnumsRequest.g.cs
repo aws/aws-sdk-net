@@ -33,7 +33,7 @@ namespace Amazon.RestJsonProtocol.Model
     /// Container for the parameters to the JsonEnums operation. This example serializes enums
     /// as top level properties, in lists, sets, and maps.
     /// </summary>
-    public partial class JsonEnumsRequest : AmazonRestJsonProtocolRequest
+    public partial class JsonEnumsRequest : AmazonRestJsonProtocolRequest, Amazon.Runtime.Serde.ISerializableStruct
     {
         /// <summary>
         /// Gets and sets the property FooEnum1.
@@ -112,5 +112,70 @@ namespace Amazon.RestJsonProtocol.Model
         /// Checks to see if the FooEnumSet property is set.
         /// </summary>
         internal bool IsSetFooEnumSet() => this.FooEnumSet != null && (this.FooEnumSet.Count > 0 || !AWSConfigs.InitializeCollections);
+
+        internal static readonly Amazon.Runtime.Serde.Internal.StructureSchema ShapeSchema = new Amazon.Runtime.Serde.Internal.StructureSchema("JsonEnumsInputOutput")
+        {
+            Create = static () => new JsonEnumsRequest(),
+            Members =
+            [
+                new("fooEnum1", Amazon.Runtime.Serde.Internal.Prelude.String),
+                new("fooEnum2", Amazon.Runtime.Serde.Internal.Prelude.String),
+                new("fooEnum3", Amazon.Runtime.Serde.Internal.Prelude.String),
+                new("fooEnumList", new Amazon.Runtime.Serde.Internal.ListSchema<string>("FooEnumList", Amazon.Runtime.Serde.Internal.Prelude.String)),
+                new("fooEnumMap", new Amazon.Runtime.Serde.Internal.MapSchema<string>("FooEnumMap", Amazon.Runtime.Serde.Internal.Prelude.String)),
+                new("fooEnumSet", new Amazon.Runtime.Serde.Internal.ListSchema<string>("FooEnumSet", Amazon.Runtime.Serde.Internal.Prelude.String)),
+            ],
+        };
+
+        Amazon.Runtime.Serde.Internal.StructureSchema Amazon.Runtime.Serde.ISerializableStruct.Schema => ShapeSchema;
+
+        void Amazon.Runtime.Serde.ISerializableStruct.Write(Amazon.Runtime.Serde.ShapeWriter writer)
+        {
+            if (IsSetFooEnum1())
+            {
+                writer.WriteString(ShapeSchema.Member(0), FooEnum1);
+            }
+            if (IsSetFooEnum2())
+            {
+                writer.WriteString(ShapeSchema.Member(1), FooEnum2);
+            }
+            if (IsSetFooEnum3())
+            {
+                writer.WriteString(ShapeSchema.Member(2), FooEnum3);
+            }
+            if (IsSetFooEnumList())
+            {
+                writer.WriteStringList(ShapeSchema.Member(3), FooEnumList);
+            }
+            if (IsSetFooEnumMap())
+            {
+                writer.WriteStringMap(ShapeSchema.Member(4), FooEnumMap);
+            }
+            if (IsSetFooEnumSet())
+            {
+                writer.WriteStringList(ShapeSchema.Member(5), FooEnumSet);
+            }
+        }
+
+        void Amazon.Runtime.Serde.ISerializableStruct.ReadMember(int index, Amazon.Runtime.Serde.ShapeReader reader)
+        {
+            switch (index)
+            {
+                case 0: FooEnum1 = reader.ReadString(ShapeSchema.Member(0)); break;
+                case 1: FooEnum2 = reader.ReadString(ShapeSchema.Member(1)); break;
+                case 2: FooEnum3 = reader.ReadString(ShapeSchema.Member(2)); break;
+                case 3: FooEnumList = reader.ReadList<string>(ShapeSchema.Member(3)); break;
+                case 4: FooEnumMap = reader.ReadMap<string>(ShapeSchema.Member(4)); break;
+                case 5: FooEnumSet = reader.ReadList<string>(ShapeSchema.Member(5)); break;
+            }
+        }
+
+        internal static readonly Amazon.Runtime.Serde.Internal.OperationSchema OperationSchema = new("JsonEnums")
+        {
+            Service = Amazon.RestJsonProtocol.Internal.AmazonRestJsonProtocolServiceSchema.Service,
+            Input = ShapeSchema,
+            Output = Amazon.RestJsonProtocol.Model.JsonEnumsResponse.ShapeSchema,
+            Http = new("PUT", "/JsonEnums"),
+        };
     }
 }

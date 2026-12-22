@@ -32,7 +32,7 @@ namespace Amazon.RestJsonProtocol.Model
     /// <summary>
     /// This is the response object from the TimestampFormatHeaders operation.
     /// </summary>
-    public partial class TimestampFormatHeadersResponse : AmazonWebServiceResponse
+    public partial class TimestampFormatHeadersResponse : AmazonWebServiceResponse, Amazon.Runtime.Serde.ISerializableStruct
     {
         /// <summary>
         /// Gets and sets the property DefaultFormat.
@@ -103,5 +103,68 @@ namespace Amazon.RestJsonProtocol.Model
         /// Checks to see if the TargetHttpDate property is set.
         /// </summary>
         internal bool IsSetTargetHttpDate() => this.TargetHttpDate.HasValue;
+
+        internal static readonly Amazon.Runtime.Serde.Internal.StructureSchema ShapeSchema = new Amazon.Runtime.Serde.Internal.StructureSchema("TimestampFormatHeadersIO")
+        {
+            Create = static () => new TimestampFormatHeadersResponse(),
+            Members =
+            [
+                new("defaultFormat", Amazon.Runtime.Serde.Internal.Prelude.Timestamp) { Http = new() { Header = "X-defaultFormat" } },
+                new("memberDateTime", Amazon.Runtime.Serde.Internal.Prelude.Timestamp) { TimestampFormat = Amazon.Runtime.Serde.TimestampFormat.DateTime, Http = new() { Header = "X-memberDateTime" } },
+                new("memberEpochSeconds", Amazon.Runtime.Serde.Internal.Prelude.Timestamp) { TimestampFormat = Amazon.Runtime.Serde.TimestampFormat.EpochSeconds, Http = new() { Header = "X-memberEpochSeconds" } },
+                new("memberHttpDate", Amazon.Runtime.Serde.Internal.Prelude.Timestamp) { TimestampFormat = Amazon.Runtime.Serde.TimestampFormat.HttpDate, Http = new() { Header = "X-memberHttpDate" } },
+                new("targetDateTime", Amazon.Runtime.Serde.Internal.Prelude.Timestamp) { TimestampFormat = Amazon.Runtime.Serde.TimestampFormat.DateTime, Http = new() { Header = "X-targetDateTime" } },
+                new("targetEpochSeconds", Amazon.Runtime.Serde.Internal.Prelude.Timestamp) { TimestampFormat = Amazon.Runtime.Serde.TimestampFormat.EpochSeconds, Http = new() { Header = "X-targetEpochSeconds" } },
+                new("targetHttpDate", Amazon.Runtime.Serde.Internal.Prelude.Timestamp) { TimestampFormat = Amazon.Runtime.Serde.TimestampFormat.HttpDate, Http = new() { Header = "X-targetHttpDate" } },
+            ],
+        };
+
+        Amazon.Runtime.Serde.Internal.StructureSchema Amazon.Runtime.Serde.ISerializableStruct.Schema => ShapeSchema;
+
+        void Amazon.Runtime.Serde.ISerializableStruct.Write(Amazon.Runtime.Serde.ShapeWriter writer)
+        {
+            if (IsSetDefaultFormat())
+            {
+                writer.WriteTimestamp(ShapeSchema.Member(0), DefaultFormat.Value);
+            }
+            if (IsSetMemberDateTime())
+            {
+                writer.WriteTimestamp(ShapeSchema.Member(1), MemberDateTime.Value);
+            }
+            if (IsSetMemberEpochSeconds())
+            {
+                writer.WriteTimestamp(ShapeSchema.Member(2), MemberEpochSeconds.Value);
+            }
+            if (IsSetMemberHttpDate())
+            {
+                writer.WriteTimestamp(ShapeSchema.Member(3), MemberHttpDate.Value);
+            }
+            if (IsSetTargetDateTime())
+            {
+                writer.WriteTimestamp(ShapeSchema.Member(4), TargetDateTime.Value);
+            }
+            if (IsSetTargetEpochSeconds())
+            {
+                writer.WriteTimestamp(ShapeSchema.Member(5), TargetEpochSeconds.Value);
+            }
+            if (IsSetTargetHttpDate())
+            {
+                writer.WriteTimestamp(ShapeSchema.Member(6), TargetHttpDate.Value);
+            }
+        }
+
+        void Amazon.Runtime.Serde.ISerializableStruct.ReadMember(int index, Amazon.Runtime.Serde.ShapeReader reader)
+        {
+            switch (index)
+            {
+                case 0: DefaultFormat = reader.ReadTimestamp(ShapeSchema.Member(0)); break;
+                case 1: MemberDateTime = reader.ReadTimestamp(ShapeSchema.Member(1)); break;
+                case 2: MemberEpochSeconds = reader.ReadTimestamp(ShapeSchema.Member(2)); break;
+                case 3: MemberHttpDate = reader.ReadTimestamp(ShapeSchema.Member(3)); break;
+                case 4: TargetDateTime = reader.ReadTimestamp(ShapeSchema.Member(4)); break;
+                case 5: TargetEpochSeconds = reader.ReadTimestamp(ShapeSchema.Member(5)); break;
+                case 6: TargetHttpDate = reader.ReadTimestamp(ShapeSchema.Member(6)); break;
+            }
+        }
     }
 }

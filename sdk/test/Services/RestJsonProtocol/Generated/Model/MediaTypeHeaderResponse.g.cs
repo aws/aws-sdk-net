@@ -32,7 +32,7 @@ namespace Amazon.RestJsonProtocol.Model
     /// <summary>
     /// This is the response object from the MediaTypeHeader operation.
     /// </summary>
-    public partial class MediaTypeHeaderResponse : AmazonWebServiceResponse
+    public partial class MediaTypeHeaderResponse : AmazonWebServiceResponse, Amazon.Runtime.Serde.ISerializableStruct
     {
         /// <summary>
         /// Gets and sets the property Json.
@@ -43,5 +43,32 @@ namespace Amazon.RestJsonProtocol.Model
         /// Checks to see if the Json property is set.
         /// </summary>
         internal bool IsSetJson() => this.Json != null;
+
+        internal static readonly Amazon.Runtime.Serde.Internal.StructureSchema ShapeSchema = new Amazon.Runtime.Serde.Internal.StructureSchema("MediaTypeHeaderOutput")
+        {
+            Create = static () => new MediaTypeHeaderResponse(),
+            Members =
+            [
+                new("json", Amazon.Runtime.Serde.Internal.Prelude.String) { MediaType = "application/json", Http = new() { Header = "X-Json" } },
+            ],
+        };
+
+        Amazon.Runtime.Serde.Internal.StructureSchema Amazon.Runtime.Serde.ISerializableStruct.Schema => ShapeSchema;
+
+        void Amazon.Runtime.Serde.ISerializableStruct.Write(Amazon.Runtime.Serde.ShapeWriter writer)
+        {
+            if (IsSetJson())
+            {
+                writer.WriteString(ShapeSchema.Member(0), Json);
+            }
+        }
+
+        void Amazon.Runtime.Serde.ISerializableStruct.ReadMember(int index, Amazon.Runtime.Serde.ShapeReader reader)
+        {
+            switch (index)
+            {
+                case 0: Json = reader.ReadString(ShapeSchema.Member(0)); break;
+            }
+        }
     }
 }

@@ -35,7 +35,7 @@ namespace Amazon.RestJsonProtocol.Model
     /// we do not attach a body or related headers (Content-Type) to a POST operation with
     /// no modeled payload.
     /// </summary>
-    public partial class TestPostNoPayloadRequest : AmazonRestJsonProtocolRequest
+    public partial class TestPostNoPayloadRequest : AmazonRestJsonProtocolRequest, Amazon.Runtime.Serde.ISerializableStruct
     {
         /// <summary>
         /// Gets and sets the property TestId.
@@ -46,5 +46,40 @@ namespace Amazon.RestJsonProtocol.Model
         /// Checks to see if the TestId property is set.
         /// </summary>
         internal bool IsSetTestId() => this.TestId != null;
+
+        internal static readonly Amazon.Runtime.Serde.Internal.StructureSchema ShapeSchema = new Amazon.Runtime.Serde.Internal.StructureSchema("TestNoPayloadInputOutput")
+        {
+            Create = static () => new TestPostNoPayloadRequest(),
+            Members =
+            [
+                new("testId", Amazon.Runtime.Serde.Internal.Prelude.String) { Http = new() { Header = "X-Amz-Test-Id" } },
+            ],
+        };
+
+        Amazon.Runtime.Serde.Internal.StructureSchema Amazon.Runtime.Serde.ISerializableStruct.Schema => ShapeSchema;
+
+        void Amazon.Runtime.Serde.ISerializableStruct.Write(Amazon.Runtime.Serde.ShapeWriter writer)
+        {
+            if (IsSetTestId())
+            {
+                writer.WriteString(ShapeSchema.Member(0), TestId);
+            }
+        }
+
+        void Amazon.Runtime.Serde.ISerializableStruct.ReadMember(int index, Amazon.Runtime.Serde.ShapeReader reader)
+        {
+            switch (index)
+            {
+                case 0: TestId = reader.ReadString(ShapeSchema.Member(0)); break;
+            }
+        }
+
+        internal static readonly Amazon.Runtime.Serde.Internal.OperationSchema OperationSchema = new("TestPostNoPayload")
+        {
+            Service = Amazon.RestJsonProtocol.Internal.AmazonRestJsonProtocolServiceSchema.Service,
+            Input = ShapeSchema,
+            Output = Amazon.RestJsonProtocol.Model.TestPostNoPayloadResponse.ShapeSchema,
+            Http = new("POST", "/no_payload"),
+        };
     }
 }

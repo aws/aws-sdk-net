@@ -26,6 +26,7 @@ namespace Amazon.Runtime.Serde.Codecs.Json
     {
         private readonly TimestampFormat _defaultTimestampFormat;
         private readonly bool _useJsonName;
+        private readonly bool _skipsResponseBoundMembers;
 
         /// <param name="options">The codec's settings; null for the defaults.</param>
         public JsonCodec(JsonCodecOptions options = null)
@@ -33,6 +34,7 @@ namespace Amazon.Runtime.Serde.Codecs.Json
             options = options ?? new JsonCodecOptions();
             _defaultTimestampFormat = options.DefaultTimestampFormat;
             _useJsonName = options.UseJsonName;
+            _skipsResponseBoundMembers = options.SkipsResponseBoundMembers;
         }
 
         public override ShapeWriter CreateWriter(IBufferWriter<byte> output)
@@ -50,10 +52,13 @@ namespace Amazon.Runtime.Serde.Codecs.Json
             return CreateReader(input, JsonConstants.JsonMaxDepth);
         }
 
-        /// <summary>A reader that allows <paramref name="maxDepth"/> levels of nesting, for a client's <c>JsonMaxDepth</c>.</summary>
-        internal ShapeReader CreateReader(Stream input, int maxDepth)
+        /// <summary>
+        /// A reader that allows <paramref name="maxDepth"/> levels of nesting, for a client's <c>JsonMaxDepth</c>. A
+        /// <paramref name="payload"/> body is an <c>httpPayload</c> member's structure, so every member is read from it.
+        /// </summary>
+        internal ShapeReader CreateReader(Stream input, int maxDepth, bool payload = false)
         {
-            return new JsonShapeReader(input, maxDepth, _defaultTimestampFormat, _useJsonName);
+            return new JsonShapeReader(input, maxDepth, _defaultTimestampFormat, _useJsonName, _skipsResponseBoundMembers && !payload);
         }
     }
 }

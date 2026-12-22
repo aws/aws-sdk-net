@@ -35,7 +35,7 @@ namespace Amazon.RestJsonProtocol.Model
 #if !NETSTANDARD
     [Serializable]
 #endif
-    public partial class InvalidGreetingException : AmazonRestJsonProtocolException
+    public partial class InvalidGreetingException : AmazonRestJsonProtocolException, Amazon.Runtime.Serde.ISerializableStruct
     {
         /// <summary>
         /// Default constructor for InvalidGreetingException
@@ -97,5 +97,20 @@ namespace Amazon.RestJsonProtocol.Model
             base.GetObjectData(info, context);
         }
 #endif
+
+        internal static readonly Amazon.Runtime.Serde.Internal.ErrorSchema ShapeSchema = new("InvalidGreeting", static response => new InvalidGreetingException(response.Message, response.InnerException, response.Type, response.Code, response.RequestId, response.StatusCode))
+        {
+            HttpError = 400,
+        };
+
+        Amazon.Runtime.Serde.Internal.StructureSchema Amazon.Runtime.Serde.ISerializableStruct.Schema => ShapeSchema;
+
+        void Amazon.Runtime.Serde.ISerializableStruct.Write(Amazon.Runtime.Serde.ShapeWriter writer)
+        {
+        }
+
+        void Amazon.Runtime.Serde.ISerializableStruct.ReadMember(int index, Amazon.Runtime.Serde.ShapeReader reader)
+        {
+        }
     }
 }

@@ -32,7 +32,7 @@ namespace Amazon.RestJsonProtocol.Model
     /// <summary>
     /// This is the response object from the JsonTimestamps operation.
     /// </summary>
-    public partial class JsonTimestampsResponse : AmazonWebServiceResponse
+    public partial class JsonTimestampsResponse : AmazonWebServiceResponse, Amazon.Runtime.Serde.ISerializableStruct
     {
         /// <summary>
         /// Gets and sets the property DateTime.
@@ -103,5 +103,68 @@ namespace Amazon.RestJsonProtocol.Model
         /// Checks to see if the Normal property is set.
         /// </summary>
         internal bool IsSetNormal() => this.Normal.HasValue;
+
+        internal static readonly Amazon.Runtime.Serde.Internal.StructureSchema ShapeSchema = new Amazon.Runtime.Serde.Internal.StructureSchema("JsonTimestampsInputOutput")
+        {
+            Create = static () => new JsonTimestampsResponse(),
+            Members =
+            [
+                new("dateTime", Amazon.Runtime.Serde.Internal.Prelude.Timestamp) { TimestampFormat = Amazon.Runtime.Serde.TimestampFormat.DateTime },
+                new("dateTimeOnTarget", Amazon.Runtime.Serde.Internal.Prelude.Timestamp) { TimestampFormat = Amazon.Runtime.Serde.TimestampFormat.DateTime },
+                new("epochSeconds", Amazon.Runtime.Serde.Internal.Prelude.Timestamp) { TimestampFormat = Amazon.Runtime.Serde.TimestampFormat.EpochSeconds },
+                new("epochSecondsOnTarget", Amazon.Runtime.Serde.Internal.Prelude.Timestamp) { TimestampFormat = Amazon.Runtime.Serde.TimestampFormat.EpochSeconds },
+                new("httpDate", Amazon.Runtime.Serde.Internal.Prelude.Timestamp) { TimestampFormat = Amazon.Runtime.Serde.TimestampFormat.HttpDate },
+                new("httpDateOnTarget", Amazon.Runtime.Serde.Internal.Prelude.Timestamp) { TimestampFormat = Amazon.Runtime.Serde.TimestampFormat.HttpDate },
+                new("normal", Amazon.Runtime.Serde.Internal.Prelude.Timestamp),
+            ],
+        };
+
+        Amazon.Runtime.Serde.Internal.StructureSchema Amazon.Runtime.Serde.ISerializableStruct.Schema => ShapeSchema;
+
+        void Amazon.Runtime.Serde.ISerializableStruct.Write(Amazon.Runtime.Serde.ShapeWriter writer)
+        {
+            if (IsSetDateTime())
+            {
+                writer.WriteTimestamp(ShapeSchema.Member(0), DateTime.Value);
+            }
+            if (IsSetDateTimeOnTarget())
+            {
+                writer.WriteTimestamp(ShapeSchema.Member(1), DateTimeOnTarget.Value);
+            }
+            if (IsSetEpochSeconds())
+            {
+                writer.WriteTimestamp(ShapeSchema.Member(2), EpochSeconds.Value);
+            }
+            if (IsSetEpochSecondsOnTarget())
+            {
+                writer.WriteTimestamp(ShapeSchema.Member(3), EpochSecondsOnTarget.Value);
+            }
+            if (IsSetHttpDate())
+            {
+                writer.WriteTimestamp(ShapeSchema.Member(4), HttpDate.Value);
+            }
+            if (IsSetHttpDateOnTarget())
+            {
+                writer.WriteTimestamp(ShapeSchema.Member(5), HttpDateOnTarget.Value);
+            }
+            if (IsSetNormal())
+            {
+                writer.WriteTimestamp(ShapeSchema.Member(6), Normal.Value);
+            }
+        }
+
+        void Amazon.Runtime.Serde.ISerializableStruct.ReadMember(int index, Amazon.Runtime.Serde.ShapeReader reader)
+        {
+            switch (index)
+            {
+                case 0: DateTime = reader.ReadTimestamp(ShapeSchema.Member(0)); break;
+                case 1: DateTimeOnTarget = reader.ReadTimestamp(ShapeSchema.Member(1)); break;
+                case 2: EpochSeconds = reader.ReadTimestamp(ShapeSchema.Member(2)); break;
+                case 3: EpochSecondsOnTarget = reader.ReadTimestamp(ShapeSchema.Member(3)); break;
+                case 4: HttpDate = reader.ReadTimestamp(ShapeSchema.Member(4)); break;
+                case 5: HttpDateOnTarget = reader.ReadTimestamp(ShapeSchema.Member(5)); break;
+                case 6: Normal = reader.ReadTimestamp(ShapeSchema.Member(6)); break;
+            }
+        }
     }
 }

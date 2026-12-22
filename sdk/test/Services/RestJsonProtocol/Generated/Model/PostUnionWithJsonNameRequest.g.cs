@@ -33,7 +33,7 @@ namespace Amazon.RestJsonProtocol.Model
     /// Container for the parameters to the PostUnionWithJsonName operation. This operation
     /// defines a union that uses jsonName on some members.
     /// </summary>
-    public partial class PostUnionWithJsonNameRequest : AmazonRestJsonProtocolRequest
+    public partial class PostUnionWithJsonNameRequest : AmazonRestJsonProtocolRequest, Amazon.Runtime.Serde.ISerializableStruct
     {
         /// <summary>
         /// Gets and sets the property Value.
@@ -44,5 +44,40 @@ namespace Amazon.RestJsonProtocol.Model
         /// Checks to see if the Value property is set.
         /// </summary>
         internal bool IsSetValue() => this.Value != null;
+
+        internal static readonly Amazon.Runtime.Serde.Internal.StructureSchema ShapeSchema = new Amazon.Runtime.Serde.Internal.StructureSchema("PostUnionWithJsonNameInput")
+        {
+            Create = static () => new PostUnionWithJsonNameRequest(),
+            Members =
+            [
+                new("value", Amazon.RestJsonProtocol.Model.UnionWithJsonName.ShapeSchema),
+            ],
+        };
+
+        Amazon.Runtime.Serde.Internal.StructureSchema Amazon.Runtime.Serde.ISerializableStruct.Schema => ShapeSchema;
+
+        void Amazon.Runtime.Serde.ISerializableStruct.Write(Amazon.Runtime.Serde.ShapeWriter writer)
+        {
+            if (IsSetValue())
+            {
+                writer.WriteStruct(ShapeSchema.Member(0), Value);
+            }
+        }
+
+        void Amazon.Runtime.Serde.ISerializableStruct.ReadMember(int index, Amazon.Runtime.Serde.ShapeReader reader)
+        {
+            switch (index)
+            {
+                case 0: Value = reader.ReadStruct<UnionWithJsonName>(ShapeSchema.Member(0)); break;
+            }
+        }
+
+        internal static readonly Amazon.Runtime.Serde.Internal.OperationSchema OperationSchema = new("PostUnionWithJsonName")
+        {
+            Service = Amazon.RestJsonProtocol.Internal.AmazonRestJsonProtocolServiceSchema.Service,
+            Input = ShapeSchema,
+            Output = Amazon.RestJsonProtocol.Model.PostUnionWithJsonNameResponse.ShapeSchema,
+            Http = new("POST", "/PostUnionWithJsonName"),
+        };
     }
 }

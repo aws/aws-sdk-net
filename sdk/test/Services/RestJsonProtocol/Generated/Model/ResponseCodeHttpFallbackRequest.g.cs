@@ -32,7 +32,30 @@ namespace Amazon.RestJsonProtocol.Model
     /// <summary>
     /// Container for the parameters to the ResponseCodeHttpFallback operation.
     /// </summary>
-    public partial class ResponseCodeHttpFallbackRequest : AmazonRestJsonProtocolRequest
+    public partial class ResponseCodeHttpFallbackRequest : AmazonRestJsonProtocolRequest, Amazon.Runtime.Serde.ISerializableStruct
     {
+
+        internal static readonly Amazon.Runtime.Serde.Internal.StructureSchema ShapeSchema = new Amazon.Runtime.Serde.Internal.StructureSchema("ResponseCodeHttpFallbackInputOutput")
+        {
+            Create = static () => new ResponseCodeHttpFallbackRequest(),
+        };
+
+        Amazon.Runtime.Serde.Internal.StructureSchema Amazon.Runtime.Serde.ISerializableStruct.Schema => ShapeSchema;
+
+        void Amazon.Runtime.Serde.ISerializableStruct.Write(Amazon.Runtime.Serde.ShapeWriter writer)
+        {
+        }
+
+        void Amazon.Runtime.Serde.ISerializableStruct.ReadMember(int index, Amazon.Runtime.Serde.ShapeReader reader)
+        {
+        }
+
+        internal static readonly Amazon.Runtime.Serde.Internal.OperationSchema OperationSchema = new("ResponseCodeHttpFallback")
+        {
+            Service = Amazon.RestJsonProtocol.Internal.AmazonRestJsonProtocolServiceSchema.Service,
+            Input = ShapeSchema,
+            Output = Amazon.RestJsonProtocol.Model.ResponseCodeHttpFallbackResponse.ShapeSchema,
+            Http = new("GET", "/responseCodeHttpFallback", 201),
+        };
     }
 }

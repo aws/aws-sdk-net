@@ -75,6 +75,9 @@ namespace Amazon.Runtime.Internal.Transform
             return string.Empty;
         }
 
+        /// <summary>The response's headers by name, case-insensitive, with the value <see cref="GetHeaderValue"/> returns.</summary>
+        internal Dictionary<string, string> HeaderValues => _headers;
+
         public bool IsHeaderPresent(string headerName)
         {
             return headerName != null && _headers.ContainsKey(headerName);

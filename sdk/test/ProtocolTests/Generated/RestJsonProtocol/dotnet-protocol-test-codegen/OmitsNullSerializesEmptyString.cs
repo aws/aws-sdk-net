@@ -47,7 +47,9 @@ namespace AWSSDK.ProtocolTests.RestJson
         [TestCategory("ProtocolTest")]
         [TestCategory("RequestTest")]
         [TestCategory("RestJson")]
-        public async Task RestJsonOmitsNullQueryRequest()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task RestJsonOmitsNullQueryRequest(bool useGeneratedMarshallers)
         {
             // Arrange
             var request = new OmitsNullSerializesEmptyStringRequest
@@ -65,7 +67,7 @@ namespace AWSSDK.ProtocolTests.RestJson
             {
                 ContentType = "application/json",
                 Body = Encoding.UTF8.GetBytes("{}"),
-            });
+            }, useGeneratedMarshallers);
 
             // Act
             await client.OmitsNullSerializesEmptyStringAsync(request).ConfigureAwait(false);
@@ -83,7 +85,9 @@ namespace AWSSDK.ProtocolTests.RestJson
         [TestCategory("ProtocolTest")]
         [TestCategory("RequestTest")]
         [TestCategory("RestJson")]
-        public async Task RestJsonSerializesEmptyQueryValueRequest()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task RestJsonSerializesEmptyQueryValueRequest(bool useGeneratedMarshallers)
         {
             // Arrange
             var request = new OmitsNullSerializesEmptyStringRequest
@@ -101,7 +105,7 @@ namespace AWSSDK.ProtocolTests.RestJson
             {
                 ContentType = "application/json",
                 Body = Encoding.UTF8.GetBytes("{}"),
-            });
+            }, useGeneratedMarshallers);
 
             // Act
             await client.OmitsNullSerializesEmptyStringAsync(request).ConfigureAwait(false);

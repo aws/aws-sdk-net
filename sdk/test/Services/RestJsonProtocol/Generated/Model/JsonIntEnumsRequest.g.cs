@@ -33,7 +33,7 @@ namespace Amazon.RestJsonProtocol.Model
     /// Container for the parameters to the JsonIntEnums operation. This example serializes
     /// intEnums as top level properties, in lists, sets, and maps.
     /// </summary>
-    public partial class JsonIntEnumsRequest : AmazonRestJsonProtocolRequest
+    public partial class JsonIntEnumsRequest : AmazonRestJsonProtocolRequest, Amazon.Runtime.Serde.ISerializableStruct
     {
         /// <summary>
         /// Gets and sets the property IntegerEnum1.
@@ -112,5 +112,89 @@ namespace Amazon.RestJsonProtocol.Model
         /// Checks to see if the IntegerEnumSet property is set.
         /// </summary>
         internal bool IsSetIntegerEnumSet() => this.IntegerEnumSet != null && (this.IntegerEnumSet.Count > 0 || !AWSConfigs.InitializeCollections);
+
+        internal static readonly Amazon.Runtime.Serde.Internal.StructureSchema ShapeSchema = new Amazon.Runtime.Serde.Internal.StructureSchema("JsonIntEnumsInputOutput")
+        {
+            Create = static () => new JsonIntEnumsRequest(),
+            Members =
+            [
+                new("integerEnum1", Amazon.Runtime.Serde.Internal.Prelude.Integer),
+                new("integerEnum2", Amazon.Runtime.Serde.Internal.Prelude.Integer),
+                new("integerEnum3", Amazon.Runtime.Serde.Internal.Prelude.Integer),
+                new("integerEnumList", new Amazon.Runtime.Serde.Internal.ListSchema<int>("IntegerEnumList", Amazon.Runtime.Serde.Internal.Prelude.Integer)),
+                new("integerEnumMap", new Amazon.Runtime.Serde.Internal.MapSchema<int>("IntegerEnumMap", Amazon.Runtime.Serde.Internal.Prelude.Integer)),
+                new("integerEnumSet", new Amazon.Runtime.Serde.Internal.ListSchema<int>("IntegerEnumSet", Amazon.Runtime.Serde.Internal.Prelude.Integer)),
+            ],
+        };
+
+        Amazon.Runtime.Serde.Internal.StructureSchema Amazon.Runtime.Serde.ISerializableStruct.Schema => ShapeSchema;
+
+        void Amazon.Runtime.Serde.ISerializableStruct.Write(Amazon.Runtime.Serde.ShapeWriter writer)
+        {
+            if (IsSetIntegerEnum1())
+            {
+                writer.WriteInteger(ShapeSchema.Member(0), IntegerEnum1.Value);
+            }
+            if (IsSetIntegerEnum2())
+            {
+                writer.WriteInteger(ShapeSchema.Member(1), IntegerEnum2.Value);
+            }
+            if (IsSetIntegerEnum3())
+            {
+                writer.WriteInteger(ShapeSchema.Member(2), IntegerEnum3.Value);
+            }
+            if (IsSetIntegerEnumList())
+            {
+                var element0 = ShapeSchema.Member(3).ListMember;
+                writer.WriteStartList(ShapeSchema.Member(3), IntegerEnumList.Count);
+                foreach (var item0 in IntegerEnumList)
+                {
+                    writer.WriteInteger(element0, item0);
+                }
+                writer.WriteEndList();
+            }
+            if (IsSetIntegerEnumMap())
+            {
+                var value0 = ShapeSchema.Member(4).MapValue;
+                writer.WriteStartMap(ShapeSchema.Member(4), IntegerEnumMap.Count);
+                foreach (var entry0 in IntegerEnumMap)
+                {
+                    writer.WriteKey(entry0.Key);
+                    writer.WriteInteger(value0, entry0.Value);
+                }
+                writer.WriteEndMap();
+            }
+            if (IsSetIntegerEnumSet())
+            {
+                var element0 = ShapeSchema.Member(5).ListMember;
+                writer.WriteStartList(ShapeSchema.Member(5), IntegerEnumSet.Count);
+                foreach (var item0 in IntegerEnumSet)
+                {
+                    writer.WriteInteger(element0, item0);
+                }
+                writer.WriteEndList();
+            }
+        }
+
+        void Amazon.Runtime.Serde.ISerializableStruct.ReadMember(int index, Amazon.Runtime.Serde.ShapeReader reader)
+        {
+            switch (index)
+            {
+                case 0: IntegerEnum1 = reader.ReadInteger(ShapeSchema.Member(0)); break;
+                case 1: IntegerEnum2 = reader.ReadInteger(ShapeSchema.Member(1)); break;
+                case 2: IntegerEnum3 = reader.ReadInteger(ShapeSchema.Member(2)); break;
+                case 3: IntegerEnumList = reader.ReadList<int>(ShapeSchema.Member(3)); break;
+                case 4: IntegerEnumMap = reader.ReadMap<int>(ShapeSchema.Member(4)); break;
+                case 5: IntegerEnumSet = reader.ReadList<int>(ShapeSchema.Member(5)); break;
+            }
+        }
+
+        internal static readonly Amazon.Runtime.Serde.Internal.OperationSchema OperationSchema = new("JsonIntEnums")
+        {
+            Service = Amazon.RestJsonProtocol.Internal.AmazonRestJsonProtocolServiceSchema.Service,
+            Input = ShapeSchema,
+            Output = Amazon.RestJsonProtocol.Model.JsonIntEnumsResponse.ShapeSchema,
+            Http = new("PUT", "/JsonIntEnums"),
+        };
     }
 }

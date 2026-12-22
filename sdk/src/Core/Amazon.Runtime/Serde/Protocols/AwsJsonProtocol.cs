@@ -47,46 +47,25 @@ namespace Amazon.Runtime.Serde.Protocols
             if (!(request is ISerializableStruct input))
                 throw new AmazonClientException($"{request.GetType().Name} does not carry a schema.");
 
-            IRequest httpRequest = new DefaultRequest(request, operation.Service.ServiceName);
-#if NET8_0_OR_GREATER
-            if (operation.RequiresHttp2)
-                httpRequest.HttpProtocolVersion = System.Net.HttpVersion.Version20;
-#endif
-            if (operation.RequestCompression != CompressionEncodingAlgorithm.NONE)
-                CompressionAlgorithmUtils.SetCompressionAlgorithm(httpRequest, operation.RequestCompression);
-            httpRequest.Headers["X-Amz-Target"] = operation.AwsJsonTarget;
-            httpRequest.Headers["Content-Type"] = _contentType;
-            httpRequest.Headers[HeaderKeys.XAmzApiVersion] = operation.Service.Version;
-            if (operation.Service.AwsQueryCompatible)
-                httpRequest.Headers[HeaderKeys.XAmzQueryMode] = "true";
-            httpRequest.HttpMethod = "POST";
-            httpRequest.ResourcePath = "/";
-            // Before the body, so an invalid host label throws before a buffer is rented.
-            var values = TraitMemberValues(operation, request);
-            ApplyChecksum(operation, httpRequest, values);
-            ApplyHostPrefix(operation, httpRequest, values);
-#if !NETFRAMEWORK
-            // Most request bodies fit in 4 KB, so the buffer is rented once instead of growing from 256 bytes.
-            var content = new PooledContentStream(4096);
-            httpRequest.ContentStream = content;
-            using (var writer = Codec.CreateWriter(content.BufferWriter))
+            var httpRequest = CreateRequest(operation, request);
+            try
             {
-                writer.WriteStruct(null, input);
-                writer.Flush();
+                httpRequest.Headers["X-Amz-Target"] = operation.AwsJsonTarget;
+                httpRequest.Headers["Content-Type"] = _contentType;
+                if (operation.Service.AwsQueryCompatible)
+                    httpRequest.Headers[HeaderKeys.XAmzQueryMode] = "true";
+                httpRequest.HttpMethod = "POST";
+                httpRequest.ResourcePath = "/";
+                // Before the body, so an invalid host label throws before a buffer is rented.
+                ApplyOperationTraits(operation, httpRequest, TraitMemberValues(operation, request), hasBody: true);
+                WriteBody(httpRequest, Codec, input, static (writer, value) => writer.WriteStruct(null, value));
             }
-#else
-            using (var content = new MemoryStream())
+            catch
             {
-                using (var writer = Codec.CreateWriter(content))
-                {
-                    writer.WriteStruct(null, input);
-                    writer.Flush();
-                }
-                httpRequest.Content = content.ToArray();
+                // Returns the body buffer rented by a request that is never sent.
+                httpRequest.Dispose();
+                throw;
             }
-#endif
-            if (operation.UnsignedPayload)
-                httpRequest.DisablePayloadSigning = true;
             return httpRequest;
         }
 
@@ -104,7 +83,7 @@ namespace Amazon.Runtime.Serde.Protocols
             {
                 if (!Codec.CreateReader(json.Stream, json.JsonMaxDepth).TryReadInto(output))
                 {
-                    throw new AmazonClientException("The response body is empty or null, but the operation has output members.");
+                    throw new AmazonClientException("The response body is empty, but the operation has output members.");
                 }
             }
             catch (Exception e)

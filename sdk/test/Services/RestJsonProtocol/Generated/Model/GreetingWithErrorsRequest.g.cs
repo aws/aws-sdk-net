@@ -36,7 +36,32 @@ namespace Amazon.RestJsonProtocol.Model
     /// must be able to successfully take a response and properly (de)serialize successful
     /// and error responses based on the the presence of the
     /// </summary>
-    public partial class GreetingWithErrorsRequest : AmazonRestJsonProtocolRequest
+    public partial class GreetingWithErrorsRequest : AmazonRestJsonProtocolRequest, Amazon.Runtime.Serde.ISerializableStruct
     {
+
+        internal static readonly Amazon.Runtime.Serde.Internal.StructureSchema ShapeSchema = new Amazon.Runtime.Serde.Internal.StructureSchema("Unit")
+        {
+            Create = static () => new GreetingWithErrorsRequest(),
+            Namespace = "smithy.api",
+        };
+
+        Amazon.Runtime.Serde.Internal.StructureSchema Amazon.Runtime.Serde.ISerializableStruct.Schema => ShapeSchema;
+
+        void Amazon.Runtime.Serde.ISerializableStruct.Write(Amazon.Runtime.Serde.ShapeWriter writer)
+        {
+        }
+
+        void Amazon.Runtime.Serde.ISerializableStruct.ReadMember(int index, Amazon.Runtime.Serde.ShapeReader reader)
+        {
+        }
+
+        internal static readonly Amazon.Runtime.Serde.Internal.OperationSchema OperationSchema = new("GreetingWithErrors")
+        {
+            Service = Amazon.RestJsonProtocol.Internal.AmazonRestJsonProtocolServiceSchema.Service,
+            Input = ShapeSchema,
+            Output = Amazon.RestJsonProtocol.Model.GreetingWithErrorsResponse.ShapeSchema,
+            Errors = [Amazon.RestJsonProtocol.Model.ComplexErrorException.ShapeSchema, Amazon.RestJsonProtocol.Model.FooErrorException.ShapeSchema, Amazon.RestJsonProtocol.Model.InvalidGreetingException.ShapeSchema],
+            Http = new("PUT", "/GreetingWithErrors"),
+        };
     }
 }

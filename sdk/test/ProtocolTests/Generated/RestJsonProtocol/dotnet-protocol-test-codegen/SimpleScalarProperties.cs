@@ -48,7 +48,9 @@ namespace AWSSDK.ProtocolTests.RestJson
         [TestCategory("ProtocolTest")]
         [TestCategory("RequestTest")]
         [TestCategory("RestJson")]
-        public async Task RestJsonSimpleScalarPropertiesRequest()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task RestJsonSimpleScalarPropertiesRequest(bool useGeneratedMarshallers)
         {
             // Arrange
             var request = new SimpleScalarPropertiesRequest
@@ -75,7 +77,7 @@ namespace AWSSDK.ProtocolTests.RestJson
             {
                 ContentType = "application/json",
                 Body = Encoding.UTF8.GetBytes("{}"),
-            });
+            }, useGeneratedMarshallers);
 
             // Act
             await client.SimpleScalarPropertiesAsync(request).ConfigureAwait(false);
@@ -97,7 +99,9 @@ namespace AWSSDK.ProtocolTests.RestJson
         [TestCategory("ProtocolTest")]
         [TestCategory("RequestTest")]
         [TestCategory("RestJson")]
-        public async Task RestJsonDoesntSerializeNullStructureValuesRequest()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task RestJsonDoesntSerializeNullStructureValuesRequest(bool useGeneratedMarshallers)
         {
             // Arrange
             var request = new SimpleScalarPropertiesRequest
@@ -115,7 +119,7 @@ namespace AWSSDK.ProtocolTests.RestJson
             {
                 ContentType = "application/json",
                 Body = Encoding.UTF8.GetBytes("{}"),
-            });
+            }, useGeneratedMarshallers);
 
             // Act
             await client.SimpleScalarPropertiesAsync(request).ConfigureAwait(false);
@@ -136,7 +140,9 @@ namespace AWSSDK.ProtocolTests.RestJson
         [TestCategory("ProtocolTest")]
         [TestCategory("RequestTest")]
         [TestCategory("RestJson")]
-        public async Task RestJsonSupportsNaNFloatInputsRequest()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task RestJsonSupportsNaNFloatInputsRequest(bool useGeneratedMarshallers)
         {
             // Arrange
             var request = new SimpleScalarPropertiesRequest
@@ -155,7 +161,7 @@ namespace AWSSDK.ProtocolTests.RestJson
             {
                 ContentType = "application/json",
                 Body = Encoding.UTF8.GetBytes("{}"),
-            });
+            }, useGeneratedMarshallers);
 
             // Act
             await client.SimpleScalarPropertiesAsync(request).ConfigureAwait(false);
@@ -176,7 +182,9 @@ namespace AWSSDK.ProtocolTests.RestJson
         [TestCategory("ProtocolTest")]
         [TestCategory("RequestTest")]
         [TestCategory("RestJson")]
-        public async Task RestJsonSupportsInfinityFloatInputsRequest()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task RestJsonSupportsInfinityFloatInputsRequest(bool useGeneratedMarshallers)
         {
             // Arrange
             var request = new SimpleScalarPropertiesRequest
@@ -195,7 +203,7 @@ namespace AWSSDK.ProtocolTests.RestJson
             {
                 ContentType = "application/json",
                 Body = Encoding.UTF8.GetBytes("{}"),
-            });
+            }, useGeneratedMarshallers);
 
             // Act
             await client.SimpleScalarPropertiesAsync(request).ConfigureAwait(false);
@@ -216,7 +224,9 @@ namespace AWSSDK.ProtocolTests.RestJson
         [TestCategory("ProtocolTest")]
         [TestCategory("RequestTest")]
         [TestCategory("RestJson")]
-        public async Task RestJsonSupportsNegativeInfinityFloatInputsRequest()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task RestJsonSupportsNegativeInfinityFloatInputsRequest(bool useGeneratedMarshallers)
         {
             // Arrange
             var request = new SimpleScalarPropertiesRequest
@@ -235,7 +245,7 @@ namespace AWSSDK.ProtocolTests.RestJson
             {
                 ContentType = "application/json",
                 Body = Encoding.UTF8.GetBytes("{}"),
-            });
+            }, useGeneratedMarshallers);
 
             // Act
             await client.SimpleScalarPropertiesAsync(request).ConfigureAwait(false);
@@ -256,7 +266,9 @@ namespace AWSSDK.ProtocolTests.RestJson
         [TestCategory("ProtocolTest")]
         [TestCategory("ResponseTest")]
         [TestCategory("RestJson")]
-        public async Task RestJsonSimpleScalarPropertiesResponse()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task RestJsonSimpleScalarPropertiesResponse(bool useGeneratedMarshallers)
         {
             // Arrange
             var config = new AmazonRestJsonProtocolConfig
@@ -273,7 +285,7 @@ namespace AWSSDK.ProtocolTests.RestJson
             };
             mockResponse.Headers["Content-Type"] = "application/json";
             mockResponse.Headers["X-Foo"] = "Foo";
-            MockHttpClientUtils.InjectMockHttp(client, mockResponse);
+            MockHttpClientUtils.InjectMockHttp(client, mockResponse, useGeneratedMarshallers);
 
             // Act
             var actualResponse = await client.SimpleScalarPropertiesAsync(new SimpleScalarPropertiesRequest()).ConfigureAwait(false);
@@ -303,7 +315,9 @@ namespace AWSSDK.ProtocolTests.RestJson
         [TestCategory("ProtocolTest")]
         [TestCategory("ResponseTest")]
         [TestCategory("RestJson")]
-        public async Task RestJsonDoesntDeserializeNullStructureValuesResponse()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task RestJsonDoesntDeserializeNullStructureValuesResponse(bool useGeneratedMarshallers)
         {
             // Arrange
             var config = new AmazonRestJsonProtocolConfig
@@ -319,7 +333,7 @@ namespace AWSSDK.ProtocolTests.RestJson
                 Body = Encoding.ASCII.GetBytes("{\n    \"stringValue\": null\n}"),
             };
             mockResponse.Headers["Content-Type"] = "application/json";
-            MockHttpClientUtils.InjectMockHttp(client, mockResponse);
+            MockHttpClientUtils.InjectMockHttp(client, mockResponse, useGeneratedMarshallers);
 
             // Act
             var actualResponse = await client.SimpleScalarPropertiesAsync(new SimpleScalarPropertiesRequest()).ConfigureAwait(false);
@@ -339,7 +353,9 @@ namespace AWSSDK.ProtocolTests.RestJson
         [TestCategory("ProtocolTest")]
         [TestCategory("ResponseTest")]
         [TestCategory("RestJson")]
-        public async Task RestJsonSupportsNaNFloatInputsResponse()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task RestJsonSupportsNaNFloatInputsResponse(bool useGeneratedMarshallers)
         {
             // Arrange
             var config = new AmazonRestJsonProtocolConfig
@@ -355,7 +371,7 @@ namespace AWSSDK.ProtocolTests.RestJson
                 Body = Encoding.ASCII.GetBytes("{\n    \"floatValue\": \"NaN\",\n    \"DoubleDribble\": \"NaN\"\n}"),
             };
             mockResponse.Headers["Content-Type"] = "application/json";
-            MockHttpClientUtils.InjectMockHttp(client, mockResponse);
+            MockHttpClientUtils.InjectMockHttp(client, mockResponse, useGeneratedMarshallers);
 
             // Act
             var actualResponse = await client.SimpleScalarPropertiesAsync(new SimpleScalarPropertiesRequest()).ConfigureAwait(false);
@@ -377,7 +393,9 @@ namespace AWSSDK.ProtocolTests.RestJson
         [TestCategory("ProtocolTest")]
         [TestCategory("ResponseTest")]
         [TestCategory("RestJson")]
-        public async Task RestJsonSupportsInfinityFloatInputsResponse()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task RestJsonSupportsInfinityFloatInputsResponse(bool useGeneratedMarshallers)
         {
             // Arrange
             var config = new AmazonRestJsonProtocolConfig
@@ -393,7 +411,7 @@ namespace AWSSDK.ProtocolTests.RestJson
                 Body = Encoding.ASCII.GetBytes("{\n    \"floatValue\": \"Infinity\",\n    \"DoubleDribble\": \"Infinity\"\n}"),
             };
             mockResponse.Headers["Content-Type"] = "application/json";
-            MockHttpClientUtils.InjectMockHttp(client, mockResponse);
+            MockHttpClientUtils.InjectMockHttp(client, mockResponse, useGeneratedMarshallers);
 
             // Act
             var actualResponse = await client.SimpleScalarPropertiesAsync(new SimpleScalarPropertiesRequest()).ConfigureAwait(false);
@@ -415,7 +433,9 @@ namespace AWSSDK.ProtocolTests.RestJson
         [TestCategory("ProtocolTest")]
         [TestCategory("ResponseTest")]
         [TestCategory("RestJson")]
-        public async Task RestJsonSupportsNegativeInfinityFloatInputsResponse()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task RestJsonSupportsNegativeInfinityFloatInputsResponse(bool useGeneratedMarshallers)
         {
             // Arrange
             var config = new AmazonRestJsonProtocolConfig
@@ -431,7 +451,7 @@ namespace AWSSDK.ProtocolTests.RestJson
                 Body = Encoding.ASCII.GetBytes("{\n    \"floatValue\": \"-Infinity\",\n    \"DoubleDribble\": \"-Infinity\"\n}"),
             };
             mockResponse.Headers["Content-Type"] = "application/json";
-            MockHttpClientUtils.InjectMockHttp(client, mockResponse);
+            MockHttpClientUtils.InjectMockHttp(client, mockResponse, useGeneratedMarshallers);
 
             // Act
             var actualResponse = await client.SimpleScalarPropertiesAsync(new SimpleScalarPropertiesRequest()).ConfigureAwait(false);

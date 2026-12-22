@@ -32,7 +32,7 @@ namespace Amazon.RestJsonProtocol.Model
     /// <summary>
     /// This is the response object from the HttpResponseCode operation.
     /// </summary>
-    public partial class HttpResponseCodeResponse : AmazonWebServiceResponse
+    public partial class HttpResponseCodeResponse : AmazonWebServiceResponse, Amazon.Runtime.Serde.ISerializableStruct
     {
         /// <summary>
         /// Gets and sets the property Status.
@@ -43,5 +43,32 @@ namespace Amazon.RestJsonProtocol.Model
         /// Checks to see if the Status property is set.
         /// </summary>
         internal bool IsSetStatus() => this.Status.HasValue;
+
+        internal static readonly Amazon.Runtime.Serde.Internal.StructureSchema ShapeSchema = new Amazon.Runtime.Serde.Internal.StructureSchema("HttpResponseCodeOutput")
+        {
+            Create = static () => new HttpResponseCodeResponse(),
+            Members =
+            [
+                new("Status", Amazon.Runtime.Serde.Internal.Prelude.Integer) { Http = new() { ResponseCode = true } },
+            ],
+        };
+
+        Amazon.Runtime.Serde.Internal.StructureSchema Amazon.Runtime.Serde.ISerializableStruct.Schema => ShapeSchema;
+
+        void Amazon.Runtime.Serde.ISerializableStruct.Write(Amazon.Runtime.Serde.ShapeWriter writer)
+        {
+            if (IsSetStatus())
+            {
+                writer.WriteInteger(ShapeSchema.Member(0), Status.Value);
+            }
+        }
+
+        void Amazon.Runtime.Serde.ISerializableStruct.ReadMember(int index, Amazon.Runtime.Serde.ShapeReader reader)
+        {
+            switch (index)
+            {
+                case 0: Status = reader.ReadInteger(ShapeSchema.Member(0)); break;
+            }
+        }
     }
 }

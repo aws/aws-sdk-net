@@ -47,7 +47,9 @@ namespace AWSSDK.ProtocolTests.RestJson
         [TestCategory("ProtocolTest")]
         [TestCategory("RequestTest")]
         [TestCategory("RestJson")]
-        public async Task RestJsonConstantQueryStringRequest()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task RestJsonConstantQueryStringRequest(bool useGeneratedMarshallers)
         {
             // Arrange
             var request = new ConstantQueryStringRequest
@@ -65,7 +67,7 @@ namespace AWSSDK.ProtocolTests.RestJson
             {
                 ContentType = "application/json",
                 Body = Encoding.UTF8.GetBytes("{}"),
-            });
+            }, useGeneratedMarshallers);
 
             // Act
             await client.ConstantQueryStringAsync(request).ConfigureAwait(false);

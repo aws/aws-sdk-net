@@ -48,7 +48,9 @@ namespace AWSSDK.ProtocolTests.RestJson
         [TestCategory("ProtocolTest")]
         [TestCategory("RequestTest")]
         [TestCategory("RestJson")]
-        public async Task RestJsonHttpPostWithNoInputRequest()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task RestJsonHttpPostWithNoInputRequest(bool useGeneratedMarshallers)
         {
             // Arrange
             var request = new TestPostNoInputNoPayloadRequest
@@ -65,7 +67,7 @@ namespace AWSSDK.ProtocolTests.RestJson
             {
                 ContentType = "application/json",
                 Body = Encoding.UTF8.GetBytes("{}"),
-            });
+            }, useGeneratedMarshallers);
 
             // Act
             await client.TestPostNoInputNoPayloadAsync(request).ConfigureAwait(false);

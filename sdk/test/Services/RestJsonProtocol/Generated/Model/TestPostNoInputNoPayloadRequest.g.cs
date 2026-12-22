@@ -35,7 +35,31 @@ namespace Amazon.RestJsonProtocol.Model
     /// are to ensure we do not attach a body or related headers (Content-Type) to a POST
     /// operation with no modeled input.
     /// </summary>
-    public partial class TestPostNoInputNoPayloadRequest : AmazonRestJsonProtocolRequest
+    public partial class TestPostNoInputNoPayloadRequest : AmazonRestJsonProtocolRequest, Amazon.Runtime.Serde.ISerializableStruct
     {
+
+        internal static readonly Amazon.Runtime.Serde.Internal.StructureSchema ShapeSchema = new Amazon.Runtime.Serde.Internal.StructureSchema("Unit")
+        {
+            Create = static () => new TestPostNoInputNoPayloadRequest(),
+            Namespace = "smithy.api",
+        };
+
+        Amazon.Runtime.Serde.Internal.StructureSchema Amazon.Runtime.Serde.ISerializableStruct.Schema => ShapeSchema;
+
+        void Amazon.Runtime.Serde.ISerializableStruct.Write(Amazon.Runtime.Serde.ShapeWriter writer)
+        {
+        }
+
+        void Amazon.Runtime.Serde.ISerializableStruct.ReadMember(int index, Amazon.Runtime.Serde.ShapeReader reader)
+        {
+        }
+
+        internal static readonly Amazon.Runtime.Serde.Internal.OperationSchema OperationSchema = new("TestPostNoInputNoPayload")
+        {
+            Service = Amazon.RestJsonProtocol.Internal.AmazonRestJsonProtocolServiceSchema.Service,
+            Input = ShapeSchema,
+            Output = Amazon.RestJsonProtocol.Model.TestPostNoInputNoPayloadResponse.ShapeSchema,
+            Http = new("POST", "/no_input_no_payload"),
+        };
     }
 }

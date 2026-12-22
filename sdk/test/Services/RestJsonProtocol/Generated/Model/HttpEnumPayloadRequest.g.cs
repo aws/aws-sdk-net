@@ -32,7 +32,7 @@ namespace Amazon.RestJsonProtocol.Model
     /// <summary>
     /// Container for the parameters to the HttpEnumPayload operation.
     /// </summary>
-    public partial class HttpEnumPayloadRequest : AmazonRestJsonProtocolRequest
+    public partial class HttpEnumPayloadRequest : AmazonRestJsonProtocolRequest, Amazon.Runtime.Serde.ISerializableStruct
     {
         /// <summary>
         /// Gets and sets the property Payload.
@@ -43,5 +43,40 @@ namespace Amazon.RestJsonProtocol.Model
         /// Checks to see if the Payload property is set.
         /// </summary>
         internal bool IsSetPayload() => this.Payload != null;
+
+        internal static readonly Amazon.Runtime.Serde.Internal.StructureSchema ShapeSchema = new Amazon.Runtime.Serde.Internal.StructureSchema("EnumPayloadInput")
+        {
+            Create = static () => new HttpEnumPayloadRequest(),
+            Members =
+            [
+                new("payload", Amazon.Runtime.Serde.Internal.Prelude.String) { Http = new() { Payload = true } },
+            ],
+        };
+
+        Amazon.Runtime.Serde.Internal.StructureSchema Amazon.Runtime.Serde.ISerializableStruct.Schema => ShapeSchema;
+
+        void Amazon.Runtime.Serde.ISerializableStruct.Write(Amazon.Runtime.Serde.ShapeWriter writer)
+        {
+            if (IsSetPayload())
+            {
+                writer.WriteString(ShapeSchema.Member(0), Payload);
+            }
+        }
+
+        void Amazon.Runtime.Serde.ISerializableStruct.ReadMember(int index, Amazon.Runtime.Serde.ShapeReader reader)
+        {
+            switch (index)
+            {
+                case 0: Payload = reader.ReadString(ShapeSchema.Member(0)); break;
+            }
+        }
+
+        internal static readonly Amazon.Runtime.Serde.Internal.OperationSchema OperationSchema = new("HttpEnumPayload")
+        {
+            Service = Amazon.RestJsonProtocol.Internal.AmazonRestJsonProtocolServiceSchema.Service,
+            Input = ShapeSchema,
+            Output = Amazon.RestJsonProtocol.Model.HttpEnumPayloadResponse.ShapeSchema,
+            Http = new("POST", "/EnumPayload"),
+        };
     }
 }

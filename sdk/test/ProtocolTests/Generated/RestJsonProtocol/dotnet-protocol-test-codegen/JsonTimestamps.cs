@@ -48,7 +48,9 @@ namespace AWSSDK.ProtocolTests.RestJson
         [TestCategory("ProtocolTest")]
         [TestCategory("RequestTest")]
         [TestCategory("RestJson")]
-        public async Task RestJsonJsonTimestampsRequest()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task RestJsonJsonTimestampsRequest(bool useGeneratedMarshallers)
         {
             // Arrange
             var request = new JsonTimestampsRequest
@@ -66,7 +68,7 @@ namespace AWSSDK.ProtocolTests.RestJson
             {
                 ContentType = "application/json",
                 Body = Encoding.UTF8.GetBytes("{}"),
-            });
+            }, useGeneratedMarshallers);
 
             // Act
             await client.JsonTimestampsAsync(request).ConfigureAwait(false);
@@ -88,7 +90,9 @@ namespace AWSSDK.ProtocolTests.RestJson
         [TestCategory("ProtocolTest")]
         [TestCategory("RequestTest")]
         [TestCategory("RestJson")]
-        public async Task RestJsonJsonTimestampsWithDateTimeFormatRequest()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task RestJsonJsonTimestampsWithDateTimeFormatRequest(bool useGeneratedMarshallers)
         {
             // Arrange
             var request = new JsonTimestampsRequest
@@ -106,7 +110,7 @@ namespace AWSSDK.ProtocolTests.RestJson
             {
                 ContentType = "application/json",
                 Body = Encoding.UTF8.GetBytes("{}"),
-            });
+            }, useGeneratedMarshallers);
 
             // Act
             await client.JsonTimestampsAsync(request).ConfigureAwait(false);
@@ -128,7 +132,9 @@ namespace AWSSDK.ProtocolTests.RestJson
         [TestCategory("ProtocolTest")]
         [TestCategory("RequestTest")]
         [TestCategory("RestJson")]
-        public async Task RestJsonJsonTimestampsWithDateTimeOnTargetFormatRequest()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task RestJsonJsonTimestampsWithDateTimeOnTargetFormatRequest(bool useGeneratedMarshallers)
         {
             // Arrange
             var request = new JsonTimestampsRequest
@@ -146,7 +152,7 @@ namespace AWSSDK.ProtocolTests.RestJson
             {
                 ContentType = "application/json",
                 Body = Encoding.UTF8.GetBytes("{}"),
-            });
+            }, useGeneratedMarshallers);
 
             // Act
             await client.JsonTimestampsAsync(request).ConfigureAwait(false);
@@ -167,7 +173,9 @@ namespace AWSSDK.ProtocolTests.RestJson
         [TestCategory("ProtocolTest")]
         [TestCategory("RequestTest")]
         [TestCategory("RestJson")]
-        public async Task RestJsonJsonTimestampsWithEpochSecondsFormatRequest()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task RestJsonJsonTimestampsWithEpochSecondsFormatRequest(bool useGeneratedMarshallers)
         {
             // Arrange
             var request = new JsonTimestampsRequest
@@ -185,7 +193,7 @@ namespace AWSSDK.ProtocolTests.RestJson
             {
                 ContentType = "application/json",
                 Body = Encoding.UTF8.GetBytes("{}"),
-            });
+            }, useGeneratedMarshallers);
 
             // Act
             await client.JsonTimestampsAsync(request).ConfigureAwait(false);
@@ -207,7 +215,9 @@ namespace AWSSDK.ProtocolTests.RestJson
         [TestCategory("ProtocolTest")]
         [TestCategory("RequestTest")]
         [TestCategory("RestJson")]
-        public async Task RestJsonJsonTimestampsWithEpochSecondsOnTargetFormatRequest()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task RestJsonJsonTimestampsWithEpochSecondsOnTargetFormatRequest(bool useGeneratedMarshallers)
         {
             // Arrange
             var request = new JsonTimestampsRequest
@@ -225,7 +235,7 @@ namespace AWSSDK.ProtocolTests.RestJson
             {
                 ContentType = "application/json",
                 Body = Encoding.UTF8.GetBytes("{}"),
-            });
+            }, useGeneratedMarshallers);
 
             // Act
             await client.JsonTimestampsAsync(request).ConfigureAwait(false);
@@ -246,7 +256,9 @@ namespace AWSSDK.ProtocolTests.RestJson
         [TestCategory("ProtocolTest")]
         [TestCategory("RequestTest")]
         [TestCategory("RestJson")]
-        public async Task RestJsonJsonTimestampsWithHttpDateFormatRequest()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task RestJsonJsonTimestampsWithHttpDateFormatRequest(bool useGeneratedMarshallers)
         {
             // Arrange
             var request = new JsonTimestampsRequest
@@ -264,7 +276,7 @@ namespace AWSSDK.ProtocolTests.RestJson
             {
                 ContentType = "application/json",
                 Body = Encoding.UTF8.GetBytes("{}"),
-            });
+            }, useGeneratedMarshallers);
 
             // Act
             await client.JsonTimestampsAsync(request).ConfigureAwait(false);
@@ -286,7 +298,9 @@ namespace AWSSDK.ProtocolTests.RestJson
         [TestCategory("ProtocolTest")]
         [TestCategory("RequestTest")]
         [TestCategory("RestJson")]
-        public async Task RestJsonJsonTimestampsWithHttpDateOnTargetFormatRequest()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task RestJsonJsonTimestampsWithHttpDateOnTargetFormatRequest(bool useGeneratedMarshallers)
         {
             // Arrange
             var request = new JsonTimestampsRequest
@@ -304,7 +318,7 @@ namespace AWSSDK.ProtocolTests.RestJson
             {
                 ContentType = "application/json",
                 Body = Encoding.UTF8.GetBytes("{}"),
-            });
+            }, useGeneratedMarshallers);
 
             // Act
             await client.JsonTimestampsAsync(request).ConfigureAwait(false);
@@ -325,7 +339,9 @@ namespace AWSSDK.ProtocolTests.RestJson
         [TestCategory("ProtocolTest")]
         [TestCategory("ResponseTest")]
         [TestCategory("RestJson")]
-        public async Task RestJsonJsonTimestampsResponse()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task RestJsonJsonTimestampsResponse(bool useGeneratedMarshallers)
         {
             // Arrange
             var config = new AmazonRestJsonProtocolConfig
@@ -341,7 +357,7 @@ namespace AWSSDK.ProtocolTests.RestJson
                 Body = Encoding.ASCII.GetBytes("{\n    \"normal\": 1398796238\n}"),
             };
             mockResponse.Headers["Content-Type"] = "application/json";
-            MockHttpClientUtils.InjectMockHttp(client, mockResponse);
+            MockHttpClientUtils.InjectMockHttp(client, mockResponse, useGeneratedMarshallers);
 
             // Act
             var actualResponse = await client.JsonTimestampsAsync(new JsonTimestampsRequest()).ConfigureAwait(false);
@@ -363,7 +379,9 @@ namespace AWSSDK.ProtocolTests.RestJson
         [TestCategory("ProtocolTest")]
         [TestCategory("ResponseTest")]
         [TestCategory("RestJson")]
-        public async Task RestJsonJsonTimestampsWithDateTimeFormatResponse()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task RestJsonJsonTimestampsWithDateTimeFormatResponse(bool useGeneratedMarshallers)
         {
             // Arrange
             var config = new AmazonRestJsonProtocolConfig
@@ -379,7 +397,7 @@ namespace AWSSDK.ProtocolTests.RestJson
                 Body = Encoding.ASCII.GetBytes("{\n    \"dateTime\": \"2014-04-29T18:30:38Z\"\n}"),
             };
             mockResponse.Headers["Content-Type"] = "application/json";
-            MockHttpClientUtils.InjectMockHttp(client, mockResponse);
+            MockHttpClientUtils.InjectMockHttp(client, mockResponse, useGeneratedMarshallers);
 
             // Act
             var actualResponse = await client.JsonTimestampsAsync(new JsonTimestampsRequest()).ConfigureAwait(false);
@@ -401,7 +419,9 @@ namespace AWSSDK.ProtocolTests.RestJson
         [TestCategory("ProtocolTest")]
         [TestCategory("ResponseTest")]
         [TestCategory("RestJson")]
-        public async Task RestJsonJsonTimestampsWithDateTimeOnTargetFormatResponse()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task RestJsonJsonTimestampsWithDateTimeOnTargetFormatResponse(bool useGeneratedMarshallers)
         {
             // Arrange
             var config = new AmazonRestJsonProtocolConfig
@@ -417,7 +437,7 @@ namespace AWSSDK.ProtocolTests.RestJson
                 Body = Encoding.ASCII.GetBytes("{\n    \"dateTimeOnTarget\": \"2014-04-29T18:30:38Z\"\n}"),
             };
             mockResponse.Headers["Content-Type"] = "application/json";
-            MockHttpClientUtils.InjectMockHttp(client, mockResponse);
+            MockHttpClientUtils.InjectMockHttp(client, mockResponse, useGeneratedMarshallers);
 
             // Act
             var actualResponse = await client.JsonTimestampsAsync(new JsonTimestampsRequest()).ConfigureAwait(false);
@@ -438,7 +458,9 @@ namespace AWSSDK.ProtocolTests.RestJson
         [TestCategory("ProtocolTest")]
         [TestCategory("ResponseTest")]
         [TestCategory("RestJson")]
-        public async Task RestJsonJsonTimestampsWithEpochSecondsFormatResponse()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task RestJsonJsonTimestampsWithEpochSecondsFormatResponse(bool useGeneratedMarshallers)
         {
             // Arrange
             var config = new AmazonRestJsonProtocolConfig
@@ -454,7 +476,7 @@ namespace AWSSDK.ProtocolTests.RestJson
                 Body = Encoding.ASCII.GetBytes("{\n    \"epochSeconds\": 1398796238\n}"),
             };
             mockResponse.Headers["Content-Type"] = "application/json";
-            MockHttpClientUtils.InjectMockHttp(client, mockResponse);
+            MockHttpClientUtils.InjectMockHttp(client, mockResponse, useGeneratedMarshallers);
 
             // Act
             var actualResponse = await client.JsonTimestampsAsync(new JsonTimestampsRequest()).ConfigureAwait(false);
@@ -476,7 +498,9 @@ namespace AWSSDK.ProtocolTests.RestJson
         [TestCategory("ProtocolTest")]
         [TestCategory("ResponseTest")]
         [TestCategory("RestJson")]
-        public async Task RestJsonJsonTimestampsWithEpochSecondsOnTargetFormatResponse()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task RestJsonJsonTimestampsWithEpochSecondsOnTargetFormatResponse(bool useGeneratedMarshallers)
         {
             // Arrange
             var config = new AmazonRestJsonProtocolConfig
@@ -492,7 +516,7 @@ namespace AWSSDK.ProtocolTests.RestJson
                 Body = Encoding.ASCII.GetBytes("{\n    \"epochSecondsOnTarget\": 1398796238\n}"),
             };
             mockResponse.Headers["Content-Type"] = "application/json";
-            MockHttpClientUtils.InjectMockHttp(client, mockResponse);
+            MockHttpClientUtils.InjectMockHttp(client, mockResponse, useGeneratedMarshallers);
 
             // Act
             var actualResponse = await client.JsonTimestampsAsync(new JsonTimestampsRequest()).ConfigureAwait(false);
@@ -513,7 +537,9 @@ namespace AWSSDK.ProtocolTests.RestJson
         [TestCategory("ProtocolTest")]
         [TestCategory("ResponseTest")]
         [TestCategory("RestJson")]
-        public async Task RestJsonJsonTimestampsWithHttpDateFormatResponse()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task RestJsonJsonTimestampsWithHttpDateFormatResponse(bool useGeneratedMarshallers)
         {
             // Arrange
             var config = new AmazonRestJsonProtocolConfig
@@ -529,7 +555,7 @@ namespace AWSSDK.ProtocolTests.RestJson
                 Body = Encoding.ASCII.GetBytes("{\n    \"httpDate\": \"Tue, 29 Apr 2014 18:30:38 GMT\"\n}"),
             };
             mockResponse.Headers["Content-Type"] = "application/json";
-            MockHttpClientUtils.InjectMockHttp(client, mockResponse);
+            MockHttpClientUtils.InjectMockHttp(client, mockResponse, useGeneratedMarshallers);
 
             // Act
             var actualResponse = await client.JsonTimestampsAsync(new JsonTimestampsRequest()).ConfigureAwait(false);
@@ -551,7 +577,9 @@ namespace AWSSDK.ProtocolTests.RestJson
         [TestCategory("ProtocolTest")]
         [TestCategory("ResponseTest")]
         [TestCategory("RestJson")]
-        public async Task RestJsonJsonTimestampsWithHttpDateOnTargetFormatResponse()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task RestJsonJsonTimestampsWithHttpDateOnTargetFormatResponse(bool useGeneratedMarshallers)
         {
             // Arrange
             var config = new AmazonRestJsonProtocolConfig
@@ -567,7 +595,7 @@ namespace AWSSDK.ProtocolTests.RestJson
                 Body = Encoding.ASCII.GetBytes("{\n    \"httpDateOnTarget\": \"Tue, 29 Apr 2014 18:30:38 GMT\"\n}"),
             };
             mockResponse.Headers["Content-Type"] = "application/json";
-            MockHttpClientUtils.InjectMockHttp(client, mockResponse);
+            MockHttpClientUtils.InjectMockHttp(client, mockResponse, useGeneratedMarshallers);
 
             // Act
             var actualResponse = await client.JsonTimestampsAsync(new JsonTimestampsRequest()).ConfigureAwait(false);

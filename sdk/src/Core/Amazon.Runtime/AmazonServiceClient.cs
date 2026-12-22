@@ -487,7 +487,7 @@ namespace Amazon.Runtime
             {
                 if (resourcePath.StartsWith("/", StringComparison.Ordinal))
                     resourcePath = resourcePath.Substring(1);
-                resourcePath = AWSSDKUtils.ResolveResourcePathV2(resourcePath, internalRequest.PathResources);
+                resourcePath = AWSSDKUtils.ResolveResourcePathV2(resourcePath, DefaultRequest.PathResourcesOrNull(internalRequest));
             }
 
             // Construct any sub resource/query parameter additions to append to the
@@ -498,9 +498,10 @@ namespace Amazon.Runtime
             var delim = "?";
             var sb = new StringBuilder();
 
-            if (internalRequest.SubResources?.Count > 0)
+            var subResources = DefaultRequest.SubResourcesOrNull(internalRequest);
+            if (subResources?.Count > 0)
             {
-                foreach (var subResource in internalRequest.SubResources)
+                foreach (var subResource in subResources)
                 {
                     sb.AppendFormat("{0}{1}", delim, subResource.Key);
                     if (subResource.Value != null)
@@ -509,7 +510,7 @@ namespace Amazon.Runtime
                 }
             }
 
-            if (internalRequest.UseQueryString && internalRequest.Parameters?.Count > 0)
+            if (internalRequest.UseQueryString && DefaultRequest.ParameterCollectionOrNull(internalRequest)?.Count > 0)
             {
                 var queryString = AWSSDKUtils.GetParametersAsString(internalRequest);
                 sb.AppendFormat("{0}{1}", delim, queryString);

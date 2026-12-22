@@ -31,7 +31,7 @@ namespace Amazon.RestJsonProtocol.Model
 {
     /// <summary>
     /// </summary>
-    public partial class HeadersAndExplicitPayloadEvent : Amazon.Runtime.EventStreams.IEventStreamEvent
+    public partial class HeadersAndExplicitPayloadEvent : Amazon.Runtime.EventStreams.IEventStreamEvent, Amazon.Runtime.Serde.ISerializableStruct
     {
         /// <summary>
         /// Gets and sets the property Header.
@@ -52,5 +52,38 @@ namespace Amazon.RestJsonProtocol.Model
         /// Checks to see if the Payload property is set.
         /// </summary>
         internal bool IsSetPayload() => this.Payload != null;
+
+        internal static readonly Amazon.Runtime.Serde.Internal.StructureSchema ShapeSchema = new Amazon.Runtime.Serde.Internal.StructureSchema("HeadersAndExplicitPayloadEvent")
+        {
+            Create = static () => new HeadersAndExplicitPayloadEvent(),
+            Members =
+            [
+                new("header", Amazon.Runtime.Serde.Internal.Prelude.String),
+                new("payload", Amazon.RestJsonProtocol.Model.PayloadStructure.ShapeSchema),
+            ],
+        };
+
+        Amazon.Runtime.Serde.Internal.StructureSchema Amazon.Runtime.Serde.ISerializableStruct.Schema => ShapeSchema;
+
+        void Amazon.Runtime.Serde.ISerializableStruct.Write(Amazon.Runtime.Serde.ShapeWriter writer)
+        {
+            if (IsSetHeader())
+            {
+                writer.WriteString(ShapeSchema.Member(0), Header);
+            }
+            if (IsSetPayload())
+            {
+                writer.WriteStruct(ShapeSchema.Member(1), Payload);
+            }
+        }
+
+        void Amazon.Runtime.Serde.ISerializableStruct.ReadMember(int index, Amazon.Runtime.Serde.ShapeReader reader)
+        {
+            switch (index)
+            {
+                case 0: Header = reader.ReadString(ShapeSchema.Member(0)); break;
+                case 1: Payload = reader.ReadStruct<PayloadStructure>(ShapeSchema.Member(1)); break;
+            }
+        }
     }
 }

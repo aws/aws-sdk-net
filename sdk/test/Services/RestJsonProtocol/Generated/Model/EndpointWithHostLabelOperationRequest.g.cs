@@ -32,7 +32,7 @@ namespace Amazon.RestJsonProtocol.Model
     /// <summary>
     /// Container for the parameters to the EndpointWithHostLabelOperation operation.
     /// </summary>
-    public partial class EndpointWithHostLabelOperationRequest : AmazonRestJsonProtocolRequest
+    public partial class EndpointWithHostLabelOperationRequest : AmazonRestJsonProtocolRequest, Amazon.Runtime.Serde.ISerializableStruct, Amazon.Runtime.Serde.Internal.ITraitMemberValues
     {
         /// <summary>
         /// Gets and sets the property Label.
@@ -44,5 +44,50 @@ namespace Amazon.RestJsonProtocol.Model
         /// Checks to see if the Label property is set.
         /// </summary>
         internal bool IsSetLabel() => this.Label != null;
+
+        internal static readonly Amazon.Runtime.Serde.Internal.StructureSchema ShapeSchema = new Amazon.Runtime.Serde.Internal.StructureSchema("HostLabelInput")
+        {
+            Create = static () => new EndpointWithHostLabelOperationRequest(),
+            Members =
+            [
+                new("label", Amazon.Runtime.Serde.Internal.Prelude.String) { Required = true, Http = new() { HostLabel = true } },
+            ],
+        };
+
+        Amazon.Runtime.Serde.Internal.StructureSchema Amazon.Runtime.Serde.ISerializableStruct.Schema => ShapeSchema;
+
+        void Amazon.Runtime.Serde.ISerializableStruct.Write(Amazon.Runtime.Serde.ShapeWriter writer)
+        {
+            if (IsSetLabel())
+            {
+                writer.WriteString(ShapeSchema.Member(0), Label);
+            }
+        }
+
+        void Amazon.Runtime.Serde.ISerializableStruct.ReadMember(int index, Amazon.Runtime.Serde.ShapeReader reader)
+        {
+            switch (index)
+            {
+                case 0: Label = reader.ReadString(ShapeSchema.Member(0)); break;
+            }
+        }
+
+        internal static readonly Amazon.Runtime.Serde.Internal.OperationSchema OperationSchema = new("EndpointWithHostLabelOperation")
+        {
+            Service = Amazon.RestJsonProtocol.Internal.AmazonRestJsonProtocolServiceSchema.Service,
+            Input = ShapeSchema,
+            Output = Amazon.RestJsonProtocol.Model.EndpointWithHostLabelOperationResponse.ShapeSchema,
+            Http = new("POST", "/EndpointWithHostLabelOperation"),
+            HostPrefix = new Amazon.Runtime.Serde.Internal.HostPrefixTrait(literals: ["foo.", "."], labels: [0]),
+        };
+
+        string Amazon.Runtime.Serde.Internal.ITraitMemberValues.GetTraitMemberValue(int index)
+        {
+            switch (index)
+            {
+                case 0: return Label;
+                default: return null;
+            }
+        }
     }
 }

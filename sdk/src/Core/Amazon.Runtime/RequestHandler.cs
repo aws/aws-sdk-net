@@ -41,7 +41,16 @@ namespace Amazon.Runtime
         #region Properties
 
         public IDictionary<string, string> Headers { get; protected set; }
-        public ParameterCollection ParameterCollection { get; protected set; }
+
+        public ParameterCollection ParameterCollection
+        {
+            // The request's own collection, fetched on first use so a request without parameters doesn't create one.
+            get => _parameterCollection ??= _request?.ParameterCollection;
+            protected set => _parameterCollection = value;
+        }
+        private ParameterCollection _parameterCollection;
+        private IRequest _request;
+
         public string ServiceName { get; protected set; }
         public Uri Endpoint { get; protected set; }
         public AmazonWebServiceRequest Request { get; protected set; }
@@ -55,7 +64,7 @@ namespace Amazon.Runtime
             WebServiceRequestEventArgs args = new WebServiceRequestEventArgs
             {
                 Headers = request.Headers,
-                ParameterCollection = request.ParameterCollection,
+                _request = request,
                 ServiceName = request.ServiceName,
                 Endpoint = request.Endpoint,
                 Request = request.OriginalRequest

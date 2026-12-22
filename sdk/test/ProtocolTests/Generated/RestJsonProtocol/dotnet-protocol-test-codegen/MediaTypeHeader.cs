@@ -48,7 +48,9 @@ namespace AWSSDK.ProtocolTests.RestJson
         [TestCategory("ProtocolTest")]
         [TestCategory("RequestTest")]
         [TestCategory("RestJson")]
-        public async Task MediaTypeHeaderInputBase64Request()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task MediaTypeHeaderInputBase64Request(bool useGeneratedMarshallers)
         {
             // Arrange
             var request = new MediaTypeHeaderRequest
@@ -66,7 +68,7 @@ namespace AWSSDK.ProtocolTests.RestJson
             {
                 ContentType = "application/json",
                 Body = Encoding.UTF8.GetBytes("{}"),
-            });
+            }, useGeneratedMarshallers);
 
             // Act
             await client.MediaTypeHeaderAsync(request).ConfigureAwait(false);
@@ -85,7 +87,9 @@ namespace AWSSDK.ProtocolTests.RestJson
         [TestCategory("ProtocolTest")]
         [TestCategory("ResponseTest")]
         [TestCategory("RestJson")]
-        public async Task MediaTypeHeaderOutputBase64Response()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task MediaTypeHeaderOutputBase64Response(bool useGeneratedMarshallers)
         {
             // Arrange
             var config = new AmazonRestJsonProtocolConfig
@@ -101,7 +105,7 @@ namespace AWSSDK.ProtocolTests.RestJson
                 Body = Encoding.ASCII.GetBytes(""),
             };
             mockResponse.Headers["X-Json"] = "dHJ1ZQ==";
-            MockHttpClientUtils.InjectMockHttp(client, mockResponse);
+            MockHttpClientUtils.InjectMockHttp(client, mockResponse, useGeneratedMarshallers);
 
             // Act
             var actualResponse = await client.MediaTypeHeaderAsync(new MediaTypeHeaderRequest()).ConfigureAwait(false);
