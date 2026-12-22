@@ -1,3 +1,23 @@
+### 4.1.29.0 (2026-12-22 19:08 UTC)
+* Account (4.1.101.0)
+	* This release adds three new API operations (GetMpaConfiguration, PutMpaConfiguration, and DeleteMpaConfiguration) to manage multi-party approval for an AWS Organizations management account. It also makes AccountId optional in the primary email operations when multi-party approval is enabled.
+* BedrockAgentCore (4.1.101.0)
+	* Deprecates the legacy Amazon Bedrock AgentCore Registry SearchRegistryRecords operation, which reached end of support on 2026-10-30. Use AWS Agent Registry instead.
+* BedrockAgentCoreControl (4.1.102.0)
+	* Deprecates the legacy Amazon Bedrock AgentCore Registry operations for registries and registry records, which reached end of support on 2026-10-30. Use AWS Agent Registry instead.
+* Connect (4.1.101.0)
+	* Amazon Connect Customer now offers 14 public APIs to create, manage, and search analytics dashboards and widgets. You can use these APIs to create dashboards and widgets in bulk, keep their definitions consistent across instances, and manage them in your existing CI-CD workflows.
+* DSQL (4.1.102.0)
+	* Adds support for ephemeral clusters and early-access features in Amazon Aurora DSQL, including creating a cluster on a preview major version. Adds ephemeral, earlyAccess, and versions to CreateCluster requests and to CreateCluster and GetCluster responses.
+* EC2 (4.1.102.0)
+	* Add nlb to IpamPolicyResourceType.
+* KeyManagementService (4.1.101.0)
+	* This release adds support for ML-DSA (Module-Lattice-Based Digital Signature Algorithm) data key pairs with the GenerateDataKeyPair and GenerateDataKeyPairWithoutPlaintext APIs in AWS KMS. ML-DSA, as specified in NIST FIPS 204, is a post-quantum digital signature algorithm.
+* MPA (4.1.101.0)
+	* Multi-party approval now blocks deletion of an approval team while an integrated AWS service still depends on it, and reports which service blocked the request to end customers.
+* Extensions.Logging.Log4NetAdaptor (4.1.100.2)
+	* Update the minimum version of log4net to 3.6.0 to address GHSA-g956-ph29-3vq5, GHSA-r5vq-477m-wcfc, GHSA-r886-mf8r-26c7, GHSA-j8mm-w573-8v6c, GHSA-wf3f-44xg-jxj3, GHSA-834f-w75c-wxm6, GHSA-jqh7-qm7m-vcgg, and GHSA-qwr2-h49j-j5m8.
+
 ### 4.1.28.0 (2026-12-21 19:09 UTC)
 * ConnectHealth (4.1.101.0)
 	* Amazon Connect Health adds baseSectionsToInclude to CustomTemplate. A custom note template can now keep some or all standard sections of its base template and only give instructions for sections it rewrites or adds.
