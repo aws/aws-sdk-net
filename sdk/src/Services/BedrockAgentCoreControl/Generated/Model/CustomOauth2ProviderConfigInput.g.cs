@@ -210,7 +210,7 @@ namespace Amazon.BedrockAgentCoreControl.Model
         /// Gets and sets the property TokenRefreshConfig. 
         /// <para>
         /// The configuration for access token refresh. This controls how long before an access
-        /// token expires AgentCore Identity will attempt to obtain a new access token.
+        /// token expires, AgentCore Identity attempts to obtain a new access token.
         /// </para>
         /// </summary>
         public TokenRefreshConfigType TokenRefreshConfig { get; set; }

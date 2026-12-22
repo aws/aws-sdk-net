@@ -2866,6 +2866,7 @@ namespace Amazon.BedrockAgentCoreControl
         /// The input fails to satisfy the constraints specified by the service.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-control-2023-06-05/CreateRegistry">REST API Reference for CreateRegistry Operation</seealso>
+        [Obsolete("Legacy Amazon Bedrock AgentCore Registry reached end of support on 2026-10-30. Use AWS Agent Registry instead.")]
         public virtual CreateRegistryResponse CreateRegistry(CreateRegistryRequest request)
         {
             var options = new Amazon.Runtime.Internal.InvokeOptions();
@@ -2875,6 +2876,7 @@ namespace Amazon.BedrockAgentCoreControl
             return Invoke<CreateRegistryResponse>(request, options);
         }
 #else
+        [Obsolete("Legacy Amazon Bedrock AgentCore Registry reached end of support on 2026-10-30. Use AWS Agent Registry instead.")]
         internal virtual CreateRegistryResponse CreateRegistry(CreateRegistryRequest request)
         {
             var options = new Amazon.Runtime.Internal.InvokeOptions();
@@ -2920,6 +2922,7 @@ namespace Amazon.BedrockAgentCoreControl
         /// The input fails to satisfy the constraints specified by the service.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-control-2023-06-05/CreateRegistry">REST API Reference for CreateRegistry Operation</seealso>
+        [Obsolete("Legacy Amazon Bedrock AgentCore Registry reached end of support on 2026-10-30. Use AWS Agent Registry instead.")]
         public virtual Task<CreateRegistryResponse> CreateRegistryAsync(CreateRegistryRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
         {
             var options = new Amazon.Runtime.Internal.InvokeOptions();
@@ -2965,6 +2968,7 @@ namespace Amazon.BedrockAgentCoreControl
         /// The input fails to satisfy the constraints specified by the service.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-control-2023-06-05/CreateRegistryRecord">REST API Reference for CreateRegistryRecord Operation</seealso>
+        [Obsolete("Legacy Amazon Bedrock AgentCore Registry reached end of support on 2026-10-30. Use AWS Agent Registry instead.")]
         public virtual CreateRegistryRecordResponse CreateRegistryRecord(CreateRegistryRecordRequest request)
         {
             var options = new Amazon.Runtime.Internal.InvokeOptions();
@@ -2974,6 +2978,7 @@ namespace Amazon.BedrockAgentCoreControl
             return Invoke<CreateRegistryRecordResponse>(request, options);
         }
 #else
+        [Obsolete("Legacy Amazon Bedrock AgentCore Registry reached end of support on 2026-10-30. Use AWS Agent Registry instead.")]
         internal virtual CreateRegistryRecordResponse CreateRegistryRecord(CreateRegistryRecordRequest request)
         {
             var options = new Amazon.Runtime.Internal.InvokeOptions();
@@ -3022,6 +3027,7 @@ namespace Amazon.BedrockAgentCoreControl
         /// The input fails to satisfy the constraints specified by the service.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-control-2023-06-05/CreateRegistryRecord">REST API Reference for CreateRegistryRecord Operation</seealso>
+        [Obsolete("Legacy Amazon Bedrock AgentCore Registry reached end of support on 2026-10-30. Use AWS Agent Registry instead.")]
         public virtual Task<CreateRegistryRecordResponse> CreateRegistryRecordAsync(CreateRegistryRecordRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
         {
             var options = new Amazon.Runtime.Internal.InvokeOptions();
@@ -5291,6 +5297,7 @@ namespace Amazon.BedrockAgentCoreControl
         /// The input fails to satisfy the constraints specified by the service.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-control-2023-06-05/DeleteRegistry">REST API Reference for DeleteRegistry Operation</seealso>
+        [Obsolete("Legacy Amazon Bedrock AgentCore Registry reached end of support on 2026-10-30. Use AWS Agent Registry instead.")]
         public virtual DeleteRegistryResponse DeleteRegistry(DeleteRegistryRequest request)
         {
             var options = new Amazon.Runtime.Internal.InvokeOptions();
@@ -5300,6 +5307,7 @@ namespace Amazon.BedrockAgentCoreControl
             return Invoke<DeleteRegistryResponse>(request, options);
         }
 #else
+        [Obsolete("Legacy Amazon Bedrock AgentCore Registry reached end of support on 2026-10-30. Use AWS Agent Registry instead.")]
         internal virtual DeleteRegistryResponse DeleteRegistry(DeleteRegistryRequest request)
         {
             var options = new Amazon.Runtime.Internal.InvokeOptions();
@@ -5338,6 +5346,7 @@ namespace Amazon.BedrockAgentCoreControl
         /// The input fails to satisfy the constraints specified by the service.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-control-2023-06-05/DeleteRegistry">REST API Reference for DeleteRegistry Operation</seealso>
+        [Obsolete("Legacy Amazon Bedrock AgentCore Registry reached end of support on 2026-10-30. Use AWS Agent Registry instead.")]
         public virtual Task<DeleteRegistryResponse> DeleteRegistryAsync(DeleteRegistryRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
         {
             var options = new Amazon.Runtime.Internal.InvokeOptions();
@@ -5373,6 +5382,7 @@ namespace Amazon.BedrockAgentCoreControl
         /// The input fails to satisfy the constraints specified by the service.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-control-2023-06-05/DeleteRegistryRecord">REST API Reference for DeleteRegistryRecord Operation</seealso>
+        [Obsolete("Legacy Amazon Bedrock AgentCore Registry reached end of support on 2026-10-30. Use AWS Agent Registry instead.")]
         public virtual DeleteRegistryRecordResponse DeleteRegistryRecord(DeleteRegistryRecordRequest request)
         {
             var options = new Amazon.Runtime.Internal.InvokeOptions();
@@ -5382,6 +5392,7 @@ namespace Amazon.BedrockAgentCoreControl
             return Invoke<DeleteRegistryRecordResponse>(request, options);
         }
 #else
+        [Obsolete("Legacy Amazon Bedrock AgentCore Registry reached end of support on 2026-10-30. Use AWS Agent Registry instead.")]
         internal virtual DeleteRegistryRecordResponse DeleteRegistryRecord(DeleteRegistryRecordRequest request)
         {
             var options = new Amazon.Runtime.Internal.InvokeOptions();
@@ -5420,6 +5431,7 @@ namespace Amazon.BedrockAgentCoreControl
         /// The input fails to satisfy the constraints specified by the service.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-control-2023-06-05/DeleteRegistryRecord">REST API Reference for DeleteRegistryRecord Operation</seealso>
+        [Obsolete("Legacy Amazon Bedrock AgentCore Registry reached end of support on 2026-10-30. Use AWS Agent Registry instead.")]
         public virtual Task<DeleteRegistryRecordResponse> DeleteRegistryRecordAsync(DeleteRegistryRecordRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
         {
             var options = new Amazon.Runtime.Internal.InvokeOptions();
@@ -8025,6 +8037,7 @@ namespace Amazon.BedrockAgentCoreControl
         /// The input fails to satisfy the constraints specified by the service.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-control-2023-06-05/GetRegistry">REST API Reference for GetRegistry Operation</seealso>
+        [Obsolete("Legacy Amazon Bedrock AgentCore Registry reached end of support on 2026-10-30. Use AWS Agent Registry instead.")]
         public virtual GetRegistryResponse GetRegistry(GetRegistryRequest request)
         {
             var options = new Amazon.Runtime.Internal.InvokeOptions();
@@ -8034,6 +8047,7 @@ namespace Amazon.BedrockAgentCoreControl
             return Invoke<GetRegistryResponse>(request, options);
         }
 #else
+        [Obsolete("Legacy Amazon Bedrock AgentCore Registry reached end of support on 2026-10-30. Use AWS Agent Registry instead.")]
         internal virtual GetRegistryResponse GetRegistry(GetRegistryRequest request)
         {
             var options = new Amazon.Runtime.Internal.InvokeOptions();
@@ -8068,6 +8082,7 @@ namespace Amazon.BedrockAgentCoreControl
         /// The input fails to satisfy the constraints specified by the service.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-control-2023-06-05/GetRegistry">REST API Reference for GetRegistry Operation</seealso>
+        [Obsolete("Legacy Amazon Bedrock AgentCore Registry reached end of support on 2026-10-30. Use AWS Agent Registry instead.")]
         public virtual Task<GetRegistryResponse> GetRegistryAsync(GetRegistryRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
         {
             var options = new Amazon.Runtime.Internal.InvokeOptions();
@@ -8102,6 +8117,7 @@ namespace Amazon.BedrockAgentCoreControl
         /// The input fails to satisfy the constraints specified by the service.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-control-2023-06-05/GetRegistryRecord">REST API Reference for GetRegistryRecord Operation</seealso>
+        [Obsolete("Legacy Amazon Bedrock AgentCore Registry reached end of support on 2026-10-30. Use AWS Agent Registry instead.")]
         public virtual GetRegistryRecordResponse GetRegistryRecord(GetRegistryRecordRequest request)
         {
             var options = new Amazon.Runtime.Internal.InvokeOptions();
@@ -8111,6 +8127,7 @@ namespace Amazon.BedrockAgentCoreControl
             return Invoke<GetRegistryRecordResponse>(request, options);
         }
 #else
+        [Obsolete("Legacy Amazon Bedrock AgentCore Registry reached end of support on 2026-10-30. Use AWS Agent Registry instead.")]
         internal virtual GetRegistryRecordResponse GetRegistryRecord(GetRegistryRecordRequest request)
         {
             var options = new Amazon.Runtime.Internal.InvokeOptions();
@@ -8148,6 +8165,7 @@ namespace Amazon.BedrockAgentCoreControl
         /// The input fails to satisfy the constraints specified by the service.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-control-2023-06-05/GetRegistryRecord">REST API Reference for GetRegistryRecord Operation</seealso>
+        [Obsolete("Legacy Amazon Bedrock AgentCore Registry reached end of support on 2026-10-30. Use AWS Agent Registry instead.")]
         public virtual Task<GetRegistryRecordResponse> GetRegistryRecordAsync(GetRegistryRecordRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
         {
             var options = new Amazon.Runtime.Internal.InvokeOptions();
@@ -11170,6 +11188,7 @@ namespace Amazon.BedrockAgentCoreControl
         /// The input fails to satisfy the constraints specified by the service.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-control-2023-06-05/ListRegistries">REST API Reference for ListRegistries Operation</seealso>
+        [Obsolete("Legacy Amazon Bedrock AgentCore Registry reached end of support on 2026-10-30. Use AWS Agent Registry instead.")]
         public virtual ListRegistriesResponse ListRegistries(ListRegistriesRequest request)
         {
             var options = new Amazon.Runtime.Internal.InvokeOptions();
@@ -11179,6 +11198,7 @@ namespace Amazon.BedrockAgentCoreControl
             return Invoke<ListRegistriesResponse>(request, options);
         }
 #else
+        [Obsolete("Legacy Amazon Bedrock AgentCore Registry reached end of support on 2026-10-30. Use AWS Agent Registry instead.")]
         internal virtual ListRegistriesResponse ListRegistries(ListRegistriesRequest request)
         {
             var options = new Amazon.Runtime.Internal.InvokeOptions();
@@ -11212,6 +11232,7 @@ namespace Amazon.BedrockAgentCoreControl
         /// The input fails to satisfy the constraints specified by the service.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-control-2023-06-05/ListRegistries">REST API Reference for ListRegistries Operation</seealso>
+        [Obsolete("Legacy Amazon Bedrock AgentCore Registry reached end of support on 2026-10-30. Use AWS Agent Registry instead.")]
         public virtual Task<ListRegistriesResponse> ListRegistriesAsync(ListRegistriesRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
         {
             var options = new Amazon.Runtime.Internal.InvokeOptions();
@@ -11248,6 +11269,7 @@ namespace Amazon.BedrockAgentCoreControl
         /// The input fails to satisfy the constraints specified by the service.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-control-2023-06-05/ListRegistryRecords">REST API Reference for ListRegistryRecords Operation</seealso>
+        [Obsolete("Legacy Amazon Bedrock AgentCore Registry reached end of support on 2026-10-30. Use AWS Agent Registry instead.")]
         public virtual ListRegistryRecordsResponse ListRegistryRecords(ListRegistryRecordsRequest request)
         {
             var options = new Amazon.Runtime.Internal.InvokeOptions();
@@ -11257,6 +11279,7 @@ namespace Amazon.BedrockAgentCoreControl
             return Invoke<ListRegistryRecordsResponse>(request, options);
         }
 #else
+        [Obsolete("Legacy Amazon Bedrock AgentCore Registry reached end of support on 2026-10-30. Use AWS Agent Registry instead.")]
         internal virtual ListRegistryRecordsResponse ListRegistryRecords(ListRegistryRecordsRequest request)
         {
             var options = new Amazon.Runtime.Internal.InvokeOptions();
@@ -11296,6 +11319,7 @@ namespace Amazon.BedrockAgentCoreControl
         /// The input fails to satisfy the constraints specified by the service.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-control-2023-06-05/ListRegistryRecords">REST API Reference for ListRegistryRecords Operation</seealso>
+        [Obsolete("Legacy Amazon Bedrock AgentCore Registry reached end of support on 2026-10-30. Use AWS Agent Registry instead.")]
         public virtual Task<ListRegistryRecordsResponse> ListRegistryRecordsAsync(ListRegistryRecordsRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
         {
             var options = new Amazon.Runtime.Internal.InvokeOptions();
@@ -12040,6 +12064,7 @@ namespace Amazon.BedrockAgentCoreControl
         /// The input fails to satisfy the constraints specified by the service.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-control-2023-06-05/SubmitRegistryRecordForApproval">REST API Reference for SubmitRegistryRecordForApproval Operation</seealso>
+        [Obsolete("Legacy Amazon Bedrock AgentCore Registry reached end of support on 2026-10-30. Use AWS Agent Registry instead.")]
         public virtual SubmitRegistryRecordForApprovalResponse SubmitRegistryRecordForApproval(SubmitRegistryRecordForApprovalRequest request)
         {
             var options = new Amazon.Runtime.Internal.InvokeOptions();
@@ -12049,6 +12074,7 @@ namespace Amazon.BedrockAgentCoreControl
             return Invoke<SubmitRegistryRecordForApprovalResponse>(request, options);
         }
 #else
+        [Obsolete("Legacy Amazon Bedrock AgentCore Registry reached end of support on 2026-10-30. Use AWS Agent Registry instead.")]
         internal virtual SubmitRegistryRecordForApprovalResponse SubmitRegistryRecordForApproval(SubmitRegistryRecordForApprovalRequest request)
         {
             var options = new Amazon.Runtime.Internal.InvokeOptions();
@@ -12088,6 +12114,7 @@ namespace Amazon.BedrockAgentCoreControl
         /// The input fails to satisfy the constraints specified by the service.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-control-2023-06-05/SubmitRegistryRecordForApproval">REST API Reference for SubmitRegistryRecordForApproval Operation</seealso>
+        [Obsolete("Legacy Amazon Bedrock AgentCore Registry reached end of support on 2026-10-30. Use AWS Agent Registry instead.")]
         public virtual Task<SubmitRegistryRecordForApprovalResponse> SubmitRegistryRecordForApprovalAsync(SubmitRegistryRecordForApprovalRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
         {
             var options = new Amazon.Runtime.Internal.InvokeOptions();
@@ -14626,6 +14653,7 @@ namespace Amazon.BedrockAgentCoreControl
         /// The input fails to satisfy the constraints specified by the service.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-control-2023-06-05/UpdateRegistry">REST API Reference for UpdateRegistry Operation</seealso>
+        [Obsolete("Legacy Amazon Bedrock AgentCore Registry reached end of support on 2026-10-30. Use AWS Agent Registry instead.")]
         public virtual UpdateRegistryResponse UpdateRegistry(UpdateRegistryRequest request)
         {
             var options = new Amazon.Runtime.Internal.InvokeOptions();
@@ -14635,6 +14663,7 @@ namespace Amazon.BedrockAgentCoreControl
             return Invoke<UpdateRegistryResponse>(request, options);
         }
 #else
+        [Obsolete("Legacy Amazon Bedrock AgentCore Registry reached end of support on 2026-10-30. Use AWS Agent Registry instead.")]
         internal virtual UpdateRegistryResponse UpdateRegistry(UpdateRegistryRequest request)
         {
             var options = new Amazon.Runtime.Internal.InvokeOptions();
@@ -14676,6 +14705,7 @@ namespace Amazon.BedrockAgentCoreControl
         /// The input fails to satisfy the constraints specified by the service.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-control-2023-06-05/UpdateRegistry">REST API Reference for UpdateRegistry Operation</seealso>
+        [Obsolete("Legacy Amazon Bedrock AgentCore Registry reached end of support on 2026-10-30. Use AWS Agent Registry instead.")]
         public virtual Task<UpdateRegistryResponse> UpdateRegistryAsync(UpdateRegistryRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
         {
             var options = new Amazon.Runtime.Internal.InvokeOptions();
@@ -14712,6 +14742,7 @@ namespace Amazon.BedrockAgentCoreControl
         /// The input fails to satisfy the constraints specified by the service.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-control-2023-06-05/UpdateRegistryRecord">REST API Reference for UpdateRegistryRecord Operation</seealso>
+        [Obsolete("Legacy Amazon Bedrock AgentCore Registry reached end of support on 2026-10-30. Use AWS Agent Registry instead.")]
         public virtual UpdateRegistryRecordResponse UpdateRegistryRecord(UpdateRegistryRecordRequest request)
         {
             var options = new Amazon.Runtime.Internal.InvokeOptions();
@@ -14721,6 +14752,7 @@ namespace Amazon.BedrockAgentCoreControl
             return Invoke<UpdateRegistryRecordResponse>(request, options);
         }
 #else
+        [Obsolete("Legacy Amazon Bedrock AgentCore Registry reached end of support on 2026-10-30. Use AWS Agent Registry instead.")]
         internal virtual UpdateRegistryRecordResponse UpdateRegistryRecord(UpdateRegistryRecordRequest request)
         {
             var options = new Amazon.Runtime.Internal.InvokeOptions();
@@ -14760,6 +14792,7 @@ namespace Amazon.BedrockAgentCoreControl
         /// The input fails to satisfy the constraints specified by the service.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-control-2023-06-05/UpdateRegistryRecord">REST API Reference for UpdateRegistryRecord Operation</seealso>
+        [Obsolete("Legacy Amazon Bedrock AgentCore Registry reached end of support on 2026-10-30. Use AWS Agent Registry instead.")]
         public virtual Task<UpdateRegistryRecordResponse> UpdateRegistryRecordAsync(UpdateRegistryRecordRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
         {
             var options = new Amazon.Runtime.Internal.InvokeOptions();
@@ -14795,6 +14828,7 @@ namespace Amazon.BedrockAgentCoreControl
         /// The input fails to satisfy the constraints specified by the service.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-control-2023-06-05/UpdateRegistryRecordStatus">REST API Reference for UpdateRegistryRecordStatus Operation</seealso>
+        [Obsolete("Legacy Amazon Bedrock AgentCore Registry reached end of support on 2026-10-30. Use AWS Agent Registry instead.")]
         public virtual UpdateRegistryRecordStatusResponse UpdateRegistryRecordStatus(UpdateRegistryRecordStatusRequest request)
         {
             var options = new Amazon.Runtime.Internal.InvokeOptions();
@@ -14804,6 +14838,7 @@ namespace Amazon.BedrockAgentCoreControl
             return Invoke<UpdateRegistryRecordStatusResponse>(request, options);
         }
 #else
+        [Obsolete("Legacy Amazon Bedrock AgentCore Registry reached end of support on 2026-10-30. Use AWS Agent Registry instead.")]
         internal virtual UpdateRegistryRecordStatusResponse UpdateRegistryRecordStatus(UpdateRegistryRecordStatusRequest request)
         {
             var options = new Amazon.Runtime.Internal.InvokeOptions();
@@ -14842,6 +14877,7 @@ namespace Amazon.BedrockAgentCoreControl
         /// The input fails to satisfy the constraints specified by the service.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-control-2023-06-05/UpdateRegistryRecordStatus">REST API Reference for UpdateRegistryRecordStatus Operation</seealso>
+        [Obsolete("Legacy Amazon Bedrock AgentCore Registry reached end of support on 2026-10-30. Use AWS Agent Registry instead.")]
         public virtual Task<UpdateRegistryRecordStatusResponse> UpdateRegistryRecordStatusAsync(UpdateRegistryRecordStatusRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
         {
             var options = new Amazon.Runtime.Internal.InvokeOptions();
