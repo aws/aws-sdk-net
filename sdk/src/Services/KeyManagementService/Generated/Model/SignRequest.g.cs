@@ -48,20 +48,21 @@ namespace Amazon.KeyManagementService.Model
     /// <para> Use the <c>Message</c> parameter to specify the message or message digest to
     /// sign. You can submit messages of up to 4096 bytes. To sign a larger message, generate
     /// a hash digest of the message, and then provide the hash digest in the <c>Message</c>
-    /// parameter. To indicate whether the message is a full message, a digest, or an ML-DSA
-    /// EXTERNAL_MU, use the <c>MessageType</c> parameter. </para> </li> <li> <para> Choose
-    /// a signing algorithm that is compatible with the KMS key. </para> </li> </ul> <important>
-    /// <para> When signing a message, be sure to record the KMS key and the signing algorithm.
-    /// This information is required to verify the signature. </para> </important> <note>
-    /// <para> Best practices recommend that you limit the time during which any signature
-    /// is effective. This deters an attack where the actor uses a signed message to establish
-    /// validity repeatedly or long after the message is superseded. Signatures do not include
-    /// a timestamp, but you can include a timestamp in the signed message to help you detect
-    /// when its time to refresh the signature. </para> </note> <para> To verify the signature
-    /// that this operation generates, use the <a>Verify</a> operation. Or use the <a>GetPublicKey</a>
-    /// operation to download the public key and then use the public key to verify the signature
-    /// outside of KMS. </para> <para> The KMS key that you use for this operation must be
-    /// in a compatible key state. For details, see <a href="https://docs.aws.amazon.com/kms/latest/developerguide/key-state.html">Key
+    /// parameter. To indicate whether the message is a full message, a digest, an ML-DSA
+    /// EXTERNAL_MU, or an Ed25519ph pre-hash, use the <c>MessageType</c> parameter. </para>
+    /// </li> <li> <para> Choose a signing algorithm that is compatible with the KMS key.
+    /// </para> </li> </ul> <important> <para> When signing a message, be sure to record the
+    /// KMS key and the signing algorithm. This information is required to verify the signature.
+    /// </para> </important> <note> <para> Best practices recommend that you limit the time
+    /// during which any signature is effective. This deters an attack where the actor uses
+    /// a signed message to establish validity repeatedly or long after the message is superseded.
+    /// Signatures do not include a timestamp, but you can include a timestamp in the signed
+    /// message to help you detect when its time to refresh the signature. </para> </note>
+    /// <para> To verify the signature that this operation generates, use the <a>Verify</a>
+    /// operation. Or use the <a>GetPublicKey</a> operation to download the public key and
+    /// then use the public key to verify the signature outside of KMS. </para> <para> The
+    /// KMS key that you use for this operation must be in a compatible key state. For details,
+    /// see <a href="https://docs.aws.amazon.com/kms/latest/developerguide/key-state.html">Key
     /// states of KMS keys</a> in the <i>Key Management Service Developer Guide</i>. </para>
     /// <para> <b>Cross-account use</b>: Yes. To perform this operation with a KMS key in
     /// a different Amazon Web Services account, specify the key ARN or alias ARN in the value
@@ -176,7 +177,8 @@ namespace Amazon.KeyManagementService.Model
         ///  
         /// <para>
         /// If you provide a message digest, use the <c>DIGEST</c> value of <c>MessageType</c>
-        /// to prevent the digest from being hashed again while signing.
+        /// to prevent the digest from being hashed again while signing. For ED25519_PH_SHA_512,
+        /// provide the SHA-512 digest and use the <c>PRE_HASH</c> value instead.
         /// </para>
         /// </summary>
         [AWSProperty(Required = true, Sensitive = true, Min = 1, Max = 4096)]
@@ -193,7 +195,9 @@ namespace Amazon.KeyManagementService.Model
         /// Tells KMS whether the value of the <c>Message</c> parameter should be hashed as part
         /// of the signing algorithm. Use <c>RAW</c> for unhashed messages; use <c>DIGEST</c>
         /// for message digests, which are already hashed; use <c>EXTERNAL_MU</c> for 64-byte
-        /// representative μ used in ML-DSA signing as defined in NIST FIPS 204 Section 6.2.
+        /// representative μ used in ML-DSA signing as defined in NIST FIPS 204 Section 6.2; use
+        /// <c>PRE_HASH</c> for the 64-byte SHA-512 digest of a message used in ED25519_PH_SHA_512
+        /// (HashEdDSA) signing as defined in NIST FIPS 186-5 Section 7.8.
         /// </para>
         ///  
         /// <para>
@@ -201,13 +205,14 @@ namespace Amazon.KeyManagementService.Model
         /// algorithm, which begins with a hash function. When the value is <c>DIGEST</c>, KMS
         /// skips the hashing step in the signing algorithm. When the value is <c>EXTERNAL_MU</c>
         /// KMS skips the concatenated hashing of the public key hash and the message done in
-        /// the ML-DSA signing algorithm.
+        /// the ML-DSA signing algorithm. When the value is <c>PRE_HASH</c>, KMS skips the SHA-512
+        /// hash of the message done in the HashEdDSA signing algorithm.
         /// </para>
         ///  <important> 
         /// <para>
-        /// Use the <c>DIGEST</c> or <c>EXTERNAL_MU</c> value only when the value of the <c>Message</c>
-        /// parameter is a message digest. If you use the <c>DIGEST</c> value with an unhashed
-        /// message, the security of the signing operation can be compromised.
+        /// Use the <c>DIGEST</c>, <c>EXTERNAL_MU</c>, or <c>PRE_HASH</c> value only when the
+        /// value of the <c>Message</c> parameter is a message digest. If you use the <c>DIGEST</c>
+        /// value with an unhashed message, the security of the signing operation can be compromised.
         /// </para>
         ///  </important> 
         /// <para>
@@ -215,18 +220,22 @@ namespace Amazon.KeyManagementService.Model
         /// </para>
         ///  <ul> <li> 
         /// <para>
-        /// ED25519_SHA_512 signing algorithm requires KMS <c>MessageType:RAW</c> 
+        /// The ED25519_SHA_512 signing algorithm requires <c>MessageType:RAW</c>.
         /// </para>
         ///  </li> <li> 
         /// <para>
-        /// ED25519_PH_SHA_512 signing algorithm requires KMS <c>MessageType:DIGEST</c> 
+        /// The ED25519_PH_SHA_512 signing algorithm accepts <c>MessageType:RAW</c> for a full
+        /// message and <c>MessageType:PRE_HASH</c> for the 64-byte SHA-512 digest of a message.
+        /// Both produce the same standard HashEdDSA signature. Use <c>PRE_HASH</c> to sign messages
+        /// larger than 4096 bytes.
         /// </para>
         ///  </li> </ul> <important> 
         /// <para>
         /// When you specify the ED25519_PH_SHA_512 signing algorithm with <c>MessageType:DIGEST</c>,
         /// KMS still performs the SHA-512 prehash described in <a href="https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.186-5.pdf#page=39">Step
         /// 1 of Section 7.8.1 in FIPS 186-5</a>. This means the input is hashed twice: once by
-        /// you and once by KMS. 
+        /// you and once by KMS. To sign a SHA-512 digest without hashing it again, use <c>MessageType:PRE_HASH</c>.
+        /// 
         /// </para>
         ///  </important> 
         /// <para>
@@ -237,6 +246,13 @@ namespace Amazon.KeyManagementService.Model
         /// <para>
         /// When the value of <c>MessageType</c> is <c>EXTERNAL_MU</c> the length of the <c>Message</c>
         /// value must be 64 bytes.
+        /// </para>
+        ///  
+        /// <para>
+        /// When the value of <c>MessageType</c> is <c>PRE_HASH</c>, the signing algorithm must
+        /// be ED25519_PH_SHA_512 and the length of the <c>Message</c> value must be 64 bytes.
+        /// In the China Regions, ED25519_PH_SHA_512 supports only <c>MessageType:DIGEST</c>.
+        /// <c>RAW</c> and <c>PRE_HASH</c> are not available.
         /// </para>
         ///  
         /// <para>

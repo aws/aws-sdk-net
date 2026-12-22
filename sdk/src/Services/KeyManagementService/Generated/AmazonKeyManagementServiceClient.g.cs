@@ -10282,11 +10282,12 @@ namespace Amazon.KeyManagementService
         /// </para>
         ///  
         /// <para>
-        /// Use the <c>KeyPairSpec</c> parameter to choose an RSA or Elliptic Curve (ECC) data
-        /// key pair. In China Regions, you can also choose an SM2 data key pair. KMS recommends
-        /// that you use ECC key pairs for signing, and use RSA and SM2 key pairs for either encryption
-        /// or signing, but not both. However, KMS cannot enforce any restrictions on the use
-        /// of data key pairs outside of KMS.
+        /// Use the <c>KeyPairSpec</c> parameter to choose an RSA, ECC, ML-KEM, or ML-DSA data
+        /// key pair. In the China Regions, you can also choose an SM2 data key pair. Use ECC
+        /// key pairs for either ECDSA signing or ECDH key agreement, but not both. Use RSA key
+        /// pairs for either encryption or signing, but not both. Use SM2 key pairs for encryption,
+        /// signing, or ECDH key agreement, but only one of these purposes. However, KMS cannot
+        /// enforce any restrictions on the use of data key pairs outside of KMS.
         /// </para>
         ///  
         /// <para>
@@ -10309,9 +10310,9 @@ namespace Amazon.KeyManagementService
         /// </para>
         ///  <note> 
         /// <para>
-        /// For ML-KEM data key pairs, the DER-encoded PKCS8 PrivateKeyInfo contains the private
-        /// key in seed format. As a result, the length of the private key is the same for all
-        /// ML-KEM key pair specs.
+        /// For ML-KEM and ML-DSA data key pairs, the DER-encoded PKCS8 PrivateKeyInfo contains
+        /// the private key in seed format. The private key length is the same for all key pair
+        /// specs within each family.
         /// </para>
         ///  </note> 
         /// <para>
@@ -10513,11 +10514,12 @@ namespace Amazon.KeyManagementService
         /// </para>
         ///  
         /// <para>
-        /// Use the <c>KeyPairSpec</c> parameter to choose an RSA or Elliptic Curve (ECC) data
-        /// key pair. In China Regions, you can also choose an SM2 data key pair. KMS recommends
-        /// that you use ECC key pairs for signing, and use RSA and SM2 key pairs for either encryption
-        /// or signing, but not both. However, KMS cannot enforce any restrictions on the use
-        /// of data key pairs outside of KMS.
+        /// Use the <c>KeyPairSpec</c> parameter to choose an RSA, ECC, ML-KEM, or ML-DSA data
+        /// key pair. In the China Regions, you can also choose an SM2 data key pair. Use ECC
+        /// key pairs for either ECDSA signing or ECDH key agreement, but not both. Use RSA key
+        /// pairs for either encryption or signing, but not both. Use SM2 key pairs for encryption,
+        /// signing, or ECDH key agreement, but only one of these purposes. However, KMS cannot
+        /// enforce any restrictions on the use of data key pairs outside of KMS.
         /// </para>
         ///  
         /// <para>
@@ -10540,9 +10542,9 @@ namespace Amazon.KeyManagementService
         /// </para>
         ///  <note> 
         /// <para>
-        /// For ML-KEM data key pairs, the DER-encoded PKCS8 PrivateKeyInfo contains the private
-        /// key in seed format. As a result, the length of the private key is the same for all
-        /// ML-KEM key pair specs.
+        /// For ML-KEM and ML-DSA data key pairs, the DER-encoded PKCS8 PrivateKeyInfo contains
+        /// the private key in seed format. The private key length is the same for all key pair
+        /// specs within each family.
         /// </para>
         ///  </note> 
         /// <para>
@@ -10738,11 +10740,12 @@ namespace Amazon.KeyManagementService
         /// </para>
         ///  
         /// <para>
-        /// Use the <c>KeyPairSpec</c> parameter to choose an RSA or Elliptic Curve (ECC) data
-        /// key pair. In China Regions, you can also choose an SM2 data key pair. KMS recommends
-        /// that you use ECC key pairs for signing, and use RSA and SM2 key pairs for either encryption
-        /// or signing, but not both. However, KMS cannot enforce any restrictions on the use
-        /// of data key pairs outside of KMS.
+        /// Use the <c>KeyPairSpec</c> parameter to choose an RSA, ECC, ML-KEM, or ML-DSA data
+        /// key pair. In the China Regions, you can also choose an SM2 data key pair. Use ECC
+        /// key pairs for either ECDSA signing or ECDH key agreement, but not both. Use RSA key
+        /// pairs for either encryption or signing, but not both. Use SM2 key pairs for encryption,
+        /// signing, or ECDH key agreement, but only one of these purposes. However, KMS cannot
+        /// enforce any restrictions on the use of data key pairs outside of KMS.
         /// </para>
         ///  
         /// <para>
@@ -10753,9 +10756,9 @@ namespace Amazon.KeyManagementService
         /// </para>
         ///  <note> 
         /// <para>
-        /// For ML-KEM data key pairs, the DER-encoded PKCS8 PrivateKeyInfo contains the private
-        /// key in seed format. As a result, the length of the private key is the same for all
-        /// ML-KEM key pair specs.
+        /// For ML-KEM and ML-DSA data key pairs, the DER-encoded PKCS8 PrivateKeyInfo contains
+        /// the private key in seed format. The private key length is the same for all key pair
+        /// specs within each family.
         /// </para>
         ///  </note> 
         /// <para>
@@ -10941,11 +10944,12 @@ namespace Amazon.KeyManagementService
         /// </para>
         ///  
         /// <para>
-        /// Use the <c>KeyPairSpec</c> parameter to choose an RSA or Elliptic Curve (ECC) data
-        /// key pair. In China Regions, you can also choose an SM2 data key pair. KMS recommends
-        /// that you use ECC key pairs for signing, and use RSA and SM2 key pairs for either encryption
-        /// or signing, but not both. However, KMS cannot enforce any restrictions on the use
-        /// of data key pairs outside of KMS.
+        /// Use the <c>KeyPairSpec</c> parameter to choose an RSA, ECC, ML-KEM, or ML-DSA data
+        /// key pair. In the China Regions, you can also choose an SM2 data key pair. Use ECC
+        /// key pairs for either ECDSA signing or ECDH key agreement, but not both. Use RSA key
+        /// pairs for either encryption or signing, but not both. Use SM2 key pairs for encryption,
+        /// signing, or ECDH key agreement, but only one of these purposes. However, KMS cannot
+        /// enforce any restrictions on the use of data key pairs outside of KMS.
         /// </para>
         ///  
         /// <para>
@@ -10956,9 +10960,9 @@ namespace Amazon.KeyManagementService
         /// </para>
         ///  <note> 
         /// <para>
-        /// For ML-KEM data key pairs, the DER-encoded PKCS8 PrivateKeyInfo contains the private
-        /// key in seed format. As a result, the length of the private key is the same for all
-        /// ML-KEM key pair specs.
+        /// For ML-KEM and ML-DSA data key pairs, the DER-encoded PKCS8 PrivateKeyInfo contains
+        /// the private key in seed format. The private key length is the same for all key pair
+        /// specs within each family.
         /// </para>
         ///  </note> 
         /// <para>
@@ -20346,8 +20350,8 @@ namespace Amazon.KeyManagementService
         /// Use the <c>Message</c> parameter to specify the message or message digest to sign.
         /// You can submit messages of up to 4096 bytes. To sign a larger message, generate a
         /// hash digest of the message, and then provide the hash digest in the <c>Message</c>
-        /// parameter. To indicate whether the message is a full message, a digest, or an ML-DSA
-        /// EXTERNAL_MU, use the <c>MessageType</c> parameter.
+        /// parameter. To indicate whether the message is a full message, a digest, an ML-DSA
+        /// EXTERNAL_MU, or an Ed25519ph pre-hash, use the <c>MessageType</c> parameter.
         /// </para>
         ///  </li> <li> 
         /// <para>
@@ -20531,8 +20535,8 @@ namespace Amazon.KeyManagementService
         /// Use the <c>Message</c> parameter to specify the message or message digest to sign.
         /// You can submit messages of up to 4096 bytes. To sign a larger message, generate a
         /// hash digest of the message, and then provide the hash digest in the <c>Message</c>
-        /// parameter. To indicate whether the message is a full message, a digest, or an ML-DSA
-        /// EXTERNAL_MU, use the <c>MessageType</c> parameter.
+        /// parameter. To indicate whether the message is a full message, a digest, an ML-DSA
+        /// EXTERNAL_MU, or an Ed25519ph pre-hash, use the <c>MessageType</c> parameter.
         /// </para>
         ///  </li> <li> 
         /// <para>

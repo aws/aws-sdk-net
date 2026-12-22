@@ -427,6 +427,21 @@ namespace Amazon.KeyManagementService
         public static readonly DataKeyPairSpec ECC_SECG_P256K1 = new DataKeyPairSpec("ECC_SECG_P256K1");
 
         /// <summary>
+        /// Constant ML_DSA_44 for DataKeyPairSpec
+        /// </summary>
+        public static readonly DataKeyPairSpec ML_DSA_44 = new DataKeyPairSpec("ML_DSA_44");
+
+        /// <summary>
+        /// Constant ML_DSA_65 for DataKeyPairSpec
+        /// </summary>
+        public static readonly DataKeyPairSpec ML_DSA_65 = new DataKeyPairSpec("ML_DSA_65");
+
+        /// <summary>
+        /// Constant ML_DSA_87 for DataKeyPairSpec
+        /// </summary>
+        public static readonly DataKeyPairSpec ML_DSA_87 = new DataKeyPairSpec("ML_DSA_87");
+
+        /// <summary>
         /// Constant ML_KEM_1024 for DataKeyPairSpec
         /// </summary>
         public static readonly DataKeyPairSpec ML_KEM_1024 = new DataKeyPairSpec("ML_KEM_1024");
@@ -1529,6 +1544,11 @@ namespace Amazon.KeyManagementService
         /// Constant EXTERNAL_MU for MessageType
         /// </summary>
         public static readonly MessageType EXTERNAL_MU = new MessageType("EXTERNAL_MU");
+
+        /// <summary>
+        /// Constant PRE_HASH for MessageType
+        /// </summary>
+        public static readonly MessageType PRE_HASH = new MessageType("PRE_HASH");
 
         /// <summary>
         /// Constant RAW for MessageType

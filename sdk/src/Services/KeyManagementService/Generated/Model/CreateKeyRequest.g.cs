@@ -364,8 +364,11 @@ namespace Amazon.KeyManagementService.Model
         /// <para>
         ///  <b>Note:</b> For ECC_NIST_EDWARDS25519 KMS keys, the ED25519_SHA_512 signing algorithm
         /// requires <a href="kms/latest/APIReference/API_Sign.html#KMS-Sign-request-MessageType">
-        /// <c>MessageType:RAW</c> </a>, while ED25519_PH_SHA_512 requires <a href="kms/latest/APIReference/API_Sign.html#KMS-Sign-request-MessageType">
-        /// <c>MessageType:DIGEST</c> </a>. These message types cannot be used interchangeably.
+        /// <c>MessageType:RAW</c> </a>. The ED25519_PH_SHA_512 signing algorithm accepts <c>MessageType:RAW</c>
+        /// for a full message. It also accepts <c>MessageType:PRE_HASH</c> for the SHA-512 digest
+        /// of a message. With <c>MessageType:DIGEST</c>, ED25519_PH_SHA_512 hashes the input
+        /// again. In the China Regions, ED25519_PH_SHA_512 supports only <c>MessageType:DIGEST</c>.
+        /// <c>RAW</c> and <c>PRE_HASH</c> are not available.
         /// </para>
         ///  </li> </ul> </li> </ul> </li> <li> 
         /// <para>
