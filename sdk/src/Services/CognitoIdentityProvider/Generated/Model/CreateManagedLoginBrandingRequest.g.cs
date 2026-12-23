@@ -31,9 +31,11 @@ namespace Amazon.CognitoIdentityProvider.Model
 {
     /// <summary>
     /// Container for the parameters to the CreateManagedLoginBranding operation. Creates
-    /// a new set of branding settings for a user pool style and associates it with an app
-    /// client. This operation is the programmatic option for the creation of a new style
-    /// in the branding editor. <para> Provides values for UI customization in a <c>Settings</c>
+    /// a new set of branding settings for a user pool style in Amazon Cognito. This operation
+    /// programmatically creates a new style in the branding editor. <para> To assign the
+    /// new style to an app client immediately, provide a <c>ClientId</c>. To create a style
+    /// that you want to assign to app clients later, omit <c>ClientId</c> and then assign
+    /// the style with . </para> <para> Provides values for UI customization in a <c>Settings</c>
     /// JSON object and image files in an <c>Assets</c> array. To send the JSON object <c>Document</c>
     /// type parameter in <c>Settings</c>, you might need to update to the most recent version
     /// of your Amazon Web Services SDK. To create a new style with default settings, set
@@ -79,17 +81,38 @@ namespace Amazon.CognitoIdentityProvider.Model
         /// <summary>
         /// Gets and sets the property ClientId. 
         /// <para>
-        /// The app client that you want to create the branding style for. Each style is linked
-        /// to an app client until you delete it.
+        /// The app client that you want to display the new branding style. Must be an app client
+        /// in the requested user pool.
+        /// </para>
+        ///  
+        /// <para>
+        /// When you omit this parameter, Amazon Cognito creates the style without an app client.
+        /// Assign it to app clients later with .
         /// </para>
         /// </summary>
-        [AWSProperty(Required = true, Sensitive = true, Min = 1, Max = 128)]
+        [AWSProperty(Min = 0, Max = 128)]
         public string ClientId { get; set; }
 
         /// <summary>
         /// Checks to see if the ClientId property is set.
         /// </summary>
         internal bool IsSetClientId() => this.ClientId != null;
+
+        /// <summary>
+        /// Gets and sets the property ManagedLoginBrandingName. 
+        /// <para>
+        /// A friendly name that identifies the new branding style in responses and in the branding
+        /// editor. When you reuse a style across app clients, a name tells you what the style
+        /// is for.
+        /// </para>
+        /// </summary>
+        [AWSProperty(Min = 1, Max = 128)]
+        public string ManagedLoginBrandingName { get; set; }
+
+        /// <summary>
+        /// Checks to see if the ManagedLoginBrandingName property is set.
+        /// </summary>
+        internal bool IsSetManagedLoginBrandingName() => this.ManagedLoginBrandingName != null;
 
         /// <summary>
         /// Gets and sets the property Settings. 

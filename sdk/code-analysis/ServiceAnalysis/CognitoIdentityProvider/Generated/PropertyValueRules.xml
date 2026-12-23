@@ -528,6 +528,22 @@
     <pattern>^[\p{L}\p{M}\p{S}\p{N}\p{P}]+$</pattern>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.CognitoIdentityProvider.Model.AssociateManagedLoginBrandingRequest.ClientId</property>
+    <min>1</min>
+    <max>128</max>
+    <pattern>^[\w+]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.CognitoIdentityProvider.Model.AssociateManagedLoginBrandingRequest.ManagedLoginBrandingId</property>
+    <pattern>^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[4][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.CognitoIdentityProvider.Model.AssociateManagedLoginBrandingRequest.UserPoolId</property>
+    <min>1</min>
+    <max>55</max>
+    <pattern>^[\w-]+_[0-9a-zA-Z]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.CognitoIdentityProvider.Model.AssociateSoftwareTokenRequest.AccessToken</property>
     <pattern>^[A-Za-z0-9-_=.]+$</pattern>
   </property-value-rule>
@@ -545,6 +561,22 @@
     <property>Amazon.CognitoIdentityProvider.Model.AssociateSoftwareTokenResponse.Session</property>
     <min>20</min>
     <max>4096</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.CognitoIdentityProvider.Model.AssociateTermsRequest.ClientId</property>
+    <min>1</min>
+    <max>128</max>
+    <pattern>^[\w+]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.CognitoIdentityProvider.Model.AssociateTermsRequest.TermsId</property>
+    <pattern>^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[4][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.CognitoIdentityProvider.Model.AssociateTermsRequest.UserPoolId</property>
+    <min>1</min>
+    <max>55</max>
+    <pattern>^[\w-]+_[0-9a-zA-Z]+$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.CognitoIdentityProvider.Model.CancelPointInTimeRecoveryRequest.RestoreId</property>
@@ -721,9 +753,15 @@
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.CognitoIdentityProvider.Model.CreateManagedLoginBrandingRequest.ClientId</property>
+    <min>0</min>
+    <max>128</max>
+    <pattern>^[\w+-]*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.CognitoIdentityProvider.Model.CreateManagedLoginBrandingRequest.ManagedLoginBrandingName</property>
     <min>1</min>
     <max>128</max>
-    <pattern>^[\w+]+$</pattern>
+    <pattern>^[\w\s+=,.@-]+$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.CognitoIdentityProvider.Model.CreateManagedLoginBrandingRequest.UserPoolId</property>
@@ -751,9 +789,9 @@
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.CognitoIdentityProvider.Model.CreateTermsRequest.ClientId</property>
-    <min>1</min>
+    <min>0</min>
     <max>128</max>
-    <pattern>^[\w+]+$</pattern>
+    <pattern>^[\w+-]*$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.CognitoIdentityProvider.Model.CreateTermsRequest.TermsName</property>
@@ -1174,6 +1212,38 @@
     <pattern>^[a-z0-9](?:[a-z0-9\-]{0,61}[a-z0-9])?$</pattern>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.CognitoIdentityProvider.Model.DisassociateManagedLoginBrandingRequest.ClientId</property>
+    <min>1</min>
+    <max>128</max>
+    <pattern>^[\w+]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.CognitoIdentityProvider.Model.DisassociateManagedLoginBrandingRequest.ManagedLoginBrandingId</property>
+    <pattern>^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[4][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.CognitoIdentityProvider.Model.DisassociateManagedLoginBrandingRequest.UserPoolId</property>
+    <min>1</min>
+    <max>55</max>
+    <pattern>^[\w-]+_[0-9a-zA-Z]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.CognitoIdentityProvider.Model.DisassociateTermsRequest.ClientId</property>
+    <min>1</min>
+    <max>128</max>
+    <pattern>^[\w+]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.CognitoIdentityProvider.Model.DisassociateTermsRequest.TermsId</property>
+    <pattern>^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[4][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.CognitoIdentityProvider.Model.DisassociateTermsRequest.UserPoolId</property>
+    <min>1</min>
+    <max>55</max>
+    <pattern>^[\w-]+_[0-9a-zA-Z]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.CognitoIdentityProvider.Model.ForgetDeviceRequest.AccessToken</property>
     <pattern>^[A-Za-z0-9-_=.]+$</pattern>
   </property-value-rule>
@@ -1570,6 +1640,52 @@
     <pattern>^[\S]+$</pattern>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.CognitoIdentityProvider.Model.ListManagedLoginBrandingAssociationsRequest.ManagedLoginBrandingId</property>
+    <pattern>^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[4][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.CognitoIdentityProvider.Model.ListManagedLoginBrandingAssociationsRequest.MaxResults</property>
+    <min>1</min>
+    <max>60</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.CognitoIdentityProvider.Model.ListManagedLoginBrandingAssociationsRequest.NextToken</property>
+    <min>0</min>
+    <max>131072</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.CognitoIdentityProvider.Model.ListManagedLoginBrandingAssociationsRequest.UserPoolId</property>
+    <min>1</min>
+    <max>55</max>
+    <pattern>^[\w-]+_[0-9a-zA-Z]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.CognitoIdentityProvider.Model.ListManagedLoginBrandingAssociationsResponse.NextToken</property>
+    <min>0</min>
+    <max>131072</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.CognitoIdentityProvider.Model.ListManagedLoginBrandingsRequest.MaxResults</property>
+    <min>1</min>
+    <max>60</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.CognitoIdentityProvider.Model.ListManagedLoginBrandingsRequest.NextToken</property>
+    <min>0</min>
+    <max>131072</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.CognitoIdentityProvider.Model.ListManagedLoginBrandingsRequest.UserPoolId</property>
+    <min>1</min>
+    <max>55</max>
+    <pattern>^[\w-]+_[0-9a-zA-Z]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.CognitoIdentityProvider.Model.ListManagedLoginBrandingsResponse.NextToken</property>
+    <min>0</min>
+    <max>131072</max>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.CognitoIdentityProvider.Model.ListPointInTimeRecoveriesRequest.MaxResults</property>
     <min>1</min>
     <max>60</max>
@@ -1635,6 +1751,31 @@
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.CognitoIdentityProvider.Model.ListTermsResponse.NextToken</property>
+    <min>0</min>
+    <max>131072</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.CognitoIdentityProvider.Model.ListTermsAssociationsRequest.MaxResults</property>
+    <min>1</min>
+    <max>60</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.CognitoIdentityProvider.Model.ListTermsAssociationsRequest.NextToken</property>
+    <min>0</min>
+    <max>131072</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.CognitoIdentityProvider.Model.ListTermsAssociationsRequest.TermsId</property>
+    <pattern>^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[4][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.CognitoIdentityProvider.Model.ListTermsAssociationsRequest.UserPoolId</property>
+    <min>1</min>
+    <max>55</max>
+    <pattern>^[\w-]+_[0-9a-zA-Z]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.CognitoIdentityProvider.Model.ListTermsAssociationsResponse.NextToken</property>
     <min>0</min>
     <max>131072</max>
   </property-value-rule>
@@ -2186,6 +2327,12 @@
   <property-value-rule>
     <property>Amazon.CognitoIdentityProvider.Model.UpdateManagedLoginBrandingRequest.ManagedLoginBrandingId</property>
     <pattern>^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[4][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.CognitoIdentityProvider.Model.UpdateManagedLoginBrandingRequest.ManagedLoginBrandingName</property>
+    <min>1</min>
+    <max>128</max>
+    <pattern>^[\w\s+=,.@-]+$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.CognitoIdentityProvider.Model.UpdateManagedLoginBrandingRequest.UserPoolId</property>
@@ -2901,11 +3048,49 @@
     <pattern>^[\p{L}\p{M}\p{S}\p{N}\p{P}\t\n\r ]+$</pattern>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.CognitoIdentityProvider.Model.ManagedLoginBrandingAssociationType.ClientId</property>
+    <min>1</min>
+    <max>128</max>
+    <pattern>^[\w+]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.CognitoIdentityProvider.Model.ManagedLoginBrandingAssociationType.ManagedLoginBrandingId</property>
+    <pattern>^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[4][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.CognitoIdentityProvider.Model.ManagedLoginBrandingAssociationType.UserPoolId</property>
+    <min>1</min>
+    <max>55</max>
+    <pattern>^[\w-]+_[0-9a-zA-Z]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.CognitoIdentityProvider.Model.ManagedLoginBrandingType.ManagedLoginBrandingId</property>
     <pattern>^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[4][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$</pattern>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.CognitoIdentityProvider.Model.ManagedLoginBrandingType.ManagedLoginBrandingName</property>
+    <min>1</min>
+    <max>128</max>
+    <pattern>^[\w\s+=,.@-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.CognitoIdentityProvider.Model.ManagedLoginBrandingType.UserPoolId</property>
+    <min>1</min>
+    <max>55</max>
+    <pattern>^[\w-]+_[0-9a-zA-Z]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.CognitoIdentityProvider.Model.ManagedLoginBrandingsDescriptionType.ManagedLoginBrandingId</property>
+    <pattern>^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[4][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.CognitoIdentityProvider.Model.ManagedLoginBrandingsDescriptionType.ManagedLoginBrandingName</property>
+    <min>1</min>
+    <max>128</max>
+    <pattern>^[\w\s+=,.@-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.CognitoIdentityProvider.Model.ManagedLoginBrandingsDescriptionType.UserPoolId</property>
     <min>1</min>
     <max>55</max>
     <pattern>^[\w-]+_[0-9a-zA-Z]+$</pattern>
@@ -3177,6 +3362,22 @@
     <max>131072</max>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.CognitoIdentityProvider.Model.TermsAssociationType.ClientId</property>
+    <min>1</min>
+    <max>128</max>
+    <pattern>^[\w+]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.CognitoIdentityProvider.Model.TermsAssociationType.TermsId</property>
+    <pattern>^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[4][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.CognitoIdentityProvider.Model.TermsAssociationType.UserPoolId</property>
+    <min>1</min>
+    <max>55</max>
+    <pattern>^[\w-]+_[0-9a-zA-Z]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.CognitoIdentityProvider.Model.TermsDescriptionType.TermsId</property>
     <pattern>^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[4][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$</pattern>
   </property-value-rule>
@@ -3186,9 +3387,9 @@
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.CognitoIdentityProvider.Model.TermsType.ClientId</property>
-    <min>1</min>
+    <min>0</min>
     <max>128</max>
-    <pattern>^[\w+]+$</pattern>
+    <pattern>^[\w+-]*$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.CognitoIdentityProvider.Model.TermsType.TermsId</property>

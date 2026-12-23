@@ -32,7 +32,9 @@ namespace Amazon.CognitoIdentityProvider.Model
     /// <summary>
     /// Container for the parameters to the DeleteUserPoolClientSecret operation. Deletes
     /// a specific client secret from a user pool app client. You cannot delete the last remaining
-    /// secret for an app client.
+    /// secret for an app client. <para> When you delete the secret that the app client had
+    /// when you created it, <c>DescribeUserPoolClient</c> and <c>UpdateUserPoolClient</c>
+    /// no longer return <c>ClientSecret</c> for the app client. </para>
     /// </summary>
     public partial class DeleteUserPoolClientSecretRequest : AmazonCognitoIdentityProviderRequest
     {

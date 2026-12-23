@@ -448,6 +448,12 @@ namespace Amazon.CognitoIdentityProvider
         /// <summary>
         /// Creates a new client secret for an existing confidential user pool app client. Supports
         /// up to 2 active secrets per app client for zero-downtime credential rotation workflows.
+        /// 
+        ///  
+        /// <para>
+        ///  <c>DescribeUserPoolClient</c> and <c>UpdateUserPoolClient</c> don't return secrets
+        /// that you add with this operation.
+        /// </para>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the AddUserPoolClientSecret service method.</param>
         /// <returns>The response from the AddUserPoolClientSecret service method, as returned by CognitoIdentityProvider.</returns>
@@ -495,6 +501,12 @@ namespace Amazon.CognitoIdentityProvider
         /// <summary>
         /// Creates a new client secret for an existing confidential user pool app client. Supports
         /// up to 2 active secrets per app client for zero-downtime credential rotation workflows.
+        /// 
+        ///  
+        /// <para>
+        ///  <c>DescribeUserPoolClient</c> and <c>UpdateUserPoolClient</c> don't return secrets
+        /// that you add with this operation.
+        /// </para>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the AddUserPoolClientSecret service method.</param>
         /// <param name="cancellationToken">
@@ -5818,6 +5830,182 @@ namespace Amazon.CognitoIdentityProvider
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Assigns an Amazon Cognito managed login branding style to an app client. The app client
+        /// then displays that style in managed login. You can assign one style to multiple app
+        /// clients and reuse a single style across your user pool.
+        /// 
+        ///  
+        /// <para>
+        /// When the app client currently displays another style, this operation moves it to the
+        /// requested style in one step, so that managed login is never without a style. The style
+        /// that the app client left remains in your user pool, even when it has no other app
+        /// clients. You can assign it to app clients again, or delete it.
+        /// </para>
+        ///  
+        /// <para>
+        /// When the app client already displays the requested style, this operation changes nothing
+        /// and returns the existing assignment.
+        /// </para>
+        ///  
+        /// <para>
+        /// You can assign a style to a maximum of 100 app clients. For more information about
+        /// quotas, see <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/quotas.html">Quotas
+        /// in Amazon Cognito</a>.
+        /// </para>
+        ///  <note> 
+        /// <para>
+        /// Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests
+        /// for this API operation. For this operation, you must use IAM credentials to authorize
+        /// requests, and you must grant yourself the corresponding IAM permission in a policy.
+        /// </para>
+        ///  
+        /// <para>
+        ///  <b>Learn more</b> 
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        ///  <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html">Signing
+        /// Amazon Web Services API Requests</a> 
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html">Using
+        /// the Amazon Cognito user pools API and user pool endpoints</a> 
+        /// </para>
+        ///  </li> </ul> </note>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the AssociateManagedLoginBranding service method.</param>
+        /// <returns>The response from the AssociateManagedLoginBranding service method, as returned by CognitoIdentityProvider.</returns>
+        /// <exception cref="Amazon.CognitoIdentityProvider.Model.ConcurrentModificationException">
+        /// This exception is thrown if two or more modifications are happening concurrently.
+        /// </exception>
+        /// <exception cref="Amazon.CognitoIdentityProvider.Model.InternalErrorException">
+        /// This exception is thrown when Amazon Cognito encounters an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.CognitoIdentityProvider.Model.InvalidParameterException">
+        /// This exception is thrown when the Amazon Cognito service encounters an invalid parameter.
+        /// </exception>
+        /// <exception cref="Amazon.CognitoIdentityProvider.Model.NotAuthorizedException">
+        /// This exception is thrown when a user isn't authorized.
+        /// </exception>
+        /// <exception cref="Amazon.CognitoIdentityProvider.Model.OperationNotEnabledException">
+        /// This exception is thrown when an operation is not available in the current region
+        /// or for the current user pool configuration. This can occur when attempting to perform
+        /// operations that are not supported in secondary replica regions.
+        /// </exception>
+        /// <exception cref="Amazon.CognitoIdentityProvider.Model.ResourceNotFoundException">
+        /// This exception is thrown when the Amazon Cognito service can't find the requested
+        /// resource.
+        /// </exception>
+        /// <exception cref="Amazon.CognitoIdentityProvider.Model.TooManyRequestsException">
+        /// This exception is thrown when the user has made too many requests for a given operation.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/cognito-idp-2016-04-18/AssociateManagedLoginBranding">REST API Reference for AssociateManagedLoginBranding Operation</seealso>
+        public virtual AssociateManagedLoginBrandingResponse AssociateManagedLoginBranding(AssociateManagedLoginBrandingRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = AssociateManagedLoginBrandingRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = AssociateManagedLoginBrandingResponseUnmarshaller.Instance;
+
+            return Invoke<AssociateManagedLoginBrandingResponse>(request, options);
+        }
+#else
+        internal virtual AssociateManagedLoginBrandingResponse AssociateManagedLoginBranding(AssociateManagedLoginBrandingRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = AssociateManagedLoginBrandingRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = AssociateManagedLoginBrandingResponseUnmarshaller.Instance;
+
+            return Invoke<AssociateManagedLoginBrandingResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Assigns an Amazon Cognito managed login branding style to an app client. The app client
+        /// then displays that style in managed login. You can assign one style to multiple app
+        /// clients and reuse a single style across your user pool.
+        /// 
+        ///  
+        /// <para>
+        /// When the app client currently displays another style, this operation moves it to the
+        /// requested style in one step, so that managed login is never without a style. The style
+        /// that the app client left remains in your user pool, even when it has no other app
+        /// clients. You can assign it to app clients again, or delete it.
+        /// </para>
+        ///  
+        /// <para>
+        /// When the app client already displays the requested style, this operation changes nothing
+        /// and returns the existing assignment.
+        /// </para>
+        ///  
+        /// <para>
+        /// You can assign a style to a maximum of 100 app clients. For more information about
+        /// quotas, see <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/quotas.html">Quotas
+        /// in Amazon Cognito</a>.
+        /// </para>
+        ///  <note> 
+        /// <para>
+        /// Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests
+        /// for this API operation. For this operation, you must use IAM credentials to authorize
+        /// requests, and you must grant yourself the corresponding IAM permission in a policy.
+        /// </para>
+        ///  
+        /// <para>
+        ///  <b>Learn more</b> 
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        ///  <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html">Signing
+        /// Amazon Web Services API Requests</a> 
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html">Using
+        /// the Amazon Cognito user pools API and user pool endpoints</a> 
+        /// </para>
+        ///  </li> </ul> </note>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the AssociateManagedLoginBranding service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the AssociateManagedLoginBranding service method, as returned by CognitoIdentityProvider.</returns>
+        /// <exception cref="Amazon.CognitoIdentityProvider.Model.ConcurrentModificationException">
+        /// This exception is thrown if two or more modifications are happening concurrently.
+        /// </exception>
+        /// <exception cref="Amazon.CognitoIdentityProvider.Model.InternalErrorException">
+        /// This exception is thrown when Amazon Cognito encounters an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.CognitoIdentityProvider.Model.InvalidParameterException">
+        /// This exception is thrown when the Amazon Cognito service encounters an invalid parameter.
+        /// </exception>
+        /// <exception cref="Amazon.CognitoIdentityProvider.Model.NotAuthorizedException">
+        /// This exception is thrown when a user isn't authorized.
+        /// </exception>
+        /// <exception cref="Amazon.CognitoIdentityProvider.Model.OperationNotEnabledException">
+        /// This exception is thrown when an operation is not available in the current region
+        /// or for the current user pool configuration. This can occur when attempting to perform
+        /// operations that are not supported in secondary replica regions.
+        /// </exception>
+        /// <exception cref="Amazon.CognitoIdentityProvider.Model.ResourceNotFoundException">
+        /// This exception is thrown when the Amazon Cognito service can't find the requested
+        /// resource.
+        /// </exception>
+        /// <exception cref="Amazon.CognitoIdentityProvider.Model.TooManyRequestsException">
+        /// This exception is thrown when the user has made too many requests for a given operation.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/cognito-idp-2016-04-18/AssociateManagedLoginBranding">REST API Reference for AssociateManagedLoginBranding Operation</seealso>
+        public virtual Task<AssociateManagedLoginBrandingResponse> AssociateManagedLoginBrandingAsync(AssociateManagedLoginBrandingRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = AssociateManagedLoginBrandingRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = AssociateManagedLoginBrandingResponseUnmarshaller.Instance;
+
+            return InvokeAsync<AssociateManagedLoginBrandingResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Begins setup of time-based one-time password (TOTP) multi-factor authentication (MFA)
         /// for a user, with a unique private key that Amazon Cognito generates and returns in
         /// the API response. You can authorize an <c>AssociateSoftwareToken</c> request with
@@ -5952,6 +6140,208 @@ namespace Amazon.CognitoIdentityProvider
             options.ResponseUnmarshaller = AssociateSoftwareTokenResponseUnmarshaller.Instance;
 
             return InvokeAsync<AssociateSoftwareTokenResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Assigns a set of Amazon Cognito terms documents to an app client. The app client then
+        /// displays links to those documents in the sign-up page of managed login. You can assign
+        /// one set of terms documents to multiple app clients and reuse a single set across your
+        /// user pool.
+        /// 
+        ///  
+        /// <para>
+        /// An app client displays one set of terms documents for each <c>TermsName</c>, for example
+        /// one <c>terms-of-use</c> document and one <c>privacy-policy</c> document. When the
+        /// app client is already assigned another set with the same <c>TermsName</c>, this operation
+        /// moves it to the requested set in one step. The set that the app client left remains
+        /// in your user pool, even when it has no other app clients. You can assign it to app
+        /// clients again, or delete it.
+        /// </para>
+        ///  
+        /// <para>
+        /// When the <c>TermsName</c> differs, the app client keeps its existing assignment and
+        /// gains an additional one.
+        /// </para>
+        ///  
+        /// <para>
+        /// When the app client is already assigned the requested terms documents, this operation
+        /// changes nothing and returns the existing assignment.
+        /// </para>
+        ///  
+        /// <para>
+        /// You can assign a set of terms documents to a maximum of 100 app clients. For more
+        /// information about quotas, see <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/quotas.html">Quotas
+        /// in Amazon Cognito</a>.
+        /// </para>
+        ///  
+        /// <para>
+        /// For more information, see <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html#managed-login-terms-documents">Terms
+        /// documents</a>.
+        /// </para>
+        ///  <note> 
+        /// <para>
+        /// Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests
+        /// for this API operation. For this operation, you must use IAM credentials to authorize
+        /// requests, and you must grant yourself the corresponding IAM permission in a policy.
+        /// </para>
+        ///  
+        /// <para>
+        ///  <b>Learn more</b> 
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        ///  <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html">Signing
+        /// Amazon Web Services API Requests</a> 
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html">Using
+        /// the Amazon Cognito user pools API and user pool endpoints</a> 
+        /// </para>
+        ///  </li> </ul> </note>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the AssociateTerms service method.</param>
+        /// <returns>The response from the AssociateTerms service method, as returned by CognitoIdentityProvider.</returns>
+        /// <exception cref="Amazon.CognitoIdentityProvider.Model.ConcurrentModificationException">
+        /// This exception is thrown if two or more modifications are happening concurrently.
+        /// </exception>
+        /// <exception cref="Amazon.CognitoIdentityProvider.Model.InternalErrorException">
+        /// This exception is thrown when Amazon Cognito encounters an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.CognitoIdentityProvider.Model.InvalidParameterException">
+        /// This exception is thrown when the Amazon Cognito service encounters an invalid parameter.
+        /// </exception>
+        /// <exception cref="Amazon.CognitoIdentityProvider.Model.NotAuthorizedException">
+        /// This exception is thrown when a user isn't authorized.
+        /// </exception>
+        /// <exception cref="Amazon.CognitoIdentityProvider.Model.OperationNotEnabledException">
+        /// This exception is thrown when an operation is not available in the current region
+        /// or for the current user pool configuration. This can occur when attempting to perform
+        /// operations that are not supported in secondary replica regions.
+        /// </exception>
+        /// <exception cref="Amazon.CognitoIdentityProvider.Model.ResourceNotFoundException">
+        /// This exception is thrown when the Amazon Cognito service can't find the requested
+        /// resource.
+        /// </exception>
+        /// <exception cref="Amazon.CognitoIdentityProvider.Model.TooManyRequestsException">
+        /// This exception is thrown when the user has made too many requests for a given operation.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/cognito-idp-2016-04-18/AssociateTerms">REST API Reference for AssociateTerms Operation</seealso>
+        public virtual AssociateTermsResponse AssociateTerms(AssociateTermsRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = AssociateTermsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = AssociateTermsResponseUnmarshaller.Instance;
+
+            return Invoke<AssociateTermsResponse>(request, options);
+        }
+#else
+        internal virtual AssociateTermsResponse AssociateTerms(AssociateTermsRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = AssociateTermsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = AssociateTermsResponseUnmarshaller.Instance;
+
+            return Invoke<AssociateTermsResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Assigns a set of Amazon Cognito terms documents to an app client. The app client then
+        /// displays links to those documents in the sign-up page of managed login. You can assign
+        /// one set of terms documents to multiple app clients and reuse a single set across your
+        /// user pool.
+        /// 
+        ///  
+        /// <para>
+        /// An app client displays one set of terms documents for each <c>TermsName</c>, for example
+        /// one <c>terms-of-use</c> document and one <c>privacy-policy</c> document. When the
+        /// app client is already assigned another set with the same <c>TermsName</c>, this operation
+        /// moves it to the requested set in one step. The set that the app client left remains
+        /// in your user pool, even when it has no other app clients. You can assign it to app
+        /// clients again, or delete it.
+        /// </para>
+        ///  
+        /// <para>
+        /// When the <c>TermsName</c> differs, the app client keeps its existing assignment and
+        /// gains an additional one.
+        /// </para>
+        ///  
+        /// <para>
+        /// When the app client is already assigned the requested terms documents, this operation
+        /// changes nothing and returns the existing assignment.
+        /// </para>
+        ///  
+        /// <para>
+        /// You can assign a set of terms documents to a maximum of 100 app clients. For more
+        /// information about quotas, see <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/quotas.html">Quotas
+        /// in Amazon Cognito</a>.
+        /// </para>
+        ///  
+        /// <para>
+        /// For more information, see <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html#managed-login-terms-documents">Terms
+        /// documents</a>.
+        /// </para>
+        ///  <note> 
+        /// <para>
+        /// Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests
+        /// for this API operation. For this operation, you must use IAM credentials to authorize
+        /// requests, and you must grant yourself the corresponding IAM permission in a policy.
+        /// </para>
+        ///  
+        /// <para>
+        ///  <b>Learn more</b> 
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        ///  <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html">Signing
+        /// Amazon Web Services API Requests</a> 
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html">Using
+        /// the Amazon Cognito user pools API and user pool endpoints</a> 
+        /// </para>
+        ///  </li> </ul> </note>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the AssociateTerms service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the AssociateTerms service method, as returned by CognitoIdentityProvider.</returns>
+        /// <exception cref="Amazon.CognitoIdentityProvider.Model.ConcurrentModificationException">
+        /// This exception is thrown if two or more modifications are happening concurrently.
+        /// </exception>
+        /// <exception cref="Amazon.CognitoIdentityProvider.Model.InternalErrorException">
+        /// This exception is thrown when Amazon Cognito encounters an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.CognitoIdentityProvider.Model.InvalidParameterException">
+        /// This exception is thrown when the Amazon Cognito service encounters an invalid parameter.
+        /// </exception>
+        /// <exception cref="Amazon.CognitoIdentityProvider.Model.NotAuthorizedException">
+        /// This exception is thrown when a user isn't authorized.
+        /// </exception>
+        /// <exception cref="Amazon.CognitoIdentityProvider.Model.OperationNotEnabledException">
+        /// This exception is thrown when an operation is not available in the current region
+        /// or for the current user pool configuration. This can occur when attempting to perform
+        /// operations that are not supported in secondary replica regions.
+        /// </exception>
+        /// <exception cref="Amazon.CognitoIdentityProvider.Model.ResourceNotFoundException">
+        /// This exception is thrown when the Amazon Cognito service can't find the requested
+        /// resource.
+        /// </exception>
+        /// <exception cref="Amazon.CognitoIdentityProvider.Model.TooManyRequestsException">
+        /// This exception is thrown when the user has made too many requests for a given operation.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/cognito-idp-2016-04-18/AssociateTerms">REST API Reference for AssociateTerms Operation</seealso>
+        public virtual Task<AssociateTermsResponse> AssociateTermsAsync(AssociateTermsRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = AssociateTermsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = AssociateTermsResponseUnmarshaller.Instance;
+
+            return InvokeAsync<AssociateTermsResponse>(request, options, cancellationToken);
         }
 
 #if NETFRAMEWORK
@@ -7048,10 +7438,11 @@ namespace Amazon.CognitoIdentityProvider
 
 #if NETFRAMEWORK
         /// <summary>
-        /// Creates a Client ID Metadata Document (CIMD) policy for an app client. A CIMD policy
-        /// lets OAuth clients identify themselves to your user pool with an HTTPS URL as their
-        /// client ID. Amazon Cognito retrieves the client metadata document from that URL and
-        /// accepts the client only when the URL matches one of the URL patterns in the policy.
+        /// Creates a Client ID Metadata Document (CIMD) policy for an app client. With a CIMD
+        /// policy, OAuth clients can identify themselves to your user pool with an HTTPS URL
+        /// as their client ID. Amazon Cognito retrieves the client metadata document from that
+        /// URL and accepts the client only when the URL matches one of the URL patterns in the
+        /// policy.
         /// 
         ///  <note> 
         /// <para>
@@ -7144,10 +7535,11 @@ namespace Amazon.CognitoIdentityProvider
 #endif
 
         /// <summary>
-        /// Creates a Client ID Metadata Document (CIMD) policy for an app client. A CIMD policy
-        /// lets OAuth clients identify themselves to your user pool with an HTTPS URL as their
-        /// client ID. Amazon Cognito retrieves the client metadata document from that URL and
-        /// accepts the client only when the URL matches one of the URL patterns in the policy.
+        /// Creates a Client ID Metadata Document (CIMD) policy for an app client. With a CIMD
+        /// policy, OAuth clients can identify themselves to your user pool with an HTTPS URL
+        /// as their client ID. Amazon Cognito retrieves the client metadata document from that
+        /// URL and accepts the client only when the URL matches one of the URL patterns in the
+        /// policy.
         /// 
         ///  <note> 
         /// <para>
@@ -7526,10 +7918,15 @@ namespace Amazon.CognitoIdentityProvider
 
 #if NETFRAMEWORK
         /// <summary>
-        /// Creates a new set of branding settings for a user pool style and associates it with
-        /// an app client. This operation is the programmatic option for the creation of a new
-        /// style in the branding editor.
+        /// Creates a new set of branding settings for a user pool style in Amazon Cognito. This
+        /// operation programmatically creates a new style in the branding editor.
         /// 
+        ///  
+        /// <para>
+        /// To assign the new style to an app client immediately, provide a <c>ClientId</c>. To
+        /// create a style that you want to assign to app clients later, omit <c>ClientId</c>
+        /// and then assign the style with .
+        /// </para>
         ///  
         /// <para>
         /// Provides values for UI customization in a <c>Settings</c> JSON object and image files
@@ -7623,10 +8020,15 @@ namespace Amazon.CognitoIdentityProvider
 #endif
 
         /// <summary>
-        /// Creates a new set of branding settings for a user pool style and associates it with
-        /// an app client. This operation is the programmatic option for the creation of a new
-        /// style in the branding editor.
+        /// Creates a new set of branding settings for a user pool style in Amazon Cognito. This
+        /// operation programmatically creates a new style in the branding editor.
         /// 
+        ///  
+        /// <para>
+        /// To assign the new style to an app client immediately, provide a <c>ClientId</c>. To
+        /// create a style that you want to assign to app clients later, omit <c>ClientId</c>
+        /// and then assign the style with .
+        /// </para>
         ///  
         /// <para>
         /// Provides values for UI customization in a <c>Settings</c> JSON object and image files
@@ -7858,10 +8260,16 @@ namespace Amazon.CognitoIdentityProvider
 
 #if NETFRAMEWORK
         /// <summary>
-        /// Creates terms documents for the requested app client. When Terms and conditions and
-        /// Privacy policy documents are configured, the app client displays links to them in
-        /// the sign-up page of managed login for the app client.
+        /// Creates terms documents in an Amazon Cognito user pool. When Terms and conditions
+        /// and Privacy policy documents are configured, an app client that is assigned them displays
+        /// links to them in the sign-up page of managed login for the app client.
         /// 
+        ///  
+        /// <para>
+        /// To assign the new terms documents to an app client immediately, provide a <c>ClientId</c>.
+        /// To create terms documents that you want to assign to app clients later, omit <c>ClientId</c>
+        /// and then assign them with .
+        /// </para>
         ///  
         /// <para>
         /// You can provide URLs for terms documents in the languages that are supported by <a
@@ -7958,10 +8366,16 @@ namespace Amazon.CognitoIdentityProvider
 #endif
 
         /// <summary>
-        /// Creates terms documents for the requested app client. When Terms and conditions and
-        /// Privacy policy documents are configured, the app client displays links to them in
-        /// the sign-up page of managed login for the app client.
+        /// Creates terms documents in an Amazon Cognito user pool. When Terms and conditions
+        /// and Privacy policy documents are configured, an app client that is assigned them displays
+        /// links to them in the sign-up page of managed login for the app client.
         /// 
+        ///  
+        /// <para>
+        /// To assign the new terms documents to an app client immediately, provide a <c>ClientId</c>.
+        /// To create terms documents that you want to assign to app clients later, omit <c>ClientId</c>
+        /// and then assign them with .
+        /// </para>
         ///  
         /// <para>
         /// You can provide URLs for terms documents in the languages that are supported by <a
@@ -9475,6 +9889,11 @@ namespace Amazon.CognitoIdentityProvider
         /// 
         ///  <note> 
         /// <para>
+        /// You can't delete a style that more than one app client displays. Remove the additional
+        /// assignments with before you delete the style.
+        /// </para>
+        ///  </note> <note> 
+        /// <para>
         /// Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests
         /// for this API operation. For this operation, you must use IAM credentials to authorize
         /// requests, and you must grant yourself the corresponding IAM permission in a policy.
@@ -9548,6 +9967,11 @@ namespace Amazon.CognitoIdentityProvider
         /// or switch the domain branding version.
         /// 
         ///  <note> 
+        /// <para>
+        /// You can't delete a style that more than one app client displays. Remove the additional
+        /// assignments with before you delete the style.
+        /// </para>
+        ///  </note> <note> 
         /// <para>
         /// Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests
         /// for this API operation. For this operation, you must use IAM credentials to authorize
@@ -9758,6 +10182,11 @@ namespace Amazon.CognitoIdentityProvider
         /// 
         ///  <note> 
         /// <para>
+        /// You can't delete terms documents that more than one app client displays. Remove the
+        /// additional assignments with before you delete the documents.
+        /// </para>
+        ///  </note> <note> 
+        /// <para>
         /// Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests
         /// for this API operation. For this operation, you must use IAM credentials to authorize
         /// requests, and you must grant yourself the corresponding IAM permission in a policy.
@@ -9828,6 +10257,11 @@ namespace Amazon.CognitoIdentityProvider
         /// Deletes the terms documents with the requested ID from your app client.
         /// 
         ///  <note> 
+        /// <para>
+        /// You can't delete terms documents that more than one app client displays. Remove the
+        /// additional assignments with before you delete the documents.
+        /// </para>
+        ///  </note> <note> 
         /// <para>
         /// Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests
         /// for this API operation. For this operation, you must use IAM credentials to authorize
@@ -10308,6 +10742,14 @@ namespace Amazon.CognitoIdentityProvider
         /// <summary>
         /// Deletes a user pool app client. After you delete an app client, users can no longer
         /// sign in to the associated application.
+        /// 
+        ///  <note> 
+        /// <para>
+        /// Deleting an app client doesn't delete the managed login branding style or the terms
+        /// documents that the app client displayed. Those resources remain in your user pool,
+        /// and you can assign them to other app clients or delete them.
+        /// </para>
+        ///  </note>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the DeleteUserPoolClient service method.</param>
         /// <returns>The response from the DeleteUserPoolClient service method, as returned by CognitoIdentityProvider.</returns>
@@ -10358,6 +10800,14 @@ namespace Amazon.CognitoIdentityProvider
         /// <summary>
         /// Deletes a user pool app client. After you delete an app client, users can no longer
         /// sign in to the associated application.
+        /// 
+        ///  <note> 
+        /// <para>
+        /// Deleting an app client doesn't delete the managed login branding style or the terms
+        /// documents that the app client displayed. Those resources remain in your user pool,
+        /// and you can assign them to other app clients or delete them.
+        /// </para>
+        ///  </note>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the DeleteUserPoolClient service method.</param>
         /// <param name="cancellationToken">
@@ -10402,6 +10852,12 @@ namespace Amazon.CognitoIdentityProvider
         /// <summary>
         /// Deletes a specific client secret from a user pool app client. You cannot delete the
         /// last remaining secret for an app client.
+        /// 
+        ///  
+        /// <para>
+        /// When you delete the secret that the app client had when you created it, <c>DescribeUserPoolClient</c>
+        /// and <c>UpdateUserPoolClient</c> no longer return <c>ClientSecret</c> for the app client.
+        /// </para>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the DeleteUserPoolClientSecret service method.</param>
         /// <returns>The response from the DeleteUserPoolClientSecret service method, as returned by CognitoIdentityProvider.</returns>
@@ -10445,6 +10901,12 @@ namespace Amazon.CognitoIdentityProvider
         /// <summary>
         /// Deletes a specific client secret from a user pool app client. You cannot delete the
         /// last remaining secret for an app client.
+        /// 
+        ///  
+        /// <para>
+        /// When you delete the secret that the app client had when you created it, <c>DescribeUserPoolClient</c>
+        /// and <c>UpdateUserPoolClient</c> no longer return <c>ClientSecret</c> for the app client.
+        /// </para>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the DeleteUserPoolClientSecret service method.</param>
         /// <param name="cancellationToken">
@@ -12090,6 +12552,15 @@ namespace Amazon.CognitoIdentityProvider
         /// href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-settings-client-apps.html">App
         /// clients</a>.
         /// 
+        ///  
+        /// <para>
+        /// The response includes <c>ClientSecret</c> only when Amazon Cognito generated the app
+        /// client's original secret and you haven't deleted it. The response doesn't include
+        /// custom secrets that you provided, or secrets that you added with <c>AddUserPoolClientSecret</c>.
+        /// After you delete the original secret with <c>DeleteUserPoolClientSecret</c>, the response
+        /// doesn't include <c>ClientSecret</c>. To get the IDs and creation dates of all of an
+        /// app client's secrets without their values, use <c>ListUserPoolClientSecrets</c>.
+        /// </para>
         ///  <note> 
         /// <para>
         /// Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests
@@ -12162,6 +12633,15 @@ namespace Amazon.CognitoIdentityProvider
         /// href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-settings-client-apps.html">App
         /// clients</a>.
         /// 
+        ///  
+        /// <para>
+        /// The response includes <c>ClientSecret</c> only when Amazon Cognito generated the app
+        /// client's original secret and you haven't deleted it. The response doesn't include
+        /// custom secrets that you provided, or secrets that you added with <c>AddUserPoolClientSecret</c>.
+        /// After you delete the original secret with <c>DeleteUserPoolClientSecret</c>, the response
+        /// doesn't include <c>ClientSecret</c>. To get the IDs and creation dates of all of an
+        /// app client's secrets without their values, use <c>ListUserPoolClientSecrets</c>.
+        /// </para>
         ///  <note> 
         /// <para>
         /// Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests
@@ -12356,6 +12836,336 @@ namespace Amazon.CognitoIdentityProvider
             options.ResponseUnmarshaller = DescribeUserPoolDomainResponseUnmarshaller.Instance;
 
             return InvokeAsync<DescribeUserPoolDomainResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Removes the assignment of a managed login branding style from an app client. The app
+        /// client then displays the default Amazon Cognito style in managed login.
+        /// 
+        ///  
+        /// <para>
+        /// The branding style remains in your user pool, even when the requested app client was
+        /// its last one. You can assign it to app clients again, or delete it with .
+        /// </para>
+        ///  
+        /// <para>
+        /// When the requested app client doesn't display the requested style, this operation
+        /// changes nothing and succeeds. When the requested style doesn't exist, this operation
+        /// returns a <c>ResourceNotFoundException</c> error.
+        /// </para>
+        ///  <note> 
+        /// <para>
+        /// Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests
+        /// for this API operation. For this operation, you must use IAM credentials to authorize
+        /// requests, and you must grant yourself the corresponding IAM permission in a policy.
+        /// </para>
+        ///  
+        /// <para>
+        ///  <b>Learn more</b> 
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        ///  <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html">Signing
+        /// Amazon Web Services API Requests</a> 
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html">Using
+        /// the Amazon Cognito user pools API and user pool endpoints</a> 
+        /// </para>
+        ///  </li> </ul> </note>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DisassociateManagedLoginBranding service method.</param>
+        /// <returns>The response from the DisassociateManagedLoginBranding service method, as returned by CognitoIdentityProvider.</returns>
+        /// <exception cref="Amazon.CognitoIdentityProvider.Model.ConcurrentModificationException">
+        /// This exception is thrown if two or more modifications are happening concurrently.
+        /// </exception>
+        /// <exception cref="Amazon.CognitoIdentityProvider.Model.InternalErrorException">
+        /// This exception is thrown when Amazon Cognito encounters an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.CognitoIdentityProvider.Model.InvalidParameterException">
+        /// This exception is thrown when the Amazon Cognito service encounters an invalid parameter.
+        /// </exception>
+        /// <exception cref="Amazon.CognitoIdentityProvider.Model.NotAuthorizedException">
+        /// This exception is thrown when a user isn't authorized.
+        /// </exception>
+        /// <exception cref="Amazon.CognitoIdentityProvider.Model.OperationNotEnabledException">
+        /// This exception is thrown when an operation is not available in the current region
+        /// or for the current user pool configuration. This can occur when attempting to perform
+        /// operations that are not supported in secondary replica regions.
+        /// </exception>
+        /// <exception cref="Amazon.CognitoIdentityProvider.Model.ResourceNotFoundException">
+        /// This exception is thrown when the Amazon Cognito service can't find the requested
+        /// resource.
+        /// </exception>
+        /// <exception cref="Amazon.CognitoIdentityProvider.Model.TooManyRequestsException">
+        /// This exception is thrown when the user has made too many requests for a given operation.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/cognito-idp-2016-04-18/DisassociateManagedLoginBranding">REST API Reference for DisassociateManagedLoginBranding Operation</seealso>
+        public virtual DisassociateManagedLoginBrandingResponse DisassociateManagedLoginBranding(DisassociateManagedLoginBrandingRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DisassociateManagedLoginBrandingRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DisassociateManagedLoginBrandingResponseUnmarshaller.Instance;
+
+            return Invoke<DisassociateManagedLoginBrandingResponse>(request, options);
+        }
+#else
+        internal virtual DisassociateManagedLoginBrandingResponse DisassociateManagedLoginBranding(DisassociateManagedLoginBrandingRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DisassociateManagedLoginBrandingRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DisassociateManagedLoginBrandingResponseUnmarshaller.Instance;
+
+            return Invoke<DisassociateManagedLoginBrandingResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Removes the assignment of a managed login branding style from an app client. The app
+        /// client then displays the default Amazon Cognito style in managed login.
+        /// 
+        ///  
+        /// <para>
+        /// The branding style remains in your user pool, even when the requested app client was
+        /// its last one. You can assign it to app clients again, or delete it with .
+        /// </para>
+        ///  
+        /// <para>
+        /// When the requested app client doesn't display the requested style, this operation
+        /// changes nothing and succeeds. When the requested style doesn't exist, this operation
+        /// returns a <c>ResourceNotFoundException</c> error.
+        /// </para>
+        ///  <note> 
+        /// <para>
+        /// Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests
+        /// for this API operation. For this operation, you must use IAM credentials to authorize
+        /// requests, and you must grant yourself the corresponding IAM permission in a policy.
+        /// </para>
+        ///  
+        /// <para>
+        ///  <b>Learn more</b> 
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        ///  <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html">Signing
+        /// Amazon Web Services API Requests</a> 
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html">Using
+        /// the Amazon Cognito user pools API and user pool endpoints</a> 
+        /// </para>
+        ///  </li> </ul> </note>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DisassociateManagedLoginBranding service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the DisassociateManagedLoginBranding service method, as returned by CognitoIdentityProvider.</returns>
+        /// <exception cref="Amazon.CognitoIdentityProvider.Model.ConcurrentModificationException">
+        /// This exception is thrown if two or more modifications are happening concurrently.
+        /// </exception>
+        /// <exception cref="Amazon.CognitoIdentityProvider.Model.InternalErrorException">
+        /// This exception is thrown when Amazon Cognito encounters an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.CognitoIdentityProvider.Model.InvalidParameterException">
+        /// This exception is thrown when the Amazon Cognito service encounters an invalid parameter.
+        /// </exception>
+        /// <exception cref="Amazon.CognitoIdentityProvider.Model.NotAuthorizedException">
+        /// This exception is thrown when a user isn't authorized.
+        /// </exception>
+        /// <exception cref="Amazon.CognitoIdentityProvider.Model.OperationNotEnabledException">
+        /// This exception is thrown when an operation is not available in the current region
+        /// or for the current user pool configuration. This can occur when attempting to perform
+        /// operations that are not supported in secondary replica regions.
+        /// </exception>
+        /// <exception cref="Amazon.CognitoIdentityProvider.Model.ResourceNotFoundException">
+        /// This exception is thrown when the Amazon Cognito service can't find the requested
+        /// resource.
+        /// </exception>
+        /// <exception cref="Amazon.CognitoIdentityProvider.Model.TooManyRequestsException">
+        /// This exception is thrown when the user has made too many requests for a given operation.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/cognito-idp-2016-04-18/DisassociateManagedLoginBranding">REST API Reference for DisassociateManagedLoginBranding Operation</seealso>
+        public virtual Task<DisassociateManagedLoginBrandingResponse> DisassociateManagedLoginBrandingAsync(DisassociateManagedLoginBrandingRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DisassociateManagedLoginBrandingRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DisassociateManagedLoginBrandingResponseUnmarshaller.Instance;
+
+            return InvokeAsync<DisassociateManagedLoginBrandingResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Removes the assignment of a set of terms documents from an app client. The sign-up
+        /// page of managed login for the app client stops displaying links to those documents.
+        /// 
+        ///  
+        /// <para>
+        /// The terms documents remain in your user pool, even when the requested app client was
+        /// their last one. You can assign them to app clients again, or delete them with .
+        /// </para>
+        ///  
+        /// <para>
+        /// When the requested app client isn't assigned the requested terms documents, this operation
+        /// changes nothing and succeeds. When the requested terms documents don't exist, this
+        /// operation returns a <c>ResourceNotFoundException</c> error.
+        /// </para>
+        ///  
+        /// <para>
+        /// For more information, see <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html#managed-login-terms-documents">Terms
+        /// documents</a>.
+        /// </para>
+        ///  <note> 
+        /// <para>
+        /// Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests
+        /// for this API operation. For this operation, you must use IAM credentials to authorize
+        /// requests, and you must grant yourself the corresponding IAM permission in a policy.
+        /// </para>
+        ///  
+        /// <para>
+        ///  <b>Learn more</b> 
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        ///  <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html">Signing
+        /// Amazon Web Services API Requests</a> 
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html">Using
+        /// the Amazon Cognito user pools API and user pool endpoints</a> 
+        /// </para>
+        ///  </li> </ul> </note>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DisassociateTerms service method.</param>
+        /// <returns>The response from the DisassociateTerms service method, as returned by CognitoIdentityProvider.</returns>
+        /// <exception cref="Amazon.CognitoIdentityProvider.Model.ConcurrentModificationException">
+        /// This exception is thrown if two or more modifications are happening concurrently.
+        /// </exception>
+        /// <exception cref="Amazon.CognitoIdentityProvider.Model.InternalErrorException">
+        /// This exception is thrown when Amazon Cognito encounters an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.CognitoIdentityProvider.Model.InvalidParameterException">
+        /// This exception is thrown when the Amazon Cognito service encounters an invalid parameter.
+        /// </exception>
+        /// <exception cref="Amazon.CognitoIdentityProvider.Model.NotAuthorizedException">
+        /// This exception is thrown when a user isn't authorized.
+        /// </exception>
+        /// <exception cref="Amazon.CognitoIdentityProvider.Model.OperationNotEnabledException">
+        /// This exception is thrown when an operation is not available in the current region
+        /// or for the current user pool configuration. This can occur when attempting to perform
+        /// operations that are not supported in secondary replica regions.
+        /// </exception>
+        /// <exception cref="Amazon.CognitoIdentityProvider.Model.ResourceNotFoundException">
+        /// This exception is thrown when the Amazon Cognito service can't find the requested
+        /// resource.
+        /// </exception>
+        /// <exception cref="Amazon.CognitoIdentityProvider.Model.TooManyRequestsException">
+        /// This exception is thrown when the user has made too many requests for a given operation.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/cognito-idp-2016-04-18/DisassociateTerms">REST API Reference for DisassociateTerms Operation</seealso>
+        public virtual DisassociateTermsResponse DisassociateTerms(DisassociateTermsRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DisassociateTermsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DisassociateTermsResponseUnmarshaller.Instance;
+
+            return Invoke<DisassociateTermsResponse>(request, options);
+        }
+#else
+        internal virtual DisassociateTermsResponse DisassociateTerms(DisassociateTermsRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DisassociateTermsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DisassociateTermsResponseUnmarshaller.Instance;
+
+            return Invoke<DisassociateTermsResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Removes the assignment of a set of terms documents from an app client. The sign-up
+        /// page of managed login for the app client stops displaying links to those documents.
+        /// 
+        ///  
+        /// <para>
+        /// The terms documents remain in your user pool, even when the requested app client was
+        /// their last one. You can assign them to app clients again, or delete them with .
+        /// </para>
+        ///  
+        /// <para>
+        /// When the requested app client isn't assigned the requested terms documents, this operation
+        /// changes nothing and succeeds. When the requested terms documents don't exist, this
+        /// operation returns a <c>ResourceNotFoundException</c> error.
+        /// </para>
+        ///  
+        /// <para>
+        /// For more information, see <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html#managed-login-terms-documents">Terms
+        /// documents</a>.
+        /// </para>
+        ///  <note> 
+        /// <para>
+        /// Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests
+        /// for this API operation. For this operation, you must use IAM credentials to authorize
+        /// requests, and you must grant yourself the corresponding IAM permission in a policy.
+        /// </para>
+        ///  
+        /// <para>
+        ///  <b>Learn more</b> 
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        ///  <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html">Signing
+        /// Amazon Web Services API Requests</a> 
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html">Using
+        /// the Amazon Cognito user pools API and user pool endpoints</a> 
+        /// </para>
+        ///  </li> </ul> </note>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DisassociateTerms service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the DisassociateTerms service method, as returned by CognitoIdentityProvider.</returns>
+        /// <exception cref="Amazon.CognitoIdentityProvider.Model.ConcurrentModificationException">
+        /// This exception is thrown if two or more modifications are happening concurrently.
+        /// </exception>
+        /// <exception cref="Amazon.CognitoIdentityProvider.Model.InternalErrorException">
+        /// This exception is thrown when Amazon Cognito encounters an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.CognitoIdentityProvider.Model.InvalidParameterException">
+        /// This exception is thrown when the Amazon Cognito service encounters an invalid parameter.
+        /// </exception>
+        /// <exception cref="Amazon.CognitoIdentityProvider.Model.NotAuthorizedException">
+        /// This exception is thrown when a user isn't authorized.
+        /// </exception>
+        /// <exception cref="Amazon.CognitoIdentityProvider.Model.OperationNotEnabledException">
+        /// This exception is thrown when an operation is not available in the current region
+        /// or for the current user pool configuration. This can occur when attempting to perform
+        /// operations that are not supported in secondary replica regions.
+        /// </exception>
+        /// <exception cref="Amazon.CognitoIdentityProvider.Model.ResourceNotFoundException">
+        /// This exception is thrown when the Amazon Cognito service can't find the requested
+        /// resource.
+        /// </exception>
+        /// <exception cref="Amazon.CognitoIdentityProvider.Model.TooManyRequestsException">
+        /// This exception is thrown when the user has made too many requests for a given operation.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/cognito-idp-2016-04-18/DisassociateTerms">REST API Reference for DisassociateTerms Operation</seealso>
+        public virtual Task<DisassociateTermsResponse> DisassociateTermsAsync(DisassociateTermsRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DisassociateTermsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DisassociateTermsResponseUnmarshaller.Instance;
+
+            return InvokeAsync<DisassociateTermsResponse>(request, options, cancellationToken);
         }
 
 #if NETFRAMEWORK
@@ -16636,6 +17446,296 @@ namespace Amazon.CognitoIdentityProvider
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Returns the app clients that display a managed login branding style. Results are paginated.
+        /// To retrieve additional results, present the pagination token from the response in
+        /// a new request with the same parameters.
+        /// 
+        ///  
+        /// <para>
+        /// A pagination token is bound to the user pool and the branding style that you requested
+        /// it with. To list the app clients of another style, start a new request without a pagination
+        /// token.
+        /// </para>
+        ///  
+        /// <para>
+        /// When the requested style doesn't exist in the requested user pool, this operation
+        /// returns a <c>ResourceNotFoundException</c> error.
+        /// </para>
+        ///  <note> 
+        /// <para>
+        /// Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests
+        /// for this API operation. For this operation, you must use IAM credentials to authorize
+        /// requests, and you must grant yourself the corresponding IAM permission in a policy.
+        /// </para>
+        ///  
+        /// <para>
+        ///  <b>Learn more</b> 
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        ///  <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html">Signing
+        /// Amazon Web Services API Requests</a> 
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html">Using
+        /// the Amazon Cognito user pools API and user pool endpoints</a> 
+        /// </para>
+        ///  </li> </ul> </note>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListManagedLoginBrandingAssociations service method.</param>
+        /// <returns>The response from the ListManagedLoginBrandingAssociations service method, as returned by CognitoIdentityProvider.</returns>
+        /// <exception cref="Amazon.CognitoIdentityProvider.Model.InternalErrorException">
+        /// This exception is thrown when Amazon Cognito encounters an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.CognitoIdentityProvider.Model.InvalidParameterException">
+        /// This exception is thrown when the Amazon Cognito service encounters an invalid parameter.
+        /// </exception>
+        /// <exception cref="Amazon.CognitoIdentityProvider.Model.NotAuthorizedException">
+        /// This exception is thrown when a user isn't authorized.
+        /// </exception>
+        /// <exception cref="Amazon.CognitoIdentityProvider.Model.OperationNotEnabledException">
+        /// This exception is thrown when an operation is not available in the current region
+        /// or for the current user pool configuration. This can occur when attempting to perform
+        /// operations that are not supported in secondary replica regions.
+        /// </exception>
+        /// <exception cref="Amazon.CognitoIdentityProvider.Model.ResourceNotFoundException">
+        /// This exception is thrown when the Amazon Cognito service can't find the requested
+        /// resource.
+        /// </exception>
+        /// <exception cref="Amazon.CognitoIdentityProvider.Model.TooManyRequestsException">
+        /// This exception is thrown when the user has made too many requests for a given operation.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/cognito-idp-2016-04-18/ListManagedLoginBrandingAssociations">REST API Reference for ListManagedLoginBrandingAssociations Operation</seealso>
+        public virtual ListManagedLoginBrandingAssociationsResponse ListManagedLoginBrandingAssociations(ListManagedLoginBrandingAssociationsRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListManagedLoginBrandingAssociationsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListManagedLoginBrandingAssociationsResponseUnmarshaller.Instance;
+
+            return Invoke<ListManagedLoginBrandingAssociationsResponse>(request, options);
+        }
+#else
+        internal virtual ListManagedLoginBrandingAssociationsResponse ListManagedLoginBrandingAssociations(ListManagedLoginBrandingAssociationsRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListManagedLoginBrandingAssociationsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListManagedLoginBrandingAssociationsResponseUnmarshaller.Instance;
+
+            return Invoke<ListManagedLoginBrandingAssociationsResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Returns the app clients that display a managed login branding style. Results are paginated.
+        /// To retrieve additional results, present the pagination token from the response in
+        /// a new request with the same parameters.
+        /// 
+        ///  
+        /// <para>
+        /// A pagination token is bound to the user pool and the branding style that you requested
+        /// it with. To list the app clients of another style, start a new request without a pagination
+        /// token.
+        /// </para>
+        ///  
+        /// <para>
+        /// When the requested style doesn't exist in the requested user pool, this operation
+        /// returns a <c>ResourceNotFoundException</c> error.
+        /// </para>
+        ///  <note> 
+        /// <para>
+        /// Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests
+        /// for this API operation. For this operation, you must use IAM credentials to authorize
+        /// requests, and you must grant yourself the corresponding IAM permission in a policy.
+        /// </para>
+        ///  
+        /// <para>
+        ///  <b>Learn more</b> 
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        ///  <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html">Signing
+        /// Amazon Web Services API Requests</a> 
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html">Using
+        /// the Amazon Cognito user pools API and user pool endpoints</a> 
+        /// </para>
+        ///  </li> </ul> </note>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListManagedLoginBrandingAssociations service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the ListManagedLoginBrandingAssociations service method, as returned by CognitoIdentityProvider.</returns>
+        /// <exception cref="Amazon.CognitoIdentityProvider.Model.InternalErrorException">
+        /// This exception is thrown when Amazon Cognito encounters an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.CognitoIdentityProvider.Model.InvalidParameterException">
+        /// This exception is thrown when the Amazon Cognito service encounters an invalid parameter.
+        /// </exception>
+        /// <exception cref="Amazon.CognitoIdentityProvider.Model.NotAuthorizedException">
+        /// This exception is thrown when a user isn't authorized.
+        /// </exception>
+        /// <exception cref="Amazon.CognitoIdentityProvider.Model.OperationNotEnabledException">
+        /// This exception is thrown when an operation is not available in the current region
+        /// or for the current user pool configuration. This can occur when attempting to perform
+        /// operations that are not supported in secondary replica regions.
+        /// </exception>
+        /// <exception cref="Amazon.CognitoIdentityProvider.Model.ResourceNotFoundException">
+        /// This exception is thrown when the Amazon Cognito service can't find the requested
+        /// resource.
+        /// </exception>
+        /// <exception cref="Amazon.CognitoIdentityProvider.Model.TooManyRequestsException">
+        /// This exception is thrown when the user has made too many requests for a given operation.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/cognito-idp-2016-04-18/ListManagedLoginBrandingAssociations">REST API Reference for ListManagedLoginBrandingAssociations Operation</seealso>
+        public virtual Task<ListManagedLoginBrandingAssociationsResponse> ListManagedLoginBrandingAssociationsAsync(ListManagedLoginBrandingAssociationsRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListManagedLoginBrandingAssociationsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListManagedLoginBrandingAssociationsResponseUnmarshaller.Instance;
+
+            return InvokeAsync<ListManagedLoginBrandingAssociationsResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Returns the managed login branding styles in a user pool, with a summary of each.
+        /// Results are paginated. To retrieve additional results, present the pagination token
+        /// from the response in a new request with the same parameters.
+        /// 
+        ///  <note> 
+        /// <para>
+        /// Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests
+        /// for this API operation. For this operation, you must use IAM credentials to authorize
+        /// requests, and you must grant yourself the corresponding IAM permission in a policy.
+        /// </para>
+        ///  
+        /// <para>
+        ///  <b>Learn more</b> 
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        ///  <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html">Signing
+        /// Amazon Web Services API Requests</a> 
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html">Using
+        /// the Amazon Cognito user pools API and user pool endpoints</a> 
+        /// </para>
+        ///  </li> </ul> </note>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListManagedLoginBrandings service method.</param>
+        /// <returns>The response from the ListManagedLoginBrandings service method, as returned by CognitoIdentityProvider.</returns>
+        /// <exception cref="Amazon.CognitoIdentityProvider.Model.InternalErrorException">
+        /// This exception is thrown when Amazon Cognito encounters an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.CognitoIdentityProvider.Model.InvalidParameterException">
+        /// This exception is thrown when the Amazon Cognito service encounters an invalid parameter.
+        /// </exception>
+        /// <exception cref="Amazon.CognitoIdentityProvider.Model.NotAuthorizedException">
+        /// This exception is thrown when a user isn't authorized.
+        /// </exception>
+        /// <exception cref="Amazon.CognitoIdentityProvider.Model.OperationNotEnabledException">
+        /// This exception is thrown when an operation is not available in the current region
+        /// or for the current user pool configuration. This can occur when attempting to perform
+        /// operations that are not supported in secondary replica regions.
+        /// </exception>
+        /// <exception cref="Amazon.CognitoIdentityProvider.Model.ResourceNotFoundException">
+        /// This exception is thrown when the Amazon Cognito service can't find the requested
+        /// resource.
+        /// </exception>
+        /// <exception cref="Amazon.CognitoIdentityProvider.Model.TooManyRequestsException">
+        /// This exception is thrown when the user has made too many requests for a given operation.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/cognito-idp-2016-04-18/ListManagedLoginBrandings">REST API Reference for ListManagedLoginBrandings Operation</seealso>
+        public virtual ListManagedLoginBrandingsResponse ListManagedLoginBrandings(ListManagedLoginBrandingsRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListManagedLoginBrandingsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListManagedLoginBrandingsResponseUnmarshaller.Instance;
+
+            return Invoke<ListManagedLoginBrandingsResponse>(request, options);
+        }
+#else
+        internal virtual ListManagedLoginBrandingsResponse ListManagedLoginBrandings(ListManagedLoginBrandingsRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListManagedLoginBrandingsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListManagedLoginBrandingsResponseUnmarshaller.Instance;
+
+            return Invoke<ListManagedLoginBrandingsResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Returns the managed login branding styles in a user pool, with a summary of each.
+        /// Results are paginated. To retrieve additional results, present the pagination token
+        /// from the response in a new request with the same parameters.
+        /// 
+        ///  <note> 
+        /// <para>
+        /// Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests
+        /// for this API operation. For this operation, you must use IAM credentials to authorize
+        /// requests, and you must grant yourself the corresponding IAM permission in a policy.
+        /// </para>
+        ///  
+        /// <para>
+        ///  <b>Learn more</b> 
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        ///  <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html">Signing
+        /// Amazon Web Services API Requests</a> 
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html">Using
+        /// the Amazon Cognito user pools API and user pool endpoints</a> 
+        /// </para>
+        ///  </li> </ul> </note>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListManagedLoginBrandings service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the ListManagedLoginBrandings service method, as returned by CognitoIdentityProvider.</returns>
+        /// <exception cref="Amazon.CognitoIdentityProvider.Model.InternalErrorException">
+        /// This exception is thrown when Amazon Cognito encounters an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.CognitoIdentityProvider.Model.InvalidParameterException">
+        /// This exception is thrown when the Amazon Cognito service encounters an invalid parameter.
+        /// </exception>
+        /// <exception cref="Amazon.CognitoIdentityProvider.Model.NotAuthorizedException">
+        /// This exception is thrown when a user isn't authorized.
+        /// </exception>
+        /// <exception cref="Amazon.CognitoIdentityProvider.Model.OperationNotEnabledException">
+        /// This exception is thrown when an operation is not available in the current region
+        /// or for the current user pool configuration. This can occur when attempting to perform
+        /// operations that are not supported in secondary replica regions.
+        /// </exception>
+        /// <exception cref="Amazon.CognitoIdentityProvider.Model.ResourceNotFoundException">
+        /// This exception is thrown when the Amazon Cognito service can't find the requested
+        /// resource.
+        /// </exception>
+        /// <exception cref="Amazon.CognitoIdentityProvider.Model.TooManyRequestsException">
+        /// This exception is thrown when the user has made too many requests for a given operation.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/cognito-idp-2016-04-18/ListManagedLoginBrandings">REST API Reference for ListManagedLoginBrandings Operation</seealso>
+        public virtual Task<ListManagedLoginBrandingsResponse> ListManagedLoginBrandingsAsync(ListManagedLoginBrandingsRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListManagedLoginBrandingsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListManagedLoginBrandingsResponseUnmarshaller.Instance;
+
+            return InvokeAsync<ListManagedLoginBrandingsResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Lists the point-in-time recoveries of a user pool, including the active recovery and
         /// past recoveries. The response lists the most recent recoveries first and doesn't include
         /// recovery previews. To get the recovery preview of a recovery, make a request.
@@ -17156,6 +18256,172 @@ namespace Amazon.CognitoIdentityProvider
             options.ResponseUnmarshaller = ListTermsResponseUnmarshaller.Instance;
 
             return InvokeAsync<ListTermsResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Returns the app clients that display a set of terms documents. Results are paginated.
+        /// To retrieve additional results, present the pagination token from the response in
+        /// a new request with the same parameters.
+        /// 
+        ///  
+        /// <para>
+        /// A pagination token is bound to the user pool and the terms documents that you requested
+        /// it with. To list the app clients of another set of terms documents, start a new request
+        /// without a pagination token.
+        /// </para>
+        ///  
+        /// <para>
+        /// When the requested terms documents don't exist in the requested user pool, this operation
+        /// returns a <c>ResourceNotFoundException</c> error.
+        /// </para>
+        ///  
+        /// <para>
+        /// For more information, see <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html#managed-login-terms-documents">Terms
+        /// documents</a>.
+        /// </para>
+        ///  <note> 
+        /// <para>
+        /// Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests
+        /// for this API operation. For this operation, you must use IAM credentials to authorize
+        /// requests, and you must grant yourself the corresponding IAM permission in a policy.
+        /// </para>
+        ///  
+        /// <para>
+        ///  <b>Learn more</b> 
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        ///  <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html">Signing
+        /// Amazon Web Services API Requests</a> 
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html">Using
+        /// the Amazon Cognito user pools API and user pool endpoints</a> 
+        /// </para>
+        ///  </li> </ul> </note>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListTermsAssociations service method.</param>
+        /// <returns>The response from the ListTermsAssociations service method, as returned by CognitoIdentityProvider.</returns>
+        /// <exception cref="Amazon.CognitoIdentityProvider.Model.InternalErrorException">
+        /// This exception is thrown when Amazon Cognito encounters an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.CognitoIdentityProvider.Model.InvalidParameterException">
+        /// This exception is thrown when the Amazon Cognito service encounters an invalid parameter.
+        /// </exception>
+        /// <exception cref="Amazon.CognitoIdentityProvider.Model.NotAuthorizedException">
+        /// This exception is thrown when a user isn't authorized.
+        /// </exception>
+        /// <exception cref="Amazon.CognitoIdentityProvider.Model.OperationNotEnabledException">
+        /// This exception is thrown when an operation is not available in the current region
+        /// or for the current user pool configuration. This can occur when attempting to perform
+        /// operations that are not supported in secondary replica regions.
+        /// </exception>
+        /// <exception cref="Amazon.CognitoIdentityProvider.Model.ResourceNotFoundException">
+        /// This exception is thrown when the Amazon Cognito service can't find the requested
+        /// resource.
+        /// </exception>
+        /// <exception cref="Amazon.CognitoIdentityProvider.Model.TooManyRequestsException">
+        /// This exception is thrown when the user has made too many requests for a given operation.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/cognito-idp-2016-04-18/ListTermsAssociations">REST API Reference for ListTermsAssociations Operation</seealso>
+        public virtual ListTermsAssociationsResponse ListTermsAssociations(ListTermsAssociationsRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListTermsAssociationsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListTermsAssociationsResponseUnmarshaller.Instance;
+
+            return Invoke<ListTermsAssociationsResponse>(request, options);
+        }
+#else
+        internal virtual ListTermsAssociationsResponse ListTermsAssociations(ListTermsAssociationsRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListTermsAssociationsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListTermsAssociationsResponseUnmarshaller.Instance;
+
+            return Invoke<ListTermsAssociationsResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Returns the app clients that display a set of terms documents. Results are paginated.
+        /// To retrieve additional results, present the pagination token from the response in
+        /// a new request with the same parameters.
+        /// 
+        ///  
+        /// <para>
+        /// A pagination token is bound to the user pool and the terms documents that you requested
+        /// it with. To list the app clients of another set of terms documents, start a new request
+        /// without a pagination token.
+        /// </para>
+        ///  
+        /// <para>
+        /// When the requested terms documents don't exist in the requested user pool, this operation
+        /// returns a <c>ResourceNotFoundException</c> error.
+        /// </para>
+        ///  
+        /// <para>
+        /// For more information, see <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html#managed-login-terms-documents">Terms
+        /// documents</a>.
+        /// </para>
+        ///  <note> 
+        /// <para>
+        /// Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests
+        /// for this API operation. For this operation, you must use IAM credentials to authorize
+        /// requests, and you must grant yourself the corresponding IAM permission in a policy.
+        /// </para>
+        ///  
+        /// <para>
+        ///  <b>Learn more</b> 
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        ///  <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html">Signing
+        /// Amazon Web Services API Requests</a> 
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html">Using
+        /// the Amazon Cognito user pools API and user pool endpoints</a> 
+        /// </para>
+        ///  </li> </ul> </note>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListTermsAssociations service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the ListTermsAssociations service method, as returned by CognitoIdentityProvider.</returns>
+        /// <exception cref="Amazon.CognitoIdentityProvider.Model.InternalErrorException">
+        /// This exception is thrown when Amazon Cognito encounters an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.CognitoIdentityProvider.Model.InvalidParameterException">
+        /// This exception is thrown when the Amazon Cognito service encounters an invalid parameter.
+        /// </exception>
+        /// <exception cref="Amazon.CognitoIdentityProvider.Model.NotAuthorizedException">
+        /// This exception is thrown when a user isn't authorized.
+        /// </exception>
+        /// <exception cref="Amazon.CognitoIdentityProvider.Model.OperationNotEnabledException">
+        /// This exception is thrown when an operation is not available in the current region
+        /// or for the current user pool configuration. This can occur when attempting to perform
+        /// operations that are not supported in secondary replica regions.
+        /// </exception>
+        /// <exception cref="Amazon.CognitoIdentityProvider.Model.ResourceNotFoundException">
+        /// This exception is thrown when the Amazon Cognito service can't find the requested
+        /// resource.
+        /// </exception>
+        /// <exception cref="Amazon.CognitoIdentityProvider.Model.TooManyRequestsException">
+        /// This exception is thrown when the user has made too many requests for a given operation.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/cognito-idp-2016-04-18/ListTermsAssociations">REST API Reference for ListTermsAssociations Operation</seealso>
+        public virtual Task<ListTermsAssociationsResponse> ListTermsAssociationsAsync(ListTermsAssociationsRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListTermsAssociationsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListTermsAssociationsResponseUnmarshaller.Instance;
+
+            return InvokeAsync<ListTermsAssociationsResponse>(request, options, cancellationToken);
         }
 
 #if NETFRAMEWORK
@@ -21596,8 +22862,8 @@ namespace Amazon.CognitoIdentityProvider
 
 #if NETFRAMEWORK
         /// <summary>
-        /// Changes the cache state of a client metadata document URL for a client ID metadata
-        /// document (CIMD) policy. Refresh a URL to make Amazon Cognito retrieve the client metadata
+        /// Changes the cache state of a client metadata document URL for a Client ID Metadata
+        /// Document (CIMD) policy. Refresh a URL to make Amazon Cognito retrieve the client metadata
         /// document again, or invalidate it to remove the cached document.
         /// 
         ///  <note> 
@@ -21688,8 +22954,8 @@ namespace Amazon.CognitoIdentityProvider
 #endif
 
         /// <summary>
-        /// Changes the cache state of a client metadata document URL for a client ID metadata
-        /// document (CIMD) policy. Refresh a URL to make Amazon Cognito retrieve the client metadata
+        /// Changes the cache state of a client metadata document URL for a Client ID Metadata
+        /// Document (CIMD) policy. Refresh a URL to make Amazon Cognito retrieve the client metadata
         /// document again, or invalidate it to remove the cached document.
         /// 
         ///  <note> 
@@ -22377,9 +23643,10 @@ namespace Amazon.CognitoIdentityProvider
         /// 
         ///  
         /// <para>
-        /// Managed login user pools don't support adjustments to the <c>UserAuthentication</c>
-        /// or <c>UserFederation</c> categories. To increase these limits, submit a Service Quotas
-        /// increase request.
+        /// If you use managed login user pools, submit an Amazon Web Services Support case and
+        /// receive Amazon Cognito approval before you adjust the <c>UserAuthentication</c> or
+        /// <c>UserFederation</c> categories. Without approval, adjustments succeed but don't
+        /// apply to managed login.
         /// </para>
         ///  <note> 
         /// <para>
@@ -22451,9 +23718,10 @@ namespace Amazon.CognitoIdentityProvider
         /// 
         ///  
         /// <para>
-        /// Managed login user pools don't support adjustments to the <c>UserAuthentication</c>
-        /// or <c>UserFederation</c> categories. To increase these limits, submit a Service Quotas
-        /// increase request.
+        /// If you use managed login user pools, submit an Amazon Web Services Support case and
+        /// receive Amazon Cognito approval before you adjust the <c>UserAuthentication</c> or
+        /// <c>UserFederation</c> categories. Without approval, adjustments succeed but don't
+        /// apply to managed login.
         /// </para>
         ///  <note> 
         /// <para>
@@ -22681,6 +23949,12 @@ namespace Amazon.CognitoIdentityProvider
         /// </para>
         ///  <note> 
         /// <para>
+        /// You can't rename terms documents that more than one app client displays. To give an
+        /// app client terms documents with a different name, assign it another set of documents
+        /// with . To change where the current documents point, update <c>Links</c>.
+        /// </para>
+        ///  </note> <note> 
+        /// <para>
         /// Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests
         /// for this API operation. For this operation, you must use IAM credentials to authorize
         /// requests, and you must grant yourself the corresponding IAM permission in a policy.
@@ -22776,6 +24050,12 @@ namespace Amazon.CognitoIdentityProvider
         /// documents</a>.
         /// </para>
         ///  <note> 
+        /// <para>
+        /// You can't rename terms documents that more than one app client displays. To give an
+        /// app client terms documents with a different name, assign it another set of documents
+        /// with . To change where the current documents point, update <c>Links</c>.
+        /// </para>
+        ///  </note> <note> 
         /// <para>
         /// Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests
         /// for this API operation. For this operation, you must use IAM credentials to authorize

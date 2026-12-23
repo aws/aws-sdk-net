@@ -34,11 +34,16 @@ namespace Amazon.CognitoIdentityProvider.Model
     /// client ID, returns configuration information. This operation is useful when you want
     /// to inspect an existing app client and programmatically replicate the configuration
     /// to another app client. For more information about app clients, see <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-settings-client-apps.html">App
-    /// clients</a>. <note> <para> Amazon Cognito evaluates Identity and Access Management
-    /// (IAM) policies in requests for this API operation. For this operation, you must use
-    /// IAM credentials to authorize requests, and you must grant yourself the corresponding
-    /// IAM permission in a policy. </para> <para> <b>Learn more</b> </para> <ul> <li> <para>
-    /// <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html">Signing
+    /// clients</a>. <para> The response includes <c>ClientSecret</c> only when Amazon Cognito
+    /// generated the app client's original secret and you haven't deleted it. The response
+    /// doesn't include custom secrets that you provided, or secrets that you added with <c>AddUserPoolClientSecret</c>.
+    /// After you delete the original secret with <c>DeleteUserPoolClientSecret</c>, the response
+    /// doesn't include <c>ClientSecret</c>. To get the IDs and creation dates of all of an
+    /// app client's secrets without their values, use <c>ListUserPoolClientSecrets</c>. </para>
+    /// <note> <para> Amazon Cognito evaluates Identity and Access Management (IAM) policies
+    /// in requests for this API operation. For this operation, you must use IAM credentials
+    /// to authorize requests, and you must grant yourself the corresponding IAM permission
+    /// in a policy. </para> <para> <b>Learn more</b> </para> <ul> <li> <para> <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html">Signing
     /// Amazon Web Services API Requests</a> </para> </li> <li> <para> <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html">Using
     /// the Amazon Cognito user pools API and user pool endpoints</a> </para> </li> </ul>
     /// </note>

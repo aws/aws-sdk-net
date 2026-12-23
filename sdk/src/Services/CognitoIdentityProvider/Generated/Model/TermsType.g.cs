@@ -38,10 +38,11 @@ namespace Amazon.CognitoIdentityProvider.Model
         /// <summary>
         /// Gets and sets the property ClientId. 
         /// <para>
-        /// The ID of the app client that the terms documents are assigned to.
+        /// The ID of the app client that displays the terms documents. When the terms documents
+        /// have no app client, Amazon Cognito returns an empty string.
         /// </para>
         /// </summary>
-        [AWSProperty(Required = true, Sensitive = true, Min = 1, Max = 128)]
+        [AWSProperty(Min = 0, Max = 128)]
         public string ClientId { get; set; }
 
         /// <summary>

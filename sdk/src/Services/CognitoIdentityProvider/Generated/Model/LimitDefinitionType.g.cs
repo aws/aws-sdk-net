@@ -38,7 +38,8 @@ namespace Amazon.CognitoIdentityProvider.Model
         /// Gets and sets the property Attributes. 
         /// <para>
         /// The attributes that identify the specific limit. For API rate limits, specify the
-        /// <c>Category</c> key with a value like <c>UserAuthentication</c> or <c>UserCreation</c>.
+        /// <c>Category</c> key with a value like <c>UserAuthentication</c>, <c>UserFederation</c>,
+        /// or <c>UserCreation</c>.
         /// </para>
         /// <para />
         /// Starting with version 4 of the SDK this property will default to null. If no data

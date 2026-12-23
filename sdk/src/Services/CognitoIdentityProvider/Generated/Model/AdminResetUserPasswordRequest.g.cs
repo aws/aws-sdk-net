@@ -118,6 +118,21 @@ namespace Amazon.CognitoIdentityProvider.Model
         internal bool IsSetClientMetadata() => this.ClientMetadata != null && (this.ClientMetadata.Count > 0 || !AWSConfigs.InitializeCollections);
 
         /// <summary>
+        /// Gets and sets the property MessageAction. 
+        /// <para>
+        /// Set to <c>SUPPRESS</c> to suppress sending the password-reset message. Set to <c>SEND</c>,
+        /// or omit this parameter, to send the user a message with a password-reset code. You
+        /// can specify only one value.
+        /// </para>
+        /// </summary>
+        public AdminResetUserPasswordMessageActionType MessageAction { get; set; }
+
+        /// <summary>
+        /// Checks to see if the MessageAction property is set.
+        /// </summary>
+        internal bool IsSetMessageAction() => this.MessageAction != null;
+
+        /// <summary>
         /// Gets and sets the property UserPoolId. 
         /// <para>
         /// The ID of the user pool where you want to reset the user's password.

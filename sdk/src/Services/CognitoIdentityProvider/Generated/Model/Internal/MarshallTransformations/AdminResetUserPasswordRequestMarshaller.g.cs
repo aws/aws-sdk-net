@@ -82,6 +82,11 @@ namespace Amazon.CognitoIdentityProvider.Model.Internal.MarshallTransformations
                 }
                 context.Writer.WriteEndObject();
             }
+            if (publicRequest.IsSetMessageAction())
+            {
+                context.Writer.WritePropertyName("MessageAction");
+                context.Writer.WriteStringValue(publicRequest.MessageAction);
+            }
             if (publicRequest.IsSetUserPoolId())
             {
                 context.Writer.WritePropertyName("UserPoolId");

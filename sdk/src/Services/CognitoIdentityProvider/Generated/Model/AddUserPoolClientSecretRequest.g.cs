@@ -32,7 +32,9 @@ namespace Amazon.CognitoIdentityProvider.Model
     /// <summary>
     /// Container for the parameters to the AddUserPoolClientSecret operation. Creates a new
     /// client secret for an existing confidential user pool app client. Supports up to 2
-    /// active secrets per app client for zero-downtime credential rotation workflows.
+    /// active secrets per app client for zero-downtime credential rotation workflows. <para>
+    /// <c>DescribeUserPoolClient</c> and <c>UpdateUserPoolClient</c> don't return secrets
+    /// that you add with this operation. </para>
     /// </summary>
     public partial class AddUserPoolClientSecretRequest : AmazonCognitoIdentityProviderRequest
     {

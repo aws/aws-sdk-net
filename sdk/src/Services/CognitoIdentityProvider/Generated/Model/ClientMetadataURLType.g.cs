@@ -39,7 +39,8 @@ namespace Amazon.CognitoIdentityProvider.Model
         /// Gets and sets the property CachedDate. 
         /// <para>
         /// The date and time when Amazon Cognito cached the client metadata document from this
-        /// URL.
+        /// URL. Amazon Cognito returns this timestamp in UNIX epoch time format. Your SDK might
+        /// render the output in a human-readable format like ISO 8601 or a Java <c>Date</c> object.
         /// </para>
         /// </summary>
         public DateTime? CachedDate { get; set; }
@@ -52,7 +53,9 @@ namespace Amazon.CognitoIdentityProvider.Model
         /// <summary>
         /// Gets and sets the property ExpirationDate. 
         /// <para>
-        /// The date and time when the cached client metadata document expires.
+        /// The date and time when the cached client metadata document expires. Amazon Cognito
+        /// returns this timestamp in UNIX epoch time format. Your SDK might render the output
+        /// in a human-readable format like ISO 8601 or a Java <c>Date</c> object.
         /// </para>
         /// </summary>
         public DateTime? ExpirationDate { get; set; }

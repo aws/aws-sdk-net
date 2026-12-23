@@ -292,7 +292,28 @@ namespace Amazon.CognitoIdentityProvider.Model
         /// <summary>
         /// Gets and sets the property ClientSecret. 
         /// <para>
-        /// The app client secret.
+        /// The app client secret. Amazon Cognito returns this value only for the secret that
+        /// it generated when you created the app client, and only until you delete that secret.
+        /// Amazon Cognito doesn't return this value in the following cases:
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        /// You provided a custom <c>ClientSecret</c> when you created the app client.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// You deleted the app client's original secret with <c>DeleteUserPoolClientSecret</c>.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// Amazon Cognito manages the app client's secret in Amazon Web Services Secrets Manager.
+        /// Amazon Cognito returns <c>ClientSecretArn</c> instead.
+        /// </para>
+        ///  </li> </ul> 
+        /// <para>
+        /// Amazon Cognito never returns a secret that you added with <c>AddUserPoolClientSecret</c>
+        /// in this field. When an app client has two active secrets, this field contains the
+        /// original secret.
         /// </para>
         /// </summary>
         [AWSProperty(Sensitive = true, Min = 24, Max = 64)]
@@ -790,10 +811,19 @@ namespace Amazon.CognitoIdentityProvider.Model
         ///  
         /// <para>
         /// When you don't specify the <c>WriteAttributes</c> for your app client, your app can
-        /// write the values of the Standard attributes of your user pool. When your user pool
-        /// has write access to these default attributes, <c>WriteAttributes</c> doesn't return
-        /// any information. Amazon Cognito only populates <c>WriteAttributes</c> in the API response
-        /// if you have specified your own custom set of write attributes.
+        /// write the values of all standard and custom attributes of your user pool. When your
+        /// user pool has write access to these default attributes, <c>WriteAttributes</c> doesn't
+        /// return any information. Amazon Cognito only populates <c>WriteAttributes</c> in the
+        /// API response if you have specified your own custom set of write attributes.
+        /// </para>
+        ///  
+        /// <para>
+        /// User attributes are shared by all app clients in a user pool. A value that a user
+        /// writes through one app client appears in the tokens that every app client issues for
+        /// that user. If you use an attribute for authorization decisions, for example as a principal
+        /// tag in an identity pool, remove that attribute from the <c>WriteAttributes</c> of
+        /// every app client in your user pool. For more information, see <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/attributes-for-access-control.html">Using
+        /// attributes for access control</a>.
         /// </para>
         ///  
         /// <para>

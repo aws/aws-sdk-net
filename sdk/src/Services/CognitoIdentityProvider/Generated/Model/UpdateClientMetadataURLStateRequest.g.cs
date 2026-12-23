@@ -31,7 +31,7 @@ namespace Amazon.CognitoIdentityProvider.Model
 {
     /// <summary>
     /// Container for the parameters to the UpdateClientMetadataURLState operation. Changes
-    /// the cache state of a client metadata document URL for a client ID metadata document
+    /// the cache state of a client metadata document URL for a Client ID Metadata Document
     /// (CIMD) policy. Refresh a URL to make Amazon Cognito retrieve the client metadata document
     /// again, or invalidate it to remove the cached document. <note> <para> Amazon Cognito
     /// evaluates Identity and Access Management (IAM) policies in requests for this API operation.
@@ -47,9 +47,17 @@ namespace Amazon.CognitoIdentityProvider.Model
         /// <summary>
         /// Gets and sets the property Action. 
         /// <para>
-        /// The action to take on the cached client metadata document. <c>REFRESH</c> retrieves
-        /// the document from the URL again. <c>INVALIDATE</c> removes the cached document.
+        /// The action to take on the cached client metadata document. Valid values are as follows:
         /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        ///  <c>REFRESH</c>: Retrieve the document from the URL again.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>INVALIDATE</c>: Remove the cached document.
+        /// </para>
+        ///  </li> </ul>
         /// </summary>
         [AWSProperty(Required = true)]
         public CIMDCacheActionType Action { get; set; }

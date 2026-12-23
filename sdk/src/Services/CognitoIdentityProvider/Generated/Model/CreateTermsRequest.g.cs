@@ -31,9 +31,12 @@ namespace Amazon.CognitoIdentityProvider.Model
 {
     /// <summary>
     /// Container for the parameters to the CreateTerms operation. Creates terms documents
-    /// for the requested app client. When Terms and conditions and Privacy policy documents
-    /// are configured, the app client displays links to them in the sign-up page of managed
-    /// login for the app client. <para> You can provide URLs for terms documents in the languages
+    /// in an Amazon Cognito user pool. When Terms and conditions and Privacy policy documents
+    /// are configured, an app client that is assigned them displays links to them in the
+    /// sign-up page of managed login for the app client. <para> To assign the new terms documents
+    /// to an app client immediately, provide a <c>ClientId</c>. To create terms documents
+    /// that you want to assign to app clients later, omit <c>ClientId</c> and then assign
+    /// them with . </para> <para> You can provide URLs for terms documents in the languages
     /// that are supported by <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html#managed-login-localization">managed
     /// login localization</a>. Amazon Cognito directs users to the terms documents for their
     /// current language, with fallback to <c>default</c> if no document exists for the language.
@@ -55,11 +58,16 @@ namespace Amazon.CognitoIdentityProvider.Model
         /// <summary>
         /// Gets and sets the property ClientId. 
         /// <para>
-        /// The ID of the app client where you want to create terms documents. Must be an app
-        /// client in the requested user pool.
+        /// The ID of the app client that you want to display the new terms documents. Must be
+        /// an app client in the requested user pool.
+        /// </para>
+        ///  
+        /// <para>
+        /// When you omit this parameter, Amazon Cognito creates the terms documents without an
+        /// app client. Assign them to app clients later with .
         /// </para>
         /// </summary>
-        [AWSProperty(Required = true, Sensitive = true, Min = 1, Max = 128)]
+        [AWSProperty(Min = 0, Max = 128)]
         public string ClientId { get; set; }
 
         /// <summary>

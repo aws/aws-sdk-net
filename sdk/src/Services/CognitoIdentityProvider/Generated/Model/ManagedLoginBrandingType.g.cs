@@ -30,7 +30,8 @@ using Amazon.Runtime.Internal;
 namespace Amazon.CognitoIdentityProvider.Model
 {
     /// <summary>
-    /// A managed login branding style that's assigned to a user pool app client.
+    /// A managed login branding style in a user pool. You can assign a style to multiple
+    /// app clients, and a style can have no app clients.
     /// </summary>
     public partial class ManagedLoginBrandingType
     {
@@ -98,6 +99,21 @@ namespace Amazon.CognitoIdentityProvider.Model
         /// Checks to see if the ManagedLoginBrandingId property is set.
         /// </summary>
         internal bool IsSetManagedLoginBrandingId() => this.ManagedLoginBrandingId != null;
+
+        /// <summary>
+        /// Gets and sets the property ManagedLoginBrandingName. 
+        /// <para>
+        /// The friendly name of the branding style. Amazon Cognito returns this name in responses
+        /// and displays it in the branding editor.
+        /// </para>
+        /// </summary>
+        [AWSProperty(Min = 1, Max = 128)]
+        public string ManagedLoginBrandingName { get; set; }
+
+        /// <summary>
+        /// Checks to see if the ManagedLoginBrandingName property is set.
+        /// </summary>
+        internal bool IsSetManagedLoginBrandingName() => this.ManagedLoginBrandingName != null;
 
         /// <summary>
         /// Gets and sets the property Settings. 

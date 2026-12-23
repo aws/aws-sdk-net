@@ -60,8 +60,11 @@ namespace Amazon.CognitoIdentityProvider.Model
         /// Gets and sets the property CacheDuration. 
         /// <para>
         /// The length of time, in seconds, that Amazon Cognito caches a client metadata document
-        /// that it retrieved from a URL that matches the policy. The value must be between 86,400
-        /// seconds (one day) and 31,556,952 seconds (one year).
+        /// when the document's <c>Cache-Control</c> header doesn't set a <c>max-age</c> between
+        /// one day and one year. When the header sets a <c>max-age</c> in that range, Amazon
+        /// Cognito uses the header value instead. The value must be between 86,400 seconds (one
+        /// day) and 31,556,952 seconds (one year). If you don't set a value, Amazon Cognito keeps
+        /// the current cache duration.
         /// </para>
         /// </summary>
         [AWSProperty(Min = 86400, Max = 31556952)]
@@ -89,7 +92,8 @@ namespace Amazon.CognitoIdentityProvider.Model
         /// <summary>
         /// Gets and sets the property PolicyName. 
         /// <para>
-        /// A friendly name for the CIMD policy.
+        /// A friendly name for the CIMD policy. If you don't set a value, Amazon Cognito keeps
+        /// the current name.
         /// </para>
         /// </summary>
         [AWSProperty(Min = 1, Max = 32)]
@@ -104,8 +108,9 @@ namespace Amazon.CognitoIdentityProvider.Model
         /// Gets and sets the property URLPatterns. 
         /// <para>
         /// One to five HTTPS URL patterns. Amazon Cognito accepts a client ID metadata document
-        /// URL only when it matches one of these patterns. Patterns can contain the <c>*</c>
-        /// wildcard character.
+        /// URL only when it matches one of these patterns. Each pattern can contain at most one
+        /// <c>*</c> wildcard, which must replace a whole domain label or path segment. For example,
+        /// <c>https://*.example.com/client.json</c> or <c>https://client.example.com/cimd/*</c>.
         /// </para>
         /// <para />
         /// Starting with version 4 of the SDK this property will default to null. If no data

@@ -52,7 +52,9 @@ namespace Amazon.CognitoIdentityProvider.Model
         /// Gets and sets the property CacheDuration. 
         /// <para>
         /// The length of time, in seconds, that Amazon Cognito caches a client metadata document
-        /// that it retrieved from a URL that matches the policy.
+        /// when the document's <c>Cache-Control</c> header doesn't set a <c>max-age</c> between
+        /// one day and one year. When the header sets a <c>max-age</c> in that range, Amazon
+        /// Cognito uses the header value instead.
         /// </para>
         /// </summary>
         [AWSProperty(Min = 86400, Max = 31556952)]
@@ -81,7 +83,9 @@ namespace Amazon.CognitoIdentityProvider.Model
         /// <summary>
         /// Gets and sets the property CreationDate. 
         /// <para>
-        /// The date and time when the CIMD policy was created.
+        /// The date and time when the item was created. Amazon Cognito returns this timestamp
+        /// in UNIX epoch time format. Your SDK might render the output in a human-readable format
+        /// like ISO 8601 or a Java <c>Date</c> object.
         /// </para>
         /// </summary>
         public DateTime? CreationDate { get; set; }
@@ -94,7 +98,9 @@ namespace Amazon.CognitoIdentityProvider.Model
         /// <summary>
         /// Gets and sets the property LastModifiedDate. 
         /// <para>
-        /// The date and time when the CIMD policy was last modified.
+        /// The date and time when the item was modified. Amazon Cognito returns this timestamp
+        /// in UNIX epoch time format. Your SDK might render the output in a human-readable format
+        /// like ISO 8601 or a Java <c>Date</c> object.
         /// </para>
         /// </summary>
         public DateTime? LastModifiedDate { get; set; }

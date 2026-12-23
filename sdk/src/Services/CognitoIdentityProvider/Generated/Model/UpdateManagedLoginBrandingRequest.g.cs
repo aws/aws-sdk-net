@@ -86,6 +86,21 @@ namespace Amazon.CognitoIdentityProvider.Model
         internal bool IsSetManagedLoginBrandingId() => this.ManagedLoginBrandingId != null;
 
         /// <summary>
+        /// Gets and sets the property ManagedLoginBrandingName. 
+        /// <para>
+        /// The new friendly name that you want to apply to the requested branding style. Amazon
+        /// Cognito returns this name in responses and displays it in the branding editor.
+        /// </para>
+        /// </summary>
+        [AWSProperty(Min = 1, Max = 128)]
+        public string ManagedLoginBrandingName { get; set; }
+
+        /// <summary>
+        /// Checks to see if the ManagedLoginBrandingName property is set.
+        /// </summary>
+        internal bool IsSetManagedLoginBrandingName() => this.ManagedLoginBrandingName != null;
+
+        /// <summary>
         /// Gets and sets the property Settings. 
         /// <para>
         /// A JSON file, encoded as a <c>Document</c> type, with the the settings that you want

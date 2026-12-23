@@ -90,6 +90,11 @@ namespace Amazon.CognitoIdentityProvider.Model.Internal.MarshallTransformations
                 context.Writer.WritePropertyName("ManagedLoginBrandingId");
                 context.Writer.WriteStringValue(publicRequest.ManagedLoginBrandingId);
             }
+            if (publicRequest.IsSetManagedLoginBrandingName())
+            {
+                context.Writer.WritePropertyName("ManagedLoginBrandingName");
+                context.Writer.WriteStringValue(publicRequest.ManagedLoginBrandingName);
+            }
             if (publicRequest.IsSetSettings())
             {
                 context.Writer.WritePropertyName("Settings");

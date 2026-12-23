@@ -73,6 +73,47 @@ namespace Amazon.CognitoIdentityProvider
     }
 
     /// <summary>
+    /// Constants used for properties of type AdminResetUserPasswordMessageActionType.
+    /// </summary>
+    public class AdminResetUserPasswordMessageActionType : ConstantClass
+    {
+        /// <summary>
+        /// Constant SEND for AdminResetUserPasswordMessageActionType
+        /// </summary>
+        public static readonly AdminResetUserPasswordMessageActionType SEND = new AdminResetUserPasswordMessageActionType("SEND");
+
+        /// <summary>
+        /// Constant SUPPRESS for AdminResetUserPasswordMessageActionType
+        /// </summary>
+        public static readonly AdminResetUserPasswordMessageActionType SUPPRESS = new AdminResetUserPasswordMessageActionType("SUPPRESS");
+
+        /// <summary>
+        /// Constructs a custom AdminResetUserPasswordMessageActionType for a value not among the defined constants.
+        /// </summary>
+        public AdminResetUserPasswordMessageActionType(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static AdminResetUserPasswordMessageActionType FindValue(string value)
+        {
+            return FindValue<AdminResetUserPasswordMessageActionType>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator AdminResetUserPasswordMessageActionType(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
     /// Constants used for properties of type AdvancedSecurityEnabledModeType.
     /// </summary>
     public class AdvancedSecurityEnabledModeType : ConstantClass
