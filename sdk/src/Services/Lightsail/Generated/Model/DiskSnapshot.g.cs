@@ -116,6 +116,31 @@ namespace Amazon.Lightsail.Model
         internal bool IsSetFromInstanceName() => this.FromInstanceName != null;
 
         /// <summary>
+        /// Gets and sets the property FullSnapshotSizeInBytes. 
+        /// <para>
+        /// The full size of the disk snapshot, in bytes. This is the total amount of data stored
+        /// for the snapshot, including the data that it references from earlier snapshots of
+        /// the same disk.
+        /// </para>
+        ///  <important> 
+        /// <para>
+        /// This is <b>not</b> the incremental size of the snapshot. This is the full snapshot
+        /// size and represents the size of all the blocks that were written to the source volume
+        /// at the time the snapshot was created.
+        /// </para>
+        ///  </important> 
+        /// <para>
+        /// This value is not returned while the snapshot is being created.
+        /// </para>
+        /// </summary>
+        public long? FullSnapshotSizeInBytes { get; set; }
+
+        /// <summary>
+        /// Checks to see if the FullSnapshotSizeInBytes property is set.
+        /// </summary>
+        internal bool IsSetFullSnapshotSizeInBytes() => this.FullSnapshotSizeInBytes.HasValue;
+
+        /// <summary>
         /// Gets and sets the property IsFromAutoSnapshot. 
         /// <para>
         /// A Boolean value indicating whether the snapshot was created from an automatic snapshot.

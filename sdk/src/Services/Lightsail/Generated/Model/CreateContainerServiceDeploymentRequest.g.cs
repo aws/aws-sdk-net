@@ -40,7 +40,12 @@ namespace Amazon.Lightsail.Model
     /// using container images from a public registry such as Amazon ECR Public, or from your
     /// local machine. For more information, see <a href="https://docs.aws.amazon.com/lightsail/latest/userguide/amazon-lightsail-creating-container-images">Creating
     /// container images for your Amazon Lightsail container services</a> in the <i>Amazon
-    /// Lightsail Developer Guide</i>. </para>
+    /// Lightsail Developer Guide</i>. </para> <important> <para> Amazon Lightsail container
+    /// services run on the <c>x86_64</c> architecture. The container images you deploy must
+    /// be built for the <c>linux/amd64</c> platform. This matters most if you build on an
+    /// <c>arm64</c> machine, such as a Mac with Apple silicon or a Graviton instance. Add
+    /// the <c>--platform linux/amd64</c> option to your <c>docker build</c> command. Containers
+    /// built for another platform fail to start, and the deployment fails. </para> </important>
     /// </summary>
     public partial class CreateContainerServiceDeploymentRequest : AmazonLightsailRequest
     {

@@ -2232,6 +2232,16 @@ namespace Amazon.Lightsail
         /// container images for your Amazon Lightsail container services</a> in the <i>Amazon
         /// Lightsail Developer Guide</i>.
         /// </para>
+        ///  <important> 
+        /// <para>
+        /// Amazon Lightsail container services run on the <c>x86_64</c> architecture. The container
+        /// images you deploy must be built for the <c>linux/amd64</c> platform. This matters
+        /// most if you build on an <c>arm64</c> machine, such as a Mac with Apple silicon or
+        /// a Graviton instance. Add the <c>--platform linux/amd64</c> option to your <c>docker
+        /// build</c> command. Containers built for another platform fail to start, and the deployment
+        /// fails.
+        /// </para>
+        ///  </important>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the CreateContainerServiceDeployment service method.</param>
         /// <returns>The response from the CreateContainerServiceDeployment service method, as returned by Lightsail.</returns>
@@ -2303,6 +2313,16 @@ namespace Amazon.Lightsail
         /// container images for your Amazon Lightsail container services</a> in the <i>Amazon
         /// Lightsail Developer Guide</i>.
         /// </para>
+        ///  <important> 
+        /// <para>
+        /// Amazon Lightsail container services run on the <c>x86_64</c> architecture. The container
+        /// images you deploy must be built for the <c>linux/amd64</c> platform. This matters
+        /// most if you build on an <c>arm64</c> machine, such as a Mac with Apple silicon or
+        /// a Graviton instance. Add the <c>--platform linux/amd64</c> option to your <c>docker
+        /// build</c> command. Containers built for another platform fail to start, and the deployment
+        /// fails.
+        /// </para>
+        ///  </important>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the CreateContainerServiceDeployment service method.</param>
         /// <param name="cancellationToken">
@@ -17684,7 +17704,15 @@ namespace Amazon.Lightsail
         /// and managing container images on your Amazon Lightsail container services</a> in the
         /// <i>Amazon Lightsail Developer Guide</i>.
         /// </para>
-        ///  </note>
+        ///  </note> <important> 
+        /// <para>
+        /// Amazon Lightsail container services run on the <c>x86_64</c> architecture. You must
+        /// build a <c>linux/amd64</c> image. This matters most if you build on an <c>arm64</c>
+        /// machine, such as a Mac with Apple silicon or a Graviton instance. Add the <c>--platform
+        /// linux/amd64</c> option to your <c>docker build</c> command. Containers built for another
+        /// platform fail to start, and the deployment fails.
+        /// </para>
+        ///  </important>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the RegisterContainerImage service method.</param>
         /// <returns>The response from the RegisterContainerImage service method, as returned by Lightsail.</returns>
@@ -17748,7 +17776,15 @@ namespace Amazon.Lightsail
         /// and managing container images on your Amazon Lightsail container services</a> in the
         /// <i>Amazon Lightsail Developer Guide</i>.
         /// </para>
-        ///  </note>
+        ///  </note> <important> 
+        /// <para>
+        /// Amazon Lightsail container services run on the <c>x86_64</c> architecture. You must
+        /// build a <c>linux/amd64</c> image. This matters most if you build on an <c>arm64</c>
+        /// machine, such as a Mac with Apple silicon or a Graviton instance. Add the <c>--platform
+        /// linux/amd64</c> option to your <c>docker build</c> command. Containers built for another
+        /// platform fail to start, and the deployment fails.
+        /// </para>
+        ///  </important>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the RegisterContainerImage service method.</param>
         /// <param name="cancellationToken">

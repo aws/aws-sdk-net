@@ -95,6 +95,13 @@ namespace Amazon.Lightsail.Model.Internal.MarshallTransformations
                     continue;
                 }
 
+                if (context.TestExpression("fullSnapshotSizeInBytes", targetDepth, ref reader))
+                {
+                    var unmarshaller = NullableLongUnmarshaller.Instance;
+                    unmarshalledObject.FullSnapshotSizeInBytes = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
                 if (context.TestExpression("isFromAutoSnapshot", targetDepth, ref reader))
                 {
                     var unmarshaller = NullableBoolUnmarshaller.Instance;

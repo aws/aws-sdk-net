@@ -94,6 +94,13 @@ namespace Amazon.Lightsail.Model
         /// Container images sourced from a public registry like Docker Hub don't start with a
         /// colon. For example, <c>nginx:latest</c> or <c>nginx</c>.
         /// </para>
+        ///  <important> 
+        /// <para>
+        /// The container image must be built for the <c>linux/amd64</c> platform, because Amazon
+        /// Lightsail container services run on the <c>x86_64</c> architecture. An image built
+        /// for another platform fails to start, and the deployment fails.
+        /// </para>
+        ///  </important>
         /// </summary>
         public string Image { get; set; }
 
