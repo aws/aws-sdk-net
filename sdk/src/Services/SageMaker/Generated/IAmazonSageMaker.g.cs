@@ -696,16 +696,11 @@ namespace Amazon.SageMaker
 
 #if NETFRAMEWORK
         /// <summary>
-        /// Replaces specific nodes within a SageMaker HyperPod cluster with new hardware. <c>BatchReplaceClusterNodes</c>
+        /// Replaces specific nodes within a SageMaker HyperPod cluster with new instances. <c>BatchReplaceClusterNodes</c>
         /// terminates the specified instances and provisions new replacement instances with the
-        /// same configuration but fresh hardware. The Amazon Machine Image (AMI) and instance
+        /// same configuration but freshly booted. The Amazon Machine Image (AMI) and instance
         /// configuration remain the same.
         /// 
-        ///  
-        /// <para>
-        /// This operation is useful for recovering from hardware failures or persistent issues
-        /// that cannot be resolved through a reboot.
-        /// </para>
         ///  <important> <ul> <li> 
         /// <para>
         ///  <b>Data Loss Warning:</b> Replacing nodes destroys all instance volumes, including
@@ -743,16 +738,11 @@ namespace Amazon.SageMaker
 #endif
 
         /// <summary>
-        /// Replaces specific nodes within a SageMaker HyperPod cluster with new hardware. <c>BatchReplaceClusterNodes</c>
+        /// Replaces specific nodes within a SageMaker HyperPod cluster with new instances. <c>BatchReplaceClusterNodes</c>
         /// terminates the specified instances and provisions new replacement instances with the
-        /// same configuration but fresh hardware. The Amazon Machine Image (AMI) and instance
+        /// same configuration but freshly booted. The Amazon Machine Image (AMI) and instance
         /// configuration remain the same.
         /// 
-        ///  
-        /// <para>
-        /// This operation is useful for recovering from hardware failures or persistent issues
-        /// that cannot be resolved through a reboot.
-        /// </para>
         ///  <important> <ul> <li> 
         /// <para>
         ///  <b>Data Loss Warning:</b> Replacing nodes destroys all instance volumes, including

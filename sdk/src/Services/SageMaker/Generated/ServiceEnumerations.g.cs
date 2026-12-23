@@ -27343,6 +27343,36 @@ namespace Amazon.SageMaker
         public static readonly TransformInstanceType MlG6eXlarge = new TransformInstanceType("ml.g6e.xlarge");
 
         /// <summary>
+        /// Constant MlG712xlarge for TransformInstanceType
+        /// </summary>
+        public static readonly TransformInstanceType MlG712xlarge = new TransformInstanceType("ml.g7.12xlarge");
+
+        /// <summary>
+        /// Constant MlG724xlarge for TransformInstanceType
+        /// </summary>
+        public static readonly TransformInstanceType MlG724xlarge = new TransformInstanceType("ml.g7.24xlarge");
+
+        /// <summary>
+        /// Constant MlG72xlarge for TransformInstanceType
+        /// </summary>
+        public static readonly TransformInstanceType MlG72xlarge = new TransformInstanceType("ml.g7.2xlarge");
+
+        /// <summary>
+        /// Constant MlG748xlarge for TransformInstanceType
+        /// </summary>
+        public static readonly TransformInstanceType MlG748xlarge = new TransformInstanceType("ml.g7.48xlarge");
+
+        /// <summary>
+        /// Constant MlG74xlarge for TransformInstanceType
+        /// </summary>
+        public static readonly TransformInstanceType MlG74xlarge = new TransformInstanceType("ml.g7.4xlarge");
+
+        /// <summary>
+        /// Constant MlG78xlarge for TransformInstanceType
+        /// </summary>
+        public static readonly TransformInstanceType MlG78xlarge = new TransformInstanceType("ml.g7.8xlarge");
+
+        /// <summary>
         /// Constant MlInf224xlarge for TransformInstanceType
         /// </summary>
         public static readonly TransformInstanceType MlInf224xlarge = new TransformInstanceType("ml.inf2.24xlarge");

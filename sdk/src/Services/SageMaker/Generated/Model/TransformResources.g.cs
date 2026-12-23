@@ -90,6 +90,14 @@ namespace Amazon.SageMaker.Model
         /// <para>
         /// NVIDIA driver version: 535
         /// </para>
+        ///  </li> </ul> </dd> <dt>al2-ami-sagemaker-batch-gpu-580</dt> <dd> <ul> <li> 
+        /// <para>
+        /// Accelerator: GPU
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// NVIDIA driver version: 580
+        /// </para>
         ///  </li> </ul> </dd> </dl>
         /// </summary>
         [AWSProperty(Min = 1, Max = 63)]
