@@ -104,6 +104,16 @@ namespace Amazon.MediaTailor.Model.Internal.MarshallTransformations
 
                 context.Writer.WriteEndObject();
             }
+            if (publicRequest.IsSetDashNodeProcessorConfiguration())
+            {
+                context.Writer.WritePropertyName("DashNodeProcessorConfiguration");
+                context.Writer.WriteStartObject();
+
+                var marshaller = DashNodeProcessorConfigurationMarshaller.Instance;
+                marshaller.Marshall(publicRequest.DashNodeProcessorConfiguration, context);
+
+                context.Writer.WriteEndObject();
+            }
             if (publicRequest.IsSetDescription())
             {
                 context.Writer.WritePropertyName("Description");

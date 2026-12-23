@@ -778,6 +778,47 @@ namespace Amazon.MediaTailor
     }
 
     /// <summary>
+    /// Constants used for properties of type DashNodeFilter.
+    /// </summary>
+    public class DashNodeFilter : ConstantClass
+    {
+        /// <summary>
+        /// Constant EVENT_SCTE_35_BINARY for DashNodeFilter
+        /// </summary>
+        public static readonly DashNodeFilter EVENT_SCTE_35_BINARY = new DashNodeFilter("EVENT_SCTE_35_BINARY");
+
+        /// <summary>
+        /// Constant EVENT_SCTE_35_SPLICE_INFO for DashNodeFilter
+        /// </summary>
+        public static readonly DashNodeFilter EVENT_SCTE_35_SPLICE_INFO = new DashNodeFilter("EVENT_SCTE_35_SPLICE_INFO");
+
+        /// <summary>
+        /// Constructs a custom DashNodeFilter for a value not among the defined constants.
+        /// </summary>
+        public DashNodeFilter(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static DashNodeFilter FindValue(string value)
+        {
+            return FindValue<DashNodeFilter>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator DashNodeFilter(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
     /// Constants used for properties of type EventName.
     /// </summary>
     public class EventName : ConstantClass
@@ -893,6 +934,11 @@ namespace Amazon.MediaTailor
         /// Constant CUSTOM_OUTPUT for FunctionType
         /// </summary>
         public static readonly FunctionType CUSTOM_OUTPUT = new FunctionType("CUSTOM_OUTPUT");
+
+        /// <summary>
+        /// Constant DASH_NODE_PROCESSOR for FunctionType
+        /// </summary>
+        public static readonly FunctionType DASH_NODE_PROCESSOR = new FunctionType("DASH_NODE_PROCESSOR");
 
         /// <summary>
         /// Constant HLS_TAG_PROCESSOR for FunctionType

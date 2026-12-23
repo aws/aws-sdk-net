@@ -80,6 +80,13 @@ namespace Amazon.MediaTailor.Model.Internal.MarshallTransformations
                     continue;
                 }
 
+                if (context.TestExpression("DashNodeProcessorConfiguration", targetDepth, ref reader))
+                {
+                    var unmarshaller = DashNodeProcessorConfigurationUnmarshaller.Instance;
+                    unmarshalledObject.DashNodeProcessorConfiguration = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
                 if (context.TestExpression("Description", targetDepth, ref reader))
                 {
                     var unmarshaller = StringUnmarshaller.Instance;

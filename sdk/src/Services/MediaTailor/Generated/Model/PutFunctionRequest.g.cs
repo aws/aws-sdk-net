@@ -81,6 +81,21 @@ namespace Amazon.MediaTailor.Model
         internal bool IsSetCustomOutputConfiguration() => this.CustomOutputConfiguration != null;
 
         /// <summary>
+        /// Gets and sets the property DashNodeProcessorConfiguration. 
+        /// <para>
+        /// The runtime, node filter, optional run condition, and output expressions that define
+        /// how this <c>DASH_NODE_PROCESSOR</c> function evaluates nodes. You need to configure
+        /// this when <c>FunctionType</c> is <c>DASH_NODE_PROCESSOR</c>.
+        /// </para>
+        /// </summary>
+        public DashNodeProcessorConfiguration DashNodeProcessorConfiguration { get; set; }
+
+        /// <summary>
+        /// Checks to see if the DashNodeProcessorConfiguration property is set.
+        /// </summary>
+        internal bool IsSetDashNodeProcessorConfiguration() => this.DashNodeProcessorConfiguration != null;
+
+        /// <summary>
         /// Gets and sets the property Description. 
         /// <para>
         /// A description of the function.
@@ -115,37 +130,42 @@ namespace Amazon.MediaTailor.Model
         /// </para>
         ///  <ul> <li> 
         /// <para>
-        ///  <c>CUSTOM_OUTPUT</c> – Evaluates expressions and produces output bindings with no
-        /// external calls.
+        ///  <c>CUSTOM_OUTPUT</c> evaluates expressions and produces output bindings with no external
+        /// calls.
         /// </para>
         ///  </li> <li> 
         /// <para>
-        ///  <c>HTTP_REQUEST</c> – Makes an HTTP call to an external service and evaluates output
+        ///  <c>HTTP_REQUEST</c> makes an HTTP call to an external service and evaluates output
         /// expressions that can reference the response.
         /// </para>
         ///  </li> <li> 
         /// <para>
-        ///  <c>AWS_SERVICE_REQUEST</c> – Makes an authenticated request to a supported AWS service
+        ///  <c>AWS_SERVICE_REQUEST</c> makes an authenticated request to a supported AWS service
         /// API and evaluates output expressions that can reference the response.
         /// </para>
         ///  </li> <li> 
         /// <para>
-        ///  <c>HLS_TAG_PROCESSOR</c> – Reads and changes HLS tags in the origin manifest at the
+        ///  <c>HLS_TAG_PROCESSOR</c> reads and changes HLS tags in the origin manifest at the
         /// <c>POST_ORIGIN_RESPONSE</c> lifecycle hook.
         /// </para>
         ///  </li> <li> 
         /// <para>
-        ///  <c>VAST_REQUEST</c> – Calls a VAST endpoint, parses the response as VAST, and makes
+        ///  <c>DASH_NODE_PROCESSOR</c> reads and changes nodes in a DASH origin manifest at the
+        /// <c>POST_ORIGIN_RESPONSE</c> lifecycle hook.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>VAST_REQUEST</c> calls a VAST endpoint, parses the response as VAST, and makes
         /// the parsed ads available to output expressions.
         /// </para>
         ///  </li> <li> 
         /// <para>
-        ///  <c>SEQUENTIAL_EXECUTOR</c> – Runs a sequence of child functions in order, passing
-        /// data between steps through temporary data.
+        ///  <c>SEQUENTIAL_EXECUTOR</c> runs a sequence of child functions in order, passing data
+        /// between steps through temporary data.
         /// </para>
         ///  </li> <li> 
         /// <para>
-        ///  <c>CONCURRENT_EXECUTOR</c> – Runs a set of child functions in parallel, up to a maximum
+        ///  <c>CONCURRENT_EXECUTOR</c> runs a set of child functions in parallel, up to a maximum
         /// concurrency, and combines their output when all functions complete.
         /// </para>
         ///  </li> </ul> 

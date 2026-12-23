@@ -91,6 +91,20 @@ namespace Amazon.MediaTailor.Model
         internal bool IsSetCustomOutputConfiguration() => this.CustomOutputConfiguration != null;
 
         /// <summary>
+        /// Gets and sets the property DashNodeProcessorConfiguration. 
+        /// <para>
+        /// Provides the saved DASH node processor settings for this item in the <c>ListFunctions</c>
+        /// response.
+        /// </para>
+        /// </summary>
+        public DashNodeProcessorConfiguration DashNodeProcessorConfiguration { get; set; }
+
+        /// <summary>
+        /// Checks to see if the DashNodeProcessorConfiguration property is set.
+        /// </summary>
+        internal bool IsSetDashNodeProcessorConfiguration() => this.DashNodeProcessorConfiguration != null;
+
+        /// <summary>
         /// Gets and sets the property Description. 
         /// <para>
         /// A description of the function.
