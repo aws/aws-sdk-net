@@ -51,6 +51,7 @@ namespace AWSSDK.Benchmarks.Serde;
 /// Suites:
 ///   e2e    - Full SDK client pipeline with mocked HTTP (default)
 ///   serde  - Isolated marshaller/unmarshaller micro-benchmarks
+///   useragent - User-Agent recording and rendering on warmed clients (mocked HTTP)
 ///
 /// Modes:
 ///   (default) - BenchmarkDotNet throughput/latency mode
@@ -222,7 +223,8 @@ internal class Program
             "e2e" => E2EBenchmarkTypes,
             "serde" => SerdeBenchmarkTypes,
             "all" => SerdeBenchmarkTypes.Concat(E2EBenchmarkTypes).ToArray(),
-            _ => throw new ArgumentException($"Unknown suite '{suite}'. Valid: e2e, serde, all")
+            "useragent" => new[] { typeof(UserAgentE2EBenchmarks) },
+            _ => throw new ArgumentException($"Unknown suite '{suite}'. Valid: e2e, serde, all, useragent")
         };
 
         var config = ManualConfig.Create(DefaultConfig.Instance);

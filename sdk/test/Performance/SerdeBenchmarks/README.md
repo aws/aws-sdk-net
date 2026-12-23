@@ -20,6 +20,10 @@ This measures the true end-to-end cost of an SDK call without network latency. B
 
 Tests only the marshaller and unmarshaller components in isolation. Faster runtime (~12-18 min) using a constrained BDN configuration (5 warmup iterations, 5-20 measurement iterations).
 
+### `useragent` — User-Agent Header Benchmarks (opt-in)
+
+Measures the per-call cost of recording User-Agent features and rendering the `User-Agent` header, through header insertion, on warmed AWS JSON 1.0 `Healthcheck` clients with mocked HTTP. Cases: a shared client, a shared client with an app ID, round-robin over clients with mixed app IDs and metric sets, and concurrent callers on one client. Uses only public APIs, so the same file can be run against two SDK builds to compare them. Not part of `e2e` or `all`.
+
 ## Protocols Tested
 
 | Protocol | Service Client | Operations |
@@ -55,6 +59,9 @@ dotnet run -c Release --project sdk/test/Performance/SerdeBenchmarks/SerdeBenchm
 
 # Filter to a specific protocol (serde only)
 dotnet run -c Release --project sdk/test/Performance/SerdeBenchmarks/SerdeBenchmarksRunner/SerdeBenchmarksRunner.csproj -- --suite serde --filter '*AwsQuery*'
+
+# Run the User-Agent benchmarks
+dotnet run -c Release --project sdk/test/Performance/SerdeBenchmarks/SerdeBenchmarksRunner/SerdeBenchmarksRunner.csproj -- --suite useragent --filter '*'
 
 # ops/CPU-sec: all 71 --cpu-time cases with the in-process stub (the default transport)
 dotnet run -c Release --project sdk/test/Performance/SerdeBenchmarks/SerdeBenchmarksRunner/SerdeBenchmarksRunner.csproj -- --cpu-time
