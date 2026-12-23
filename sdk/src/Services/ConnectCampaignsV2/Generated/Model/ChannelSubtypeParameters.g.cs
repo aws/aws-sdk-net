@@ -55,6 +55,16 @@ namespace Amazon.ConnectCampaignsV2.Model
         internal bool IsSetSms() => this.Sms != null;
 
         /// <summary>
+        /// Gets and sets the property Task.
+        /// </summary>
+        public TaskChannelSubtypeParameters Task { get; set; }
+
+        /// <summary>
+        /// Checks to see if the Task property is set.
+        /// </summary>
+        internal bool IsSetTask() => this.Task != null;
+
+        /// <summary>
         /// Gets and sets the property Telephony.
         /// </summary>
         public TelephonyChannelSubtypeParameters Telephony { get; set; }

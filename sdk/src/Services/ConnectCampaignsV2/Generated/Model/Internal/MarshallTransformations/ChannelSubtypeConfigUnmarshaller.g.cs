@@ -67,6 +67,13 @@ namespace Amazon.ConnectCampaignsV2.Model.Internal.MarshallTransformations
                     continue;
                 }
 
+                if (context.TestExpression("task", targetDepth, ref reader))
+                {
+                    var unmarshaller = TaskChannelSubtypeConfigUnmarshaller.Instance;
+                    unmarshalledObject.Task = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
                 if (context.TestExpression("telephony", targetDepth, ref reader))
                 {
                     var unmarshaller = TelephonyChannelSubtypeConfigUnmarshaller.Instance;

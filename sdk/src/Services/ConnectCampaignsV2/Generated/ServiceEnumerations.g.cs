@@ -502,6 +502,11 @@ namespace Amazon.ConnectCampaignsV2
         public static readonly EventType CampaignSMS = new EventType("Campaign-SMS");
 
         /// <summary>
+        /// Constant CampaignTask for EventType
+        /// </summary>
+        public static readonly EventType CampaignTask = new EventType("Campaign-Task");
+
+        /// <summary>
         /// Constant CampaignTelephony for EventType
         /// </summary>
         public static readonly EventType CampaignTelephony = new EventType("Campaign-Telephony");
@@ -992,6 +997,62 @@ namespace Amazon.ConnectCampaignsV2
         /// <param name="value">The string value to convert to the constant class.</param>
         /// <returns></returns>
         public static implicit operator ProfileOutboundRequestFailureCode(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type ReferenceType.
+    /// </summary>
+    public class ReferenceType : ConstantClass
+    {
+        /// <summary>
+        /// Constant DATE for ReferenceType
+        /// </summary>
+        public static readonly ReferenceType DATE = new ReferenceType("DATE");
+
+        /// <summary>
+        /// Constant EMAIL for ReferenceType
+        /// </summary>
+        public static readonly ReferenceType EMAIL = new ReferenceType("EMAIL");
+
+        /// <summary>
+        /// Constant NUMBER for ReferenceType
+        /// </summary>
+        public static readonly ReferenceType NUMBER = new ReferenceType("NUMBER");
+
+        /// <summary>
+        /// Constant STRING for ReferenceType
+        /// </summary>
+        public static readonly ReferenceType STRING = new ReferenceType("STRING");
+
+        /// <summary>
+        /// Constant URL for ReferenceType
+        /// </summary>
+        public static readonly ReferenceType URL = new ReferenceType("URL");
+
+        /// <summary>
+        /// Constructs a custom ReferenceType for a value not among the defined constants.
+        /// </summary>
+        public ReferenceType(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static ReferenceType FindValue(string value)
+        {
+            return FindValue<ReferenceType>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator ReferenceType(string value)
         {
             return FindValue(value);
         }

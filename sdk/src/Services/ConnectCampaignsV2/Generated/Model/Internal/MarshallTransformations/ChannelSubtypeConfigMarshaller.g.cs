@@ -67,6 +67,17 @@ namespace Amazon.ConnectCampaignsV2.Model.Internal.MarshallTransformations
                 context.Writer.WriteEndObject();
             }
 
+            if (requestObject.IsSetTask())
+            {
+                context.Writer.WritePropertyName("task");
+                context.Writer.WriteStartObject();
+
+                var marshaller = TaskChannelSubtypeConfigMarshaller.Instance;
+                marshaller.Marshall(requestObject.Task, context);
+
+                context.Writer.WriteEndObject();
+            }
+
             if (requestObject.IsSetTelephony())
             {
                 context.Writer.WritePropertyName("telephony");
