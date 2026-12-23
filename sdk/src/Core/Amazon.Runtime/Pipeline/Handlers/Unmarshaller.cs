@@ -118,6 +118,7 @@ namespace Amazon.Runtime.Internal
                         requestContext.Metrics,
                         false,
                         requestContext);
+                    context.MaxNumericConversionDigits = requestContext.ClientConfig.MaxNumericConversionDigits;
 
                     try
                     {
@@ -191,6 +192,7 @@ namespace Amazon.Runtime.Internal
                         requestContext.Metrics,
                         false,
                         requestContext);
+                    context.MaxNumericConversionDigits = requestContext.ClientConfig.MaxNumericConversionDigits;
 
                     var response = UnmarshallResponse(context, requestContext);
                     responseContext.Response = response;

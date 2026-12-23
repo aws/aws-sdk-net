@@ -59,6 +59,9 @@ namespace Amazon.Extensions.CborProtocol.Internal.Transform
             IRequestContext requestContext
         )
         {
+            MaxNumericConversionDigits = requestContext?.ClientConfig?.MaxNumericConversionDigits
+                ?? NumericConversionLimits.DefaultMaxNumericConversionDigits;
+
             if (isException)
             {
                 WrappingStream = new CachingWrapperStream(responseStream);

@@ -52,6 +52,19 @@ namespace NumericsTest
             Assert.Equal(expectedScale, value.Scale);
         }
 
+        /// <summary>
+        /// The specification requires the full signed 32-bit scale range, so both inclusive edges parse, including
+        /// scale int.MinValue, whose exponent is itself beyond int.
+        /// </summary>
+        [Theory]
+        [InlineData("1E+2147483648", int.MinValue)]
+        [InlineData("1E-2147483647", int.MaxValue)]
+        [InlineData("1.5E+2147483649", int.MinValue)]
+        public void Parse_ScaleAtInt32Edges(string input, int expectedScale)
+        {
+            Assert.Equal(expectedScale, BigDecimal.Parse(input, Inv).Scale);
+        }
+
         [Fact]
         public void Parse_NegativeZeroWithScale()
         {
@@ -69,6 +82,10 @@ namespace NumericsTest
         [InlineData("1.5E")]
         [InlineData("-")]
         [InlineData("1e1.5")]
+        // Scales outside the signed 32-bit range the specification requires.
+        [InlineData("1E-2147483648")]   // scale 2147483648
+        [InlineData("1E+2147483649")]   // scale -2147483649
+        [InlineData("1E-99999999999")]
         public void Parse_Invalid_Throws(string input)
         {
             Assert.Throws<FormatException>(() => BigDecimal.Parse(input, Inv));

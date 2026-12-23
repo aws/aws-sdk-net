@@ -416,8 +416,9 @@ public static class XmlBodyMemberMarshaller
             DoubleShape => $"StringUtils.FromDouble({value})",
             ByteShape => $"StringUtils.FromSByte({value})",
             ShortShape => $"StringUtils.FromShort({value})",
-            BigIntegerShape => $"StringUtils.FromBigInteger({value})",
-            BigDecimalShape => $"StringUtils.FromBigDecimal({value})",
+            // The request is passed so the client's conversion digit limit applies.
+            BigIntegerShape => $"StringUtils.FromBigInteger({value}, context.Request)",
+            BigDecimalShape => $"StringUtils.FromBigDecimal({value}, context.Request)",
             TimestampShape => HttpBindingConversions.TimestampStringConversion(timestampFormat ?? BodyTimestampDefault, value),
             _ => null,
         };
