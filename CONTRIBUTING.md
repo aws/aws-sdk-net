@@ -231,6 +231,10 @@ If you're contributing from outside AWS, you have several options for adding Dev
 1. **Add it yourself**: Include the DevConfig file in your PR (recommended)
 2. **Request assistance**: Ask the maintainers to add one for you
 
+### Performance Changes
+
+Before starting on a performance improvement, check the [performance tracker](https://github.com/aws/aws-sdk-net/issues/4655) to see what's already in progress and what we look for in a PR.
+
 ### Dependencies
 
 **Pull requests should not add any new dependencies to the SDK.** We take a very hard stance against taking on new dependencies, particularly any dependency outside of the `System.*` namespace.
