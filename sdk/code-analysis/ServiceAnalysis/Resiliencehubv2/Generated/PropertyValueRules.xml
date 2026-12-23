@@ -1472,6 +1472,11 @@
     <pattern>^[A-Za-z0-9][A-Za-z0-9_\-]{1,59}$</pattern>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.Resiliencehubv2.Model.AttributedResource.AwsRegion</property>
+    <min>6</min>
+    <pattern>^[a-z]{2}-((iso[a-z]{0,1}-)|(gov-)){0,1}[a-z]+-[0-9]$</pattern>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.Resiliencehubv2.Model.AvailabilitySlo.Target</property>
     <min>0</min>
     <max>100</max>
@@ -1489,6 +1494,7 @@
   <property-value-rule>
     <property>Amazon.Resiliencehubv2.Model.DataRecoveryTargets.TimeBetweenBackupsInMinutes</property>
     <min>0</min>
+    <max>129600</max>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.Resiliencehubv2.Model.DependencyDiscoveryConfig.EligibleResourceCount</property>
@@ -1645,18 +1651,22 @@
   <property-value-rule>
     <property>Amazon.Resiliencehubv2.Model.MultiAzTargets.RpoInMinutes</property>
     <min>0</min>
+    <max>129600</max>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.Resiliencehubv2.Model.MultiAzTargets.RtoInMinutes</property>
     <min>0</min>
+    <max>129600</max>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.Resiliencehubv2.Model.MultiRegionTargets.RpoInMinutes</property>
     <min>0</min>
+    <max>129600</max>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.Resiliencehubv2.Model.MultiRegionTargets.RtoInMinutes</property>
     <min>0</min>
+    <max>129600</max>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.Resiliencehubv2.Model.ObservabilityAlarmInput.AlarmArn</property>

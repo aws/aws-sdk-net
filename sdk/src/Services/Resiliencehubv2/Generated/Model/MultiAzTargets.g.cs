@@ -50,10 +50,12 @@ namespace Amazon.Resiliencehubv2.Model
         /// <summary>
         /// Gets and sets the property RpoInMinutes. 
         /// <para>
-        /// The recovery point objective (RPO) target for multi-AZ, in minutes.
+        /// Specifies the recovery point objective (RPO) target for multiple Availability Zones
+        /// (multi-AZ), in minutes. This is the most data loss, measured in time, that your workload
+        /// can tolerate if an Availability Zone fails. Valid values are 0–129,600 (90 days).
         /// </para>
         /// </summary>
-        [AWSProperty(Min = 0)]
+        [AWSProperty(Min = 0, Max = 129600)]
         public int? RpoInMinutes { get; set; }
 
         /// <summary>
@@ -64,10 +66,12 @@ namespace Amazon.Resiliencehubv2.Model
         /// <summary>
         /// Gets and sets the property RtoInMinutes. 
         /// <para>
-        /// The recovery time objective (RTO) target for multi-AZ, in minutes.
+        /// Specifies the recovery time objective (RTO) target for multiple Availability Zones
+        /// (multi-AZ), in minutes. This is the longest time that your workload can take to recover
+        /// if an Availability Zone fails. Valid values are 0–129,600 (90 days).
         /// </para>
         /// </summary>
-        [AWSProperty(Min = 0)]
+        [AWSProperty(Min = 0, Max = 129600)]
         public int? RtoInMinutes { get; set; }
 
         /// <summary>

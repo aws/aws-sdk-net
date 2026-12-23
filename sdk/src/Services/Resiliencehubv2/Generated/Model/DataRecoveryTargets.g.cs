@@ -37,10 +37,11 @@ namespace Amazon.Resiliencehubv2.Model
         /// <summary>
         /// Gets and sets the property TimeBetweenBackupsInMinutes. 
         /// <para>
-        /// The target time between backups, in minutes.
+        /// Specifies the target time between backups, in minutes. This is the longest interval
+        /// between backups that your workload can tolerate. Valid values are 0–129,600 (90 days).
         /// </para>
         /// </summary>
-        [AWSProperty(Min = 0)]
+        [AWSProperty(Min = 0, Max = 129600)]
         public int? TimeBetweenBackupsInMinutes { get; set; }
 
         /// <summary>

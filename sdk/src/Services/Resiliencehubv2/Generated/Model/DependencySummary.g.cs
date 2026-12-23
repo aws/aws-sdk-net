@@ -35,6 +35,21 @@ namespace Amazon.Resiliencehubv2.Model
     public partial class DependencySummary
     {
         /// <summary>
+        /// Gets and sets the property AttributedResourceCount. 
+        /// <para>
+        /// The number of distinct resources that the dependency's DNS queries are attributed
+        /// to over the query range. If more than 25 resources queried the dependency in any hour
+        /// of the range, this is a lower bound.
+        /// </para>
+        /// </summary>
+        public int? AttributedResourceCount { get; set; }
+
+        /// <summary>
+        /// Checks to see if the AttributedResourceCount property is set.
+        /// </summary>
+        internal bool IsSetAttributedResourceCount() => this.AttributedResourceCount.HasValue;
+
+        /// <summary>
         /// Gets and sets the property Comment. 
         /// <para>
         /// A user-provided comment about the dependency.
@@ -188,5 +203,26 @@ namespace Amazon.Resiliencehubv2.Model
         /// Checks to see if the SourceRegions property is set.
         /// </summary>
         internal bool IsSetSourceRegions() => this.SourceRegions != null && (this.SourceRegions.Count > 0 || !AWSConfigs.InitializeCollections);
+
+        /// <summary>
+        /// Gets and sets the property TopAttributedResources. 
+        /// <para>
+        /// The resources with the most DNS queries for the dependency over the query range, up
+        /// to three, in descending order of query count.
+        /// </para>
+        /// <para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
+        /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
+        /// </summary>
+        [AWSProperty(Min = 0, Max = 3)]
+        public List<AttributedResource> TopAttributedResources { get; set; } = AWSConfigs.InitializeCollections ? new List<AttributedResource>() : null;
+
+        /// <summary>
+        /// Checks to see if the TopAttributedResources property is set.
+        /// </summary>
+        internal bool IsSetTopAttributedResources() => this.TopAttributedResources != null && (this.TopAttributedResources.Count > 0 || !AWSConfigs.InitializeCollections);
     }
 }

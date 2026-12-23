@@ -35,6 +35,21 @@ namespace Amazon.Resiliencehubv2.Model
     public partial class QueryDataPoint
     {
         /// <summary>
+        /// Gets and sets the property AttributedResourceCount. 
+        /// <para>
+        /// The number of distinct resources that the dependency's DNS queries are attributed
+        /// to in the data point's period. For an hourly data point, the count is exact. For a
+        /// daily data point, a count above 25 can be a lower bound.
+        /// </para>
+        /// </summary>
+        public int? AttributedResourceCount { get; set; }
+
+        /// <summary>
+        /// Checks to see if the AttributedResourceCount property is set.
+        /// </summary>
+        internal bool IsSetAttributedResourceCount() => this.AttributedResourceCount.HasValue;
+
+        /// <summary>
         /// Gets and sets the property QueryCount. 
         /// <para>
         /// The number of queries at this data point.
