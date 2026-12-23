@@ -12226,6 +12226,11 @@ namespace Amazon.EC2
         public static readonly InstanceType G78xlarge = new InstanceType("g7.8xlarge");
 
         /// <summary>
+        /// Constant G7Metal for InstanceType
+        /// </summary>
+        public static readonly InstanceType G7Metal = new InstanceType("g7.metal");
+
+        /// <summary>
         /// Constant G7e12xlarge for InstanceType
         /// </summary>
         public static readonly InstanceType G7e12xlarge = new InstanceType("g7e.12xlarge");
@@ -12744,6 +12749,106 @@ namespace Amazon.EC2
         /// Constant I8geXlarge for InstanceType
         /// </summary>
         public static readonly InstanceType I8geXlarge = new InstanceType("i8ge.xlarge");
+
+        /// <summary>
+        /// Constant I9g12xlarge for InstanceType
+        /// </summary>
+        public static readonly InstanceType I9g12xlarge = new InstanceType("i9g.12xlarge");
+
+        /// <summary>
+        /// Constant I9g16xlarge for InstanceType
+        /// </summary>
+        public static readonly InstanceType I9g16xlarge = new InstanceType("i9g.16xlarge");
+
+        /// <summary>
+        /// Constant I9g24xlarge for InstanceType
+        /// </summary>
+        public static readonly InstanceType I9g24xlarge = new InstanceType("i9g.24xlarge");
+
+        /// <summary>
+        /// Constant I9g2xlarge for InstanceType
+        /// </summary>
+        public static readonly InstanceType I9g2xlarge = new InstanceType("i9g.2xlarge");
+
+        /// <summary>
+        /// Constant I9g48xlarge for InstanceType
+        /// </summary>
+        public static readonly InstanceType I9g48xlarge = new InstanceType("i9g.48xlarge");
+
+        /// <summary>
+        /// Constant I9g4xlarge for InstanceType
+        /// </summary>
+        public static readonly InstanceType I9g4xlarge = new InstanceType("i9g.4xlarge");
+
+        /// <summary>
+        /// Constant I9g8xlarge for InstanceType
+        /// </summary>
+        public static readonly InstanceType I9g8xlarge = new InstanceType("i9g.8xlarge");
+
+        /// <summary>
+        /// Constant I9gLarge for InstanceType
+        /// </summary>
+        public static readonly InstanceType I9gLarge = new InstanceType("i9g.large");
+
+        /// <summary>
+        /// Constant I9gMetal48xl for InstanceType
+        /// </summary>
+        public static readonly InstanceType I9gMetal48xl = new InstanceType("i9g.metal-48xl");
+
+        /// <summary>
+        /// Constant I9gXlarge for InstanceType
+        /// </summary>
+        public static readonly InstanceType I9gXlarge = new InstanceType("i9g.xlarge");
+
+        /// <summary>
+        /// Constant I9ge12xlarge for InstanceType
+        /// </summary>
+        public static readonly InstanceType I9ge12xlarge = new InstanceType("i9ge.12xlarge");
+
+        /// <summary>
+        /// Constant I9ge18xlarge for InstanceType
+        /// </summary>
+        public static readonly InstanceType I9ge18xlarge = new InstanceType("i9ge.18xlarge");
+
+        /// <summary>
+        /// Constant I9ge24xlarge for InstanceType
+        /// </summary>
+        public static readonly InstanceType I9ge24xlarge = new InstanceType("i9ge.24xlarge");
+
+        /// <summary>
+        /// Constant I9ge2xlarge for InstanceType
+        /// </summary>
+        public static readonly InstanceType I9ge2xlarge = new InstanceType("i9ge.2xlarge");
+
+        /// <summary>
+        /// Constant I9ge3xlarge for InstanceType
+        /// </summary>
+        public static readonly InstanceType I9ge3xlarge = new InstanceType("i9ge.3xlarge");
+
+        /// <summary>
+        /// Constant I9ge48xlarge for InstanceType
+        /// </summary>
+        public static readonly InstanceType I9ge48xlarge = new InstanceType("i9ge.48xlarge");
+
+        /// <summary>
+        /// Constant I9ge6xlarge for InstanceType
+        /// </summary>
+        public static readonly InstanceType I9ge6xlarge = new InstanceType("i9ge.6xlarge");
+
+        /// <summary>
+        /// Constant I9geLarge for InstanceType
+        /// </summary>
+        public static readonly InstanceType I9geLarge = new InstanceType("i9ge.large");
+
+        /// <summary>
+        /// Constant I9geMetal48xl for InstanceType
+        /// </summary>
+        public static readonly InstanceType I9geMetal48xl = new InstanceType("i9ge.metal-48xl");
+
+        /// <summary>
+        /// Constant I9geXlarge for InstanceType
+        /// </summary>
+        public static readonly InstanceType I9geXlarge = new InstanceType("i9ge.xlarge");
 
         /// <summary>
         /// Constant Im4gn16xlarge for InstanceType
@@ -14856,6 +14961,16 @@ namespace Amazon.EC2
         public static readonly InstanceType P6eGb20036xlarge = new InstanceType("p6e-gb200.36xlarge");
 
         /// <summary>
+        /// Constant P7Rubin48xlarge for InstanceType
+        /// </summary>
+        public static readonly InstanceType P7Rubin48xlarge = new InstanceType("p7-rubin.48xlarge");
+
+        /// <summary>
+        /// Constant P7Verarubin88xlarge for InstanceType
+        /// </summary>
+        public static readonly InstanceType P7Verarubin88xlarge = new InstanceType("p7-verarubin.88xlarge");
+
+        /// <summary>
         /// Constant R32xlarge for InstanceType
         /// </summary>
         public static readonly InstanceType R32xlarge = new InstanceType("r3.2xlarge");
@@ -16816,6 +16931,26 @@ namespace Amazon.EC2
         public static readonly InstanceType T8iSmall = new InstanceType("t8i.small");
 
         /// <summary>
+        /// Constant T9gMedium for InstanceType
+        /// </summary>
+        public static readonly InstanceType T9gMedium = new InstanceType("t9g.medium");
+
+        /// <summary>
+        /// Constant T9gMicro for InstanceType
+        /// </summary>
+        public static readonly InstanceType T9gMicro = new InstanceType("t9g.micro");
+
+        /// <summary>
+        /// Constant T9gNano for InstanceType
+        /// </summary>
+        public static readonly InstanceType T9gNano = new InstanceType("t9g.nano");
+
+        /// <summary>
+        /// Constant T9gSmall for InstanceType
+        /// </summary>
+        public static readonly InstanceType T9gSmall = new InstanceType("t9g.small");
+
+        /// <summary>
         /// Constant Trn12xlarge for InstanceType
         /// </summary>
         public static readonly InstanceType Trn12xlarge = new InstanceType("trn1.2xlarge");
@@ -16844,6 +16979,11 @@ namespace Amazon.EC2
         /// Constant Trn2u48xlarge for InstanceType
         /// </summary>
         public static readonly InstanceType Trn2u48xlarge = new InstanceType("trn2u.48xlarge");
+
+        /// <summary>
+        /// Constant Trn348xlarge for InstanceType
+        /// </summary>
+        public static readonly InstanceType Trn348xlarge = new InstanceType("trn3.48xlarge");
 
         /// <summary>
         /// Constant U12tb1112xlarge for InstanceType
@@ -17304,6 +17444,96 @@ namespace Amazon.EC2
         /// Constant X8iXlarge for InstanceType
         /// </summary>
         public static readonly InstanceType X8iXlarge = new InstanceType("x8i.xlarge");
+
+        /// <summary>
+        /// Constant X9g12xlarge for InstanceType
+        /// </summary>
+        public static readonly InstanceType X9g12xlarge = new InstanceType("x9g.12xlarge");
+
+        /// <summary>
+        /// Constant X9g24xlarge for InstanceType
+        /// </summary>
+        public static readonly InstanceType X9g24xlarge = new InstanceType("x9g.24xlarge");
+
+        /// <summary>
+        /// Constant X9g2xlarge for InstanceType
+        /// </summary>
+        public static readonly InstanceType X9g2xlarge = new InstanceType("x9g.2xlarge");
+
+        /// <summary>
+        /// Constant X9g48xlarge for InstanceType
+        /// </summary>
+        public static readonly InstanceType X9g48xlarge = new InstanceType("x9g.48xlarge");
+
+        /// <summary>
+        /// Constant X9g4xlarge for InstanceType
+        /// </summary>
+        public static readonly InstanceType X9g4xlarge = new InstanceType("x9g.4xlarge");
+
+        /// <summary>
+        /// Constant X9gLarge for InstanceType
+        /// </summary>
+        public static readonly InstanceType X9gLarge = new InstanceType("x9g.large");
+
+        /// <summary>
+        /// Constant X9gMedium for InstanceType
+        /// </summary>
+        public static readonly InstanceType X9gMedium = new InstanceType("x9g.medium");
+
+        /// <summary>
+        /// Constant X9gMetal48xl for InstanceType
+        /// </summary>
+        public static readonly InstanceType X9gMetal48xl = new InstanceType("x9g.metal-48xl");
+
+        /// <summary>
+        /// Constant X9gXlarge for InstanceType
+        /// </summary>
+        public static readonly InstanceType X9gXlarge = new InstanceType("x9g.xlarge");
+
+        /// <summary>
+        /// Constant X9gd12xlarge for InstanceType
+        /// </summary>
+        public static readonly InstanceType X9gd12xlarge = new InstanceType("x9gd.12xlarge");
+
+        /// <summary>
+        /// Constant X9gd24xlarge for InstanceType
+        /// </summary>
+        public static readonly InstanceType X9gd24xlarge = new InstanceType("x9gd.24xlarge");
+
+        /// <summary>
+        /// Constant X9gd2xlarge for InstanceType
+        /// </summary>
+        public static readonly InstanceType X9gd2xlarge = new InstanceType("x9gd.2xlarge");
+
+        /// <summary>
+        /// Constant X9gd48xlarge for InstanceType
+        /// </summary>
+        public static readonly InstanceType X9gd48xlarge = new InstanceType("x9gd.48xlarge");
+
+        /// <summary>
+        /// Constant X9gd4xlarge for InstanceType
+        /// </summary>
+        public static readonly InstanceType X9gd4xlarge = new InstanceType("x9gd.4xlarge");
+
+        /// <summary>
+        /// Constant X9gdLarge for InstanceType
+        /// </summary>
+        public static readonly InstanceType X9gdLarge = new InstanceType("x9gd.large");
+
+        /// <summary>
+        /// Constant X9gdMedium for InstanceType
+        /// </summary>
+        public static readonly InstanceType X9gdMedium = new InstanceType("x9gd.medium");
+
+        /// <summary>
+        /// Constant X9gdMetal48xl for InstanceType
+        /// </summary>
+        public static readonly InstanceType X9gdMetal48xl = new InstanceType("x9gd.metal-48xl");
+
+        /// <summary>
+        /// Constant X9gdXlarge for InstanceType
+        /// </summary>
+        public static readonly InstanceType X9gdXlarge = new InstanceType("x9gd.xlarge");
 
         /// <summary>
         /// Constant Z1d12xlarge for InstanceType
