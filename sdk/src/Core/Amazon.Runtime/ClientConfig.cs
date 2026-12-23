@@ -64,6 +64,9 @@ namespace Amazon.Runtime
         private bool throttleRetries = true;
         private bool useHttp = false;
         private bool useAlternateUserAgentHeader = AWSConfigs.UseAlternateUserAgentHeader;
+        // Client-scoped User-Agent components, rendered once per sync/async variant. See ClientUserAgentComponents.
+        internal Amazon.Runtime.Internal.UserAgent.ClientUserAgentComponents _syncUserAgentComponents;
+        internal Amazon.Runtime.Internal.UserAgent.ClientUserAgentComponents _asyncUserAgentComponents;
         private string serviceURL = null;
         private string authRegion = null;
         private string authServiceName = null;

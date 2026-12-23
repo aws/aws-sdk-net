@@ -372,8 +372,125 @@ namespace AWSSDK.UnitTests
             }
             string result = userAgentDetails.GenerateUserAgentWithMetrics();
 
-            Assert.IsTrue(Encoding.UTF8.GetByteCount(result) <= 1024);
+            Assert.IsTrue(result.StartsWith("m/"));
+            Assert.IsTrue(Encoding.UTF8.GetByteCount(result.Substring(2)) <= 1024); // The cap applies to the payload after "m/"
             Assert.IsTrue(result.EndsWith("ID")); // Ensure truncation preserves valid feature IDs and does not cut in the middle of an ID
+        }
+
+        [TestMethod]
+        public void GenerateUserAgentWithMetrics_KeepsIdsThatExactlyFill1KB()
+        {
+            // "<1019 x a>,bbbb" is exactly 1024 bytes; "c" does not fit after it.
+            var first = new string('a', 1019);
+            var details = CreateDetails(new[] { "ua/2.1" }, new[] { first, "bbbb", "c" });
+
+            Assert.AreEqual($"ua/2.1 m/{first},bbbb", details.GenerateUserAgentWithMetrics());
+        }
+
+        [TestMethod]
+        public void GenerateUserAgentWithMetrics_DoesNotTruncateAt1KB()
+        {
+            // A payload of exactly 1024 bytes is within the limit and skips truncation entirely
+            // (KeepsIdsThatExactlyFill1KB covers the boundary inside truncation).
+            var first = new string('a', 1019);
+            var details = CreateDetails(new string[0], new[] { first, "bbbb" });
+
+            Assert.AreEqual($"m/{first},bbbb", details.GenerateUserAgentWithMetrics());
+        }
+
+        [TestMethod]
+        public void GenerateUserAgentWithMetrics_OversizedSingleIdOmitsMetricsSegment()
+        {
+            var details = CreateDetails(new[] { "ua/2.1" }, new[] { new string('a', 1025) });
+
+            Assert.AreEqual("ua/2.1", details.GenerateUserAgentWithMetrics());
+        }
+
+        [TestMethod]
+        public void GenerateUserAgentWithMetrics_CountsUtf8BytesWhenTruncating()
+        {
+            // 341 x U+00E9 is 682 bytes; the second ID would push the payload past 1024 bytes.
+            var first = new string('\u00e9', 341);
+            var second = new string('\u00e9', 200);
+            var details = CreateDetails(new string[0], new[] { first, second, "E" });
+
+            Assert.AreEqual($"m/{first}", details.GenerateUserAgentWithMetrics());
+        }
+
+        [TestMethod]
+        public void MergeFrom_AddsEachComponentAndFeatureOnce()
+        {
+            var target = CreateDetails(new[] { "ua/2.1", "lib/a" }, new[] { "E" });
+            var source = CreateDetails(new[] { "lib/a", "lib/b" }, new[] { "E", "C" });
+
+            target.MergeFrom(source);
+            target.MergeFrom(source);
+
+            Assert.AreEqual("ua/2.1 lib/a lib/b m/E,C", target.GenerateUserAgentWithMetrics());
+        }
+
+        [TestMethod]
+        [DataRow(null, false, true, "sdk/1.0 -x- md/ClientSync cfg/init-coll#1")]
+        [DataRow("", false, true, "sdk/1.0 -x- md/ClientSync cfg/init-coll#1")]
+        [DataRow("my(app", true, false, "sdk/1.0 -x- app/my-app md/ClientAsync cfg/init-coll#0")]
+        public void ClientUserAgentComponents_Build(string clientAppId, bool isAsync, bool initializeCollections, string expected)
+        {
+            Assert.AreEqual(expected, ClientUserAgentComponents.Build("sdk/1.0 (x)", clientAppId, isAsync, initializeCollections));
+        }
+
+        [TestMethod]
+        public void ClientUserAgentComponents_ReusedUntilInitializeCollectionsChanges()
+        {
+            var originalInitializeCollections = AWSConfigs.InitializeCollections;
+            try
+            {
+                AWSConfigs.InitializeCollections = false;
+                var config = new AmazonS3Config();
+
+                var sync = ClientUserAgentComponents.Get(config, isAsync: false);
+                var async = ClientUserAgentComponents.Get(config, isAsync: true);
+                Assert.AreSame(sync, ClientUserAgentComponents.Get(config, isAsync: false));
+                Assert.AreSame(async, ClientUserAgentComponents.Get(config, isAsync: true));
+                Assert.IsTrue(sync.EndsWith("md/ClientSync cfg/init-coll#0"));
+                Assert.IsTrue(async.EndsWith("md/ClientAsync cfg/init-coll#0"));
+
+                AWSConfigs.InitializeCollections = true;
+                Assert.IsTrue(ClientUserAgentComponents.Get(config, isAsync: false).EndsWith("cfg/init-coll#1"));
+            }
+            finally
+            {
+                AWSConfigs.InitializeCollections = originalInitializeCollections;
+            }
+        }
+
+        [TestMethod]
+        public void Test_ClientAppIdChangeIsReflectedInUserAgent()
+        {
+            var config = new AmazonS3Config { ClientAppId = "first-app" };
+            var first = RunMockRequest(new ListObjectsV2Request { BucketName = "test" }, config, ListObjectsV2RequestMarshaller.Instance, ListObjectsV2ResponseUnmarshaller.Instance);
+            first.Headers.TryGetValue(HeaderKeys.UserAgentHeader, out string firstUserAgent);
+            Assert.IsTrue(firstUserAgent.Split(' ').Contains("app/first-app"));
+
+            config.ClientAppId = "second-app";
+            var second = RunMockRequest(new ListObjectsV2Request { BucketName = "test" }, config, ListObjectsV2RequestMarshaller.Instance, ListObjectsV2ResponseUnmarshaller.Instance);
+            second.Headers.TryGetValue(HeaderKeys.UserAgentHeader, out string secondUserAgent);
+            var parts = secondUserAgent.Split(' ');
+            Assert.IsTrue(parts.Contains("app/second-app"));
+            Assert.IsFalse(parts.Contains("app/first-app"));
+        }
+
+        [TestMethod]
+        public void RequestUserAgentDetails_CreatedOnlyWhenUsed()
+        {
+            var listObjectsV2Request = new ListObjectsV2Request { BucketName = "test" };
+            Assert.IsNull(listObjectsV2Request.UserAgentDetailsIfCreated);
+
+            RunMockRequest(listObjectsV2Request, new AmazonS3Config(), ListObjectsV2RequestMarshaller.Instance, ListObjectsV2ResponseUnmarshaller.Instance);
+            Assert.IsNull(listObjectsV2Request.UserAgentDetailsIfCreated);
+
+            var details = ((IAmazonWebServiceRequest)listObjectsV2Request).UserAgentDetails;
+            Assert.IsNotNull(details);
+            Assert.AreSame(details, listObjectsV2Request.UserAgentDetailsIfCreated);
         }
 
         [TestMethod]

@@ -72,11 +72,16 @@ namespace Amazon.Runtime.Internal.UserAgent
         public string GenerateUserAgentWithMetrics()
         {
             var customComponents = string.Join(" ", _userAgentCustomComponents);
-            if (_trackedFeatureIds.Count == 0)
+            var metrics = GenerateMetricsUserAgent();
+            if (metrics.Length == 0)
             {
                 return customComponents;
             }
-            return string.Concat(customComponents, " ", GenerateMetricsUserAgent());
+            if (customComponents.Length == 0)
+            {
+                return metrics;
+            }
+            return string.Concat(customComponents, " ", metrics);
         }
 
         /// <summary>
@@ -119,14 +124,14 @@ namespace Amazon.Runtime.Internal.UserAgent
 
         /// <summary>
         /// Copies the custom components and tracked features of <paramref name="source"/> into this instance.
-        /// Equivalent to <c>AddUserAgentComponent(source.GetCustomUserAgentComponents())</c> followed by
+        /// Equivalent to <c>AddUserAgentComponent</c> for each of the source's components followed by
         /// <c>AddFeature</c> for each of <c>source.TrackedFeatureIds</c>.
         /// </summary>
         internal void MergeFrom(UserAgentDetails source)
         {
-            if (source._userAgentCustomComponents.Count > 0)
+            foreach (var component in source._userAgentCustomComponents)
             {
-                AddUserAgentComponent(source.GetCustomUserAgentComponents());
+                _userAgentCustomComponents.Add(component);
             }
             foreach (var featureId in source._trackedFeatureIds)
             {
@@ -135,8 +140,9 @@ namespace Amazon.Runtime.Internal.UserAgent
         }
 
         /// <summary>
-        /// Generates the User-Agent metrics string.
-        /// Ensures the final string does not exceed 1024 bytes.
+        /// Generates the User-Agent 2.1 metrics segment, <c>m/{id},{id},...</c>.
+        /// The comma-separated payload after <c>m/</c> is capped at <see cref="MaxSizeBytes"/> UTF-8 bytes and
+        /// only complete feature IDs are kept. Returns an empty string when no ID fits.
         /// </summary>
         /// <returns>The formatted User-Agent metrics string.</returns>
         private string GenerateMetricsUserAgent()
@@ -145,32 +151,47 @@ namespace Amazon.Runtime.Internal.UserAgent
             {
                 return string.Empty;
             }
-            var metricsString = "m/" + string.Join(",", _trackedFeatureIds);
-            metricsString = TruncateToSize(metricsString);
 
-            return metricsString;
+            var payload = string.Join(",", _trackedFeatureIds);
+            // UTF-8 never uses more than 3 bytes per UTF-16 char, so short payloads skip counting bytes.
+            if (payload.Length * 3 > MaxSizeBytes && Encoding.UTF8.GetByteCount(payload) > MaxSizeBytes)
+            {
+                payload = TruncateToSize(_trackedFeatureIds);
+                if (payload.Length == 0)
+                {
+                    return string.Empty;
+                }
+            }
+
+            return "m/" + payload;
         }
 
         /// <summary>
-        /// Truncates a comma-separated string to ensure it fits within a given byte limit.
+        /// Joins as many complete feature IDs (in order) as fit within <see cref="MaxSizeBytes"/> UTF-8 bytes,
+        /// counting the separating commas.
         /// </summary>
-        /// <param name="input">The input string.</param>
-        /// <returns>A truncated version of the string within the byte limit.</returns>
-        private static string TruncateToSize(string input)
+        private static string TruncateToSize(IEnumerable<string> featureIds)
         {
-            if (Encoding.UTF8.GetByteCount(input) <= MaxSizeBytes)
+            var sb = new StringBuilder(MaxSizeBytes);
+            var byteCount = 0;
+            foreach (var featureId in featureIds)
             {
-                return input;
+                var separatorBytes = sb.Length == 0 ? 0 : 1;
+                var featureBytes = Encoding.UTF8.GetByteCount(featureId);
+                if (byteCount + separatorBytes + featureBytes > MaxSizeBytes)
+                {
+                    break;
+                }
+
+                if (separatorBytes != 0)
+                {
+                    sb.Append(',');
+                }
+                sb.Append(featureId);
+                byteCount += separatorBytes + featureBytes;
             }
 
-            byte[] bytes = Encoding.UTF8.GetBytes(input);
-            var cutOffIndex = MaxSizeBytes;
-            while (cutOffIndex > 0 && bytes[cutOffIndex - 1] != ',')
-            {
-                cutOffIndex--;
-            }
-
-            return Encoding.UTF8.GetString(bytes, 0, cutOffIndex - 1); // Remove last comma
+            return sb.ToString();
         }
     }
 

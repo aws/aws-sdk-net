@@ -200,15 +200,10 @@ namespace Amazon.Runtime.Internal
             else if (accountIdMode == AccountIdEndpointMode.REQUIRED)
                 requestContext.UserAgentDetails.AddFeature(UserAgentFeatureId.ACCOUNT_ID_MODE_REQUIRED);
 
-            requestContext.UserAgentDetails.AddUserAgentComponent(InternalSDKUtils.ReplaceInvalidUserAgentCharacters(requestContext.ClientConfig.UserAgent));
-
-            var clientAppId = requestContext.ClientConfig.ClientAppId;
-            if (!string.IsNullOrEmpty(clientAppId))
-                requestContext.UserAgentDetails.AddUserAgentComponent($"app/{InternalSDKUtils.ReplaceInvalidUserAgentCharacters(clientAppId)}");
-
-            requestContext.UserAgentDetails.AddUserAgentComponent($"md/{(requestContext.IsAsync ? "ClientAsync" : "ClientSync")}");
-
-            requestContext.UserAgentDetails.AddUserAgentComponent($"cfg/init-coll#{(AWSConfigs.InitializeCollections ? '1' : '0')}");
+            // The SDK/service text, app/, md/ and cfg/ components only depend on client settings, so they are
+            // sanitized and rendered once per client and reused here.
+            requestContext.UserAgentDetails.AddUserAgentComponent(
+                ClientUserAgentComponents.Get(requestContext.ClientConfig, requestContext.IsAsync));
 
             SetObservabilityFeatureIds(requestContext);
         }

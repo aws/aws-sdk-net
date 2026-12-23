@@ -26,7 +26,26 @@ namespace Amazon.Runtime
         private readonly object _lock = new object();
 
         internal RequestEventHandler mBeforeRequestEvent;
-        UserAgentDetails Amazon.Runtime.Internal.IAmazonWebServiceRequest.UserAgentDetails { get; } = new UserAgentDetails();
+        private UserAgentDetails _userAgentDetails;
+
+        // Most requests never add request-level User-Agent details, so they are created on first use.
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Design", "CA1033:InterfaceMethodsShouldBeCallableByChildTypes", Justification = "Internal SDK detail; derived request types do not need it.")]
+        UserAgentDetails Amazon.Runtime.Internal.IAmazonWebServiceRequest.UserAgentDetails
+        {
+            get
+            {
+                if (_userAgentDetails == null)
+                {
+                    _userAgentDetails = new UserAgentDetails();
+                }
+                return _userAgentDetails;
+            }
+        }
+
+        /// <summary>
+        /// The request-level User-Agent details, or <c>null</c> if none were ever requested. Does not allocate.
+        /// </summary>
+        internal UserAgentDetails UserAgentDetailsIfCreated => _userAgentDetails;
 
         internal event RequestEventHandler BeforeRequestEvent
         {

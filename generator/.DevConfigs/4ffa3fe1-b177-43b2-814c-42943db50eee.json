@@ -1,0 +1,9 @@
+{
+  "core": {
+    "updateMinimum": false,
+    "type": "patch",
+    "changeLogMessages": [
+      "Reduce per-request User-Agent work: client-scoped User-Agent components are sanitized and rendered once per client, request-level User-Agent details are created only when used, and the User-Agent 2.1 metrics payload is capped at 1 KiB without dropping complete feature IDs."
+    ]
+  }
+}
