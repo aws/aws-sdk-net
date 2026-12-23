@@ -45,6 +45,12 @@ namespace Amazon.MediaLive.Model.Internal.MarshallTransformations
         {
             if (requestObject == null) return;
 
+            if (requestObject.IsSetAribDynamicAudioTrack())
+            {
+                context.Writer.WritePropertyName("aribDynamicAudioTrack");
+                context.Writer.WriteNumberValue(requestObject.AribDynamicAudioTrack.Value);
+            }
+
             if (requestObject.IsSetAudioDashRoles())
             {
                 context.Writer.WritePropertyName("audioDashRoles");

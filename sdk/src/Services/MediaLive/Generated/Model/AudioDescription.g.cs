@@ -35,6 +35,19 @@ namespace Amazon.MediaLive.Model
     public partial class AudioDescription
     {
         /// <summary>
+        /// Gets and sets the property AribDynamicAudioTrack. When set to a non-zero value, input
+        /// audio channel selection and AAC settings will be dynamically updated based on the
+        /// encoding of 'audio mode' found in ARIB STD B-39 VANC. 0 = disabled, 1 = Track 1, 2
+        /// = Track 2, 3 = Forced Stereo.
+        /// </summary>
+        public int? AribDynamicAudioTrack { get; set; }
+
+        /// <summary>
+        /// Checks to see if the AribDynamicAudioTrack property is set.
+        /// </summary>
+        internal bool IsSetAribDynamicAudioTrack() => this.AribDynamicAudioTrack.HasValue;
+
+        /// <summary>
         /// Gets and sets the property AudioDashRoles. Identifies the DASH roles to assign to
         /// this audio output. Applies only when the audio output is configured for DVB DASH accessibility
         /// signaling.
