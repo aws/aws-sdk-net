@@ -1,0 +1,60 @@
+<!--
+  This solution is intended for local development only.
+  It is NOT used by the build system, which builds the AWSSDK.ProtocolTests projects directly.
+
+  When a project reference is added to AWSSDK.ProtocolTests.*.csproj, add the project here too.
+  Otherwise Visual Studio fails to restore with NU1105.
+-->
+<Solution>
+  <Folder Name="/Core/">
+    <Project Path="../../../extensions/src/AWSSDK.Extensions.CborProtocol/AWSSDK.Extensions.CborProtocol.NetFramework.csproj" />
+    <Project Path="../../../extensions/src/AWSSDK.Extensions.CborProtocol/AWSSDK.Extensions.CborProtocol.NetStandard.csproj" />
+    <Project Path="../../../extensions/src/AWSSDK.Extensions.CrtIntegration/AWSSDK.Extensions.CrtIntegration.NetFramework.csproj" />
+    <Project Path="../../../extensions/src/AWSSDK.Extensions.CrtIntegration/AWSSDK.Extensions.CrtIntegration.NetStandard.csproj" />
+    <Project Path="../../../extensions/src/AWSSDK.Extensions.Numerics/AWSSDK.Extensions.Numerics.csproj" />
+    <Project Path="../../src/Core/AWSSDK.Core.NetFramework.csproj" />
+    <Project Path="../../src/Core/AWSSDK.Core.NetStandard.csproj" />
+  </Folder>
+  <Folder Name="/Services/">
+    <Project Path="../../src/Services/S3/AWSSDK.S3.NetFramework.csproj" />
+    <Project Path="../../src/Services/S3/AWSSDK.S3.NetStandard.csproj" />
+    <Project Path="../Services/EC2Protocol/AWSSDK.EC2Protocol.NetFramework.csproj" />
+    <Project Path="../Services/EC2Protocol/AWSSDK.EC2Protocol.NetStandard.csproj" />
+    <Project Path="../Services/JsonProtocol/AWSSDK.JsonProtocol.NetFramework.csproj" />
+    <Project Path="../Services/JsonProtocol/AWSSDK.JsonProtocol.NetStandard.csproj" />
+    <Project Path="../Services/JSONRPC10/AWSSDK.JSONRPC10.NetFramework.csproj" />
+    <Project Path="../Services/JSONRPC10/AWSSDK.JSONRPC10.NetStandard.csproj" />
+    <Project Path="../Services/NonQueryCompatibleRpcV2Protocol/AWSSDK.NonQueryCompatibleRpcV2Protocol.NetFramework.csproj" />
+    <Project Path="../Services/NonQueryCompatibleRpcV2Protocol/AWSSDK.NonQueryCompatibleRpcV2Protocol.NetStandard.csproj" />
+    <Project Path="../Services/NumericTypesCbor/AWSSDK.NumericTypesCbor.NetFramework.csproj" />
+    <Project Path="../Services/NumericTypesCbor/AWSSDK.NumericTypesCbor.NetStandard.csproj" />
+    <Project Path="../Services/NumericTypesJson/AWSSDK.NumericTypesJson.NetFramework.csproj" />
+    <Project Path="../Services/NumericTypesJson/AWSSDK.NumericTypesJson.NetStandard.csproj" />
+    <Project Path="../Services/NumericTypesRestJson/AWSSDK.NumericTypesRestJson.NetFramework.csproj" />
+    <Project Path="../Services/NumericTypesRestJson/AWSSDK.NumericTypesRestJson.NetStandard.csproj" />
+    <Project Path="../Services/NumericTypesRestXml/AWSSDK.NumericTypesRestXml.NetFramework.csproj" />
+    <Project Path="../Services/NumericTypesRestXml/AWSSDK.NumericTypesRestXml.NetStandard.csproj" />
+    <Project Path="../Services/QueryCompatibleJSONRPC10/AWSSDK.QueryCompatibleJSONRPC10.NetFramework.csproj" />
+    <Project Path="../Services/QueryCompatibleJSONRPC10/AWSSDK.QueryCompatibleJSONRPC10.NetStandard.csproj" />
+    <Project Path="../Services/QueryCompatibleRpcV2Protocol/AWSSDK.QueryCompatibleRpcV2Protocol.NetFramework.csproj" />
+    <Project Path="../Services/QueryCompatibleRpcV2Protocol/AWSSDK.QueryCompatibleRpcV2Protocol.NetStandard.csproj" />
+    <Project Path="../Services/QueryProtocol/AWSSDK.QueryProtocol.NetFramework.csproj" />
+    <Project Path="../Services/QueryProtocol/AWSSDK.QueryProtocol.NetStandard.csproj" />
+    <Project Path="../Services/RestJsonProtocol/AWSSDK.RestJsonProtocol.NetFramework.csproj" />
+    <Project Path="../Services/RestJsonProtocol/AWSSDK.RestJsonProtocol.NetStandard.csproj" />
+    <Project Path="../Services/RestXmlProtocol/AWSSDK.RestXmlProtocol.NetFramework.csproj" />
+    <Project Path="../Services/RestXmlProtocol/AWSSDK.RestXmlProtocol.NetStandard.csproj" />
+    <Project Path="../Services/RestXmlProtocolNamespace/AWSSDK.RestXmlProtocolNamespace.NetFramework.csproj" />
+    <Project Path="../Services/RestXmlProtocolNamespace/AWSSDK.RestXmlProtocolNamespace.NetStandard.csproj" />
+    <Project Path="../Services/RpcV2CBORCorpusProtocolTests/AWSSDK.RpcV2CBORCorpusProtocolTests.NetFramework.csproj" />
+    <Project Path="../Services/RpcV2CBORCorpusProtocolTests/AWSSDK.RpcV2CBORCorpusProtocolTests.NetStandard.csproj" />
+    <Project Path="../Services/RpcV2Protocol/AWSSDK.RpcV2Protocol.NetFramework.csproj" />
+    <Project Path="../Services/RpcV2Protocol/AWSSDK.RpcV2Protocol.NetStandard.csproj" />
+  </Folder>
+  <Folder Name="/Tests/">
+    <Project Path="../Common/AWSSDK.CommonTest.csproj" />
+    <Project Path="../UnitTests/Custom/AWSSDK.UnitTestUtilities.csproj" />
+    <Project Path="AWSSDK.ProtocolTests.NetFramework.csproj" />
+    <Project Path="AWSSDK.ProtocolTests.NetStandard.csproj" />
+  </Folder>
+</Solution>
