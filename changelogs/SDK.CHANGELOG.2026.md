@@ -1,3 +1,21 @@
+### 4.1.30.0 (2026-12-23 19:07 UTC)
+* CognitoIdentityProvider (4.1.101.0)
+	* This release adds APIs that associate managed login branding and terms with multiple user pool clients and a MessageAction parameter on AdminResetUserPassword that lets administrators suppress the password-reset message so users receive a reset code only when they start password recovery themselves.
+* ConnectCampaignsV2 (4.1.101.0)
+	* Amazon Connect Campaigns SDK update for task campaigns
+* EC2 (4.1.103.0)
+	* Adds new instance types to the InstanceType enum. T9g are burstable general-purpose instances. I9g and I9ge are storage-optimized and X9g and X9gd are memory-optimized. G7, Trn3, and P7 are accelerated computing instances. All are built on the AWS Nitro System.
+* Lightsail (4.1.101.0)
+	* This release adds the fullSnapshotSizeInBytes field to the GetDiskSnapshot, GetDiskSnapshots, GetInstanceSnapshot, and GetInstanceSnapshots API responses, which reports the full stored size of a snapshot in bytes.
+* MediaLive (4.1.101.0)
+	* This release adds the AribDynamicAudioTrack setting to AWS Elemental MediaLive audio descriptions, which updates input audio channel selection and AAC settings dynamically based on the audio mode signaled in ARIB STD-B39 VANC.
+* MediaTailor (4.1.101.0)
+	* Add DASH tag processor function
+* Resiliencehubv2 (4.1.101.0)
+	* AWS Resilience Hub adds attributed resources to ListDependencies, the busiest resources whose DNS queries are attributed to each dependency, with the number of attributed resources per dependency and per data point.
+* SageMaker (4.1.103.0)
+	* Amazon SageMaker Batch Transform now supports G7 instances, powered by NVIDIA RTX PRO 4500 Blackwell Server Edition GPUs. They deliver highly cost-effective and powerful performance for generative AI inference.
+
 ### 4.1.29.0 (2026-12-22 19:08 UTC)
 * Account (4.1.101.0)
 	* This release adds three new API operations (GetMpaConfiguration, PutMpaConfiguration, and DeleteMpaConfiguration) to manage multi-party approval for an AWS Organizations management account. It also makes AccountId optional in the primary email operations when multi-party approval is enabled.
