@@ -490,6 +490,49 @@ namespace AWSSDK.UnitTests
                 Sign("secret-mb", "us-\u00e9\u20ac-1", SigningTestDate, "canonical-request").Signature);
         }
 
+        [TestMethod]
+        public void SignRequest_FastPath_MatchesMetricsEnabledPath_IncludingUnderscoreHeaderOrder()
+        {
+            var signer = new AWS4Signer();
+            var config = new Amazon.S3.AmazonS3Config { RegionEndpoint = Amazon.RegionEndpoint.USEast1 };
+            var signedAt = new DateTime(2026, 6, 15, 23, 59, 59, DateTimeKind.Utc);
+            var nextDay = signedAt.AddSeconds(1);
+
+            Amazon.Runtime.Internal.IRequest BuildRequest()
+            {
+                var req = new Amazon.Runtime.Internal.DefaultRequest(new Amazon.S3.Model.GetObjectRequest { BucketName = "b", Key = "k" }, "Amazon.S3");
+                req.HttpMethod = "POST";
+                req.Endpoint = new Uri("https://s3.us-east-1.amazonaws.com/");
+                req.ResourcePath = "/";
+                req.AuthenticationRegion = "us-east-1";
+                req.OverrideSigningServiceName = "s3";
+                req.Content = Encoding.UTF8.GetBytes("{\"hello\":\"world\"}");
+                // Include headers where '_' (0x5F) must sort before 'a' (0x61) after lowercasing.
+                req.Headers["X-Amz-Target"] = "Test.Op";
+                req.Headers["X_Custom"] = "val1";
+                req.Headers["X-Custom"] = "val2";
+                req.Headers["x_other"] = "val3";
+                req.Headers["xa"] = "val4";
+                return req;
+            }
+
+            var metricsDisabled = new Amazon.Runtime.Internal.Util.RequestMetrics { IsEnabled = false };
+            var metricsEnabled = new Amazon.Runtime.Internal.Util.RequestMetrics { IsEnabled = true };
+
+            var resDisabled = signer.SignRequest(BuildRequest(), config, metricsDisabled, "AKIAEXAMPLE", "SECRETEXAMPLE", signedAt);
+            var resEnabled = signer.SignRequest(BuildRequest(), config, metricsEnabled, "AKIAEXAMPLE", "SECRETEXAMPLE", signedAt);
+
+            Assert.AreEqual(resEnabled.Signature, resDisabled.Signature);
+            Assert.AreEqual(resEnabled.ForAuthorizationHeader, resDisabled.ForAuthorizationHeader);
+            Assert.AreEqual(resEnabled.SignedHeaders, resDisabled.SignedHeaders);
+            Assert.AreEqual(resEnabled.Scope, resDisabled.Scope);
+
+            // Verify UTC day boundary produces a different scope and signature.
+            var resNextDay = signer.SignRequest(BuildRequest(), config, metricsDisabled, "AKIAEXAMPLE", "SECRETEXAMPLE", nextDay);
+            Assert.AreNotEqual(resDisabled.Scope, resNextDay.Scope);
+            Assert.AreNotEqual(resDisabled.Signature, resNextDay.Signature);
+        }
+
         // -----------------------------------------------------------------------
         // Testee shim
         // -----------------------------------------------------------------------
