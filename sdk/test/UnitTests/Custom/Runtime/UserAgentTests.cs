@@ -372,8 +372,32 @@ namespace AWSSDK.UnitTests
             }
             string result = userAgentDetails.GenerateUserAgentWithMetrics();
 
-            Assert.IsTrue(Encoding.UTF8.GetByteCount(result) <= 1024);
+            // The limit applies to the comma-separated list, not the "m/" prefix
+            var featureList = result.Split(' ').First(part => part.StartsWith("m/")).Remove(0, 2);
+            Assert.IsTrue(Encoding.UTF8.GetByteCount(featureList) <= 1024);
             Assert.IsTrue(result.EndsWith("ID")); // Ensure truncation preserves valid feature IDs and does not cut in the middle of an ID
+        }
+
+        [TestMethod]
+        [DataRow(new[] { 1020, 3 }, 2)]    // List is exactly 1024 bytes
+        [DataRow(new[] { 1020, 3, 2 }, 2)] // An ID ending exactly at the limit is kept
+        [DataRow(new[] { 1020, 4 }, 1)]    // One byte over drops only the last ID
+        [DataRow(new[] { 1025 }, 0)]       // Nothing fits, so there is no metrics section
+        public void GenerateUserAgentWithMetrics_LimitsFeatureListTo1024Bytes(int[] idLengths, int expectedIds)
+        {
+            var ids = idLengths.Select((length, i) => new string((char)('a' + i), length)).ToArray();
+            var expected = expectedIds == 0 ? "ua/2.1" : "ua/2.1 m/" + string.Join(",", ids.Take(expectedIds));
+
+            Assert.AreEqual(expected, CreateDetails(new[] { "ua/2.1" }, ids).GenerateUserAgentWithMetrics());
+        }
+
+        [TestMethod]
+        public void MergeFrom_DeduplicatesEachComponent()
+        {
+            var details = CreateDetails(new[] { "a/1", "b/1" }, new[] { "E" });
+            details.MergeFrom(CreateDetails(new[] { "b/1", "c/1" }, new[] { "E", "b" }));
+
+            Assert.AreEqual("a/1 b/1 c/1 m/E,b", details.GenerateUserAgentWithMetrics());
         }
 
         [TestMethod]
@@ -394,6 +418,22 @@ namespace AWSSDK.UnitTests
             Assert.IsFalse(CreateDetails(new[] { "ua/2.1", "md/ClientAsync" }, new[] { "E", "c" }).Matches(cached));
             Assert.IsFalse(CreateDetails(new[] { "ua/2.1", "md/ClientAsync" }, new[] { "b", "E" }).Matches(cached));
             Assert.IsFalse(CreateDetails(new[] { "ua/2.1", "md/ClientAsync" }, new[] { "E", "b", "Z" }).Matches(cached));
+        }
+
+        [TestMethod]
+        public void ClientConfig_ReusesUserAgentComponentsUntilSettingsChange()
+        {
+            var config = new AmazonS3Config { ClientAppId = "one" };
+            var sync = config.GetUserAgentComponents(false);
+            var async = config.GetUserAgentComponents(true);
+
+            Assert.AreSame(sync, config.GetUserAgentComponents(false));
+            Assert.AreSame(async, config.GetUserAgentComponents(true));
+            StringAssert.Contains(sync, " app/one md/ClientSync ");
+            StringAssert.Contains(async, " app/one md/ClientAsync ");
+
+            config.ClientAppId = "two(2)";
+            StringAssert.Contains(config.GetUserAgentComponents(false), " app/two-2- md/ClientSync ");
         }
 
         [TestMethod]
@@ -639,6 +679,38 @@ namespace AWSSDK.UnitTests
                 // Third call succeeds
                 return results;
             }
+        }
+
+        [TestMethod]
+        public void UserAgentDetails_PreservesOrderDeduplicatesAndHandlesOverflowBeyondFourItems()
+        {
+            var details = new UserAgentDetails();
+            for (int i = 1; i <= 6; i++)
+            {
+                details.AddUserAgentComponent($"comp/{i}");
+                details.AddUserAgentComponent($" comp/{i} "); // duplicate with whitespace
+                details.AddFeature(new UserAgentFeatureId($"F{i}"));
+                details.AddFeature(new UserAgentFeatureId($"F{i}")); // duplicate
+            }
+
+            Assert.AreEqual("comp/1 comp/2 comp/3 comp/4 comp/5 comp/6", details.GetCustomUserAgentComponents());
+            CollectionAssert.AreEqual(new[] { "F1", "F2", "F3", "F4", "F5", "F6" }, details.TrackedFeatureIds.ToArray());
+            Assert.AreEqual("comp/1 comp/2 comp/3 comp/4 comp/5 comp/6 m/F1,F2,F3,F4,F5,F6", details.GenerateUserAgentWithMetrics());
+
+            var generated = details.CreateGeneratedUserAgent();
+            Assert.IsTrue(details.Matches(generated));
+
+            details.AddFeature(new UserAgentFeatureId("F7"));
+            Assert.IsFalse(details.Matches(generated));
+        }
+
+        [TestMethod]
+        public void ReplaceInvalidUserAgentCharacters_FastPathMatchesRegexForValidAndInvalidInputs()
+        {
+            var valid = "aws-sdk-dotnet-core/4.0 ua/2.1 os/linux#6.8 lang/dotnet#10.0 md/ClientAsync cfg/init-coll#0";
+            Assert.AreSame(valid, Amazon.Util.Internal.InternalSDKUtils.ReplaceInvalidUserAgentCharacters(valid));
+            Assert.AreEqual("foo-bar-baz", Amazon.Util.Internal.InternalSDKUtils.ReplaceInvalidUserAgentCharacters("foo(bar)baz"));
+            Assert.AreEqual("a-b", Amazon.Util.Internal.InternalSDKUtils.ReplaceInvalidUserAgentCharacters("a@b"));
         }
     }
 }
