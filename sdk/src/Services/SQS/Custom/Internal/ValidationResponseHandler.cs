@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 using System.Linq;
-#if NET8_0_OR_GREATER
+#if NET9_0_OR_GREATER
 using System.Security.Cryptography;
 #endif
 using System.Text;
@@ -82,9 +82,9 @@ namespace Amazon.SQS.Internal
         private const byte BINARY_TYPE = 2;
         private const byte STRING_LIST_TYPE = 3;
         private const byte BINARY_LIST_TYPE = 4;
-        private const int Md5HashSizeBytes = 16;
 
-#if NET8_0_OR_GREATER
+#if NET9_0_OR_GREATER
+        private const int Md5HashSizeBytes = 16;
         private static bool _md5HashDataAvailable = true;
 #endif
 
@@ -240,14 +240,24 @@ namespace Amazon.SQS.Internal
             }
         }
 
-        private static void ComputeMD5Into(byte[] data, int offset, int count, Span<byte> destination)
+#if NET9_0_OR_GREATER
+        private static bool CompareMD5(ReadOnlySpan<byte> data, string md5FromService)
         {
-#if NET8_0_OR_GREATER
+            Span<byte> hash = stackalloc byte[Md5HashSizeBytes];
+            ComputeMD5Into(data, hash);
+
+            Span<char> hex = stackalloc char[Md5HashSizeBytes * 2];
+            Convert.TryToHexStringLower(hash, hex, out _);
+            return md5FromService.AsSpan().Equals(hex, StringComparison.OrdinalIgnoreCase);
+        }
+
+        private static void ComputeMD5Into(ReadOnlySpan<byte> data, Span<byte> destination)
+        {
             if (_md5HashDataAvailable)
             {
                 try
                 {
-                    MD5.HashData(data.AsSpan(offset, count), destination);
+                    MD5.HashData(data, destination);
                     return;
                 }
                 catch (CryptographicException)
@@ -255,34 +265,10 @@ namespace Amazon.SQS.Internal
                     _md5HashDataAvailable = false;
                 }
             }
+
+            CryptoUtilFactory.CryptoInstance.ComputeMD5Hash(data.ToArray()).CopyTo(destination);
+        }
 #endif
-            var hash = CryptoUtilFactory.CryptoInstance.ComputeMD5Hash(data, offset, count);
-            hash.AsSpan().CopyTo(destination);
-        }
-
-        private static bool HexEquals(ReadOnlySpan<byte> hash, string md5FromService)
-        {
-            if (md5FromService == null || md5FromService.Length != Md5HashSizeBytes * 2)
-                return false;
-
-            for (int i = 0; i < Md5HashSizeBytes; i++)
-            {
-                byte b = hash[i];
-                int hi = b >> 4;
-                int lo = b & 0xF;
-                char expectedHi = (char)(hi < 10 ? '0' + hi : 'a' + hi - 10);
-                char expectedLo = (char)(lo < 10 ? '0' + lo : 'a' + lo - 10);
-
-                char actualHi = md5FromService[i * 2];
-                if (actualHi >= 'A' && actualHi <= 'F') actualHi = (char)(actualHi | 0x20);
-                if (actualHi != expectedHi) return false;
-
-                char actualLo = md5FromService[i * 2 + 1];
-                if (actualLo >= 'A' && actualLo <= 'F') actualLo = (char)(actualLo | 0x20);
-                if (actualLo != expectedLo) return false;
-            }
-            return true;
-        }
 
         /// <summary>
         /// Calculate the MD5 of the message attributes
@@ -357,20 +343,22 @@ namespace Amazon.SQS.Internal
         /// <returns></returns>
         public static bool CompareMD5(string message, string md5FromService)
         {
+#if NET9_0_OR_GREATER
             if (message == null) throw new ArgumentNullException(nameof(message));
 
             var rentedBytes = ArrayPool<byte>.Shared.Rent(Encoding.UTF8.GetMaxByteCount(message.Length));
             try
             {
                 var written = Encoding.UTF8.GetBytes(message, 0, message.Length, rentedBytes, 0);
-                Span<byte> hash = stackalloc byte[Md5HashSizeBytes];
-                ComputeMD5Into(rentedBytes, 0, written, hash);
-                return HexEquals(hash, md5FromService);
+                return CompareMD5(rentedBytes.AsSpan(0, written), md5FromService);
             }
             finally
             {
                 ArrayPool<byte>.Shared.Return(rentedBytes);
             }
+#else
+            return string.Equals(CalculateMD5(message), md5FromService, StringComparison.OrdinalIgnoreCase);
+#endif
         }
 
         /// <summary>
@@ -381,18 +369,20 @@ namespace Amazon.SQS.Internal
         /// <returns></returns>
         public static bool CompareMD5(Dictionary<string, MessageAttributeValue> attributes, string md5FromService)
         {
+#if NET9_0_OR_GREATER
             var writer = new PooledAttributeWriter(256);
             try
             {
                 WriteAttributes(ref writer, attributes);
-                Span<byte> hash = stackalloc byte[Md5HashSizeBytes];
-                ComputeMD5Into(writer.Buffer, 0, writer.Length, hash);
-                return HexEquals(hash, md5FromService);
+                return CompareMD5(writer.Buffer.AsSpan(0, writer.Length), md5FromService);
             }
             finally
             {
                 writer.Dispose();
             }
+#else
+            return string.Equals(CalculateMD5(attributes), md5FromService, StringComparison.OrdinalIgnoreCase);
+#endif
         }
 
         /// <summary>
