@@ -241,23 +241,25 @@ namespace Amazon.SQS.Internal
         }
 
 #if NET9_0_OR_GREATER
-        private static bool CompareMD5(ReadOnlySpan<byte> data, string md5FromService)
+        private static bool CompareMD5(byte[] data, int count, string md5FromService)
         {
             Span<byte> hash = stackalloc byte[Md5HashSizeBytes];
-            ComputeMD5Into(data, hash);
+            ComputeMD5Into(data, count, hash);
 
             Span<char> hex = stackalloc char[Md5HashSizeBytes * 2];
             Convert.TryToHexStringLower(hash, hex, out _);
             return md5FromService.AsSpan().Equals(hex, StringComparison.OrdinalIgnoreCase);
         }
 
-        private static void ComputeMD5Into(ReadOnlySpan<byte> data, Span<byte> destination)
+        // Takes an array instead of a span: the fallback in Core, used when the platform has no MD5,
+        // only accepts an array, and a span would have to be copied first.
+        private static void ComputeMD5Into(byte[] data, int count, Span<byte> destination)
         {
             if (_md5HashDataAvailable)
             {
                 try
                 {
-                    MD5.HashData(data, destination);
+                    MD5.HashData(data.AsSpan(0, count), destination);
                     return;
                 }
                 catch (CryptographicException)
@@ -266,7 +268,7 @@ namespace Amazon.SQS.Internal
                 }
             }
 
-            CryptoUtilFactory.CryptoInstance.ComputeMD5Hash(data.ToArray()).CopyTo(destination);
+            CryptoUtilFactory.CryptoInstance.ComputeMD5Hash(data, 0, count).CopyTo(destination);
         }
 #endif
 
@@ -350,7 +352,7 @@ namespace Amazon.SQS.Internal
             try
             {
                 var written = Encoding.UTF8.GetBytes(message, 0, message.Length, rentedBytes, 0);
-                return CompareMD5(rentedBytes.AsSpan(0, written), md5FromService);
+                return CompareMD5(rentedBytes, written, md5FromService);
             }
             finally
             {
@@ -374,7 +376,7 @@ namespace Amazon.SQS.Internal
             try
             {
                 WriteAttributes(ref writer, attributes);
-                return CompareMD5(writer.Buffer.AsSpan(0, writer.Length), md5FromService);
+                return CompareMD5(writer.Buffer, writer.Length, md5FromService);
             }
             finally
             {
