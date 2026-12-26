@@ -172,6 +172,11 @@ namespace Amazon.S3.Transfer.Internal
                 // Mark complete when stream exhausted OR we've read expected bytes
                 if (bytesRead == 0 || _bytesRead >= _expectedBytes)
                 {
+                    // The response stream only compares its checksum on the read that returns 0 bytes.
+                    // Without this read, a mismatch would only surface in Dispose, which swallows it.
+                    if (bytesRead > 0)
+                        await _responseStream.ReadAsync(new byte[1], 0, 1, cancellationToken).ConfigureAwait(false);
+
                     _isComplete = true;
                     Logger.DebugFormat("StreamingDataSource: [Part {0}] Marked complete (BytesRead=0: {1}, ReachedExpected: {2})",
                         PartNumber, bytesRead == 0, _bytesRead >= _expectedBytes);
