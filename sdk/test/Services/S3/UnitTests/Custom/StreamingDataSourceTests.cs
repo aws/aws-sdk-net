@@ -1,8 +1,11 @@
+using Amazon.Runtime;
+using Amazon.Runtime.Internal.Util;
 using Amazon.S3.Model;
 using Amazon.S3.Transfer.Internal;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using System;
 using System.IO;
+using System.Security.Cryptography;
 using System.Threading;
 using System.Threading.Tasks;
 
@@ -497,6 +500,36 @@ namespace AWSSDK.UnitTests
             {
                 dataSource.Dispose();
             }
+        }
+
+        [TestMethod]
+        [DataRow(1)]
+        [DataRow(2)]
+        [DataRow(3)]
+        public async Task ReadAsync_ChecksumMismatch_ThrowsWhenOnlyObjectLengthIsRead(int corruptPart)
+        {
+            // Arrange - three streamed parts, one of them with a wrong byte
+            const int partSize = 1000;
+            using var partBufferManager = new PartBufferManager(MultipartDownloadTestHelpers.CreateBufferedDownloadConfiguration());
+            for (int part = 1; part <= 3; part++)
+            {
+                var data = MultipartDownloadTestHelpers.GeneratePartSpecificData(partSize, part);
+                using var sha256 = SHA256.Create();
+                var expectedHash = sha256.ComputeHash(data);
+                if (part == corruptPart)
+                    data[500] ^= 1;
+
+                var response = CreateMockGetObjectResponse(partSize, data);
+                response.ResponseStream = new HashStream<HashingWrapperSHA256>(response.ResponseStream, expectedHash, partSize);
+                await partBufferManager.WaitForBufferSpaceAsync(CancellationToken.None);
+                partBufferManager.AddDataSource(new StreamingDataSource(part, response));
+            }
+            partBufferManager.MarkDownloadComplete(null);
+
+            // Act & Assert - the reader never asks for more than the object's length
+            var buffer = new byte[3 * partSize];
+            await Assert.ThrowsExactlyAsync<AmazonClientException>(() =>
+                partBufferManager.ReadAsync(buffer, 0, buffer.Length, CancellationToken.None));
         }
 
         #endregion
