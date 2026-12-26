@@ -1,0 +1,11 @@
+{
+    "services": [
+        {
+            "serviceName": "S3",
+            "type": "patch",
+            "changeLogMessages": [
+                "Fixed an issue where multipart downloads in TransferUtility (DownloadWithResponseAsync, DownloadDirectoryWithResponseAsync, and the buffered parts of OpenStreamWithResponseAsync) failed without a retry when the connection broke while a part was being read."
+            ]
+        }
+    ]
+}

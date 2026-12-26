@@ -177,7 +177,7 @@ namespace Amazon.S3.Transfer.Internal
             return lastSuccessfulMappedResponse;
         }
 
-        private static bool HandleExceptionForHttpClient(Exception exception, int retries, int maxRetries)
+        internal static bool HandleExceptionForHttpClient(Exception exception, int retries, int maxRetries)
         {
             if (AWSHttpClient.IsHttpInnerException(exception))
             {

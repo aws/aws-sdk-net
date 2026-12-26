@@ -4125,5 +4125,198 @@ namespace AWSSDK.UnitTests
         }
 
         #endregion
+
+        #region Part Retry Tests
+
+        [TestMethod]
+        [DataRow(MultipartDownloadType.PART, 1)]
+        [DataRow(MultipartDownloadType.PART, 2)]
+        [DataRow(MultipartDownloadType.PART, 3)]
+        [DataRow(MultipartDownloadType.RANGE, 1)]
+        [DataRow(MultipartDownloadType.RANGE, 2)]
+        [DataRow(MultipartDownloadType.RANGE, 3)]
+        public async Task StartDownloadAsync_ConnectionBreaksWhileReadingPart_RequestsPartAgain(MultipartDownloadType downloadType, int brokenPart)
+        {
+            // Arrange - 3 parts, the last one shorter. The first response for brokenPart ends early.
+            const int partSize = 300_000;
+            const int brokenAfter = 150_000;
+            var data = MultipartDownloadTestHelpers.GenerateTestData(2 * partSize + 200_000);
+            var requests = new List<GetObjectRequest>();
+            var mockClient = CreateMockClientWithBrokenParts(data, partSize, (part, attempt) => part == brokenPart && attempt == 1, brokenAfter, "test-etag", requests);
+
+            var progressEvents = new List<WriteObjectProgressArgs>();
+            var httpThrottler = new SemaphoreSlim(2, 2);
+            var filePath = MultipartDownloadTestHelpers.CreateTempFilePath();
+            var request = MultipartDownloadTestHelpers.CreateDownloadRequest(filePath: filePath, partSize: partSize);
+            request.MultipartDownloadType = downloadType;
+            var config = MultipartDownloadTestHelpers.CreateFileDownloadConfiguration(partSize: partSize, destinationPath: filePath);
+
+            try
+            {
+                using (var coordinator = new MultipartDownloadManager(
+                    mockClient.Object, request, config, new FilePartDataHandler(config), null, httpThrottler))
+                {
+                    // Act
+                    await coordinator.StartDownloadAsync((sender, args) =>
+                    {
+                        lock (progressEvents)
+                        {
+                            progressEvents.Add(args);
+                        }
+                    }, CancellationToken.None);
+                    await coordinator.DownloadCompletionTask;
+                }
+
+                // Assert
+                CollectionAssert.AreEqual(data, File.ReadAllBytes(filePath));
+                Assert.AreEqual(4, requests.Count, "Only the broken part should be requested again");
+                Assert.IsTrue(requests.Skip(1).All(r => r.EtagToMatch == "test-etag"), "Every request after discovery should set IfMatch");
+                Assert.AreEqual(2, httpThrottler.CurrentCount, "All HTTP slots should be released");
+
+                Assert.IsTrue(await WaitForProgressEventsAsync(progressEvents, progressEvents, data.Length));
+                Assert.AreEqual(data.Length, progressEvents.Max(e => e.TransferredBytes), "Bytes of the retried part should be counted once");
+            }
+            finally
+            {
+                MultipartDownloadTestHelpers.CleanupTempFiles(filePath);
+                httpThrottler.Dispose();
+            }
+        }
+
+        [TestMethod]
+        [DataRow(MultipartDownloadType.PART, 1)]
+        [DataRow(MultipartDownloadType.PART, 2)]
+        [DataRow(MultipartDownloadType.RANGE, 1)]
+        [DataRow(MultipartDownloadType.RANGE, 2)]
+        public async Task StartDownloadAsync_ConnectionBreaksWithoutETag_DoesNotRequestPartAgain(MultipartDownloadType downloadType, int brokenPart)
+        {
+            // Arrange - without an ETag, a second response can't be tied to the same object
+            const int partSize = 300_000;
+            var data = MultipartDownloadTestHelpers.GenerateTestData(2 * partSize + 200_000);
+            var requests = new List<GetObjectRequest>();
+            var mockClient = CreateMockClientWithBrokenParts(data, partSize, (part, attempt) => part == brokenPart, 150_000, null, requests);
+
+            var httpThrottler = new SemaphoreSlim(2, 2);
+            var filePath = MultipartDownloadTestHelpers.CreateTempFilePath();
+            var request = MultipartDownloadTestHelpers.CreateDownloadRequest(filePath: filePath, partSize: partSize);
+            request.MultipartDownloadType = downloadType;
+            var config = MultipartDownloadTestHelpers.CreateFileDownloadConfiguration(partSize: partSize, destinationPath: filePath);
+
+            try
+            {
+                using (var coordinator = new MultipartDownloadManager(
+                    mockClient.Object, request, config, new FilePartDataHandler(config), null, httpThrottler))
+                {
+                    // Act
+                    var exception = await Assert.ThrowsExactlyAsync<IOException>(async () =>
+                    {
+                        await coordinator.StartDownloadAsync(null, CancellationToken.None);
+                        await coordinator.DownloadCompletionTask;
+                    });
+
+                    // Assert
+                    Assert.AreEqual(BrokenConnectionStream.ErrorMessage, exception.Message);
+                    Assert.AreEqual(1, requests.Count(r => GetPartNumber(r, partSize) == brokenPart), "The broken part should not be requested again");
+                }
+            }
+            finally
+            {
+                MultipartDownloadTestHelpers.CleanupTempFiles(filePath);
+                httpThrottler.Dispose();
+            }
+        }
+
+        [TestMethod]
+        [DataRow(MultipartDownloadType.PART)]
+        [DataRow(MultipartDownloadType.RANGE)]
+        public async Task StartDownloadAsync_PartFailsForGood_DoesNotRetryLaterParts(MultipartDownloadType downloadType)
+        {
+            // Arrange - every part after the first always breaks, and one HTTP slot makes the parts run in order
+            const int partSize = 100_000;
+            var data = MultipartDownloadTestHelpers.GenerateTestData(5 * partSize);
+            var requests = new List<GetObjectRequest>();
+            var mockClient = CreateMockClientWithBrokenParts(data, partSize, (part, attempt) => part > 1, 50_000, "test-etag", requests);
+
+            var httpThrottler = new SemaphoreSlim(1, 1);
+            var filePath = MultipartDownloadTestHelpers.CreateTempFilePath();
+            var request = MultipartDownloadTestHelpers.CreateDownloadRequest(filePath: filePath, partSize: partSize);
+            request.MultipartDownloadType = downloadType;
+            var config = MultipartDownloadTestHelpers.CreateFileDownloadConfiguration(partSize: partSize, destinationPath: filePath);
+
+            try
+            {
+                using (var coordinator = new MultipartDownloadManager(
+                    mockClient.Object, request, config, new FilePartDataHandler(config), null, httpThrottler))
+                {
+                    // Act
+                    await coordinator.StartDownloadAsync(null, CancellationToken.None);
+                    await Assert.ThrowsExactlyAsync<IOException>(() => coordinator.DownloadCompletionTask);
+                }
+
+                // Assert
+                var repeatedParts = requests.GroupBy(r => GetPartNumber(r, partSize)).Where(g => g.Count() > 1).Select(g => g.Key).ToArray();
+                CollectionAssert.AreEqual(new[] { 2 }, repeatedParts, "Only the first part that breaks should be requested again");
+            }
+            finally
+            {
+                MultipartDownloadTestHelpers.CleanupTempFiles(filePath);
+                httpThrottler.Dispose();
+            }
+        }
+
+        /// <summary>
+        /// Creates a client that serves data in parts. Responses for which isBroken(part, attempt) is true end after brokenAfter bytes.
+        /// </summary>
+        private static Mock<IAmazonS3> CreateMockClientWithBrokenParts(
+            byte[] data, int partSize, Func<int, int, bool> isBroken, int brokenAfter, string eTag, List<GetObjectRequest> requests)
+        {
+            var totalParts = (data.Length + partSize - 1) / partSize;
+
+            return MultipartDownloadTestHelpers.CreateMockS3Client((getRequest, ct) =>
+            {
+                var partNumber = GetPartNumber(getRequest, partSize);
+                int attempt;
+                lock (requests)
+                {
+                    requests.Add(getRequest);
+                    attempt = requests.Count(r => GetPartNumber(r, partSize) == partNumber);
+                }
+
+                var partStart = (partNumber - 1) * partSize;
+                var part = data.Skip(partStart).Take(partSize).ToArray();
+                var response = MultipartDownloadTestHelpers.CreateMockGetObjectResponse(
+                    part.Length, totalParts, $"bytes {partStart}-{partStart + part.Length - 1}/{data.Length}", eTag, part);
+
+                if (isBroken(partNumber, attempt))
+                {
+                    response.ResponseStream = new BrokenConnectionStream(part.Take(brokenAfter).ToArray());
+                }
+
+                return Task.FromResult(response);
+            });
+        }
+
+        private static int GetPartNumber(GetObjectRequest request, int partSize)
+        {
+            return request.PartNumber ?? (int)(request.ByteRange.Start / partSize) + 1;
+        }
+
+        /// <summary>
+        /// Returns its data, then fails like a connection that closed before the whole body arrived.
+        /// </summary>
+        private class BrokenConnectionStream : MemoryStream
+        {
+            public const string ErrorMessage = "The response ended prematurely.";
+
+            public BrokenConnectionStream(byte[] data) : base(data) { }
+
+            public override async Task<int> ReadAsync(byte[] buffer, int offset, int count, CancellationToken cancellationToken)
+            {
+                var bytesRead = await base.ReadAsync(buffer, offset, count, cancellationToken);
+                return bytesRead > 0 ? bytesRead : throw new IOException(ErrorMessage);
+            }
+        }
+
+        #endregion
     }
 }
