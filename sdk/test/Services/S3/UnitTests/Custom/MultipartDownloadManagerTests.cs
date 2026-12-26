@@ -3543,6 +3543,60 @@ namespace AWSSDK.UnitTests
             Assert.IsTrue(coordinator.DownloadCompletionTask.IsFaulted, "DownloadCompletionTask should be faulted");
         }
 
+        [TestMethod]
+        public async Task StartDownloadAsync_PartFailsWhileWaitingForBufferSpace_ReportsPartException()
+        {
+            // Arrange - the wait for buffer space for part 4 only ends when it is cancelled
+            const int partSize = 1000;
+            const int totalParts = 5;
+            var partException = new AmazonS3Exception("Part failed");
+            var waitingForSpace = new TaskCompletionSource<bool>();
+            var waitCount = 0;
+
+            var mockDataHandler = new Mock<IPartDataHandler>();
+            mockDataHandler
+                .Setup(x => x.PrepareAsync(It.IsAny<DownloadResult>(), It.IsAny<CancellationToken>()))
+                .Returns(Task.CompletedTask);
+            mockDataHandler
+                .Setup(x => x.WaitForCapacityAsync(It.IsAny<CancellationToken>()))
+                .Returns<CancellationToken>(ct =>
+                {
+                    if (++waitCount < 4)
+                        return Task.CompletedTask;
+
+                    waitingForSpace.SetResult(true);
+                    return Task.Delay(Timeout.Infinite, ct);
+                });
+            mockDataHandler
+                .Setup(x => x.ProcessPartAsync(It.IsAny<int>(), It.IsAny<GetObjectResponse>(), It.IsAny<CancellationToken>()))
+                .Returns<int, GetObjectResponse, CancellationToken>(async (partNumber, response, ct) =>
+                {
+                    if (partNumber == 3)
+                    {
+                        await waitingForSpace.Task;
+                        throw partException;
+                    }
+                });
+
+            var mockClient = MultipartDownloadTestHelpers.CreateMockS3ClientForMultipart(
+                totalParts, partSize, totalParts * partSize, "test-etag", usePartStrategy: true);
+            var coordinator = new MultipartDownloadManager(
+                mockClient.Object,
+                MultipartDownloadTestHelpers.CreateOpenStreamRequest(downloadType: MultipartDownloadType.PART),
+                MultipartDownloadTestHelpers.CreateBufferedDownloadConfiguration(),
+                mockDataHandler.Object);
+
+            // Act
+            await coordinator.StartDownloadAsync(null, CancellationToken.None);
+            var completedTask = await Task.WhenAny(coordinator.DownloadCompletionTask, Task.Delay(TimeSpan.FromSeconds(10)));
+
+            // Assert - OnDownloadComplete passes the exception on to the reader of the stream
+            Assert.AreSame(coordinator.DownloadCompletionTask, completedTask, "Still waiting for buffer space after a part failed");
+            var exception = await Assert.ThrowsExactlyAsync<AmazonS3Exception>(() => coordinator.DownloadCompletionTask);
+            Assert.AreSame(partException, exception);
+            mockDataHandler.Verify(x => x.OnDownloadComplete(partException), Times.Once);
+        }
+
         #endregion
 
         #region Semaphore and Capacity Release Tests
