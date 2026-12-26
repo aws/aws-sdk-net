@@ -1,0 +1,11 @@
+{
+    "services": [
+        {
+            "serviceName": "S3",
+            "type": "patch",
+            "changeLogMessages": [
+                "Fixed an issue where reading the stream from TransferUtility's OpenStreamWithResponse never returned if a part failed while later parts were waiting for buffer space, and made DownloadWithResponse and DownloadDirectoryWithResponse stop requesting the parts of a file once one of them has failed."
+            ]
+        }
+    ]
+}
