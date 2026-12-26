@@ -183,7 +183,7 @@ namespace Amazon.S3.Transfer.Internal
         /// given retry attempt. Shared by both the blocking (sync) and awaited (async)
         /// wait paths so the backoff schedule stays in one place.
         /// </summary>
-        static int GetRetryDelay(int retries)
+        internal static int GetRetryDelay(int retries)
         {
             // Clamp in double BEFORE converting to int. Math.Pow(4, retries) grows very
             // quickly, so casting the raw product to int first would overflow (yielding a

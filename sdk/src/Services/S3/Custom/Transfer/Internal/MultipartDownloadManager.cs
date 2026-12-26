@@ -65,6 +65,9 @@ namespace Amazon.S3.Transfer.Internal
         // Uses long instead of bool for compatibility with Interlocked operations
         private long _completionEventFired = 0;  // 0 = false, 1 = true
 
+        // Set when a part fails for good. The parts queued after it still run, but are no longer retried
+        private volatile bool _partFailed;
+
         private readonly Logger _logger = Logger.GetLogger(typeof(MultipartDownloadManager));
 
         /// <summary>
@@ -349,27 +352,15 @@ namespace Amazon.S3.Transfer.Internal
                 // Prepare the data handler (e.g., create temp files for file-based downloads)
                 await _dataHandler.PrepareAsync(downloadResult, cancellationToken).ConfigureAwait(false);
                 
-                // Attach progress callback to Part 1's response if provided
-                if (wrappedCallback != null)
-                {
-                    downloadResult.InitialResponse.WriteObjectProgressEvent += wrappedCallback;
-                }
-                
                 // Process Part 1 from InitialResponse (applies to both single-part and multipart)
                 // NOTE: Semaphore is still held from discovery phase and will be released in finally block
                 _logger.DebugFormat("MultipartDownloadManager: Processing Part 1 from discovery response");
-                await _dataHandler.ProcessPartAsync(1, downloadResult.InitialResponse, cancellationToken).ConfigureAwait(false);
+                await ProcessPartWithRetriesAsync(1, downloadResult.InitialResponse, downloadResult.ObjectSize, wrappedCallback, cancellationToken).ConfigureAwait(false);
                 
                 _logger.DebugFormat("MultipartDownloadManager: Part 1 processing completed");
             }
             finally
             {
-                // Always detach the event handler to prevent memory leak
-                if (wrappedCallback != null)
-                {
-                    downloadResult.InitialResponse.WriteObjectProgressEvent -= wrappedCallback;
-                }
-                
                 // Release semaphore after BOTH network download AND disk write complete for Part 1
                 // This ensures ConcurrentServiceRequests controls the entire I/O operation,
                 // consistent with Parts 2+ (see CreateDownloadTaskAsync)
@@ -541,9 +532,6 @@ namespace Amazon.S3.Transfer.Internal
 
         private async Task CreateDownloadTaskAsync(int partNumber, long objectSize, EventHandler<WriteObjectProgressArgs> progressCallback, CancellationToken cancellationToken)
         {            
-            GetObjectResponse response = null;
-            var ownsResponse = false;  // Track if we still own the response
-            
             try
             {
                 // HTTP slot was already acquired in the for loop before this task was created
@@ -551,63 +539,7 @@ namespace Amazon.S3.Transfer.Internal
                 
                 try
                 {
-                    // Create strategy-specific request
-                    GetObjectRequest getObjectRequest;
-                    
-                    if (_request.MultipartDownloadType == MultipartDownloadType.PART)
-                    {
-                        // PART strategy: Use part number from original upload
-                        getObjectRequest = CreateGetObjectRequest();
-                        getObjectRequest.PartNumber = partNumber;
-                        
-                        // SEP Part GET Step 4: "The S3 Transfer Manager MUST also set IfMatch member 
-                        // for each request to the Etag value saved from Step 3"
-                        getObjectRequest.EtagToMatch = _savedETag;
-
-                        _logger.DebugFormat("MultipartDownloadManager: [Part {0}] Sending GetObject request with PartNumber={1}, IfMatchPresent={2}",
-                            partNumber, partNumber, !string.IsNullOrEmpty(_savedETag));
-                    }
-                    else
-                    {
-                        // RANGE strategy: Use calculated byte range
-                        var (startByte, endByte) = CalculatePartRange(partNumber, objectSize);
-                        
-                        getObjectRequest = CreateGetObjectRequest();
-                        getObjectRequest.ByteRange = new ByteRange(startByte, endByte);
-                        
-                        // SEP Ranged GET Step 6: "The S3 Transfer Manager MUST also set IfMatch member 
-                        // for each request to the value saved from Step 5"
-                        getObjectRequest.EtagToMatch = _savedETag;
-
-                        _logger.DebugFormat("MultipartDownloadManager: [Part {0}] Sending GetObject request with ByteRange={1}-{2}, IfMatchPresent={3}",
-                            partNumber, startByte, endByte, !string.IsNullOrEmpty(_savedETag));
-                    }
-                    
-                    response = await _s3Client.GetObjectAsync(getObjectRequest, cancellationToken).ConfigureAwait(false);
-                    ownsResponse = true;  // We now own the response
-                    
-                    // Attach progress callback to response if provided
-                    if (progressCallback != null)
-                    {
-                        response.WriteObjectProgressEvent += progressCallback;
-                    }
-
-                    _logger.DebugFormat("MultipartDownloadManager: [Part {0}] GetObject response received - ContentLength={1}",
-                        partNumber, response.ContentLength);
-                    
-                    // SEP Part GET Step 5 / Ranged GET Step 7: Validate ContentRange matches request
-                    ValidateContentRange(response, partNumber, objectSize);
-
-                    _logger.DebugFormat("MultipartDownloadManager: [Part {0}] ContentRange validation passed", partNumber);
-                    
-                    // Validate ETag consistency for SEP compliance
-                    if (!string.IsNullOrEmpty(_savedETag) && !string.Equals(_savedETag, response.ETag, StringComparison.OrdinalIgnoreCase))
-                    {
-                        _logger.Error(null, "MultipartDownloadManager: [Part {0}] ETag mismatch detected - object modified during download", partNumber);
-                        throw new InvalidOperationException($"ETag mismatch detected for part {partNumber} - object may have been modified during download");
-                    }
-
-                    _logger.DebugFormat("MultipartDownloadManager: [Part {0}] ETag validation passed", partNumber);
+                    var response = await GetPartAsync(partNumber, objectSize, cancellationToken).ConfigureAwait(false);
 
                     _logger.DebugFormat("MultipartDownloadManager: [Part {0}] Processing part (handler will decide: stream or buffer)", partNumber);
                     
@@ -616,10 +548,15 @@ namespace Amazon.S3.Transfer.Internal
                     // - If streaming: StreamingDataSource takes ownership and disposes when consumer finishes reading
                     // - If buffering: Handler disposes immediately after copying data to buffer
                     // - On error: Handler disposes in its catch block before rethrowing
-                    await _dataHandler.ProcessPartAsync(partNumber, response, cancellationToken).ConfigureAwait(false);
-                    ownsResponse = false;  // Ownership transferred to handler
+                    await ProcessPartWithRetriesAsync(partNumber, response, objectSize, progressCallback, cancellationToken).ConfigureAwait(false);
 
                     _logger.DebugFormat("MultipartDownloadManager: [Part {0}] Processing completed successfully", partNumber);
+                }
+                catch
+                {
+                    // Set before the HTTP slot is released, so that the next part sees it
+                    _partFailed = true;
+                    throw;
                 }
                 finally
                 {
@@ -634,13 +571,139 @@ namespace Amazon.S3.Transfer.Internal
             {
                 _logger.Error(ex, "MultipartDownloadManager: [Part {0}] Download failed", partNumber);
                 
-                // Dispose response if we still own it (error occurred before handler took ownership)
-                if (ownsResponse)
-                    response?.Dispose();
-                
                 // Release capacity on failure
                 _dataHandler.ReleaseCapacity();
                 throw;
+            }
+        }
+
+        /// <summary>
+        /// Requests one part and validates the response against the object found during discovery.
+        /// The caller owns the returned response.
+        /// </summary>
+        private async Task<GetObjectResponse> GetPartAsync(int partNumber, long objectSize, CancellationToken cancellationToken)
+        {
+            GetObjectResponse response = null;
+
+            try
+            {
+                // Create strategy-specific request
+                GetObjectRequest getObjectRequest;
+                
+                if (_request.MultipartDownloadType == MultipartDownloadType.PART)
+                {
+                    // PART strategy: Use part number from original upload
+                    getObjectRequest = CreateGetObjectRequest();
+                    getObjectRequest.PartNumber = partNumber;
+                    
+                    // SEP Part GET Step 4: "The S3 Transfer Manager MUST also set IfMatch member 
+                    // for each request to the Etag value saved from Step 3"
+                    getObjectRequest.EtagToMatch = _savedETag;
+
+                    _logger.DebugFormat("MultipartDownloadManager: [Part {0}] Sending GetObject request with PartNumber={1}, IfMatchPresent={2}",
+                        partNumber, partNumber, !string.IsNullOrEmpty(_savedETag));
+                }
+                else
+                {
+                    // RANGE strategy: Use calculated byte range
+                    var (startByte, endByte) = CalculatePartRange(partNumber, objectSize);
+                    
+                    getObjectRequest = CreateGetObjectRequest();
+                    getObjectRequest.ByteRange = new ByteRange(startByte, endByte);
+                    
+                    // SEP Ranged GET Step 6: "The S3 Transfer Manager MUST also set IfMatch member 
+                    // for each request to the value saved from Step 5"
+                    getObjectRequest.EtagToMatch = _savedETag;
+
+                    _logger.DebugFormat("MultipartDownloadManager: [Part {0}] Sending GetObject request with ByteRange={1}-{2}, IfMatchPresent={3}",
+                        partNumber, startByte, endByte, !string.IsNullOrEmpty(_savedETag));
+                }
+                
+                response = await _s3Client.GetObjectAsync(getObjectRequest, cancellationToken).ConfigureAwait(false);
+
+                _logger.DebugFormat("MultipartDownloadManager: [Part {0}] GetObject response received - ContentLength={1}",
+                    partNumber, response.ContentLength);
+                
+                // SEP Part GET Step 5 / Ranged GET Step 7: Validate ContentRange matches request
+                ValidateContentRange(response, partNumber, objectSize);
+
+                _logger.DebugFormat("MultipartDownloadManager: [Part {0}] ContentRange validation passed", partNumber);
+                
+                // Validate ETag consistency for SEP compliance
+                if (!string.IsNullOrEmpty(_savedETag) && !string.Equals(_savedETag, response.ETag, StringComparison.OrdinalIgnoreCase))
+                {
+                    _logger.Error(null, "MultipartDownloadManager: [Part {0}] ETag mismatch detected - object modified during download", partNumber);
+                    throw new InvalidOperationException($"ETag mismatch detected for part {partNumber} - object may have been modified during download");
+                }
+
+                _logger.DebugFormat("MultipartDownloadManager: [Part {0}] ETag validation passed", partNumber);
+
+                return response;
+            }
+            catch
+            {
+                response?.Dispose();
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// Passes a part to the data handler, and requests the part again if the connection breaks while its body is read.
+        /// The client's own retries end once the response headers arrive. The errors, limit and wait are those of <see cref="DownloadCommand"/>.
+        /// </summary>
+        /// <remarks>
+        /// A part that the handler streams directly to the consumer is not retried. The handler returns before the body
+        /// is read, and the consumer may already have received some of the bytes.
+        /// </remarks>
+        private async Task ProcessPartWithRetriesAsync(int partNumber, GetObjectResponse response, long objectSize, EventHandler<WriteObjectProgressArgs> progressCallback, CancellationToken cancellationToken)
+        {
+            // Every attempt starts at the first byte of the part, so only report bytes past the furthest earlier attempt
+            var progressLock = new object();
+            long reportedBytes = 0;
+            EventHandler<WriteObjectProgressArgs> partProgressCallback = (sender, e) =>
+            {
+                long increment;
+                lock (progressLock)
+                {
+                    if (e.TransferredBytes < reportedBytes)
+                        return;
+
+                    increment = e.TransferredBytes - reportedBytes;
+                    reportedBytes = e.TransferredBytes;
+                }
+
+                progressCallback(sender, CreateProgressArgs(increment, e.TransferredBytes));
+            };
+
+            for (var retries = 1; ; retries++)
+            {
+                if (progressCallback != null)
+                {
+                    response.WriteObjectProgressEvent += partProgressCallback;
+                }
+
+                try
+                {
+                    await _dataHandler.ProcessPartAsync(partNumber, response, cancellationToken).ConfigureAwait(false);
+                    return;
+                }
+                catch (Exception ex) when (
+                    !cancellationToken.IsCancellationRequested &&
+                    !_partFailed &&
+                    response.ContentLength > 0 &&
+                    !string.IsNullOrEmpty(_savedETag) && // Without IfMatch, the new response could be a different object
+                    DownloadCommand.HandleExceptionForHttpClient(ex, retries, _s3Client.Config.MaxErrorRetry))
+                {
+                    _logger.InfoFormat("MultipartDownloadManager: [Part {0}] Reading the response failed, requesting the part again: {1}", partNumber, ex.Message);
+                }
+                finally
+                {
+                    // Always detach the event handler to prevent memory leak
+                    response.WriteObjectProgressEvent -= partProgressCallback;
+                }
+
+                await Task.Delay(DownloadCommand.GetRetryDelay(retries), cancellationToken).ConfigureAwait(false);
+                response = await GetPartAsync(partNumber, objectSize, cancellationToken).ConfigureAwait(false);
             }
         }
 
