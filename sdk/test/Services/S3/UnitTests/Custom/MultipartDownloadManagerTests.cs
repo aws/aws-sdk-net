@@ -3546,12 +3546,13 @@ namespace AWSSDK.UnitTests
         [TestMethod]
         public async Task StartDownloadAsync_PartFailsWhileWaitingForBufferSpace_ReportsPartException()
         {
-            // Arrange - the wait for buffer space for part 4 only ends when it is cancelled
+            // Arrange - there is space for three parts, and part 3 fails while part 5 waits for space
             const int partSize = 1000;
-            const int totalParts = 5;
+            const int totalParts = 6;
             var partException = new AmazonS3Exception("Part failed");
             var waitingForSpace = new TaskCompletionSource<bool>();
             var waitCount = 0;
+            var capacity = new SemaphoreSlim(3);
 
             var mockDataHandler = new Mock<IPartDataHandler>();
             mockDataHandler
@@ -3561,12 +3562,13 @@ namespace AWSSDK.UnitTests
                 .Setup(x => x.WaitForCapacityAsync(It.IsAny<CancellationToken>()))
                 .Returns<CancellationToken>(ct =>
                 {
-                    if (++waitCount < 4)
-                        return Task.CompletedTask;
-
-                    waitingForSpace.SetResult(true);
-                    return Task.Delay(Timeout.Infinite, ct);
+                    if (++waitCount == 4)
+                        waitingForSpace.SetResult(true);
+                    return capacity.WaitAsync(ct);
                 });
+            mockDataHandler
+                .Setup(x => x.ReleaseCapacity())
+                .Callback(() => capacity.Release());
             mockDataHandler
                 .Setup(x => x.ProcessPartAsync(It.IsAny<int>(), It.IsAny<GetObjectResponse>(), It.IsAny<CancellationToken>()))
                 .Returns<int, GetObjectResponse, CancellationToken>(async (partNumber, response, ct) =>
