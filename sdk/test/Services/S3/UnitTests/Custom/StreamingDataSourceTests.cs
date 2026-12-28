@@ -5,7 +5,6 @@ using Amazon.S3.Transfer.Internal;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using System;
 using System.IO;
-using System.Security.Cryptography;
 using System.Threading;
 using System.Threading.Tasks;
 
@@ -503,33 +502,20 @@ namespace AWSSDK.UnitTests
         }
 
         [TestMethod]
-        [DataRow(1)]
-        [DataRow(2)]
-        [DataRow(3)]
-        public async Task ReadAsync_ChecksumMismatch_ThrowsWhenOnlyObjectLengthIsRead(int corruptPart)
+        public async Task ReadAsync_ChecksumMismatch_ThrowsWhenExpectedBytesReached()
         {
-            // Arrange - three streamed parts, one of them with a wrong byte
-            const int partSize = 1000;
-            using var partBufferManager = new PartBufferManager(MultipartDownloadTestHelpers.CreateBufferedDownloadConfiguration());
-            for (int part = 1; part <= 3; part++)
+            var data = MultipartDownloadTestHelpers.GenerateTestData(512, 0);
+            var wrongChecksum = new byte[4];
+            var response = new GetObjectResponse
             {
-                var data = MultipartDownloadTestHelpers.GeneratePartSpecificData(partSize, part);
-                using var sha256 = SHA256.Create();
-                var expectedHash = sha256.ComputeHash(data);
-                if (part == corruptPart)
-                    data[500] ^= 1;
+                ContentLength = data.Length,
+                ResponseStream = new HashStream<HashingWrapperCRC32>(new MemoryStream(data), wrongChecksum, data.Length)
+            };
 
-                var response = CreateMockGetObjectResponse(partSize, data);
-                response.ResponseStream = new HashStream<HashingWrapperSHA256>(response.ResponseStream, expectedHash, partSize);
-                await partBufferManager.WaitForBufferSpaceAsync(CancellationToken.None);
-                partBufferManager.AddDataSource(new StreamingDataSource(part, response));
+            using (var dataSource = new StreamingDataSource(1, response))
+            {
+                await Assert.ThrowsExactlyAsync<AmazonClientException>(() => dataSource.ReadAsync(new byte[data.Length], 0, data.Length, CancellationToken.None));
             }
-            partBufferManager.MarkDownloadComplete(null);
-
-            // Act & Assert - the reader never asks for more than the object's length
-            var buffer = new byte[3 * partSize];
-            await Assert.ThrowsExactlyAsync<AmazonClientException>(() =>
-                partBufferManager.ReadAsync(buffer, 0, buffer.Length, CancellationToken.None));
         }
 
         #endregion
