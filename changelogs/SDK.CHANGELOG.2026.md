@@ -1,3 +1,24 @@
+### 4.1.31.0 (2026-12-28 19:12 UTC)
+* AgentRegistryControl (4.1.101.0)
+	* Update API parameter public documentation.
+* Connect (4.1.102.0)
+	* This release makes AfterContactWorkTimeLimit optional and adds AfterContactWorkMode to AfterContactWorkConfig, letting agents enter after contact work always, never, or on demand per channel. Also adds AgentContactHandlingConfig to UpdateContact and DescribeContact .
+* KiroAdmin (4.1.100.0)
+	* Initial release of the Kiro Admin API, which lets administrators subscribe users and groups to Kiro subscription tiers, and manage credit pools and credit usage limits for their organization.
+* MediaConvert (4.1.101.0)
+	* This release adds final segment fill for HLS, DASH ISO, and CMAF outputs, border width for Dynamic Multiview, Duration and EndTime settings for motion image overlays, and support for the AS-10 MXF profile.
+* MediaLive (4.1.102.0)
+	* Adds support for switching set IDs for CMAF ingest Outputs and AC4 Encode.
+* SageMaker (4.1.104.0)
+	* This release adds t3 instance types for SageMaker inference endpoints.
+* SQS (4.1.100.2)
+	* Reduced memory allocations when validating the MD5 of SQS message bodies and attributes.
+* WorkSpaces (4.1.102.0)
+	* This release adds support for IAM roles for WorkSpaces. Use the new ModifyWorkspaceIamProperties API to set the IAM role for a WorkSpace or the default role for a directory, and the new IamProperties member to set a role when you create a WorkSpace.
+* Core 4.1.100.4
+	* Fixed the feature ID list in the User-Agent header dropping an ID that fits the 1024-byte limit, and throwing when the first ID exceeds it.
+	* Reduced the time and memory used to build the User-Agent header on each request.
+
 ### 4.1.30.0 (2026-12-23 19:07 UTC)
 * CognitoIdentityProvider (4.1.101.0)
 	* This release adds APIs that associate managed login branding and terms with multiple user pool clients and a MessageAction parameter on AdminResetUserPassword that lets administrators suppress the password-reset message so users receive a reset code only when they start password recovery themselves.

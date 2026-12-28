@@ -32,7 +32,7 @@ namespace Amazon.KiroAdmin
     public partial class AmazonKiroAdminConfig : ClientConfig
     {
         private static readonly string UserAgentString =
-            InternalSDKUtils.BuildUserAgentString("Kiro Admin", "4.0");
+            InternalSDKUtils.BuildUserAgentString("Kiro Admin", "4.1.100.0");
 
         private static readonly AmazonKiroAdminEndpointResolver EndpointResolver =
             new AmazonKiroAdminEndpointResolver();
