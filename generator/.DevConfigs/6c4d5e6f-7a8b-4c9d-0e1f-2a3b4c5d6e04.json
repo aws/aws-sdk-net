@@ -1,0 +1,11 @@
+{
+  "services": [
+    {
+      "serviceName": "SQS",
+      "type": "patch",
+      "changeLogMessages": [
+        "Reduced memory allocations when validating the MD5 of SQS message bodies and attributes."
+      ]
+    }
+  ]
+}
