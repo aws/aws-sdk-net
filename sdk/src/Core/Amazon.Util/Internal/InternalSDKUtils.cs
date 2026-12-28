@@ -59,6 +59,19 @@ namespace Amazon.Util.Internal
             _customData = customData;
         }
 
+        private static readonly bool[] AllowedUserAgentAscii = BuildAllowedUserAgentAscii();
+
+        private static bool[] BuildAllowedUserAgentAscii()
+        {
+            // Built from the regex so the fast path can't disagree with it.
+            var table = new bool[128];
+            for (int c = 0; c < table.Length; c++)
+            {
+                table[c] = !DisallowedCharactersRegex().IsMatch(((char)c).ToString());
+            }
+            return table;
+        }
+
         /// <summary>
         /// Replace disallowed characters by a hyphen in <paramref name="userAgent"/>
         /// </summary>
@@ -66,10 +79,21 @@ namespace Amazon.Util.Internal
         /// <returns> Sanitized user agent string </returns>
         internal static string ReplaceInvalidUserAgentCharacters(string userAgent)
         {
-            // Use the regular expression to replace disallowed characters by a hyphen
-            var validUserAgent = DisallowedCharactersRegex().Replace(userAgent, "-");
+            if (string.IsNullOrEmpty(userAgent))
+                return userAgent;
 
-            return validUserAgent;
+            // Fast path: standard SDK User-Agent strings are valid ASCII; skip Regex invocation when nothing needs replacing.
+            var allowed = AllowedUserAgentAscii;
+            for (int i = 0; i < userAgent.Length; i++)
+            {
+                char c = userAgent[i];
+                if (c >= 128 || !allowed[c])
+                {
+                    return DisallowedCharactersRegex().Replace(userAgent, "-");
+                }
+            }
+
+            return userAgent;
         }
 
         /// <summary>

@@ -200,15 +200,10 @@ namespace Amazon.Runtime.Internal
             else if (accountIdMode == AccountIdEndpointMode.REQUIRED)
                 requestContext.UserAgentDetails.AddFeature(UserAgentFeatureId.ACCOUNT_ID_MODE_REQUIRED);
 
-            requestContext.UserAgentDetails.AddUserAgentComponent(InternalSDKUtils.ReplaceInvalidUserAgentCharacters(requestContext.ClientConfig.UserAgent));
-
-            var clientAppId = requestContext.ClientConfig.ClientAppId;
-            if (!string.IsNullOrEmpty(clientAppId))
-                requestContext.UserAgentDetails.AddUserAgentComponent($"app/{InternalSDKUtils.ReplaceInvalidUserAgentCharacters(clientAppId)}");
-
-            requestContext.UserAgentDetails.AddUserAgentComponent($"md/{(requestContext.IsAsync ? "ClientAsync" : "ClientSync")}");
-
-            requestContext.UserAgentDetails.AddUserAgentComponent($"cfg/init-coll#{(AWSConfigs.InitializeCollections ? '1' : '0')}");
+            var clientComponents = requestContext.ClientConfig is ClientConfig clientConfig
+                ? clientConfig.GetUserAgentComponents(requestContext.IsAsync)
+                : new ClientUserAgent(requestContext.ClientConfig, requestContext.IsAsync).Components;
+            requestContext.UserAgentDetails.AddUserAgentComponent(clientComponents);
 
             SetObservabilityFeatureIds(requestContext);
         }

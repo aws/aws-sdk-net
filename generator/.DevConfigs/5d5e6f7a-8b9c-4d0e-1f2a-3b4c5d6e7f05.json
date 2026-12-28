@@ -1,0 +1,10 @@
+{
+  "core": {
+    "changeLogMessages": [
+      "Reduced the time and memory used to build the User-Agent header on each request.",
+      "Fixed the feature ID list in the User-Agent header dropping an ID that fits the 1024-byte limit, and throwing when the first ID exceeds it."
+    ],
+    "type": "patch",
+    "updateMinimum": false
+  }
+}
