@@ -50,6 +50,12 @@ namespace Amazon.MediaLive.Model.Internal.MarshallTransformations
                 context.Writer.WritePropertyName("nameModifier");
                 context.Writer.WriteStringValue(requestObject.NameModifier);
             }
+
+            if (requestObject.IsSetSwitchingSetId())
+            {
+                context.Writer.WritePropertyName("switchingSetId");
+                context.Writer.WriteStringValue(requestObject.SwitchingSetId);
+            }
         }
 
         /// <summary>

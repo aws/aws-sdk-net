@@ -55,6 +55,16 @@ namespace Amazon.MediaLive.Model
         internal bool IsSetAc3Settings() => this.Ac3Settings != null;
 
         /// <summary>
+        /// Gets and sets the property Ac4Settings.
+        /// </summary>
+        public Ac4Settings Ac4Settings { get; set; }
+
+        /// <summary>
+        /// Checks to see if the Ac4Settings property is set.
+        /// </summary>
+        internal bool IsSetAc4Settings() => this.Ac4Settings != null;
+
+        /// <summary>
         /// Gets and sets the property Eac3AtmosSettings.
         /// </summary>
         public Eac3AtmosSettings Eac3AtmosSettings { get; set; }

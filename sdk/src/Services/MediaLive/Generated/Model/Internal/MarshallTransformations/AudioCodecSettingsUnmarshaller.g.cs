@@ -67,6 +67,13 @@ namespace Amazon.MediaLive.Model.Internal.MarshallTransformations
                     continue;
                 }
 
+                if (context.TestExpression("ac4Settings", targetDepth, ref reader))
+                {
+                    var unmarshaller = Ac4SettingsUnmarshaller.Instance;
+                    unmarshalledObject.Ac4Settings = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
                 if (context.TestExpression("eac3AtmosSettings", targetDepth, ref reader))
                 {
                     var unmarshaller = Eac3AtmosSettingsUnmarshaller.Instance;

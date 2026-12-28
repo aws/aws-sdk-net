@@ -44,5 +44,17 @@ namespace Amazon.MediaLive.Model
         /// Checks to see if the NameModifier property is set.
         /// </summary>
         internal bool IsSetNameModifier() => this.NameModifier != null;
+
+        /// <summary>
+        /// Gets and sets the property SwitchingSetId. Identifies the switching set (alternative
+        /// encodings of the same content) that this output belongs to. Outputs that share an
+        /// ID must conform to the CMAF switching set constraints.
+        /// </summary>
+        public string SwitchingSetId { get; set; }
+
+        /// <summary>
+        /// Checks to see if the SwitchingSetId property is set.
+        /// </summary>
+        internal bool IsSetSwitchingSetId() => this.SwitchingSetId != null;
     }
 }

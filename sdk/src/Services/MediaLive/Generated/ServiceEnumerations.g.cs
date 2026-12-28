@@ -834,6 +834,469 @@ namespace Amazon.MediaLive
     }
 
     /// <summary>
+    /// Constants used for properties of type Ac4BitstreamMode.
+    /// </summary>
+    public class Ac4BitstreamMode : ConstantClass
+    {
+        /// <summary>
+        /// Constant COMPLETE_MAIN for Ac4BitstreamMode
+        /// </summary>
+        public static readonly Ac4BitstreamMode COMPLETE_MAIN = new Ac4BitstreamMode("COMPLETE_MAIN");
+
+        /// <summary>
+        /// Constant EMERGENCY for Ac4BitstreamMode
+        /// </summary>
+        public static readonly Ac4BitstreamMode EMERGENCY = new Ac4BitstreamMode("EMERGENCY");
+
+        /// <summary>
+        /// Constructs a custom Ac4BitstreamMode for a value not among the defined constants.
+        /// </summary>
+        public Ac4BitstreamMode(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static Ac4BitstreamMode FindValue(string value)
+        {
+            return FindValue<Ac4BitstreamMode>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator Ac4BitstreamMode(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type Ac4CenterMixLevel.
+    /// </summary>
+    public class Ac4CenterMixLevel : ConstantClass
+    {
+        /// <summary>
+        /// Constant AUTO for Ac4CenterMixLevel
+        /// </summary>
+        public static readonly Ac4CenterMixLevel AUTO = new Ac4CenterMixLevel("AUTO");
+
+        /// <summary>
+        /// Constant LEVEL_0_0 for Ac4CenterMixLevel
+        /// </summary>
+        public static readonly Ac4CenterMixLevel LEVEL_0_0 = new Ac4CenterMixLevel("LEVEL_0_0");
+
+        /// <summary>
+        /// Constant LEVEL_MINUS_1_5 for Ac4CenterMixLevel
+        /// </summary>
+        public static readonly Ac4CenterMixLevel LEVEL_MINUS_1_5 = new Ac4CenterMixLevel("LEVEL_MINUS_1_5");
+
+        /// <summary>
+        /// Constant LEVEL_MINUS_3_0 for Ac4CenterMixLevel
+        /// </summary>
+        public static readonly Ac4CenterMixLevel LEVEL_MINUS_3_0 = new Ac4CenterMixLevel("LEVEL_MINUS_3_0");
+
+        /// <summary>
+        /// Constant LEVEL_MINUS_4_5 for Ac4CenterMixLevel
+        /// </summary>
+        public static readonly Ac4CenterMixLevel LEVEL_MINUS_4_5 = new Ac4CenterMixLevel("LEVEL_MINUS_4_5");
+
+        /// <summary>
+        /// Constant LEVEL_MINUS_6_0 for Ac4CenterMixLevel
+        /// </summary>
+        public static readonly Ac4CenterMixLevel LEVEL_MINUS_6_0 = new Ac4CenterMixLevel("LEVEL_MINUS_6_0");
+
+        /// <summary>
+        /// Constant LEVEL_PLUS_1_5 for Ac4CenterMixLevel
+        /// </summary>
+        public static readonly Ac4CenterMixLevel LEVEL_PLUS_1_5 = new Ac4CenterMixLevel("LEVEL_PLUS_1_5");
+
+        /// <summary>
+        /// Constant LEVEL_PLUS_3_0 for Ac4CenterMixLevel
+        /// </summary>
+        public static readonly Ac4CenterMixLevel LEVEL_PLUS_3_0 = new Ac4CenterMixLevel("LEVEL_PLUS_3_0");
+
+        /// <summary>
+        /// Constructs a custom Ac4CenterMixLevel for a value not among the defined constants.
+        /// </summary>
+        public Ac4CenterMixLevel(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static Ac4CenterMixLevel FindValue(string value)
+        {
+            return FindValue<Ac4CenterMixLevel>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator Ac4CenterMixLevel(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type Ac4CodingMode.
+    /// </summary>
+    public class Ac4CodingMode : ConstantClass
+    {
+        /// <summary>
+        /// Constant CODING_MODE_2_0 for Ac4CodingMode
+        /// </summary>
+        public static readonly Ac4CodingMode CODING_MODE_2_0 = new Ac4CodingMode("CODING_MODE_2_0");
+
+        /// <summary>
+        /// Constant CODING_MODE_5_1 for Ac4CodingMode
+        /// </summary>
+        public static readonly Ac4CodingMode CODING_MODE_5_1 = new Ac4CodingMode("CODING_MODE_5_1");
+
+        /// <summary>
+        /// Constant CODING_MODE_5_1_4 for Ac4CodingMode
+        /// </summary>
+        public static readonly Ac4CodingMode CODING_MODE_5_1_4 = new Ac4CodingMode("CODING_MODE_5_1_4");
+
+        /// <summary>
+        /// Constructs a custom Ac4CodingMode for a value not among the defined constants.
+        /// </summary>
+        public Ac4CodingMode(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static Ac4CodingMode FindValue(string value)
+        {
+            return FindValue<Ac4CodingMode>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator Ac4CodingMode(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type Ac4DrcProfile.
+    /// </summary>
+    public class Ac4DrcProfile : ConstantClass
+    {
+        /// <summary>
+        /// Constant AUTO for Ac4DrcProfile
+        /// </summary>
+        public static readonly Ac4DrcProfile AUTO = new Ac4DrcProfile("AUTO");
+
+        /// <summary>
+        /// Constant FILM_LIGHT for Ac4DrcProfile
+        /// </summary>
+        public static readonly Ac4DrcProfile FILM_LIGHT = new Ac4DrcProfile("FILM_LIGHT");
+
+        /// <summary>
+        /// Constant FILM_STANDARD for Ac4DrcProfile
+        /// </summary>
+        public static readonly Ac4DrcProfile FILM_STANDARD = new Ac4DrcProfile("FILM_STANDARD");
+
+        /// <summary>
+        /// Constant MUSIC_LIGHT for Ac4DrcProfile
+        /// </summary>
+        public static readonly Ac4DrcProfile MUSIC_LIGHT = new Ac4DrcProfile("MUSIC_LIGHT");
+
+        /// <summary>
+        /// Constant MUSIC_STANDARD for Ac4DrcProfile
+        /// </summary>
+        public static readonly Ac4DrcProfile MUSIC_STANDARD = new Ac4DrcProfile("MUSIC_STANDARD");
+
+        /// <summary>
+        /// Constant NONE for Ac4DrcProfile
+        /// </summary>
+        public static readonly Ac4DrcProfile NONE = new Ac4DrcProfile("NONE");
+
+        /// <summary>
+        /// Constant SPEECH for Ac4DrcProfile
+        /// </summary>
+        public static readonly Ac4DrcProfile SPEECH = new Ac4DrcProfile("SPEECH");
+
+        /// <summary>
+        /// Constructs a custom Ac4DrcProfile for a value not among the defined constants.
+        /// </summary>
+        public Ac4DrcProfile(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static Ac4DrcProfile FindValue(string value)
+        {
+            return FindValue<Ac4DrcProfile>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator Ac4DrcProfile(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type Ac4HeightDownmixGain.
+    /// </summary>
+    public class Ac4HeightDownmixGain : ConstantClass
+    {
+        /// <summary>
+        /// Constant AUTO for Ac4HeightDownmixGain
+        /// </summary>
+        public static readonly Ac4HeightDownmixGain AUTO = new Ac4HeightDownmixGain("AUTO");
+
+        /// <summary>
+        /// Constant GAIN_0_0 for Ac4HeightDownmixGain
+        /// </summary>
+        public static readonly Ac4HeightDownmixGain GAIN_0_0 = new Ac4HeightDownmixGain("GAIN_0_0");
+
+        /// <summary>
+        /// Constant GAIN_MINUS_12_0 for Ac4HeightDownmixGain
+        /// </summary>
+        public static readonly Ac4HeightDownmixGain GAIN_MINUS_12_0 = new Ac4HeightDownmixGain("GAIN_MINUS_12_0");
+
+        /// <summary>
+        /// Constant GAIN_MINUS_1_5 for Ac4HeightDownmixGain
+        /// </summary>
+        public static readonly Ac4HeightDownmixGain GAIN_MINUS_1_5 = new Ac4HeightDownmixGain("GAIN_MINUS_1_5");
+
+        /// <summary>
+        /// Constant GAIN_MINUS_3_0 for Ac4HeightDownmixGain
+        /// </summary>
+        public static readonly Ac4HeightDownmixGain GAIN_MINUS_3_0 = new Ac4HeightDownmixGain("GAIN_MINUS_3_0");
+
+        /// <summary>
+        /// Constant GAIN_MINUS_4_5 for Ac4HeightDownmixGain
+        /// </summary>
+        public static readonly Ac4HeightDownmixGain GAIN_MINUS_4_5 = new Ac4HeightDownmixGain("GAIN_MINUS_4_5");
+
+        /// <summary>
+        /// Constant GAIN_MINUS_6_0 for Ac4HeightDownmixGain
+        /// </summary>
+        public static readonly Ac4HeightDownmixGain GAIN_MINUS_6_0 = new Ac4HeightDownmixGain("GAIN_MINUS_6_0");
+
+        /// <summary>
+        /// Constant GAIN_MINUS_9_0 for Ac4HeightDownmixGain
+        /// </summary>
+        public static readonly Ac4HeightDownmixGain GAIN_MINUS_9_0 = new Ac4HeightDownmixGain("GAIN_MINUS_9_0");
+
+        /// <summary>
+        /// Constant GAIN_MINUS_INF for Ac4HeightDownmixGain
+        /// </summary>
+        public static readonly Ac4HeightDownmixGain GAIN_MINUS_INF = new Ac4HeightDownmixGain("GAIN_MINUS_INF");
+
+        /// <summary>
+        /// Constructs a custom Ac4HeightDownmixGain for a value not among the defined constants.
+        /// </summary>
+        public Ac4HeightDownmixGain(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static Ac4HeightDownmixGain FindValue(string value)
+        {
+            return FindValue<Ac4HeightDownmixGain>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator Ac4HeightDownmixGain(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type Ac4HeightDownmixTarget.
+    /// </summary>
+    public class Ac4HeightDownmixTarget : ConstantClass
+    {
+        /// <summary>
+        /// Constant AUTO for Ac4HeightDownmixTarget
+        /// </summary>
+        public static readonly Ac4HeightDownmixTarget AUTO = new Ac4HeightDownmixTarget("AUTO");
+
+        /// <summary>
+        /// Constant FRONT for Ac4HeightDownmixTarget
+        /// </summary>
+        public static readonly Ac4HeightDownmixTarget FRONT = new Ac4HeightDownmixTarget("FRONT");
+
+        /// <summary>
+        /// Constant FRONT_AND_SURROUND for Ac4HeightDownmixTarget
+        /// </summary>
+        public static readonly Ac4HeightDownmixTarget FRONT_AND_SURROUND = new Ac4HeightDownmixTarget("FRONT_AND_SURROUND");
+
+        /// <summary>
+        /// Constant SURROUND for Ac4HeightDownmixTarget
+        /// </summary>
+        public static readonly Ac4HeightDownmixTarget SURROUND = new Ac4HeightDownmixTarget("SURROUND");
+
+        /// <summary>
+        /// Constructs a custom Ac4HeightDownmixTarget for a value not among the defined constants.
+        /// </summary>
+        public Ac4HeightDownmixTarget(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static Ac4HeightDownmixTarget FindValue(string value)
+        {
+            return FindValue<Ac4HeightDownmixTarget>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator Ac4HeightDownmixTarget(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type Ac4StereoDownmix.
+    /// </summary>
+    public class Ac4StereoDownmix : ConstantClass
+    {
+        /// <summary>
+        /// Constant AUTO for Ac4StereoDownmix
+        /// </summary>
+        public static readonly Ac4StereoDownmix AUTO = new Ac4StereoDownmix("AUTO");
+
+        /// <summary>
+        /// Constant LO_RO for Ac4StereoDownmix
+        /// </summary>
+        public static readonly Ac4StereoDownmix LO_RO = new Ac4StereoDownmix("LO_RO");
+
+        /// <summary>
+        /// Constant LT_RT for Ac4StereoDownmix
+        /// </summary>
+        public static readonly Ac4StereoDownmix LT_RT = new Ac4StereoDownmix("LT_RT");
+
+        /// <summary>
+        /// Constructs a custom Ac4StereoDownmix for a value not among the defined constants.
+        /// </summary>
+        public Ac4StereoDownmix(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static Ac4StereoDownmix FindValue(string value)
+        {
+            return FindValue<Ac4StereoDownmix>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator Ac4StereoDownmix(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type Ac4SurroundMixLevel.
+    /// </summary>
+    public class Ac4SurroundMixLevel : ConstantClass
+    {
+        /// <summary>
+        /// Constant AUTO for Ac4SurroundMixLevel
+        /// </summary>
+        public static readonly Ac4SurroundMixLevel AUTO = new Ac4SurroundMixLevel("AUTO");
+
+        /// <summary>
+        /// Constant LEVEL_0_0 for Ac4SurroundMixLevel
+        /// </summary>
+        public static readonly Ac4SurroundMixLevel LEVEL_0_0 = new Ac4SurroundMixLevel("LEVEL_0_0");
+
+        /// <summary>
+        /// Constant LEVEL_MINUS_1_5 for Ac4SurroundMixLevel
+        /// </summary>
+        public static readonly Ac4SurroundMixLevel LEVEL_MINUS_1_5 = new Ac4SurroundMixLevel("LEVEL_MINUS_1_5");
+
+        /// <summary>
+        /// Constant LEVEL_MINUS_3_0 for Ac4SurroundMixLevel
+        /// </summary>
+        public static readonly Ac4SurroundMixLevel LEVEL_MINUS_3_0 = new Ac4SurroundMixLevel("LEVEL_MINUS_3_0");
+
+        /// <summary>
+        /// Constant LEVEL_MINUS_4_5 for Ac4SurroundMixLevel
+        /// </summary>
+        public static readonly Ac4SurroundMixLevel LEVEL_MINUS_4_5 = new Ac4SurroundMixLevel("LEVEL_MINUS_4_5");
+
+        /// <summary>
+        /// Constant LEVEL_MINUS_6_0 for Ac4SurroundMixLevel
+        /// </summary>
+        public static readonly Ac4SurroundMixLevel LEVEL_MINUS_6_0 = new Ac4SurroundMixLevel("LEVEL_MINUS_6_0");
+
+        /// <summary>
+        /// Constant LEVEL_MINUS_INF for Ac4SurroundMixLevel
+        /// </summary>
+        public static readonly Ac4SurroundMixLevel LEVEL_MINUS_INF = new Ac4SurroundMixLevel("LEVEL_MINUS_INF");
+
+        /// <summary>
+        /// Constructs a custom Ac4SurroundMixLevel for a value not among the defined constants.
+        /// </summary>
+        public Ac4SurroundMixLevel(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static Ac4SurroundMixLevel FindValue(string value)
+        {
+            return FindValue<Ac4SurroundMixLevel>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator Ac4SurroundMixLevel(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
     /// Constants used for properties of type AcceptHeader.
     /// </summary>
     public class AcceptHeader : ConstantClass
