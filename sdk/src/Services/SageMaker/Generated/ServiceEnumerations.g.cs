@@ -20813,6 +20813,26 @@ namespace Amazon.SageMaker
         public static readonly ProductionVariantInstanceType MlT2Xlarge = new ProductionVariantInstanceType("ml.t2.xlarge");
 
         /// <summary>
+        /// Constant MlT32xlarge for ProductionVariantInstanceType
+        /// </summary>
+        public static readonly ProductionVariantInstanceType MlT32xlarge = new ProductionVariantInstanceType("ml.t3.2xlarge");
+
+        /// <summary>
+        /// Constant MlT3Large for ProductionVariantInstanceType
+        /// </summary>
+        public static readonly ProductionVariantInstanceType MlT3Large = new ProductionVariantInstanceType("ml.t3.large");
+
+        /// <summary>
+        /// Constant MlT3Medium for ProductionVariantInstanceType
+        /// </summary>
+        public static readonly ProductionVariantInstanceType MlT3Medium = new ProductionVariantInstanceType("ml.t3.medium");
+
+        /// <summary>
+        /// Constant MlT3Xlarge for ProductionVariantInstanceType
+        /// </summary>
+        public static readonly ProductionVariantInstanceType MlT3Xlarge = new ProductionVariantInstanceType("ml.t3.xlarge");
+
+        /// <summary>
         /// Constant MlTrn12xlarge for ProductionVariantInstanceType
         /// </summary>
         public static readonly ProductionVariantInstanceType MlTrn12xlarge = new ProductionVariantInstanceType("ml.trn1.2xlarge");
