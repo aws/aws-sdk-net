@@ -1,3 +1,5 @@
+using Amazon.Runtime;
+using Amazon.Runtime.Internal.Util;
 using Amazon.S3.Model;
 using Amazon.S3.Transfer.Internal;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
@@ -496,6 +498,23 @@ namespace AWSSDK.UnitTests
             finally
             {
                 dataSource.Dispose();
+            }
+        }
+
+        [TestMethod]
+        public async Task ReadAsync_ChecksumMismatch_ThrowsWhenExpectedBytesReached()
+        {
+            var data = MultipartDownloadTestHelpers.GenerateTestData(512, 0);
+            var wrongChecksum = new byte[4];
+            var response = new GetObjectResponse
+            {
+                ContentLength = data.Length,
+                ResponseStream = new HashStream<HashingWrapperCRC32>(new MemoryStream(data), wrongChecksum, data.Length)
+            };
+
+            using (var dataSource = new StreamingDataSource(1, response))
+            {
+                await Assert.ThrowsExactlyAsync<AmazonClientException>(() => dataSource.ReadAsync(new byte[data.Length], 0, data.Length, CancellationToken.None));
             }
         }
 
