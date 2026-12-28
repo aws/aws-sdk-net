@@ -60,6 +60,13 @@ namespace Amazon.Connect.Model.Internal.MarshallTransformations
                     continue;
                 }
 
+                if (context.TestExpression("AgentContactHandlingConfig", targetDepth, ref reader))
+                {
+                    var unmarshaller = AgentContactHandlingConfigUnmarshaller.Instance;
+                    unmarshalledObject.AgentContactHandlingConfig = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
                 if (context.TestExpression("AgentInfo", targetDepth, ref reader))
                 {
                     var unmarshaller = AgentInfoUnmarshaller.Instance;

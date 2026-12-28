@@ -185,6 +185,93 @@ namespace Amazon.Connect
     }
 
     /// <summary>
+    /// Constants used for properties of type AfterContactWorkHandling.
+    /// </summary>
+    public class AfterContactWorkHandling : ConstantClass
+    {
+        /// <summary>
+        /// Constant DISABLED for AfterContactWorkHandling
+        /// </summary>
+        public static readonly AfterContactWorkHandling DISABLED = new AfterContactWorkHandling("DISABLED");
+
+        /// <summary>
+        /// Constant ENABLED for AfterContactWorkHandling
+        /// </summary>
+        public static readonly AfterContactWorkHandling ENABLED = new AfterContactWorkHandling("ENABLED");
+
+        /// <summary>
+        /// Constructs a custom AfterContactWorkHandling for a value not among the defined constants.
+        /// </summary>
+        public AfterContactWorkHandling(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static AfterContactWorkHandling FindValue(string value)
+        {
+            return FindValue<AfterContactWorkHandling>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator AfterContactWorkHandling(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type AfterContactWorkMode.
+    /// </summary>
+    public class AfterContactWorkMode : ConstantClass
+    {
+        /// <summary>
+        /// Constant OFF for AfterContactWorkMode
+        /// </summary>
+        public static readonly AfterContactWorkMode OFF = new AfterContactWorkMode("OFF");
+
+        /// <summary>
+        /// Constant ON for AfterContactWorkMode
+        /// </summary>
+        public static readonly AfterContactWorkMode ON = new AfterContactWorkMode("ON");
+
+        /// <summary>
+        /// Constant ON_DEMAND for AfterContactWorkMode
+        /// </summary>
+        public static readonly AfterContactWorkMode ON_DEMAND = new AfterContactWorkMode("ON_DEMAND");
+
+        /// <summary>
+        /// Constructs a custom AfterContactWorkMode for a value not among the defined constants.
+        /// </summary>
+        public AfterContactWorkMode(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static AfterContactWorkMode FindValue(string value)
+        {
+            return FindValue<AfterContactWorkMode>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator AfterContactWorkMode(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
     /// Constants used for properties of type AgentAvailabilityTimer.
     /// </summary>
     public class AgentAvailabilityTimer : ConstantClass

@@ -48,6 +48,25 @@ namespace Amazon.Connect.Model
         internal bool IsSetAdditionalEmailRecipients() => this.AdditionalEmailRecipients != null;
 
         /// <summary>
+        /// Gets and sets the property AgentContactHandlingConfig. 
+        /// <para>
+        /// Information about how after contact work (ACW) is handled for the contact. This value
+        /// is present only when it was set for the contact.
+        /// </para>
+        ///  
+        /// <para>
+        /// This value reports the setting that was requested for the contact. It does not report
+        /// whether the agent entered ACW.
+        /// </para>
+        /// </summary>
+        public AgentContactHandlingConfig AgentContactHandlingConfig { get; set; }
+
+        /// <summary>
+        /// Checks to see if the AgentContactHandlingConfig property is set.
+        /// </summary>
+        internal bool IsSetAgentContactHandlingConfig() => this.AgentContactHandlingConfig != null;
+
+        /// <summary>
         /// Gets and sets the property AgentInfo. 
         /// <para>
         /// This field contains information about the agent who connected to the contact or, for

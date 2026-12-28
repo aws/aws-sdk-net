@@ -54,6 +54,37 @@ namespace Amazon.Connect.Model
         internal bool IsSetAdditionalRecipients() => this.AdditionalRecipients != null;
 
         /// <summary>
+        /// Gets and sets the property AgentContactHandlingConfig. 
+        /// <para>
+        /// Information about how after contact work (ACW) is handled for the contact. Use this
+        /// parameter to enable or disable ACW for a contact that the agent is handling.
+        /// </para>
+        ///  
+        /// <para>
+        /// The ACW mode of the agent must be <c>ON_DEMAND</c> for the channel of the contact.
+        /// This parameter cannot be updated for external audio contacts.
+        /// </para>
+        ///  
+        /// <para>
+        /// When you include this parameter, you cannot include <c>Name</c>, <c>Description</c>,
+        /// <c>References</c>, or <c>SegmentAttributes</c> in the same request.
+        /// </para>
+        ///  
+        /// <para>
+        /// Only the Connect Customer agent workspace and Contact Control Panel (CCP) can set
+        /// this parameter. They call <c>UpdateContact</c> through the Connect Customer service-linked
+        /// role. If you include this parameter in a request made with other credentials, the
+        /// request fails with <c>InvalidRequestException</c>.
+        /// </para>
+        /// </summary>
+        public AgentContactHandlingConfig AgentContactHandlingConfig { get; set; }
+
+        /// <summary>
+        /// Checks to see if the AgentContactHandlingConfig property is set.
+        /// </summary>
+        internal bool IsSetAgentContactHandlingConfig() => this.AgentContactHandlingConfig != null;
+
+        /// <summary>
         /// Gets and sets the property ContactId. 
         /// <para>
         /// The identifier of the contact. This is the identifier of the contact associated with

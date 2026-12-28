@@ -45,6 +45,12 @@ namespace Amazon.Connect.Model.Internal.MarshallTransformations
         {
             if (requestObject == null) return;
 
+            if (requestObject.IsSetAfterContactWorkMode())
+            {
+                context.Writer.WritePropertyName("AfterContactWorkMode");
+                context.Writer.WriteStringValue(requestObject.AfterContactWorkMode);
+            }
+
             if (requestObject.IsSetAfterContactWorkTimeLimit())
             {
                 context.Writer.WritePropertyName("AfterContactWorkTimeLimit");

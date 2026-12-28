@@ -30,10 +30,45 @@ using Amazon.Runtime.Internal;
 namespace Amazon.Connect.Model
 {
     /// <summary>
-    /// Configuration settings for after contact work (ACW) timeout.
+    /// Configuration settings for after contact work (ACW). These settings specify whether
+    /// ACW begins when a contact ends, and how long it lasts.
     /// </summary>
     public partial class AfterContactWorkConfig
     {
+        /// <summary>
+        /// Gets and sets the property AfterContactWorkMode. 
+        /// <para>
+        /// Specifies how after contact work (ACW) begins when a contact ends.
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        ///  <c>ON</c> – ACW starts automatically when the contact ends. ACW ends when the agent
+        /// closes the contact. If <c>AfterContactWorkTimeLimit</c> is greater than 0, ACW also
+        /// ends when that limit elapses.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>OFF</c> – ACW does not start. The agent becomes available for the next contact
+        /// when the contact ends, and <c>AfterContactWorkTimeLimit</c> is not applied.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>ON_DEMAND</c> – ACW does not start automatically. The agent becomes available
+        /// for the next contact, but can request ACW for the contact that ended. <c>AfterContactWorkTimeLimit</c>
+        /// applies to ACW that the agent requests.
+        /// </para>
+        ///  </li> </ul> 
+        /// <para>
+        /// If you don't specify a mode, the default is <c>ON</c>.
+        /// </para>
+        /// </summary>
+        public AfterContactWorkMode AfterContactWorkMode { get; set; }
+
+        /// <summary>
+        /// Checks to see if the AfterContactWorkMode property is set.
+        /// </summary>
+        internal bool IsSetAfterContactWorkMode() => this.AfterContactWorkMode != null;
+
         /// <summary>
         /// Gets and sets the property AfterContactWorkTimeLimit. 
         /// <para>
@@ -42,6 +77,52 @@ namespace Amazon.Connect.Model
         /// is 5,400 seconds (90 minutes); higher values end ACW after 90 minutes. For all channels,
         /// including chat, you can enter 0 for an indefinite amount of time, meaning agents must
         /// manually choose to end ACW.
+        /// </para>
+        ///  
+        /// <para>
+        /// This value applies when <c>AfterContactWorkMode</c> is <c>ON</c>, and to ACW that
+        /// the agent requests when the mode is <c>ON_DEMAND</c>. It is not applied when the mode
+        /// is <c>OFF</c>.
+        /// </para>
+        ///  
+        /// <para>
+        /// This parameter is optional. If you omit it in an <c>UpdateUserConfig</c> request,
+        /// the stored value is unchanged. If you omit it in a <c>CreateUser</c> request, it is
+        /// set to 0.
+        /// </para>
+        ///  <note> 
+        /// <para>
+        /// Newer Amazon Web Services SDK for Go v2, Rust, and Kotlin versions model this parameter
+        /// as optional. Upgrading to one of these versions can cause compile errors in existing
+        /// code.
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        /// Amazon Web Services SDK for Go v2 – The field type changes from <c>int32</c> to <c>*int32</c>.
+        /// Set it with <c>aws.Int32(n)</c> and read it with <c>aws.ToInt32</c>.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// Amazon Web Services SDK for Rust – The accessor returns <c>Option&lt;i32&gt;</c> instead
+        /// of <c>i32</c>. Builder calls are unchanged. Handle the returned value, for example
+        /// with <c>unwrap_or(0)</c>.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// Amazon Web Services SDK for Kotlin – The property type changes from <c>Int</c> to
+        /// <c>Int?</c>. Assignments are unchanged. Handle the returned value, for example with
+        /// <c>?: 0</c>.
+        /// </para>
+        ///  </li> </ul> 
+        /// <para>
+        /// The Amazon Web Services SDKs for Java, Python, JavaScript, and .NET, and the Amazon
+        /// Web Services CLI, are not affected.
+        /// </para>
+        ///  </note> 
+        /// <para>
+        /// We recommend that you set <c>AfterContactWorkTimeLimit</c> explicitly when you want
+        /// a specific value, including 0 for indefinite ACW time. Treat a missing value in a
+        /// response as not set.
         /// </para>
         /// </summary>
         [AWSProperty(Min = 0)]

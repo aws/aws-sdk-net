@@ -90,6 +90,16 @@ namespace Amazon.Connect.Model.Internal.MarshallTransformations
 
                 context.Writer.WriteEndObject();
             }
+            if (publicRequest.IsSetAgentContactHandlingConfig())
+            {
+                context.Writer.WritePropertyName("AgentContactHandlingConfig");
+                context.Writer.WriteStartObject();
+
+                var marshaller = AgentContactHandlingConfigMarshaller.Instance;
+                marshaller.Marshall(publicRequest.AgentContactHandlingConfig, context);
+
+                context.Writer.WriteEndObject();
+            }
             if (publicRequest.IsSetCustomerEndpoint())
             {
                 context.Writer.WritePropertyName("CustomerEndpoint");
