@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Published by ColdStart.ps1 with -p:Service=STS|S3|EC2, plus -p:PublishReadyToRun=true or -p:PublishAot=true. -->
+  <PropertyGroup>
+    <TargetFramework>$(SdkPerformanceTargets)</TargetFramework>
+    <GenerateRuntimeConfigurationFiles>true</GenerateRuntimeConfigurationFiles>
+    <AWSProjectType>Lambda</AWSProjectType>
+    <DefineConstants>$(DefineConstants);$(Service)</DefineConstants>
+  </PropertyGroup>
+
+  <!-- A NativeAOT function is a custom runtime: an executable named bootstrap that runs its own event loop. -->
+  <PropertyGroup Condition="'$(PublishAot)' == 'true'">
+    <OutputType>Exe</OutputType>
+    <AssemblyName>bootstrap</AssemblyName>
+    <StripSymbols>true</StripSymbols>
+    <DefineConstants>$(DefineConstants);NATIVEAOT</DefineConstants>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Amazon.Lambda.Core" Version="2.*" />
+    <PackageReference Include="Amazon.Lambda.Serialization.SystemTextJson" Version="2.*" />
+    <PackageReference Include="Amazon.Lambda.RuntimeSupport" Version="1.*" Condition="'$(PublishAot)' == 'true'" />
+    <PackageReference Include="AWSSDK.SecurityToken" Version="4.*" Condition="'$(Service)' == 'STS'" />
+    <PackageReference Include="AWSSDK.S3" Version="4.*" Condition="'$(Service)' == 'S3'" />
+    <PackageReference Include="AWSSDK.EC2" Version="4.*" Condition="'$(Service)' == 'EC2'" />
+  </ItemGroup>
+
+</Project>
