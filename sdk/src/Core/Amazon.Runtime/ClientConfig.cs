@@ -25,6 +25,7 @@ using Amazon.Runtime.Internal;
 using Amazon.Runtime.Internal.Util;
 using Amazon.Runtime.CredentialManagement;
 using Amazon.Runtime.Internal.Settings;
+using Amazon.Runtime.Internal.UserAgent;
 using Amazon.Runtime.Telemetry;
 using Amazon.Runtime.Credentials.Internal;
 using Amazon.Runtime.Identity;
@@ -70,6 +71,8 @@ namespace Amazon.Runtime
         private List<string> authSchemePreference = null;
         private List<string> sigV4aSigningRegionSet = null;
         private string clientAppId = null;
+        private ClientUserAgent syncUserAgent;
+        private ClientUserAgent asyncUserAgent;
         private SigningAlgorithm signatureMethod = SigningAlgorithm.HmacSHA256;
         private bool logResponse = false;
         private int bufferSize = AWSSDKUtils.DefaultBufferSize;
@@ -1081,6 +1084,24 @@ namespace Amazon.Runtime
                 ValidateClientAppId(value);
                 this.clientAppId = value;
             }
+        }
+
+        /// <summary>
+        /// Returns the User-Agent components that depend only on client settings, rebuilding them if a setting changed.
+        /// </summary>
+        internal string GetUserAgentComponents(bool isAsync)
+        {
+            var cached = isAsync ? Volatile.Read(ref asyncUserAgent) : Volatile.Read(ref syncUserAgent);
+            if (cached == null || !cached.IsCurrent(this))
+            {
+                cached = new ClientUserAgent(this, isAsync);
+                if (isAsync)
+                    Volatile.Write(ref asyncUserAgent, cached);
+                else
+                    Volatile.Write(ref syncUserAgent, cached);
+            }
+
+            return cached.Components;
         }
 
         private static void ValidateClientAppId(string clientAppId)

@@ -13,8 +13,10 @@
  * permissions and limitations under the License.
  */
 
-using System.Text;
+using System;
 using System.Collections.Generic;
+using System.Text;
+using Amazon.Util.Internal;
 
 namespace Amazon.Runtime.Internal.UserAgent
 {
@@ -25,14 +27,14 @@ namespace Amazon.Runtime.Internal.UserAgent
     /// </summary>
     public class UserAgentDetails
     {
-        private const int MaxSizeBytes = 1024; // 1 KB size limit
-        private readonly HashSet<string> _trackedFeatureIds = new HashSet<string>();
-        private readonly HashSet<string> _userAgentCustomComponents = new HashSet<string>();
+        private const int MaxFeatureListBytes = 1024; // 1 KB limit on the comma-separated feature IDs, excluding "m/"
+        private CompactStringSet _trackedFeatureIds;
+        private CompactStringSet _userAgentCustomComponents;
 
         /// <summary>
         /// Gets the list of tracked feature IDs.
         /// </summary>
-        public IEnumerable<string> TrackedFeatureIds => _trackedFeatureIds;
+        public IEnumerable<string> TrackedFeatureIds => _trackedFeatureIds.ToEnumerable();
 
         /// <summary>
         /// Adds a component to the user-agent string. 
@@ -62,7 +64,7 @@ namespace Amazon.Runtime.Internal.UserAgent
         /// </summary>
         public string GetCustomUserAgentComponents()
         {
-            return string.Join(" ", _userAgentCustomComponents);
+            return _userAgentCustomComponents.Join(" ");
         }
 
         /// <summary>
@@ -71,12 +73,9 @@ namespace Amazon.Runtime.Internal.UserAgent
         /// <returns>The final user-agent string including metrics data.</returns>
         public string GenerateUserAgentWithMetrics()
         {
-            var customComponents = string.Join(" ", _userAgentCustomComponents);
-            if (_trackedFeatureIds.Count == 0)
-            {
-                return customComponents;
-            }
-            return string.Concat(customComponents, " ", GenerateMetricsUserAgent());
+            var customComponents = _userAgentCustomComponents.Join(" ");
+            var metrics = GenerateMetricsUserAgent();
+            return metrics.Length == 0 ? customComponents : string.Concat(customComponents, " ", metrics);
         }
 
         /// <summary>
@@ -85,11 +84,10 @@ namespace Amazon.Runtime.Internal.UserAgent
         /// </summary>
         internal GeneratedUserAgent CreateGeneratedUserAgent()
         {
-            var components = new string[_userAgentCustomComponents.Count];
-            _userAgentCustomComponents.CopyTo(components);
-            var featureIds = new string[_trackedFeatureIds.Count];
-            _trackedFeatureIds.CopyTo(featureIds);
-            return new GeneratedUserAgent(components, featureIds, GenerateUserAgentWithMetrics());
+            return new GeneratedUserAgent(
+                _userAgentCustomComponents.ToArray(),
+                _trackedFeatureIds.ToArray(),
+                GenerateUserAgentWithMetrics());
         }
 
         /// <summary>
@@ -99,78 +97,161 @@ namespace Amazon.Runtime.Internal.UserAgent
         internal bool Matches(GeneratedUserAgent cached)
         {
             return cached != null &&
-                SequenceEqual(_userAgentCustomComponents, cached.Components) &&
-                SequenceEqual(_trackedFeatureIds, cached.FeatureIds);
-        }
-
-        private static bool SequenceEqual(HashSet<string> set, string[] values)
-        {
-            if (set.Count != values.Length)
-                return false;
-
-            int i = 0;
-            foreach (var item in set)
-            {
-                if (!string.Equals(item, values[i++], System.StringComparison.Ordinal))
-                    return false;
-            }
-            return true;
+                _userAgentCustomComponents.SequenceEqual(cached.Components) &&
+                _trackedFeatureIds.SequenceEqual(cached.FeatureIds);
         }
 
         /// <summary>
-        /// Copies the custom components and tracked features of <paramref name="source"/> into this instance.
-        /// Equivalent to <c>AddUserAgentComponent(source.GetCustomUserAgentComponents())</c> followed by
-        /// <c>AddFeature</c> for each of <c>source.TrackedFeatureIds</c>.
+        /// Copies the custom components and tracked features of <paramref name="source"/> into this instance,
+        /// skipping those it already has.
         /// </summary>
         internal void MergeFrom(UserAgentDetails source)
         {
-            if (source._userAgentCustomComponents.Count > 0)
+            if (source == null)
+                return;
+
+            int componentCount = source._userAgentCustomComponents.Count;
+            for (int i = 0; i < componentCount; i++)
             {
-                AddUserAgentComponent(source.GetCustomUserAgentComponents());
+                _userAgentCustomComponents.Add(source._userAgentCustomComponents[i]);
             }
-            foreach (var featureId in source._trackedFeatureIds)
+
+            int featureCount = source._trackedFeatureIds.Count;
+            for (int i = 0; i < featureCount; i++)
             {
-                _trackedFeatureIds.Add(featureId);
+                _trackedFeatureIds.Add(source._trackedFeatureIds[i]);
             }
         }
 
         /// <summary>
-        /// Generates the User-Agent metrics string.
-        /// Ensures the final string does not exceed 1024 bytes.
+        /// Generates the User-Agent metrics section: "m/" followed by the comma-separated feature IDs.
+        /// The list, excluding the "m/" prefix, is cut after the last whole ID that fits in <see cref="MaxFeatureListBytes"/>.
         /// </summary>
-        /// <returns>The formatted User-Agent metrics string.</returns>
+        /// <returns>The metrics section, or an empty string if there are no feature IDs or the first one doesn't fit.</returns>
         private string GenerateMetricsUserAgent()
         {
-            if (_trackedFeatureIds.Count == 0)
+            var metrics = new StringBuilder("m/");
+            int listBytes = 0;
+            int featureCount = _trackedFeatureIds.Count;
+            for (int i = 0; i < featureCount; i++)
             {
-                return string.Empty;
-            }
-            var metricsString = "m/" + string.Join(",", _trackedFeatureIds);
-            metricsString = TruncateToSize(metricsString);
+                var featureId = _trackedFeatureIds[i];
+                var separatorBytes = i == 0 ? 0 : 1;
+                listBytes += separatorBytes + Encoding.UTF8.GetByteCount(featureId);
+                if (listBytes > MaxFeatureListBytes)
+                {
+                    if (i == 0)
+                        return string.Empty;
+                    break;
+                }
 
-            return metricsString;
+                if (i > 0)
+                    metrics.Append(',');
+                metrics.Append(featureId);
+            }
+
+            return featureCount == 0 ? string.Empty : metrics.ToString();
         }
 
         /// <summary>
-        /// Truncates a comma-separated string to ensure it fits within a given byte limit.
+        /// Insertion-ordered string set storing up to 4 items inline without heap allocations,
+        /// spilling to a list for larger sets. Typical AWS requests track 2-4 components and 2-4 feature IDs.
         /// </summary>
-        /// <param name="input">The input string.</param>
-        /// <returns>A truncated version of the string within the byte limit.</returns>
-        private static string TruncateToSize(string input)
+        private struct CompactStringSet
         {
-            if (Encoding.UTF8.GetByteCount(input) <= MaxSizeBytes)
+            private string _item0;
+            private string _item1;
+            private string _item2;
+            private string _item3;
+            private List<string> _overflow;
+            private int _count;
+
+            public int Count => _count;
+
+            public string this[int index] => index switch
             {
-                return input;
+                0 => _item0,
+                1 => _item1,
+                2 => _item2,
+                3 => _item3,
+                _ => _overflow[index - 4]
+            };
+
+            public void Add(string value)
+            {
+                for (int i = 0; i < _count; i++)
+                {
+                    if (string.Equals(this[i], value, StringComparison.Ordinal))
+                        return;
+                }
+
+                switch (_count)
+                {
+                    case 0: _item0 = value; break;
+                    case 1: _item1 = value; break;
+                    case 2: _item2 = value; break;
+                    case 3: _item3 = value; break;
+                    default:
+                        _overflow ??= new List<string>(4);
+                        _overflow.Add(value);
+                        break;
+                }
+                _count++;
             }
 
-            byte[] bytes = Encoding.UTF8.GetBytes(input);
-            var cutOffIndex = MaxSizeBytes;
-            while (cutOffIndex > 0 && bytes[cutOffIndex - 1] != ',')
+            public bool SequenceEqual(string[] values)
             {
-                cutOffIndex--;
+                if (_count != values.Length)
+                    return false;
+
+                for (int i = 0; i < _count; i++)
+                {
+                    if (!string.Equals(this[i], values[i], StringComparison.Ordinal))
+                        return false;
+                }
+                return true;
             }
 
-            return Encoding.UTF8.GetString(bytes, 0, cutOffIndex - 1); // Remove last comma
+            public string[] ToArray()
+            {
+                if (_count == 0)
+                    return Array.Empty<string>();
+
+                var result = new string[_count];
+                for (int i = 0; i < _count; i++)
+                {
+                    result[i] = this[i];
+                }
+                return result;
+            }
+
+            public IEnumerable<string> ToEnumerable()
+            {
+                if (_count == 0)
+                    return Array.Empty<string>();
+
+                return ToArray();
+            }
+
+            public string Join(string separator)
+            {
+                switch (_count)
+                {
+                    case 0: return string.Empty;
+                    case 1: return _item0;
+                    case 2: return string.Concat(_item0, separator, _item1);
+                    case 3: return string.Concat(_item0, separator, _item1, separator, _item2);
+                    default:
+                        var sb = new StringBuilder();
+                        sb.Append(_item0);
+                        for (int i = 1; i < _count; i++)
+                        {
+                            sb.Append(separator);
+                            sb.Append(this[i]);
+                        }
+                        return sb.ToString();
+                }
+            }
         }
     }
 
@@ -189,5 +270,45 @@ namespace Amazon.Runtime.Internal.UserAgent
         internal string[] Components { get; }
         internal string[] FeatureIds { get; }
         internal string Value { get; }
+    }
+
+    /// <summary>
+    /// The User-Agent components that depend only on client settings, together with the settings they were built from.
+    /// </summary>
+    internal sealed class ClientUserAgent
+    {
+        private readonly string _userAgent;
+        private readonly string _clientAppId;
+        private readonly bool _initializeCollections;
+
+        internal ClientUserAgent(IClientConfig config, bool isAsync)
+        {
+            _userAgent = config.UserAgent;
+            _clientAppId = config.ClientAppId;
+            _initializeCollections = AWSConfigs.InitializeCollections;
+
+            var details = new UserAgentDetails();
+            details.AddUserAgentComponent(InternalSDKUtils.ReplaceInvalidUserAgentCharacters(_userAgent));
+            if (!string.IsNullOrEmpty(_clientAppId))
+                details.AddUserAgentComponent($"app/{InternalSDKUtils.ReplaceInvalidUserAgentCharacters(_clientAppId)}");
+            details.AddUserAgentComponent(isAsync ? "md/ClientAsync" : "md/ClientSync");
+            details.AddUserAgentComponent(_initializeCollections ? "cfg/init-coll#1" : "cfg/init-coll#0");
+            Components = details.GetCustomUserAgentComponents();
+        }
+
+        /// <summary>
+        /// The space-separated components.
+        /// </summary>
+        internal string Components { get; }
+
+        /// <summary>
+        /// Returns true if <paramref name="config"/> still has the settings the components were built from.
+        /// </summary>
+        internal bool IsCurrent(IClientConfig config)
+        {
+            return string.Equals(_userAgent, config.UserAgent, StringComparison.Ordinal) &&
+                string.Equals(_clientAppId, config.ClientAppId, StringComparison.Ordinal) &&
+                _initializeCollections == AWSConfigs.InitializeCollections;
+        }
     }
 }
