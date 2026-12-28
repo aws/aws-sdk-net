@@ -14,6 +14,7 @@
 */
 
 using System;
+using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -32,6 +33,25 @@ namespace Amazon.DynamoDBv2.DataModel
     internal static class Utils
     {
         private static readonly Type[] EmptyTypes = new Type[0];
+
+        // What reflection says about a type does not change, and asking again for every value read or written
+        // is slow. These keep the answers, one entry per type.
+        private static readonly ConstructorCache constructors = new(EmptyTypes);
+        private static readonly ConstructorCache arrayConstructors = new(new Type[] { typeof(int) }); // one dimension only
+        private static readonly ConstructorCache converterConstructors = new(EmptyTypes, new Type[] { typeof(DynamoDBContext) });
+        private static readonly ConcurrentDictionary<Type, Type> primitiveElementTypes = new();
+
+        // A type from a collectible assembly is looked up every time, as it was before these existed: an entry
+        // here would keep its assembly from being unloaded. The older targets cannot tell whether a type is
+        // collectible, so they keep nothing.
+        internal static bool CanCache(Type type)
+        {
+#if NET8_0_OR_GREATER
+            return !type.IsCollectible;
+#else
+            return false;
+#endif
+        }
 
         #region Type methods
 
@@ -191,15 +211,21 @@ namespace Amazon.DynamoDBv2.DataModel
         [return: DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicMethods | DynamicallyAccessedMemberTypes.PublicConstructors)]
         internal static Type GetPrimitiveElementType(Type collectionType)
         {
-            var elementType = Utils.GetElementType(collectionType);
-
-            if (elementType != null)
+            if (!primitiveElementTypes.TryGetValue(collectionType, out var elementType))
             {
-                Utils.ValidatePrimitiveType(elementType);
-                return elementType;
-            }
+                elementType = Utils.GetElementType(collectionType);
+                if (elementType == null)
+                {
+                    throw new InvalidOperationException("Unable to determine element type");
+                }
 
-            throw new InvalidOperationException("Unable to determine element type");
+                Utils.ValidatePrimitiveType(elementType);
+                if (CanCache(collectionType))
+                {
+                    primitiveElementTypes[collectionType] = elementType;
+                }
+            }
+            return elementType;
         }
 
         [UnconditionalSuppressMessage("ReflectionAnalysis", "IL2073",
@@ -404,20 +430,6 @@ namespace Amazon.DynamoDBv2.DataModel
             return mode != CaseMode.Unset && mode != CaseMode.PascalCase;
         }
 
-        private static Type[][] validConstructorInputs = new Type[][]
-        {
-            EmptyTypes,
-        };
-        private static Type[][] validArrayConstructorInputs = new Type[][]
-        {
-            //supports one dimension Array only
-            new Type[] { typeof(int) }
-        };
-        private static Type[][] validConverterConstructorInputs = new Type[][]
-        {
-            EmptyTypes,
-            new Type[] { typeof(DynamoDBContext) }
-        };
 
         internal static bool IsCollectionType([DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicConstructors)] Type type)
         {
@@ -432,89 +444,44 @@ namespace Amazon.DynamoDBv2.DataModel
 
         internal static object InstantiateConverter([DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicConstructors)] Type objectType, IDynamoDBContext context)
         {
-            return InstantiateHelper(objectType, validConverterConstructorInputs, new object[] { context });
+            return InstantiateHelper(objectType, converterConstructors, context);
         }
 
         internal static object InstantiateArray([DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicConstructors)] Type objectType, int length)
         {
-            return InstantiateHelper(objectType, validArrayConstructorInputs, new object[] { length });
+            return InstantiateHelper(objectType, arrayConstructors, length);
         }
 
         internal static object Instantiate([DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicConstructors)] Type objectType)
         {
-            return InstantiateHelper(objectType, validConstructorInputs, null);
+            return InstantiateHelper(objectType, constructors, null);
         }
 
-        private static object InstantiateHelper([DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicConstructors)] Type objectType, Type[][] validConstructorInputs, object[] optionalInput = null)
+        private static object InstantiateHelper([DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicConstructors)] Type objectType, ConstructorCache cache, object optionalInput = null)
         {
             if (objectType == null)
                 throw new ArgumentNullException("objectType");
-            if (!CanInstantiateHelper(objectType, validConstructorInputs))
+
+            var constructor = cache.Get(objectType);
+            if (constructor == null)
                 throw new InvalidOperationException("Cannot instantiate type " + objectType.FullName);
 
-            var constructors = GetConstructors(objectType, validConstructorInputs).ToList();
-
-            if (constructors != null && constructors.Count > 0)
-            {
-                foreach (var constructor in constructors)
-                {
-                    var inputs = constructor.GetParameters();
-                    object[] constructorParameters = inputs.Length == 0 ?
-                        null : optionalInput;
-                    object instance = constructor.Invoke(constructorParameters);
-                    return instance;
-                }
-            }
-
-            throw new InvalidOperationException("Unable to find valid constructor for type " + objectType.FullName);
-        }
-
-        private static IEnumerable<ConstructorInfo> GetConstructors([DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicConstructors)] Type typeInfo, Type[][] validConstructorInputs)
-        {
-            foreach (var inputTypes in validConstructorInputs)
-            {
-                var constructor = typeInfo.GetConstructor(inputTypes);
-                if (constructor != null)
-                    yield return constructor;
-            }
+            return constructor.Invoke(constructor.GetParameters().Length == 0 ? null : new object[] { optionalInput });
         }
 
         public static bool CanInstantiate([DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicConstructors)] Type objectType)
         {
-            return CanInstantiateHelper(objectType, validConstructorInputs);
+            return constructors.Get(objectType) != null;
         }
 
         public static bool CanInstantiateArray([DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicConstructors)] Type objectType)
         {
-            return objectType.IsArray && CanInstantiateHelper(objectType, validArrayConstructorInputs);
+            return objectType.IsArray && arrayConstructors.Get(objectType) != null;
         }
 
         public static bool CanInstantiateConverter([DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicConstructors)] Type objectType)
         {
-            return CanInstantiateHelper(objectType, validConverterConstructorInputs);
-        }
-
-        private static bool CanInstantiateHelper([DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicConstructors)] Type objectType, Type[][] validConstructorInputs)
-        {
-            var objectTypeWrapper = objectType;
-
-            bool candidate =
-                //objectType.IsPublic &&
-                objectTypeWrapper.IsClass &&
-                !objectTypeWrapper.IsInterface &&
-                !objectTypeWrapper.IsAbstract &&
-                !objectTypeWrapper.IsGenericTypeDefinition &&
-                !objectTypeWrapper.ContainsGenericParameters;
-
-            if (!candidate)
-                return false;
-
-            // check valid constructor inputs
-            var constructors = GetConstructors(objectTypeWrapper, validConstructorInputs).ToList();
-            if (constructors.Count == 0)
-                return false;
-
-            return true;
+            return converterConstructors.Get(objectType) != null;
         }
 
 #if NET8_0_OR_GREATER

@@ -769,6 +769,123 @@ namespace AWSSDK_DotNet.UnitTests
             Assert.AreEqual("Protected Value", model.PublicAccessToProtected);
         }
 
+        [TestMethod]
+        [TestCategory("DynamoDBv2")]
+        public async Task Scan_ReadsNestedObjectsCollectionsAndNulls()
+        {
+            var child = new AttributeValue { M = new Dictionary<string, AttributeValue> { ["Name"] = new AttributeValue { S = "child" } } };
+            var isNull = new AttributeValue { NULL = true };
+            var items = new List<Dictionary<string, AttributeValue>>
+            {
+                new Dictionary<string, AttributeValue>
+                {
+                    ["pk"] = new AttributeValue { S = "values" },
+                    ["Count"] = new AttributeValue { N = "3" },
+                    ["Flag"] = new AttributeValue { BOOL = true },
+                    ["Tags"] = new AttributeValue { SS = new List<string> { "a", "b" } },
+                    ["Child"] = child,
+                    ["Children"] = new AttributeValue { L = new List<AttributeValue> { child, child } },
+                    ["ChildArray"] = new AttributeValue { L = new List<AttributeValue> { child } },
+                    ["ChildrenByName"] = new AttributeValue { M = new Dictionary<string, AttributeValue> { ["first"] = child } },
+                    ["NestedLists"] = new AttributeValue { L = new List<AttributeValue> { new AttributeValue { L = new List<AttributeValue> { child } } } }
+                },
+                new Dictionary<string, AttributeValue>
+                {
+                    ["pk"] = new AttributeValue { S = "nulls and empties" },
+                    ["Count"] = isNull,
+                    ["Tags"] = isNull,
+                    ["Child"] = new AttributeValue { M = new Dictionary<string, AttributeValue>(), IsMSet = true },
+                    ["Children"] = new AttributeValue { L = new List<AttributeValue> { isNull, child } },
+                    ["ChildArray"] = new AttributeValue { L = new List<AttributeValue>(), IsLSet = true },
+                    ["ChildrenByName"] = isNull,
+                    ["NestedLists"] = new AttributeValue { L = new List<AttributeValue> { new AttributeValue { L = new List<AttributeValue>(), IsLSet = true } } }
+                }
+            };
+
+            var mockClient = new Mock<IAmazonDynamoDB>();
+            mockClient.Setup(client => client.ScanAsync(It.IsAny<ScanRequest>(), It.IsAny<CancellationToken>()))
+                .ReturnsAsync(new ScanResponse { Items = items });
+            var context = new DynamoDBContext(mockClient.Object, new DynamoDBContextConfig
+            {
+                DisableFetchingTableMetadata = true,
+                Conversion = DynamoDBEntryConversion.V2
+            });
+
+            var scanned = await context.ScanAsync<DataModelWithNestedMembers>(new ScanCondition[0]).GetRemainingAsync();
+
+            Assert.AreEqual(2, scanned.Count);
+
+            var values = scanned[0];
+            Assert.AreEqual(3, values.Count);
+            Assert.IsTrue(values.Flag);
+            CollectionAssert.AreEquivalent(new[] { "a", "b" }, values.Tags.ToList());
+            Assert.AreEqual("child", values.Child.Name);
+            Assert.AreEqual(2, values.Children.Count);
+            Assert.AreEqual("child", values.Children[1].Name);
+            Assert.AreEqual("child", values.ChildArray.Single().Name);
+            Assert.AreEqual("child", values.ChildrenByName["first"].Name);
+            Assert.AreEqual("child", values.NestedLists.Single().Single().Name);
+
+            var nullsAndEmpties = scanned[1];
+            Assert.AreEqual(0, nullsAndEmpties.Count);
+            Assert.IsNull(nullsAndEmpties.Tags);
+            Assert.IsNull(nullsAndEmpties.Child.Name);
+            Assert.AreEqual(2, nullsAndEmpties.Children.Count);
+            Assert.IsNull(nullsAndEmpties.Children[0]);
+            Assert.AreEqual("child", nullsAndEmpties.Children[1].Name);
+            Assert.AreEqual(0, nullsAndEmpties.ChildArray.Length);
+            Assert.IsNull(nullsAndEmpties.ChildrenByName);
+            Assert.AreEqual(0, nullsAndEmpties.NestedLists.Single().Count);
+        }
+
+#if NETFRAMEWORK
+        [TestMethod]
+        [TestCategory("DynamoDBv2")]
+        public void Scan_ReturnsItemsBeforeOneThatCannotBeRead()
+        {
+            var items = new List<Dictionary<string, AttributeValue>>
+            {
+                new Dictionary<string, AttributeValue> { ["pk"] = new AttributeValue { S = "first" }, ["Count"] = new AttributeValue { N = "1" } },
+                new Dictionary<string, AttributeValue> { ["pk"] = new AttributeValue { S = "second" }, ["Count"] = new AttributeValue { S = "not a number" } }
+            };
+
+            var mockClient = new Mock<IAmazonDynamoDB>();
+            mockClient.Setup(client => client.Scan(It.IsAny<ScanRequest>())).Returns(new ScanResponse { Items = items });
+            var context = new DynamoDBContext(mockClient.Object, new DynamoDBContextConfig
+            {
+                DisableFetchingTableMetadata = true,
+                Conversion = DynamoDBEntryConversion.V2
+            });
+
+            using (var scanned = context.Scan<DataModelWithNestedMembers>().GetEnumerator())
+            {
+                Assert.IsTrue(scanned.MoveNext());
+                Assert.AreEqual("first", scanned.Current.pk);
+                Assert.ThrowsExactly<InvalidOperationException>(() => scanned.MoveNext());
+            }
+        }
+#endif
+
+        [DynamoDBTable("MockTable")]
+        public class DataModelWithNestedMembers
+        {
+            [DynamoDBHashKey("pk")]
+            public string pk { get; set; }
+            public int Count { get; set; }
+            public bool Flag { get; set; }
+            public HashSet<string> Tags { get; set; }
+            public NestedMember Child { get; set; }
+            public List<NestedMember> Children { get; set; }
+            public NestedMember[] ChildArray { get; set; }
+            public Dictionary<string, NestedMember> ChildrenByName { get; set; }
+            public List<List<NestedMember>> NestedLists { get; set; }
+        }
+
+        public class NestedMember
+        {
+            public string Name { get; set; }
+        }
+
         [DynamoDBTable("MockTable")]
         public class DataModelWithMixedAccessibility
         {

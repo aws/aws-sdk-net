@@ -668,6 +668,32 @@ namespace Amazon.DynamoDBv2.DocumentModel
 
         #region Attribute to DynamoDBEntry conversion
 
+        /// <summary>
+        /// Whether the value is a list, which AttributeValueToDynamoDBEntry turns into a DynamoDBList.
+        /// DynamoDBContext asks, to read a list without converting it.
+        /// </summary>
+        internal static bool IsList(AttributeValue attributeValue)
+        {
+            return attributeValue.IsSetL() && !IsPrimitiveOrSet(attributeValue);
+        }
+
+        /// <summary>
+        /// Whether the value is a map, which AttributeValueToDynamoDBEntry turns into a Document.
+        /// DynamoDBContext asks, to read a map without converting it.
+        /// </summary>
+        internal static bool IsMap(AttributeValue attributeValue)
+        {
+            return attributeValue.IsSetM() && !attributeValue.IsSetL() && !IsPrimitiveOrSet(attributeValue);
+        }
+
+        // A value from DynamoDB has one type. One built by hand can have several set, and then these win.
+        private static bool IsPrimitiveOrSet(AttributeValue attributeValue)
+        {
+            return attributeValue.IsSetS() || attributeValue.IsSetN() || attributeValue.IsSetB() ||
+                attributeValue.IsSetSS() || attributeValue.IsSetNS() || attributeValue.IsSetBS() ||
+                attributeValue.IsSetBOOL();
+        }
+
         internal static DynamoDBEntry AttributeValueToDynamoDBEntry(AttributeValue attributeValue)
         {
             Primitive primitive;
@@ -682,12 +708,13 @@ namespace Amazon.DynamoDBv2.DocumentModel
             if (TryToDynamoDBBool(attributeValue, out ddbBool))
                 return ddbBool;
 
+            // IsList and IsMap decide here too, so that they cannot disagree with what this method returns.
             DynamoDBList ddbList;
-            if (TryToDynamoDBList(attributeValue, out ddbList))
+            if (IsList(attributeValue) && TryToDynamoDBList(attributeValue, out ddbList))
                 return ddbList;
 
             Document document;
-            if (TryToDocument(attributeValue, out document))
+            if (IsMap(attributeValue) && TryToDocument(attributeValue, out document))
                 return document;
 
             DynamoDBNull ddbNull;

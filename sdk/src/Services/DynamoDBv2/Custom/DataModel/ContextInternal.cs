@@ -917,6 +917,8 @@ namespace Amazon.DynamoDBv2.DataModel
         }
 
         // DynamoDBEntry <--> Object
+        // Query and Scan read objects, lists and maps in ItemToObject and TryFromListOrMap instead of going
+        // through here and PopulateInstance. A change to how those are read belongs in both places.
         private object FromDynamoDBEntry(SimplePropertyStorage propertyStorage, DynamoDBEntry entry, DynamoDBFlatConfig flatConfig)
         {
             var converter = propertyStorage.Converter;
@@ -1005,41 +1007,38 @@ namespace Amazon.DynamoDBv2.DataModel
 
         [UnconditionalSuppressMessage("ReflectionAnalysis", "IL2062",
             Justification = "The user's type has been annotated with InternalConstants.DataModelModeledType with the public API into the library. At this point the type will not be trimmed.")]
-
         private bool TryFromListToIList([DynamicallyAccessedMembers(InternalConstants.DataModelModeledType)] Type targetType, DynamoDBList list, DynamoDBFlatConfig flatConfig, SimplePropertyStorage parentPropertyStorage, out object output)
         {
-            if ((!Utils.ImplementsInterface(targetType, typeof(ICollection<>)) &&
-                !Utils.ImplementsInterface(targetType, typeof(IList))) ||
-                !Utils.CanInstantiate(targetType))
+            var propertyStorage = parentPropertyStorage.ListElementStorage;
+            if (propertyStorage == null)
             {
                 output = null;
                 return false;
             }
 
-            var elementType = targetType.GetGenericArguments()[0];
             var collection = Utils.Instantiate(targetType);
-            IList ilist = collection as IList;
-            bool useIListInterface = ilist != null;
-            var propertyStorage = new SimplePropertyStorage(elementType, parentPropertyStorage);
-
-            MethodInfo collectionAdd = null;
-            if (!useIListInterface)
-            {
-                collectionAdd = targetType.GetMethod("Add");
-            }
-
+            MethodInfo collectionAdd = collection is IList ? null : targetType.GetMethod("Add");
             foreach (DynamoDBEntry entry in list.Entries)
             {
                 var item = FromDynamoDBEntry(propertyStorage, entry, flatConfig);
-
-                if (useIListInterface)
-                    ilist.Add(item);
-                else
-                    collectionAdd.Invoke(collection, new object[] { item });
+                AddToCollection(collection, collectionAdd, item);
             }
 
             output = collection;
             return true;
+        }
+
+        // The collection is filled through IList when it implements it, and through its Add method otherwise.
+        private static void AddToCollection(object collection, MethodInfo collectionAdd, object item)
+        {
+            if (collection is IList list)
+            {
+                list.Add(item);
+            }
+            else
+            {
+                collectionAdd.Invoke(collection, new object[] { item });
+            }
         }
 
         private bool TryFromListToArray([DynamicallyAccessedMembers(InternalConstants.DataModelModeledType)] Type targetType, DynamoDBList list, DynamoDBFlatConfig flatConfig, SimplePropertyStorage parentPropertyStorage, out object output)
@@ -1065,22 +1064,17 @@ namespace Amazon.DynamoDBv2.DataModel
             return true;
         }
 
-        [UnconditionalSuppressMessage("ReflectionAnalysis", "IL2067",
-            Justification = "The user's type has been annotated with InternalConstants.DataModelModeledType with the public API into the library. At this point the type will not be trimmed.")]
+        [UnconditionalSuppressMessage("ReflectionAnalysis", "IL2067", Justification = "The user's type has been annotated with InternalConstants.DataModelModeledType with the public API into the library. At this point the type will not be trimmed.")]
         private bool TryFromMap([DynamicallyAccessedMembers(InternalConstants.DataModelModeledType)] Type targetType, Document map, DynamoDBFlatConfig flatConfig, SimplePropertyStorage parentPropertyStorage, out object output)
         {
             output = null;
 
-            if (!Utils.CanInstantiate(targetType))
-                return false;
-
-            Type valueType;
-            if (!IsSupportedDictionaryType(targetType, out valueType))
+            var propertyStorage = parentPropertyStorage.DictionaryValueStorage;
+            if (propertyStorage == null)
                 return false;
 
             var dictionary = Utils.Instantiate(targetType);
             var idictionary = dictionary as IDictionary;
-            var propertyStorage = new SimplePropertyStorage(valueType, parentPropertyStorage);
 
             foreach (var kvp in map)
             {
@@ -1094,6 +1088,167 @@ namespace Amazon.DynamoDBv2.DataModel
             output = dictionary;
             return true;
         }
+
+        #region Reading from the items of a response
+
+        // Query and Scan build their objects from the response items here. Going through a Document for each
+        // item, as the other reads do, gives the same objects but about doubles the time the context adds.
+
+        internal List<T> FromItems<[DynamicallyAccessedMembers(InternalConstants.DataModelModeledType)] T>(List<Dictionary<string, AttributeValue>> items, Table table, DynamoDBFlatConfig flatConfig)
+        {
+            ItemStorageConfig config = StorageConfigCache.GetConfig<T>(flatConfig);
+
+            var objects = new List<T>(items.Count);
+            foreach (var item in items)
+            {
+                objects.Add(FromItem<T>(item, table, config, flatConfig));
+            }
+            return objects;
+        }
+
+        private T FromItem<[DynamicallyAccessedMembers(InternalConstants.DataModelModeledType)] T>(Dictionary<string, AttributeValue> item, Table table, ItemStorageConfig config, DynamoDBFlatConfig flatConfig)
+        {
+            if (config.CanReadFromItem && item != null && HasOrdinalKeys(item))
+            {
+                return (T)ItemToObject(typeof(T), item, config, flatConfig);
+            }
+
+            // The type or the item needs something only the Document route does.
+            return FromDocumentHelper<T>(table.FromAttributeMap(item), config, flatConfig);
+        }
+
+        private object ItemToObject([DynamicallyAccessedMembers(InternalConstants.DataModelModeledType)] Type objectType,
+            Dictionary<string, AttributeValue> item, ItemStorageConfig config, DynamoDBFlatConfig flatConfig)
+        {
+            object instance = Utils.InstantiateConverter(objectType, this);
+
+            // Nested objects whose type declares no casing use this type's. PopulateInstance does the same.
+            var previousInheritedCasing = flatConfig.InheritedAttributeCasing;
+            flatConfig.InheritedAttributeCasing = Utils.GetInheritableCasing(config.AttributeCasing);
+            try
+            {
+                foreach (PropertyStorage propertyStorage in config.BaseTypeStorageConfig.AllPropertyStorage)
+                {
+                    if (!item.TryGetValue(propertyStorage.AttributeName, out var attribute))
+                    {
+                        continue;
+                    }
+
+                    if (!TryFromListOrMap(propertyStorage, attribute, flatConfig, out object value))
+                    {
+                        // PopulateProperty skips the same entries.
+                        DynamoDBEntry entry = Document.AttributeValueToDynamoDBEntry(attribute);
+                        if (!ShouldSave(entry, true))
+                        {
+                            continue;
+                        }
+                        value = FromDynamoDBEntry(propertyStorage, entry, flatConfig);
+                    }
+
+                    if (!TrySetValue(instance, propertyStorage.Member, value))
+                    {
+                        throw UnableToSetMemberException(propertyStorage.Member, propertyStorage.AttributeName);
+                    }
+                }
+            }
+            finally
+            {
+                flatConfig.InheritedAttributeCasing = previousInheritedCasing;
+            }
+            return instance;
+        }
+
+        // Reads a list into a collection, or a map into an object, from the attribute value itself. Returns false
+        // for any other value, and for a list or a map that FromDynamoDBEntry has to see as a DynamoDBEntry.
+        [UnconditionalSuppressMessage("ReflectionAnalysis", "IL2072", Justification = "The user's type has been annotated with InternalConstants.DataModelModeledType with the public API into the library. At this point the type will not be trimmed.")]
+        private bool TryFromListOrMap(SimplePropertyStorage propertyStorage, AttributeValue attribute, DynamoDBFlatConfig flatConfig, out object value)
+        {
+            value = null;
+
+            bool isList = Document.IsList(attribute);
+            if (!isList && !Document.IsMap(attribute))
+            {
+                return false;
+            }
+
+            // A converter takes the DynamoDBEntry.
+            var targetType = propertyStorage.MemberType;
+            if (propertyStorage.Converter != null || flatConfig.Conversion.HasConverter(targetType))
+            {
+                return false;
+            }
+
+            if (isList)
+            {
+                // An array is filled from the DynamoDBList, by TryFromListToArray.
+                if (targetType.IsArray)
+                {
+                    return false;
+                }
+                return TryFromAttributeList(targetType, attribute.L, flatConfig, propertyStorage, out value);
+            }
+
+            // A dictionary is filled from the Document, by TryFromMap. So is a map that names its type, which
+            // FromDynamoDBEntry reads from the Document whether or not the member has derived types, and a map
+            // built by hand.
+            if (propertyStorage.DictionaryValueStorage != null ||
+                attribute.M.ContainsKey(flatConfig.DerivedTypeAttributeName) ||
+                !HasOrdinalKeys(attribute.M))
+            {
+                return false;
+            }
+
+            // A Nullable<T> member is read as T. DeserializeFromDocument does the same.
+            targetType = Nullable.GetUnderlyingType(targetType) ?? targetType;
+            ItemStorageConfig config = StorageConfigCache.GetConfig(targetType, flatConfig, conversionOnly: true);
+            if (!config.CanReadFromItem)
+            {
+                return false;
+            }
+
+            value = ItemToObject(targetType, attribute.M, config, flatConfig);
+            return true;
+        }
+
+        [UnconditionalSuppressMessage("ReflectionAnalysis", "IL2062", Justification = "The user's type has been annotated with InternalConstants.DataModelModeledType with the public API into the library. At this point the type will not be trimmed.")]
+        private bool TryFromAttributeList([DynamicallyAccessedMembers(InternalConstants.DataModelModeledType)] Type targetType, List<AttributeValue> list, DynamoDBFlatConfig flatConfig, SimplePropertyStorage parentPropertyStorage, out object output)
+        {
+            var propertyStorage = parentPropertyStorage.ListElementStorage;
+            if (propertyStorage == null)
+            {
+                output = null;
+                return false;
+            }
+
+            var collection = Utils.Instantiate(targetType);
+            MethodInfo collectionAdd = collection is IList ? null : targetType.GetMethod("Add");
+            foreach (AttributeValue attribute in list)
+            {
+                if (!TryFromListOrMap(propertyStorage, attribute, flatConfig, out object item))
+                {
+                    // A value with no type set has no entry, and a DynamoDBList leaves it out.
+                    DynamoDBEntry entry = Document.AttributeValueToDynamoDBEntry(attribute);
+                    if (entry == null)
+                    {
+                        continue;
+                    }
+                    item = FromDynamoDBEntry(propertyStorage, entry, flatConfig);
+                }
+                AddToCollection(collection, collectionAdd, item);
+            }
+
+            output = collection;
+            return true;
+        }
+
+        // A Document compares attribute names by ordinal, and so do the maps of a response. A map built by hand,
+        // as for a mocked client, can compare them another way, and then the Document route has to read it.
+        private static bool HasOrdinalKeys(Dictionary<string, AttributeValue> map)
+        {
+            return ReferenceEquals(map.Comparer, EqualityComparer<string>.Default) || ReferenceEquals(map.Comparer, StringComparer.Ordinal);
+        }
+
+        #endregion
 
         internal DynamoDBEntry ToDynamoDBEntry(SimplePropertyStorage propertyStorage, object value, DynamoDBFlatConfig flatConfig)
         {
@@ -1261,7 +1416,7 @@ namespace Amazon.DynamoDBv2.DataModel
             return false;
         }
 
-        private static bool IsSupportedDictionaryType([DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.Interfaces)] Type type, out Type valueType)
+        internal static bool IsSupportedDictionaryType([DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.Interfaces)] Type type, out Type valueType)
         {
             Type keyType;
             return IsSupportedDictionaryType(type, out keyType, out valueType);
@@ -1893,13 +2048,9 @@ namespace Amazon.DynamoDBv2.DataModel
             ItemStorageConfig storageConfig = StorageConfigCache.GetConfig<T>(cs.FlatConfig);
             while (!cs.Search.IsDone)
             {
-                List<Document> set = cs.Search.GetNextSetHelper();
-                foreach (var document in set)
+                foreach (var item in cs.Search.GetNextItemsHelper())
                 {
-                    ItemStorage storage = new ItemStorage(storageConfig);
-                    storage.Document = document;
-                    T instance = DocumentToObject<T>(storage, cs.FlatConfig);
-                    yield return instance;
+                    yield return FromItem<T>(item, cs.Search.SourceTable, storageConfig, cs.FlatConfig);
                 }
             }
 

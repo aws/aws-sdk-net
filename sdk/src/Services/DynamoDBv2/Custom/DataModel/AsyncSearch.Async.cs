@@ -59,9 +59,8 @@ namespace Amazon.DynamoDBv2.DataModel
             var operationName = DynamoDBTelemetry.ExtractOperationName(nameof(AsyncSearch<T>), nameof(GetNextSetAsync));
             using (DynamoDBTelemetry.CreateSpan(TracerProvider, operationName, spanKind: SpanKind.CLIENT))
             {
-                var documents = await _documentSearch.GetNextSetHelperAsync(cancellationToken).ConfigureAwait(false);
-                List<T> items = _sourceContext.FromDocumentsHelper<T>(documents, this._config).ToList();
-                return items;
+                var items = await _documentSearch.GetNextItemsHelperAsync(cancellationToken).ConfigureAwait(false);
+                return _sourceContext.FromItems<T>(items, _documentSearch.SourceTable, this._config);
             }
         }
 
@@ -71,9 +70,8 @@ namespace Amazon.DynamoDBv2.DataModel
             var operationName = DynamoDBTelemetry.ExtractOperationName(nameof(AsyncSearch<T>), nameof(GetRemainingAsync));
             using (DynamoDBTelemetry.CreateSpan(TracerProvider, operationName, spanKind: SpanKind.CLIENT))
             {
-                var documents = await _documentSearch.GetRemainingHelperAsync(cancellationToken).ConfigureAwait(false);
-                List<T> items = _sourceContext.FromDocumentsHelper<T>(documents, this._config).ToList();
-                return items;
+                var items = await _documentSearch.GetRemainingItemsHelperAsync(cancellationToken).ConfigureAwait(false);
+                return _sourceContext.FromItems<T>(items, _documentSearch.SourceTable, this._config);
             }
         }
     }
