@@ -1,0 +1,259 @@
+<?xml version="1.0" encoding="utf-8"?>
+<docs>
+  <doc>
+    <members>
+      <member name="M:Amazon.KiroAdmin.IAmazonKiroAdmin.BatchDescribeGroups(Amazon.KiroAdmin.Model.BatchDescribeGroupsRequest)" />
+      <member name="M:Amazon.KiroAdmin.AmazonKiroAdminClient.BatchDescribeGroups(Amazon.KiroAdmin.Model.BatchDescribeGroupsRequest)" />
+      <member name="T:Amazon.KiroAdmin.Model.BatchDescribeGroupsRequest" />
+      <member name="T:Amazon.KiroAdmin.Model.BatchDescribeGroupsResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          Gets the details of groups in the external identity provider.
+        </para>
+        <code title="Describe groups by ID" source=".\AWSSDKDocSamples\KiroAdmin\KiroAdmin.GeneratedSamples.cs" region="BatchDescribeGroups-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.KiroAdmin.IAmazonKiroAdmin.BatchDescribeUsers(Amazon.KiroAdmin.Model.BatchDescribeUsersRequest)" />
+      <member name="M:Amazon.KiroAdmin.AmazonKiroAdminClient.BatchDescribeUsers(Amazon.KiroAdmin.Model.BatchDescribeUsersRequest)" />
+      <member name="T:Amazon.KiroAdmin.Model.BatchDescribeUsersRequest" />
+      <member name="T:Amazon.KiroAdmin.Model.BatchDescribeUsersResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          Gets the details of users in the external identity provider.
+        </para>
+        <code title="Describe users by ID" source=".\AWSSDKDocSamples\KiroAdmin\KiroAdmin.GeneratedSamples.cs" region="BatchDescribeUsers-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.KiroAdmin.IAmazonKiroAdmin.CreateAssignment(Amazon.KiroAdmin.Model.CreateAssignmentRequest)" />
+      <member name="M:Amazon.KiroAdmin.AmazonKiroAdminClient.CreateAssignment(Amazon.KiroAdmin.Model.CreateAssignmentRequest)" />
+      <member name="T:Amazon.KiroAdmin.Model.CreateAssignmentRequest" />
+      <member name="T:Amazon.KiroAdmin.Model.CreateAssignmentResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          Subscribes a user to the Kiro Pro tier.
+        </para>
+        <code title="Subscribe a user to Kiro Pro" source=".\AWSSDKDocSamples\KiroAdmin\KiroAdmin.GeneratedSamples.cs" region="CreateAssignment-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.KiroAdmin.IAmazonKiroAdmin.CreateProfile(Amazon.KiroAdmin.Model.CreateProfileRequest)" />
+      <member name="M:Amazon.KiroAdmin.AmazonKiroAdminClient.CreateProfile(Amazon.KiroAdmin.Model.CreateProfileRequest)" />
+      <member name="T:Amazon.KiroAdmin.Model.CreateProfileRequest" />
+      <member name="T:Amazon.KiroAdmin.Model.CreateProfileResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          Creates a Kiro profile that uses an IAM Identity Center instance as its identity source.
+        </para>
+        <code title="Create a profile that uses IAM Identity Center" source=".\AWSSDKDocSamples\KiroAdmin\KiroAdmin.GeneratedSamples.cs" region="CreateProfile-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.KiroAdmin.IAmazonKiroAdmin.DeleteAssignment(Amazon.KiroAdmin.Model.DeleteAssignmentRequest)" />
+      <member name="M:Amazon.KiroAdmin.AmazonKiroAdminClient.DeleteAssignment(Amazon.KiroAdmin.Model.DeleteAssignmentRequest)" />
+      <member name="T:Amazon.KiroAdmin.Model.DeleteAssignmentRequest" />
+      <member name="T:Amazon.KiroAdmin.Model.DeleteAssignmentResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          Removes the subscription of a user at the end of the current billing period.
+        </para>
+        <code title="Unsubscribe a user" source=".\AWSSDKDocSamples\KiroAdmin\KiroAdmin.GeneratedSamples.cs" region="DeleteAssignment-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.KiroAdmin.IAmazonKiroAdmin.DeleteProfile(Amazon.KiroAdmin.Model.DeleteProfileRequest)" />
+      <member name="M:Amazon.KiroAdmin.AmazonKiroAdminClient.DeleteProfile(Amazon.KiroAdmin.Model.DeleteProfileRequest)" />
+      <member name="T:Amazon.KiroAdmin.Model.DeleteProfileRequest" />
+      <member name="T:Amazon.KiroAdmin.Model.DeleteProfileResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          Deletes a Kiro profile.
+        </para>
+        <code title="Delete a profile" source=".\AWSSDKDocSamples\KiroAdmin\KiroAdmin.GeneratedSamples.cs" region="DeleteProfile-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.KiroAdmin.IAmazonKiroAdmin.GetPaymentModelEligibility(Amazon.KiroAdmin.Model.GetPaymentModelEligibilityRequest)" />
+      <member name="M:Amazon.KiroAdmin.AmazonKiroAdminClient.GetPaymentModelEligibility(Amazon.KiroAdmin.Model.GetPaymentModelEligibilityRequest)" />
+      <member name="T:Amazon.KiroAdmin.Model.GetPaymentModelEligibilityRequest" />
+      <member name="T:Amazon.KiroAdmin.Model.GetPaymentModelEligibilityResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          Checks which payment model your account can use for a credit pool.
+        </para>
+        <code title="Check the payment model" source=".\AWSSDKDocSamples\KiroAdmin\KiroAdmin.GeneratedSamples.cs" region="GetPaymentModelEligibility-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.KiroAdmin.IAmazonKiroAdmin.ListAssignments(Amazon.KiroAdmin.Model.ListAssignmentsRequest)" />
+      <member name="M:Amazon.KiroAdmin.AmazonKiroAdminClient.ListAssignments(Amazon.KiroAdmin.Model.ListAssignmentsRequest)" />
+      <member name="T:Amazon.KiroAdmin.Model.ListAssignmentsRequest" />
+      <member name="T:Amazon.KiroAdmin.Model.ListAssignmentsResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          Lists the users and groups that have a Kiro subscription.
+        </para>
+        <code title="List subscriptions" source=".\AWSSDKDocSamples\KiroAdmin\KiroAdmin.GeneratedSamples.cs" region="ListAssignments-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.KiroAdmin.IAmazonKiroAdmin.ListCreditPurchases(Amazon.KiroAdmin.Model.ListCreditPurchasesRequest)" />
+      <member name="M:Amazon.KiroAdmin.AmazonKiroAdminClient.ListCreditPurchases(Amazon.KiroAdmin.Model.ListCreditPurchasesRequest)" />
+      <member name="T:Amazon.KiroAdmin.Model.ListCreditPurchasesRequest" />
+      <member name="T:Amazon.KiroAdmin.Model.ListCreditPurchasesResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          Lists the credit purchases that are still active.
+        </para>
+        <code title="List active credit purchases" source=".\AWSSDKDocSamples\KiroAdmin\KiroAdmin.GeneratedSamples.cs" region="ListCreditPurchases-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.KiroAdmin.IAmazonKiroAdmin.ListGroups(Amazon.KiroAdmin.Model.ListGroupsRequest)" />
+      <member name="M:Amazon.KiroAdmin.AmazonKiroAdminClient.ListGroups(Amazon.KiroAdmin.Model.ListGroupsRequest)" />
+      <member name="T:Amazon.KiroAdmin.Model.ListGroupsRequest" />
+      <member name="T:Amazon.KiroAdmin.Model.ListGroupsResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          Lists the groups in the external identity provider connected to a Kiro profile.
+        </para>
+        <code title="List the groups in your identity provider" source=".\AWSSDKDocSamples\KiroAdmin\KiroAdmin.GeneratedSamples.cs" region="ListGroups-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.KiroAdmin.IAmazonKiroAdmin.ListProfiles(Amazon.KiroAdmin.Model.ListProfilesRequest)" />
+      <member name="M:Amazon.KiroAdmin.AmazonKiroAdminClient.ListProfiles(Amazon.KiroAdmin.Model.ListProfilesRequest)" />
+      <member name="T:Amazon.KiroAdmin.Model.ListProfilesRequest" />
+      <member name="T:Amazon.KiroAdmin.Model.ListProfilesResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          Lists the Kiro profiles in your account.
+        </para>
+        <code title="List the profiles in your account" source=".\AWSSDKDocSamples\KiroAdmin\KiroAdmin.GeneratedSamples.cs" region="ListProfiles-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.KiroAdmin.IAmazonKiroAdmin.ListUsageLimits(Amazon.KiroAdmin.Model.ListUsageLimitsRequest)" />
+      <member name="M:Amazon.KiroAdmin.AmazonKiroAdminClient.ListUsageLimits(Amazon.KiroAdmin.Model.ListUsageLimitsRequest)" />
+      <member name="T:Amazon.KiroAdmin.Model.ListUsageLimitsRequest" />
+      <member name="T:Amazon.KiroAdmin.Model.ListUsageLimitsResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          Lists the credit usage limits that apply to the credit pool.
+        </para>
+        <code title="List the usage limits of the credit pool" source=".\AWSSDKDocSamples\KiroAdmin\KiroAdmin.GeneratedSamples.cs" region="ListUsageLimits-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.KiroAdmin.IAmazonKiroAdmin.ListUsers(Amazon.KiroAdmin.Model.ListUsersRequest)" />
+      <member name="M:Amazon.KiroAdmin.AmazonKiroAdminClient.ListUsers(Amazon.KiroAdmin.Model.ListUsersRequest)" />
+      <member name="T:Amazon.KiroAdmin.Model.ListUsersRequest" />
+      <member name="T:Amazon.KiroAdmin.Model.ListUsersResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          Lists the users in the external identity provider connected to a Kiro profile.
+        </para>
+        <code title="List the users in your identity provider" source=".\AWSSDKDocSamples\KiroAdmin\KiroAdmin.GeneratedSamples.cs" region="ListUsers-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.KiroAdmin.IAmazonKiroAdmin.SetUsageLimit(Amazon.KiroAdmin.Model.SetUsageLimitRequest)" />
+      <member name="M:Amazon.KiroAdmin.AmazonKiroAdminClient.SetUsageLimit(Amazon.KiroAdmin.Model.SetUsageLimitRequest)" />
+      <member name="T:Amazon.KiroAdmin.Model.SetUsageLimitRequest" />
+      <member name="T:Amazon.KiroAdmin.Model.SetUsageLimitResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          Sets a limit of 500 credits for a user.
+        </para>
+        <code title="Limit the credits of a user" source=".\AWSSDKDocSamples\KiroAdmin\KiroAdmin.GeneratedSamples.cs" region="SetUsageLimit-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.KiroAdmin.IAmazonKiroAdmin.UpdateAssignment(Amazon.KiroAdmin.Model.UpdateAssignmentRequest)" />
+      <member name="M:Amazon.KiroAdmin.AmazonKiroAdminClient.UpdateAssignment(Amazon.KiroAdmin.Model.UpdateAssignmentRequest)" />
+      <member name="T:Amazon.KiroAdmin.Model.UpdateAssignmentRequest" />
+      <member name="T:Amazon.KiroAdmin.Model.UpdateAssignmentResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          Moves a subscribed user to the Kiro Pro+ tier.
+        </para>
+        <code title="Change the tier of a user" source=".\AWSSDKDocSamples\KiroAdmin\KiroAdmin.GeneratedSamples.cs" region="UpdateAssignment-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.KiroAdmin.IAmazonKiroAdmin.UpdateProfile(Amazon.KiroAdmin.Model.UpdateProfileRequest)" />
+      <member name="M:Amazon.KiroAdmin.AmazonKiroAdminClient.UpdateProfile(Amazon.KiroAdmin.Model.UpdateProfileRequest)" />
+      <member name="T:Amazon.KiroAdmin.Model.UpdateProfileRequest" />
+      <member name="T:Amazon.KiroAdmin.Model.UpdateProfileResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          Changes the name and description of a Kiro profile.
+        </para>
+        <code title="Rename a profile" source=".\AWSSDKDocSamples\KiroAdmin\KiroAdmin.GeneratedSamples.cs" region="UpdateProfile-1" />
+      </example>
+    </value>
+  </doc>
+</docs>
