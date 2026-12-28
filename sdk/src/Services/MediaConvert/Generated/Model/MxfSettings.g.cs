@@ -52,6 +52,17 @@ namespace Amazon.MediaConvert.Model
         internal bool IsSetAfdSignaling() => this.AfdSignaling != null;
 
         /// <summary>
+        /// Gets and sets the property As10ProfileSettings. Specify the AMWA AS-10 profile settings
+        /// for MXF outputs when you set your MXF profile to AS-10.
+        /// </summary>
+        public MxfAs10ProfileSettings As10ProfileSettings { get; set; }
+
+        /// <summary>
+        /// Checks to see if the As10ProfileSettings property is set.
+        /// </summary>
+        internal bool IsSetAs10ProfileSettings() => this.As10ProfileSettings != null;
+
+        /// <summary>
         /// Gets and sets the property Profile. Specify the MXF profile, also called shim, for
         /// this output. To automatically select a profile according to your output video codec
         /// and resolution, leave blank. For a list of codecs supported with each MXF profile,

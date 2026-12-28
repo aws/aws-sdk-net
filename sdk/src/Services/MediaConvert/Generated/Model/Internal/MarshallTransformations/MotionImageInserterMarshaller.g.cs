@@ -45,6 +45,18 @@ namespace Amazon.MediaConvert.Model.Internal.MarshallTransformations
         {
             if (requestObject == null) return;
 
+            if (requestObject.IsSetDuration())
+            {
+                context.Writer.WritePropertyName("duration");
+                context.Writer.WriteNumberValue(requestObject.Duration.Value);
+            }
+
+            if (requestObject.IsSetEndTime())
+            {
+                context.Writer.WritePropertyName("endTime");
+                context.Writer.WriteStringValue(requestObject.EndTime);
+            }
+
             if (requestObject.IsSetFramerate())
             {
                 context.Writer.WritePropertyName("framerate");

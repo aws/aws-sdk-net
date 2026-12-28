@@ -60,6 +60,13 @@ namespace Amazon.MediaConvert.Model.Internal.MarshallTransformations
                     continue;
                 }
 
+                if (context.TestExpression("as10ProfileSettings", targetDepth, ref reader))
+                {
+                    var unmarshaller = MxfAs10ProfileSettingsUnmarshaller.Instance;
+                    unmarshalledObject.As10ProfileSettings = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
                 if (context.TestExpression("profile", targetDepth, ref reader))
                 {
                     var unmarshaller = StringUnmarshaller.Instance;

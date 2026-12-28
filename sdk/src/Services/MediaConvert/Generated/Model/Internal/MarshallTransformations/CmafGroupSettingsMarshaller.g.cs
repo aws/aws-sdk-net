@@ -130,6 +130,12 @@ namespace Amazon.MediaConvert.Model.Internal.MarshallTransformations
                 context.Writer.WriteEndObject();
             }
 
+            if (requestObject.IsSetFinalSegmentFill())
+            {
+                context.Writer.WritePropertyName("finalSegmentFill");
+                context.Writer.WriteStringValue(requestObject.FinalSegmentFill);
+            }
+
             if (requestObject.IsSetFragmentLength())
             {
                 context.Writer.WritePropertyName("fragmentLength");

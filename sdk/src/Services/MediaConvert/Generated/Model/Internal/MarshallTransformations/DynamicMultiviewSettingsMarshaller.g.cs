@@ -45,6 +45,12 @@ namespace Amazon.MediaConvert.Model.Internal.MarshallTransformations
         {
             if (requestObject == null) return;
 
+            if (requestObject.IsSetBorderWidth())
+            {
+                context.Writer.WritePropertyName("borderWidth");
+                context.Writer.WriteNumberValue(requestObject.BorderWidth.Value);
+            }
+
             if (requestObject.IsSetEnabled())
             {
                 context.Writer.WritePropertyName("enabled");

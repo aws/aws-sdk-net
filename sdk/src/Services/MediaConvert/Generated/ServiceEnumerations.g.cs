@@ -4180,6 +4180,52 @@ namespace Amazon.MediaConvert
     }
 
     /// <summary>
+    /// Constants used for properties of type CmafFinalSegmentFill.
+    /// </summary>
+    public class CmafFinalSegmentFill : ConstantClass
+    {
+        /// <summary>
+        /// Constant BLACK for CmafFinalSegmentFill
+        /// </summary>
+        public static readonly CmafFinalSegmentFill BLACK = new CmafFinalSegmentFill("BLACK");
+
+        /// <summary>
+        /// Constant DISABLED for CmafFinalSegmentFill
+        /// </summary>
+        public static readonly CmafFinalSegmentFill DISABLED = new CmafFinalSegmentFill("DISABLED");
+
+        /// <summary>
+        /// Constant LAST_FRAME for CmafFinalSegmentFill
+        /// </summary>
+        public static readonly CmafFinalSegmentFill LAST_FRAME = new CmafFinalSegmentFill("LAST_FRAME");
+
+        /// <summary>
+        /// Constructs a custom CmafFinalSegmentFill for a value not among the defined constants.
+        /// </summary>
+        public CmafFinalSegmentFill(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static CmafFinalSegmentFill FindValue(string value)
+        {
+            return FindValue<CmafFinalSegmentFill>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator CmafFinalSegmentFill(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
     /// Constants used for properties of type CmafImageBasedTrickPlay.
     /// </summary>
     public class CmafImageBasedTrickPlay : ConstantClass
@@ -6122,6 +6168,52 @@ namespace Amazon.MediaConvert
         /// <param name="value">The string value to convert to the constant class.</param>
         /// <returns></returns>
         public static implicit operator DashAdaptationSetGrouping(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type DashIsoFinalSegmentFill.
+    /// </summary>
+    public class DashIsoFinalSegmentFill : ConstantClass
+    {
+        /// <summary>
+        /// Constant BLACK for DashIsoFinalSegmentFill
+        /// </summary>
+        public static readonly DashIsoFinalSegmentFill BLACK = new DashIsoFinalSegmentFill("BLACK");
+
+        /// <summary>
+        /// Constant DISABLED for DashIsoFinalSegmentFill
+        /// </summary>
+        public static readonly DashIsoFinalSegmentFill DISABLED = new DashIsoFinalSegmentFill("DISABLED");
+
+        /// <summary>
+        /// Constant LAST_FRAME for DashIsoFinalSegmentFill
+        /// </summary>
+        public static readonly DashIsoFinalSegmentFill LAST_FRAME = new DashIsoFinalSegmentFill("LAST_FRAME");
+
+        /// <summary>
+        /// Constructs a custom DashIsoFinalSegmentFill for a value not among the defined constants.
+        /// </summary>
+        public DashIsoFinalSegmentFill(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static DashIsoFinalSegmentFill FindValue(string value)
+        {
+            return FindValue<DashIsoFinalSegmentFill>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator DashIsoFinalSegmentFill(string value)
         {
             return FindValue(value);
         }
@@ -13011,6 +13103,52 @@ namespace Amazon.MediaConvert
     }
 
     /// <summary>
+    /// Constants used for properties of type HlsFinalSegmentFill.
+    /// </summary>
+    public class HlsFinalSegmentFill : ConstantClass
+    {
+        /// <summary>
+        /// Constant BLACK for HlsFinalSegmentFill
+        /// </summary>
+        public static readonly HlsFinalSegmentFill BLACK = new HlsFinalSegmentFill("BLACK");
+
+        /// <summary>
+        /// Constant DISABLED for HlsFinalSegmentFill
+        /// </summary>
+        public static readonly HlsFinalSegmentFill DISABLED = new HlsFinalSegmentFill("DISABLED");
+
+        /// <summary>
+        /// Constant LAST_FRAME for HlsFinalSegmentFill
+        /// </summary>
+        public static readonly HlsFinalSegmentFill LAST_FRAME = new HlsFinalSegmentFill("LAST_FRAME");
+
+        /// <summary>
+        /// Constructs a custom HlsFinalSegmentFill for a value not among the defined constants.
+        /// </summary>
+        public HlsFinalSegmentFill(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static HlsFinalSegmentFill FindValue(string value)
+        {
+            return FindValue<HlsFinalSegmentFill>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator HlsFinalSegmentFill(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
     /// Constants used for properties of type HlsIFrameOnlyManifest.
     /// </summary>
     public class HlsIFrameOnlyManifest : ConstantClass
@@ -18417,10 +18555,51 @@ namespace Amazon.MediaConvert
     }
 
     /// <summary>
+    /// Constants used for properties of type MxfAs10ShimName.
+    /// </summary>
+    public class MxfAs10ShimName : ConstantClass
+    {
+        /// <summary>
+        /// Constant HIGH_HD_2014 for MxfAs10ShimName
+        /// </summary>
+        public static readonly MxfAs10ShimName HIGH_HD_2014 = new MxfAs10ShimName("HIGH_HD_2014");
+
+        /// <summary>
+        /// Constructs a custom MxfAs10ShimName for a value not among the defined constants.
+        /// </summary>
+        public MxfAs10ShimName(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static MxfAs10ShimName FindValue(string value)
+        {
+            return FindValue<MxfAs10ShimName>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator MxfAs10ShimName(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
     /// Constants used for properties of type MxfProfile.
     /// </summary>
     public class MxfProfile : ConstantClass
     {
+        /// <summary>
+        /// Constant AS10 for MxfProfile
+        /// </summary>
+        public static readonly MxfProfile AS10 = new MxfProfile("AS10");
+
         /// <summary>
         /// Constant D_10 for MxfProfile
         /// </summary>

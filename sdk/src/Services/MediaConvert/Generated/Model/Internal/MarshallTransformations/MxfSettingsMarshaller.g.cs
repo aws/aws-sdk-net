@@ -51,6 +51,17 @@ namespace Amazon.MediaConvert.Model.Internal.MarshallTransformations
                 context.Writer.WriteStringValue(requestObject.AfdSignaling);
             }
 
+            if (requestObject.IsSetAs10ProfileSettings())
+            {
+                context.Writer.WritePropertyName("as10ProfileSettings");
+                context.Writer.WriteStartObject();
+
+                var marshaller = MxfAs10ProfileSettingsMarshaller.Instance;
+                marshaller.Marshall(requestObject.As10ProfileSettings, context);
+
+                context.Writer.WriteEndObject();
+            }
+
             if (requestObject.IsSetProfile())
             {
                 context.Writer.WritePropertyName("profile");
