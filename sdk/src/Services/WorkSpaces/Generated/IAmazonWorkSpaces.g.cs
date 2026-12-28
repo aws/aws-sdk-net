@@ -5977,6 +5977,109 @@ namespace Amazon.WorkSpaces
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Modifies the IAM role associated with a WorkSpace or with a WorkSpace directory.
+        /// 
+        ///  
+        /// <para>
+        /// Specify the identifier of a WorkSpace to set the role for that WorkSpace, or the identifier
+        /// of a directory to set the default role for the WorkSpaces in that directory. WorkSpaces
+        /// that have a role of their own keep it; a WorkSpace that has no role of its own uses
+        /// the default role of its directory.
+        /// </para>
+        ///  
+        /// <para>
+        /// To remove a role instead of replacing it, specify <c>WORKSPACE_IAM_ROLE_ARN</c> in
+        /// <c>PropertiesToDelete</c>.
+        /// </para>
+        ///  <note> 
+        /// <para>
+        /// Removing or replacing a role does not revoke credentials that a WorkSpace already
+        /// obtained for it. Those credentials remain valid until they expire. To end them sooner,
+        /// revoke the active sessions for the role in IAM.
+        /// </para>
+        ///  
+        /// <para>
+        /// Revoking sessions affects every use of the role, not only the WorkSpaces that you
+        /// changed. A WorkSpace that still uses the role obtains new credentials the next time
+        /// it requests them.
+        /// </para>
+        ///  </note>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ModifyWorkspaceIamProperties service method.</param>
+        /// <returns>The response from the ModifyWorkspaceIamProperties service method, as returned by WorkSpaces.</returns>
+        /// <exception cref="Amazon.WorkSpaces.Model.AccessDeniedException">
+        /// The user is not authorized to access a resource.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.InvalidParameterValuesException">
+        /// One or more parameter values are not valid.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.OperationNotSupportedException">
+        /// This operation is not supported.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ResourceLimitExceededException">
+        /// Your resource limits have been exceeded.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ResourceNotFoundException">
+        /// The resource could not be found.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/ModifyWorkspaceIamProperties">REST API Reference for ModifyWorkspaceIamProperties Operation</seealso>
+        ModifyWorkspaceIamPropertiesResponse ModifyWorkspaceIamProperties(ModifyWorkspaceIamPropertiesRequest request);
+#endif
+
+        /// <summary>
+        /// Modifies the IAM role associated with a WorkSpace or with a WorkSpace directory.
+        /// 
+        ///  
+        /// <para>
+        /// Specify the identifier of a WorkSpace to set the role for that WorkSpace, or the identifier
+        /// of a directory to set the default role for the WorkSpaces in that directory. WorkSpaces
+        /// that have a role of their own keep it; a WorkSpace that has no role of its own uses
+        /// the default role of its directory.
+        /// </para>
+        ///  
+        /// <para>
+        /// To remove a role instead of replacing it, specify <c>WORKSPACE_IAM_ROLE_ARN</c> in
+        /// <c>PropertiesToDelete</c>.
+        /// </para>
+        ///  <note> 
+        /// <para>
+        /// Removing or replacing a role does not revoke credentials that a WorkSpace already
+        /// obtained for it. Those credentials remain valid until they expire. To end them sooner,
+        /// revoke the active sessions for the role in IAM.
+        /// </para>
+        ///  
+        /// <para>
+        /// Revoking sessions affects every use of the role, not only the WorkSpaces that you
+        /// changed. A WorkSpace that still uses the role obtains new credentials the next time
+        /// it requests them.
+        /// </para>
+        ///  </note>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ModifyWorkspaceIamProperties service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the ModifyWorkspaceIamProperties service method, as returned by WorkSpaces.</returns>
+        /// <exception cref="Amazon.WorkSpaces.Model.AccessDeniedException">
+        /// The user is not authorized to access a resource.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.InvalidParameterValuesException">
+        /// One or more parameter values are not valid.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.OperationNotSupportedException">
+        /// This operation is not supported.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ResourceLimitExceededException">
+        /// Your resource limits have been exceeded.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ResourceNotFoundException">
+        /// The resource could not be found.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/ModifyWorkspaceIamProperties">REST API Reference for ModifyWorkspaceIamProperties Operation</seealso>
+        Task<ModifyWorkspaceIamPropertiesResponse> ModifyWorkspaceIamPropertiesAsync(ModifyWorkspaceIamPropertiesRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Modifies the specified WorkSpace properties. For important information about how to
         /// modify the size of the root and user volumes, see <a href="https://docs.aws.amazon.com/workspaces/latest/adminguide/modify-workspaces.html">
         /// Modify a WorkSpace</a>. 

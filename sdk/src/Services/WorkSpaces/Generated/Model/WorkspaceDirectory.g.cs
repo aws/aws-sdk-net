@@ -207,6 +207,21 @@ namespace Amazon.WorkSpaces.Model
         internal bool IsSetIDCConfig() => this.IDCConfig != null;
 
         /// <summary>
+        /// Gets and sets the property IamProperties. 
+        /// <para>
+        /// The default IAM role for the WorkSpaces in the directory. A WorkSpace that has a role
+        /// of its own uses that role instead. This is not the role that Amazon WorkSpaces itself
+        /// assumes to call other services on your behalf, which is reported by <c>IamRoleId</c>.
+        /// </para>
+        /// </summary>
+        public IamProperties IamProperties { get; set; }
+
+        /// <summary>
+        /// Checks to see if the IamProperties property is set.
+        /// </summary>
+        internal bool IsSetIamProperties() => this.IamProperties != null;
+
+        /// <summary>
         /// Gets and sets the property IamRoleId. 
         /// <para>
         /// The identifier of the IAM role. This is the role that allows Amazon WorkSpaces to

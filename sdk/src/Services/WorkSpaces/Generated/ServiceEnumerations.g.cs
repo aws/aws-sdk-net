@@ -2307,6 +2307,42 @@ namespace Amazon.WorkSpaces
     }
 
     /// <summary>
+    /// Constants used for properties of type DeletableIamProperty.
+    /// </summary>
+    public class DeletableIamProperty : ConstantClass
+    {
+        /// <summary>
+        /// Constant WORKSPACE_IAM_ROLE_ARN for DeletableIamProperty
+        /// </summary>
+        public static readonly DeletableIamProperty WORKSPACE_IAM_ROLE_ARN = new DeletableIamProperty("WORKSPACE_IAM_ROLE_ARN");
+
+        /// <summary>
+        /// Constructs a custom DeletableIamProperty for a value not among the defined constants.
+        /// </summary>
+        public DeletableIamProperty(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static DeletableIamProperty FindValue(string value)
+        {
+            return FindValue<DeletableIamProperty>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator DeletableIamProperty(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
     /// Constants used for properties of type DeletableSamlProperty.
     /// </summary>
     public class DeletableSamlProperty : ConstantClass

@@ -119,6 +119,20 @@ namespace Amazon.WorkSpaces.Model
         internal bool IsSetDirectoryId() => this.DirectoryId != null;
 
         /// <summary>
+        /// Gets and sets the property IamProperties. 
+        /// <para>
+        /// The IAM role to associate with the WorkSpace. Omit this member to have the WorkSpace
+        /// use the default role of its directory.
+        /// </para>
+        /// </summary>
+        public IamProperties IamProperties { get; set; }
+
+        /// <summary>
+        /// Checks to see if the IamProperties property is set.
+        /// </summary>
+        internal bool IsSetIamProperties() => this.IamProperties != null;
+
+        /// <summary>
         /// Gets and sets the property Ipv6Address. 
         /// <para>
         /// The IPv6 address for the WorkSpace.

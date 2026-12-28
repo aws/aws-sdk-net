@@ -80,6 +80,12 @@ namespace Amazon.WorkSpaces.Model.Internal.MarshallTransformations
                         context.PopPathSegment();
                         break;
 
+                    case "IamProperties":
+                        context.AddPathSegment("IamProperties");
+                        unmarshalledObject.IamProperties = IamPropertiesUnmarshaller.Instance.Unmarshall(context);
+                        context.PopPathSegment();
+                        break;
+
                     case "Ipv6Address":
                         context.AddPathSegment("Ipv6Address");
                         unmarshalledObject.Ipv6Address = CborStringUnmarshaller.Instance.Unmarshall(context);

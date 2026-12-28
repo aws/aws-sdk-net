@@ -116,6 +116,20 @@ namespace Amazon.WorkSpaces.Model
         internal bool IsSetErrorMessage() => this.ErrorMessage != null;
 
         /// <summary>
+        /// Gets and sets the property IamProperties. 
+        /// <para>
+        /// The IAM role that is associated with the WorkSpace. This member is absent when the
+        /// WorkSpace has no role of its own, in which case it uses the default role of its directory.
+        /// </para>
+        /// </summary>
+        public IamProperties IamProperties { get; set; }
+
+        /// <summary>
+        /// Checks to see if the IamProperties property is set.
+        /// </summary>
+        internal bool IsSetIamProperties() => this.IamProperties != null;
+
+        /// <summary>
         /// Gets and sets the property IpAddress. 
         /// <para>
         /// The IP address of the WorkSpace.

@@ -1071,6 +1071,14 @@
     <pattern>^((d-[0-9a-f]{8,63}$)|(wsd-[0-9a-z]{8,63}$))$</pattern>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.ModifyWorkspaceIamPropertiesRequest.ResourceId</property>
+    <pattern>^(d-[0-9a-f]{8,63}|wsd-[0-9a-z]{8,63}|ws-[0-9a-z]{8,63})$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.ModifyWorkspaceIamPropertiesRequest.WorkspaceIamRoleArn</property>
+    <pattern>^arn:aws[a-z-]{0,7}:[A-Za-z0-9][A-Za-z0-9_/.-]{0,62}:[A-Za-z0-9_/.-]{0,63}:[A-Za-z0-9_/.-]{0,63}:[A-Za-z0-9][A-Za-z0-9:_/+=,@.\\-]{0,1023}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.WorkSpaces.Model.ModifyWorkspacePropertiesRequest.WorkspaceId</property>
     <pattern>^ws-[0-9a-z]{8,63}$</pattern>
   </property-value-rule>
@@ -1086,7 +1094,7 @@
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.WorkSpaces.Model.RegisterWorkspaceDirectoryRequest.IdcInstanceArn</property>
-    <pattern>^arn:aws[a-z-]{0,7}:[A-Za-z0-9][A-za-z0-9_/.-]{0,62}:[A-za-z0-9_/.-]{0,63}:[A-za-z0-9_/.-]{0,63}:[A-Za-z0-9][A-Za-z0-9:_/+=,@.\\-]{0,1023}$</pattern>
+    <pattern>^arn:aws[a-z-]{0,7}:[A-Za-z0-9][A-Za-z0-9_/.-]{0,62}:[A-Za-z0-9_/.-]{0,63}:[A-Za-z0-9_/.-]{0,63}:[A-Za-z0-9][A-Za-z0-9:_/+=,@.\\-]{0,1023}$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.WorkSpaces.Model.RegisterWorkspaceDirectoryRequest.WorkspaceDirectoryDescription</property>
@@ -1254,7 +1262,7 @@
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.WorkSpaces.Model.ActiveDirectoryConfig.ServiceAccountSecretArn</property>
-    <pattern>^arn:aws[a-z-]{0,7}:secretsmanager:[A-za-z0-9_/.-]{0,63}:[A-za-z0-9_/.-]{0,63}:secret:[A-Za-z0-9][A-za-z0-9_/.-]{8,519}$</pattern>
+    <pattern>^arn:aws[a-z-]{0,7}:secretsmanager:[A-Za-z0-9_/.-]{0,63}:[A-Za-z0-9_/.-]{0,63}:secret:[A-Za-z0-9_/+=.@-]{8,519}$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.WorkSpaces.Model.AgentEnforcedPolicy.Id</property>
@@ -1346,7 +1354,7 @@
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.WorkSpaces.Model.AgenticConnector.ApiKeySecretArn</property>
-    <pattern>^arn:aws[a-z-]{0,7}:secretsmanager:[A-za-z0-9_/.-]{0,63}:[A-za-z0-9_/.-]{0,63}:secret:[A-Za-z0-9][A-za-z0-9_/.-]{8,519}$</pattern>
+    <pattern>^arn:aws[a-z-]{0,7}:secretsmanager:[A-Za-z0-9_/.-]{0,63}:[A-Za-z0-9_/.-]{0,63}:secret:[A-Za-z0-9_/+=.@-]{8,519}$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.WorkSpaces.Model.AgenticConnector.Command</property>
@@ -1397,7 +1405,7 @@
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.WorkSpaces.Model.AgenticConnectorOAuthConfig.ClientSecretArn</property>
-    <pattern>^arn:aws[a-z-]{0,7}:secretsmanager:[A-za-z0-9_/.-]{0,63}:[A-za-z0-9_/.-]{0,63}:secret:[A-Za-z0-9][A-za-z0-9_/.-]{8,519}$</pattern>
+    <pattern>^arn:aws[a-z-]{0,7}:secretsmanager:[A-Za-z0-9_/.-]{0,63}:[A-Za-z0-9_/.-]{0,63}:secret:[A-Za-z0-9_/+=.@-]{8,519}$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.WorkSpaces.Model.AgenticConnectorOAuthConfig.TokenUrl</property>
@@ -1768,7 +1776,7 @@
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.WorkSpaces.Model.DefaultWorkspaceCreationProperties.InstanceIamRoleArn</property>
-    <pattern>^arn:aws[a-z-]{0,7}:[A-Za-z0-9][A-za-z0-9_/.-]{0,62}:[A-za-z0-9_/.-]{0,63}:[A-za-z0-9_/.-]{0,63}:[A-Za-z0-9][A-Za-z0-9:_/+=,@.\\-]{0,1023}$</pattern>
+    <pattern>^arn:aws[a-z-]{0,7}:[A-Za-z0-9][A-Za-z0-9_/.-]{0,62}:[A-Za-z0-9_/.-]{0,63}:[A-Za-z0-9_/.-]{0,63}:[A-Za-z0-9][A-Za-z0-9:_/+=,@.\\-]{0,1023}$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.WorkSpaces.Model.FailedWorkspaceChangeRequest.WorkspaceId</property>
@@ -1776,11 +1784,15 @@
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.WorkSpaces.Model.IDCConfig.ApplicationArn</property>
-    <pattern>^arn:aws[a-z-]{0,7}:[A-Za-z0-9][A-za-z0-9_/.-]{0,62}:[A-za-z0-9_/.-]{0,63}:[A-za-z0-9_/.-]{0,63}:[A-Za-z0-9][A-Za-z0-9:_/+=,@.\\-]{0,1023}$</pattern>
+    <pattern>^arn:aws[a-z-]{0,7}:[A-Za-z0-9][A-Za-z0-9_/.-]{0,62}:[A-Za-z0-9_/.-]{0,63}:[A-Za-z0-9_/.-]{0,63}:[A-Za-z0-9][A-Za-z0-9:_/+=,@.\\-]{0,1023}$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.WorkSpaces.Model.IDCConfig.InstanceArn</property>
-    <pattern>^arn:aws[a-z-]{0,7}:[A-Za-z0-9][A-za-z0-9_/.-]{0,62}:[A-za-z0-9_/.-]{0,63}:[A-za-z0-9_/.-]{0,63}:[A-Za-z0-9][A-Za-z0-9:_/+=,@.\\-]{0,1023}$</pattern>
+    <pattern>^arn:aws[a-z-]{0,7}:[A-Za-z0-9][A-Za-z0-9_/.-]{0,62}:[A-Za-z0-9_/.-]{0,63}:[A-Za-z0-9_/.-]{0,63}:[A-Za-z0-9][A-Za-z0-9:_/+=,@.\\-]{0,1023}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.IamProperties.WorkspaceIamRoleArn</property>
+    <pattern>^arn:aws[a-z-]{0,7}:[A-Za-z0-9][A-Za-z0-9_/.-]{0,62}:[A-Za-z0-9_/.-]{0,63}:[A-Za-z0-9_/.-]{0,63}:[A-Za-z0-9][A-Za-z0-9:_/+=,@.\\-]{0,1023}$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.WorkSpaces.Model.ImagePermission.SharedAccountId</property>
@@ -1881,7 +1893,7 @@
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.WorkSpaces.Model.MicrosoftEntraConfig.ApplicationConfigSecretArn</property>
-    <pattern>^arn:aws[a-z-]{0,7}:secretsmanager:[A-za-z0-9_/.-]{0,63}:[A-za-z0-9_/.-]{0,63}:secret:[A-Za-z0-9][A-za-z0-9_/.-]{8,519}$</pattern>
+    <pattern>^arn:aws[a-z-]{0,7}:secretsmanager:[A-Za-z0-9_/.-]{0,63}:[A-Za-z0-9_/.-]{0,63}:secret:[A-Za-z0-9_/+=.@-]{8,519}$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.WorkSpaces.Model.MicrosoftEntraConfig.TenantId</property>
@@ -2174,7 +2186,7 @@
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.WorkSpaces.Model.WorkspaceCreationProperties.InstanceIamRoleArn</property>
-    <pattern>^arn:aws[a-z-]{0,7}:[A-Za-z0-9][A-za-z0-9_/.-]{0,62}:[A-za-z0-9_/.-]{0,63}:[A-za-z0-9_/.-]{0,63}:[A-Za-z0-9][A-Za-z0-9:_/+=,@.\\-]{0,1023}$</pattern>
+    <pattern>^arn:aws[a-z-]{0,7}:[A-Za-z0-9][A-Za-z0-9_/.-]{0,62}:[A-Za-z0-9_/.-]{0,63}:[A-Za-z0-9_/.-]{0,63}:[A-Za-z0-9][A-Za-z0-9:_/+=,@.\\-]{0,1023}$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.WorkSpaces.Model.WorkspaceDirectory.CustomerUserName</property>
@@ -2189,7 +2201,7 @@
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.WorkSpaces.Model.WorkspaceDirectory.IamRoleId</property>
-    <pattern>^arn:aws[a-z-]{0,7}:[A-Za-z0-9][A-za-z0-9_/.-]{0,62}:[A-za-z0-9_/.-]{0,63}:[A-za-z0-9_/.-]{0,63}:[A-Za-z0-9][A-Za-z0-9:_/+=,@.\\-]{0,1023}$</pattern>
+    <pattern>^arn:aws[a-z-]{0,7}:[A-Za-z0-9][A-Za-z0-9_/.-]{0,62}:[A-Za-z0-9_/.-]{0,63}:[A-Za-z0-9_/.-]{0,63}:[A-Za-z0-9][A-Za-z0-9:_/+=,@.\\-]{0,1023}$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.WorkSpaces.Model.WorkspaceDirectory.RegistrationCode</property>
@@ -2361,7 +2373,7 @@
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.WorkSpaces.Model.WorkspacesPool.PoolArn</property>
-    <pattern>^arn:aws[a-z-]{0,7}:[A-Za-z0-9][A-za-z0-9_/.-]{0,62}:[A-za-z0-9_/.-]{0,63}:[A-za-z0-9_/.-]{0,63}:[A-Za-z0-9][A-Za-z0-9:_/+=,@.\\-]{0,1023}$</pattern>
+    <pattern>^arn:aws[a-z-]{0,7}:[A-Za-z0-9][A-Za-z0-9_/.-]{0,62}:[A-Za-z0-9_/.-]{0,63}:[A-Za-z0-9_/.-]{0,63}:[A-Za-z0-9][A-Za-z0-9:_/+=,@.\\-]{0,1023}$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.WorkSpaces.Model.WorkspacesPool.PoolId</property>

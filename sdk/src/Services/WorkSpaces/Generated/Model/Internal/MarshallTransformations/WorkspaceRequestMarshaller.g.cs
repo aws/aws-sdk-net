@@ -66,6 +66,17 @@ namespace Amazon.WorkSpaces.Model.Internal.MarshallTransformations
                 context.Writer.WriteTextString(requestObject.DirectoryId);
             }
 
+            if (requestObject.IsSetIamProperties())
+            {
+                context.Writer.WriteTextString("IamProperties");
+                context.Writer.WriteStartMap(null);
+
+                var marshaller = IamPropertiesMarshaller.Instance;
+                marshaller.Marshall(requestObject.IamProperties, context);
+
+                context.Writer.WriteEndMap();
+            }
+
             if (requestObject.IsSetIpv6Address())
             {
                 context.Writer.WriteTextString("Ipv6Address");
