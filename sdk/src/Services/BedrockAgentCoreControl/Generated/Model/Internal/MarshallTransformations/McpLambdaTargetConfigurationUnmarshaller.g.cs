@@ -60,6 +60,13 @@ namespace Amazon.BedrockAgentCoreControl.Model.Internal.MarshallTransformations
                     continue;
                 }
 
+                if (context.TestExpression("propagatedHeadersEncoding", targetDepth, ref reader))
+                {
+                    var unmarshaller = StringUnmarshaller.Instance;
+                    unmarshalledObject.PropagatedHeadersEncoding = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
                 if (context.TestExpression("toolSchema", targetDepth, ref reader))
                 {
                     var unmarshaller = ToolSchemaUnmarshaller.Instance;

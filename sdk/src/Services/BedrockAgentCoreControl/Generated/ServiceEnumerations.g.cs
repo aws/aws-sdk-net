@@ -5159,6 +5159,47 @@ namespace Amazon.BedrockAgentCoreControl
     }
 
     /// <summary>
+    /// Constants used for properties of type PropagatedHeadersEncoding.
+    /// </summary>
+    public class PropagatedHeadersEncoding : ConstantClass
+    {
+        /// <summary>
+        /// Constant JSON_NESTED for PropagatedHeadersEncoding
+        /// </summary>
+        public static readonly PropagatedHeadersEncoding JSON_NESTED = new PropagatedHeadersEncoding("JSON_NESTED");
+
+        /// <summary>
+        /// Constant JSON_STRING for PropagatedHeadersEncoding
+        /// </summary>
+        public static readonly PropagatedHeadersEncoding JSON_STRING = new PropagatedHeadersEncoding("JSON_STRING");
+
+        /// <summary>
+        /// Constructs a custom PropagatedHeadersEncoding for a value not among the defined constants.
+        /// </summary>
+        public PropagatedHeadersEncoding(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static PropagatedHeadersEncoding FindValue(string value)
+        {
+            return FindValue<PropagatedHeadersEncoding>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator PropagatedHeadersEncoding(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
     /// Constants used for properties of type Provider.
     /// </summary>
     public class Provider : ConstantClass

@@ -51,6 +51,34 @@ namespace Amazon.BedrockAgentCoreControl.Model
         internal bool IsSetLambdaArn() => this.LambdaArn != null;
 
         /// <summary>
+        /// Gets and sets the property PropagatedHeadersEncoding. 
+        /// <para>
+        /// Specifies how the gateway encodes propagated headers and query parameters in the Lambda
+        /// context object. The gateway adds propagated headers and query parameters to the context
+        /// object as the <c>bedrockAgentCorePropagatedHeaders</c> and <c>bedrockAgentCorePropagatedQueryParameters</c>
+        /// fields. If you don't specify a value, the gateway uses <c>JSON_NESTED</c>.
+        /// </para>
+        ///  
+        /// <para>
+        /// If your Lambda function uses a strongly typed runtime, such as the Java managed runtime,
+        /// you must set this value to <c>JSON_STRING</c> so that your function can parse each
+        /// propagated field into a typed object. If you use <c>JSON_NESTED</c> with a strongly
+        /// typed runtime, the function fails before your handler runs. To resolve the failure,
+        /// update the target and set this value to <c>JSON_STRING</c>. When you update the target
+        /// and include the Lambda configuration, omitting this field resets the encoding to <c>JSON_NESTED</c>.
+        /// For more information about propagated headers and query parameters encoding, see <a
+        /// href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-add-target-lambda.html#gateway-lambda-propagated-headers-encoding">Propagated
+        /// headers and query parameters encoding</a>.
+        /// </para>
+        /// </summary>
+        public PropagatedHeadersEncoding PropagatedHeadersEncoding { get; set; }
+
+        /// <summary>
+        /// Checks to see if the PropagatedHeadersEncoding property is set.
+        /// </summary>
+        internal bool IsSetPropagatedHeadersEncoding() => this.PropagatedHeadersEncoding != null;
+
+        /// <summary>
         /// Gets and sets the property ToolSchema. 
         /// <para>
         /// The tool schema for the Lambda function. This schema defines the structure of the

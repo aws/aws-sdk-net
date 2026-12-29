@@ -51,6 +51,12 @@ namespace Amazon.BedrockAgentCoreControl.Model.Internal.MarshallTransformations
                 context.Writer.WriteStringValue(requestObject.LambdaArn);
             }
 
+            if (requestObject.IsSetPropagatedHeadersEncoding())
+            {
+                context.Writer.WritePropertyName("propagatedHeadersEncoding");
+                context.Writer.WriteStringValue(requestObject.PropagatedHeadersEncoding);
+            }
+
             if (requestObject.IsSetToolSchema())
             {
                 context.Writer.WritePropertyName("toolSchema");
