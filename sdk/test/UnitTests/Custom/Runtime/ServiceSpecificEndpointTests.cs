@@ -49,6 +49,21 @@ namespace AWSSDK.UnitTests.Custom.Custom.Runtime
             .AppendLine("[services service_specific_dynamo_db]")
             .AppendLine("dynamo_db=")
             .AppendLine("\tendpoint_url=https://s3.endpoint.aws")
+            .AppendLine("[profile global_and_s3_without_endpoint_url]")
+            .AppendLine("endpoint_url=https://global.endpoint.aws")
+            .AppendLine("services=s3_without_endpoint_url")
+            .AppendLine("[profile global_and_s3_blank_endpoint_url]")
+            .AppendLine("endpoint_url=https://global.endpoint.aws")
+            .AppendLine("services=s3_blank_endpoint_url")
+            .AppendLine("[profile s3_endpoint_url_in_profile_sub_section]")
+            .AppendLine("s3=")
+            .AppendLine("\tendpoint_url=https://s3.endpoint.aws")
+            .AppendLine("[services s3_without_endpoint_url]")
+            .AppendLine("s3=")
+            .AppendLine("\tmax_attempts=5")
+            .AppendLine("[services s3_blank_endpoint_url]")
+            .AppendLine("s3=")
+            .AppendLine("\tendpoint_url=")
             .ToString();
         private static readonly string ClientConfigProvidedEndpointUrl = "https://client-config.endpoint.aws/";
 
@@ -1125,6 +1140,46 @@ namespace AWSSDK.UnitTests.Custom.Custom.Runtime
                     AWSConfigs.AWSProfilesLocation = savedProfileLocation;
                     Environment.SetEnvironmentVariable(GLOBAL_ENVIRONMENT_VARIABLE, savedGlobalEnvVariable);
                     Environment.SetEnvironmentVariable(SERVICE_SPECIFIC_S3_ENVIRONMENT_VARIABLE, savedServiceSpecificS3EnvVariable);
+                }
+            }
+        }
+
+        [TestMethod]
+        // The services sub-section for s3 has no endpoint_url, so the global endpoint_url is used.
+        [DataRow("global_and_s3_without_endpoint_url", "https://global.endpoint.aws/")]
+        // A blank service specific endpoint_url is skipped, so the global endpoint_url is used.
+        [DataRow("global_and_s3_blank_endpoint_url", "https://global.endpoint.aws/")]
+        // An endpoint_url in a sub-section of the profile itself must not be read.
+        [DataRow("s3_endpoint_url_in_profile_sub_section", null)]
+        public void ServiceSpecificEndpointResolutionFollowsSharedConfigSpec(string profileName, string expectedEndpoint)
+        {
+            using (var sharedCredentialsFile = new SharedCredentialsFileTestFixture(credentialsFileContents: null, configFileContents: TestingProfile))
+            {
+                var savedProfileEnv = AWSConfigs.AWSProfileName;
+                var savedProfileLocation = AWSConfigs.AWSProfilesLocation;
+                var savedGlobalEnvVariable = Environment.GetEnvironmentVariable(GLOBAL_ENVIRONMENT_VARIABLE);
+                var savedServiceSpecificS3EnvVariable = Environment.GetEnvironmentVariable(SERVICE_SPECIFIC_S3_ENVIRONMENT_VARIABLE);
+                var savedIgnoreEnvVariable = Environment.GetEnvironmentVariable("AWS_IGNORE_CONFIGURED_ENDPOINT_URLS");
+                try
+                {
+                    AWSConfigs.AWSProfileName = profileName;
+                    AWSConfigs.AWSProfilesLocation = sharedCredentialsFile.ConfigFilePath;
+                    Environment.SetEnvironmentVariable(GLOBAL_ENVIRONMENT_VARIABLE, null);
+                    Environment.SetEnvironmentVariable(SERVICE_SPECIFIC_S3_ENVIRONMENT_VARIABLE, null);
+                    Environment.SetEnvironmentVariable("AWS_IGNORE_CONFIGURED_ENDPOINT_URLS", null);
+
+                    using (var client = new AmazonS3Client(new BasicAWSCredentials("access", "secret"), RegionEndpoint.USWest2))
+                    {
+                        Assert.AreEqual(expectedEndpoint, client.Config.ServiceURL);
+                    }
+                }
+                finally
+                {
+                    AWSConfigs.AWSProfileName = savedProfileEnv;
+                    AWSConfigs.AWSProfilesLocation = savedProfileLocation;
+                    Environment.SetEnvironmentVariable(GLOBAL_ENVIRONMENT_VARIABLE, savedGlobalEnvVariable);
+                    Environment.SetEnvironmentVariable(SERVICE_SPECIFIC_S3_ENVIRONMENT_VARIABLE, savedServiceSpecificS3EnvVariable);
+                    Environment.SetEnvironmentVariable("AWS_IGNORE_CONFIGURED_ENDPOINT_URLS", savedIgnoreEnvVariable);
                 }
             }
         }

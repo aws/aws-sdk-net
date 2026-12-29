@@ -492,6 +492,7 @@ namespace AWSSDK.UnitTests
             .AppendLine("[profile bar]")
             .AppendLine("aws_access_key_id=basic_aws_access_key_id")
             .AppendLine("aws_secret_access_key=basic_aws_secret_access_key")
+            .AppendLine("output = json")
             .AppendLine("services = foo")
             .AppendLine("[services foo]")
             .AppendLine("name = value")
@@ -583,14 +584,13 @@ namespace AWSSDK.UnitTests
         }
 
         [TestMethod]
-        public void ServicesConfigurationCanContainMultipleProperties()
+        public void ServicesSectionPropertiesDoNotReplaceProfileProperties()
         {
             using(var tester = new SharedCredentialsFileTestFixture(null, ServicesConfigurationWithMultipleProperties))
             {
                 Dictionary<string, string> expectedProperties = new Dictionary<string, string>
                 {
-                    { "name", "value" },
-                    { "name2", "value2" }
+                    { "output", "json" }
                 };
                 tester.ReadAndAssertProfile("bar", BasicProfileOptions, expectedProperties);
             }
