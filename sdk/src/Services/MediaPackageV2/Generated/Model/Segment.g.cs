@@ -140,6 +140,21 @@ namespace Amazon.MediaPackageV2.Model
         internal bool IsSetSegmentName() => this.SegmentName != null;
 
         /// <summary>
+        /// Gets and sets the property TsId3Configuration. 
+        /// <para>
+        /// This setting controls the ID3 header of packed-audio segments. It applies only to
+        /// origin endpoints with a <c>ContainerType</c> of <c>TS</c> on channels with an <c>InputType</c>
+        /// of <c>HLS</c>.
+        /// </para>
+        /// </summary>
+        public TsId3Configuration TsId3Configuration { get; set; }
+
+        /// <summary>
+        /// Checks to see if the TsId3Configuration property is set.
+        /// </summary>
+        internal bool IsSetTsId3Configuration() => this.TsId3Configuration != null;
+
+        /// <summary>
         /// Gets and sets the property TsIncludeDvbSubtitles. 
         /// <para>
         /// By default, MediaPackage excludes all digital video broadcasting (DVB) subtitles from

@@ -1345,6 +1345,47 @@ namespace Amazon.MediaPackageV2
     }
 
     /// <summary>
+    /// Constants used for properties of type SampleAesAudioSetupInformationTag.
+    /// </summary>
+    public class SampleAesAudioSetupInformationTag : ConstantClass
+    {
+        /// <summary>
+        /// Constant COMBINED_WITH_TIMESTAMP for SampleAesAudioSetupInformationTag
+        /// </summary>
+        public static readonly SampleAesAudioSetupInformationTag COMBINED_WITH_TIMESTAMP = new SampleAesAudioSetupInformationTag("COMBINED_WITH_TIMESTAMP");
+
+        /// <summary>
+        /// Constant SEPARATE for SampleAesAudioSetupInformationTag
+        /// </summary>
+        public static readonly SampleAesAudioSetupInformationTag SEPARATE = new SampleAesAudioSetupInformationTag("SEPARATE");
+
+        /// <summary>
+        /// Constructs a custom SampleAesAudioSetupInformationTag for a value not among the defined constants.
+        /// </summary>
+        public SampleAesAudioSetupInformationTag(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static SampleAesAudioSetupInformationTag FindValue(string value)
+        {
+            return FindValue<SampleAesAudioSetupInformationTag>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator SampleAesAudioSetupInformationTag(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
     /// Constants used for properties of type ScteFilter.
     /// </summary>
     public class ScteFilter : ConstantClass
@@ -2406,6 +2447,16 @@ namespace Amazon.MediaPackageV2
         /// Constant TS_CONTAINER_TYPE_WITH_MSS_MANIFEST for ValidationExceptionType
         /// </summary>
         public static readonly ValidationExceptionType TS_CONTAINER_TYPE_WITH_MSS_MANIFEST = new ValidationExceptionType("TS_CONTAINER_TYPE_WITH_MSS_MANIFEST");
+
+        /// <summary>
+        /// Constant TS_ID3_CONFIGURATION_INCOMPATIBLE_CONTAINER_TYPE for ValidationExceptionType
+        /// </summary>
+        public static readonly ValidationExceptionType TS_ID3_CONFIGURATION_INCOMPATIBLE_CONTAINER_TYPE = new ValidationExceptionType("TS_ID3_CONFIGURATION_INCOMPATIBLE_CONTAINER_TYPE");
+
+        /// <summary>
+        /// Constant TS_ID3_CONFIGURATION_INCOMPATIBLE_INPUT_TYPE for ValidationExceptionType
+        /// </summary>
+        public static readonly ValidationExceptionType TS_ID3_CONFIGURATION_INCOMPATIBLE_INPUT_TYPE = new ValidationExceptionType("TS_ID3_CONFIGURATION_INCOMPATIBLE_INPUT_TYPE");
 
         /// <summary>
         /// Constant UPDATE_PERIOD_SMALLER_THAN_SEGMENT_DURATION for ValidationExceptionType

@@ -91,6 +91,17 @@ namespace Amazon.MediaPackageV2.Model.Internal.MarshallTransformations
                 context.Writer.WriteStringValue(requestObject.SegmentName);
             }
 
+            if (requestObject.IsSetTsId3Configuration())
+            {
+                context.Writer.WritePropertyName("TsId3Configuration");
+                context.Writer.WriteStartObject();
+
+                var marshaller = TsId3ConfigurationMarshaller.Instance;
+                marshaller.Marshall(requestObject.TsId3Configuration, context);
+
+                context.Writer.WriteEndObject();
+            }
+
             if (requestObject.IsSetTsIncludeDvbSubtitles())
             {
                 context.Writer.WritePropertyName("TsIncludeDvbSubtitles");

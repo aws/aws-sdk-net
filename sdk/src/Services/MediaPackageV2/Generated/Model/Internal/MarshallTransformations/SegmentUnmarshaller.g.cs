@@ -95,6 +95,13 @@ namespace Amazon.MediaPackageV2.Model.Internal.MarshallTransformations
                     continue;
                 }
 
+                if (context.TestExpression("TsId3Configuration", targetDepth, ref reader))
+                {
+                    var unmarshaller = TsId3ConfigurationUnmarshaller.Instance;
+                    unmarshalledObject.TsId3Configuration = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
                 if (context.TestExpression("TsIncludeDvbSubtitles", targetDepth, ref reader))
                 {
                     var unmarshaller = NullableBoolUnmarshaller.Instance;

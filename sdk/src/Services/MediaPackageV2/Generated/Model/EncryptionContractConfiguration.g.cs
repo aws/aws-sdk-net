@@ -48,27 +48,27 @@ namespace Amazon.MediaPackageV2.Model
         /// </para>
         ///  <ul> <li> 
         /// <para>
-        /// PRESET-AUDIO-1 - Use one content key to encrypt all of the audio tracks in your stream.
+        /// PRESET_AUDIO_1 – Use one content key to encrypt all of the audio tracks in your stream.
         /// </para>
         ///  </li> <li> 
         /// <para>
-        /// PRESET-AUDIO-2 - Use one content key to encrypt all of the stereo audio tracks and
+        /// PRESET_AUDIO_2 – Use one content key to encrypt all of the stereo audio tracks and
         /// one content key to encrypt all of the multichannel audio tracks.
         /// </para>
         ///  </li> <li> 
         /// <para>
-        /// PRESET-AUDIO-3 - Use one content key to encrypt all of the stereo audio tracks, one
+        /// PRESET_AUDIO_3 – Use one content key to encrypt all of the stereo audio tracks, one
         /// content key to encrypt all of the multichannel audio tracks with 3 to 6 channels,
         /// and one content key to encrypt all of the multichannel audio tracks with more than
         /// 6 channels.
         /// </para>
         ///  </li> <li> 
         /// <para>
-        /// SHARED - Use the same content key for all of the audio and video tracks in your stream.
+        /// SHARED – Use the same content key for all of the audio and video tracks in your stream.
         /// </para>
         ///  </li> <li> 
         /// <para>
-        /// UNENCRYPTED - Don't encrypt any of the audio tracks in your stream.
+        /// UNENCRYPTED – Don't encrypt any of the audio tracks in your stream.
         /// </para>
         ///  </li> </ul>
         /// </summary>
@@ -91,54 +91,54 @@ namespace Amazon.MediaPackageV2.Model
         /// </para>
         ///  <ul> <li> 
         /// <para>
-        /// PRESET-VIDEO-1 - Use one content key to encrypt all of the video tracks in your stream.
+        /// PRESET_VIDEO_1 – Use one content key to encrypt all of the video tracks in your stream.
         /// </para>
         ///  </li> <li> 
         /// <para>
-        /// PRESET-VIDEO-2 - Use one content key to encrypt all of the SD video tracks and one
+        /// PRESET_VIDEO_2 – Use one content key to encrypt all of the SD video tracks and one
         /// content key for all HD and higher resolutions video tracks.
         /// </para>
         ///  </li> <li> 
         /// <para>
-        /// PRESET-VIDEO-3 - Use one content key to encrypt all of the SD video tracks, one content
+        /// PRESET_VIDEO_3 – Use one content key to encrypt all of the SD video tracks, one content
         /// key for HD video tracks and one content key for all UHD video tracks.
         /// </para>
         ///  </li> <li> 
         /// <para>
-        /// PRESET-VIDEO-4 - Use one content key to encrypt all of the SD video tracks, one content
+        /// PRESET_VIDEO_4 – Use one content key to encrypt all of the SD video tracks, one content
         /// key for HD video tracks, one content key for all UHD1 video tracks and one content
         /// key for all UHD2 video tracks.
         /// </para>
         ///  </li> <li> 
         /// <para>
-        /// PRESET-VIDEO-5 - Use one content key to encrypt all of the SD video tracks, one content
+        /// PRESET_VIDEO_5 – Use one content key to encrypt all of the SD video tracks, one content
         /// key for HD1 video tracks, one content key for HD2 video tracks, one content key for
         /// all UHD1 video tracks and one content key for all UHD2 video tracks.
         /// </para>
         ///  </li> <li> 
         /// <para>
-        /// PRESET-VIDEO-6 - Use one content key to encrypt all of the SD video tracks, one content
+        /// PRESET_VIDEO_6 – Use one content key to encrypt all of the SD video tracks, one content
         /// key for HD1 video tracks, one content key for HD2 video tracks and one content key
         /// for all UHD video tracks.
         /// </para>
         ///  </li> <li> 
         /// <para>
-        /// PRESET-VIDEO-7 - Use one content key to encrypt all of the SD+HD1 video tracks, one
+        /// PRESET_VIDEO_7 – Use one content key to encrypt all of the SD+HD1 video tracks, one
         /// content key for HD2 video tracks and one content key for all UHD video tracks.
         /// </para>
         ///  </li> <li> 
         /// <para>
-        /// PRESET-VIDEO-8 - Use one content key to encrypt all of the SD+HD1 video tracks, one
+        /// PRESET_VIDEO_8 – Use one content key to encrypt all of the SD+HD1 video tracks, one
         /// content key for HD2 video tracks, one content key for all UHD1 video tracks and one
         /// content key for all UHD2 video tracks.
         /// </para>
         ///  </li> <li> 
         /// <para>
-        /// SHARED - Use the same content key for all of the video and audio tracks in your stream.
+        /// SHARED – Use the same content key for all of the video and audio tracks in your stream.
         /// </para>
         ///  </li> <li> 
         /// <para>
-        /// UNENCRYPTED - Don't encrypt any of the video tracks in your stream.
+        /// UNENCRYPTED – Don't encrypt any of the video tracks in your stream.
         /// </para>
         ///  </li> </ul>
         /// </summary>
