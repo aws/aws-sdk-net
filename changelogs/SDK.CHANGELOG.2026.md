@@ -1,3 +1,22 @@
+### 4.1.32.0 (2026-12-29 19:13 UTC)
+* BedrockAgentCore (4.1.102.0)
+	* Adds a completionCode parameter to CompleteResourceTokenAuth. Pass back the single-use code that is appended to the authorization redirect, so that completing a session requires having received that redirect rather than only knowing the session URI.
+* BedrockAgentCoreControl (4.1.103.0)
+	* Amazon Bedrock AgentCore Gateway Lambda targets now support an optional propagatedHeadersEncoding setting which now optionally passes propagated headers and query parameters as strings to strongly typed functions.
+* Connect (4.1.103.0)
+	* Amazon Connect custom metrics can now read data from related event sources via RelatedEventSources and PrimaryEventSource in CreateMetric and UpdateMetricContent. DescribeMetric and SearchMetrics return them. GetMetricDataV2 adds SnapshotTimes to return select metrics at specific instants.
+* DSQL (4.1.103.0)
+	* Adds support for major version upgrades in Amazon Aurora DSQL with UpdateCluster
+* MediaPackageV2 (4.1.101.0)
+	* This feature adds an option to MediaPackage v2 TS origin endpoints to write the SAMPLE-AES audio setup information and transport stream timestamp in a single ID3 tag in packed audio segments
+* Mgn (4.1.101.0)
+	* AWS Transform for migrations now returns the Availability Zone ID of each subnet in network migration mapper segment constructs, so you can see the zone that a subnet is placed in.
+* NeptuneGraph (4.1.101.0)
+	* Adds support for updating replicaCount on provisioned graphs and updates validations for new fields introduced with Graph Sessions.
+* S3 (4.1.100.3)
+	* Fixed an issue where TransferUtility's OpenStreamWithResponse returned corrupted data without an error, because the checksum of a part streamed directly to the caller was never validated.
+	* Fixed an issue where reading the stream from TransferUtility's OpenStreamWithResponse never returned if a part failed while later parts were waiting for buffer space, and made DownloadWithResponse and DownloadDirectoryWithResponse stop requesting the parts of a file once one of them has failed.
+
 ### 4.1.31.0 (2026-12-28 19:12 UTC)
 * AgentRegistryControl (4.1.101.0)
 	* Update API parameter public documentation.
