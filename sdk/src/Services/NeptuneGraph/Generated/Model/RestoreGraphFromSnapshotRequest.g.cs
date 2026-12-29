@@ -44,6 +44,7 @@ namespace Amazon.NeptuneGraph.Model
         /// session as long as the data in the snapshot fits within the graph session.
         /// </para>
         /// </summary>
+        [AWSProperty(Required = true)]
         public ComputeConfiguration ComputeConfiguration { get; set; }
 
         /// <summary>

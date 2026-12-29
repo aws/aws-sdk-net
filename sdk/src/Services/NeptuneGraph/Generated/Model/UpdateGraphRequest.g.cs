@@ -115,5 +115,26 @@ namespace Amazon.NeptuneGraph.Model
         /// Checks to see if the PublicConnectivity property is set.
         /// </summary>
         internal bool IsSetPublicConnectivity() => this.PublicConnectivity.HasValue;
+
+        /// <summary>
+        /// Gets and sets the property ReplicaCount. 
+        /// <para>
+        /// The number of replicas to run for the graph in other Availability Zones. For example,
+        /// set this to <c>2</c> to run two replicas alongside the primary.
+        /// </para>
+        ///  <important> 
+        /// <para>
+        /// Additional charges equivalent to the m-NCUs selected for the graph apply for each
+        /// replica.
+        /// </para>
+        ///  </important>
+        /// </summary>
+        [AWSProperty(Min = 0, Max = 2)]
+        public int? ReplicaCount { get; set; }
+
+        /// <summary>
+        /// Checks to see if the ReplicaCount property is set.
+        /// </summary>
+        internal bool IsSetReplicaCount() => this.ReplicaCount.HasValue;
     }
 }

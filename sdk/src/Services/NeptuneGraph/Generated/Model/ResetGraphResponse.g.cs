@@ -67,6 +67,7 @@ namespace Amazon.NeptuneGraph.Model
         /// The compute configuration of the graph: either a provisioned graph or a graph session.
         /// </para>
         /// </summary>
+        [AWSProperty(Required = true)]
         public ComputeConfiguration ComputeConfiguration { get; set; }
 
         /// <summary>

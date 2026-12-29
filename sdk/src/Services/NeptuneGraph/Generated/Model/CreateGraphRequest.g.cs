@@ -51,6 +51,7 @@ namespace Amazon.NeptuneGraph.Model
         /// a query is sent, and is subject to cold start latency.
         /// </para>
         /// </summary>
+        [AWSProperty(Required = true)]
         public ComputeConfiguration ComputeConfiguration { get; set; }
 
         /// <summary>

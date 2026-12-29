@@ -99,6 +99,11 @@ namespace Amazon.NeptuneGraph.Model.Internal.MarshallTransformations
                 context.Writer.WritePropertyName("publicConnectivity");
                 context.Writer.WriteBooleanValue(publicRequest.PublicConnectivity.Value);
             }
+            if (publicRequest.IsSetReplicaCount())
+            {
+                context.Writer.WritePropertyName("replicaCount");
+                context.Writer.WriteNumberValue(publicRequest.ReplicaCount.Value);
+            }
 
             writer.WriteEndObject();
             writer.Flush();
