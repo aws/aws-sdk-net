@@ -123,6 +123,13 @@ namespace Amazon.Mgn.Model.Internal.MarshallTransformations
                     continue;
                 }
 
+                if (context.TestExpression("resourceConfiguration", targetDepth, ref reader))
+                {
+                    var unmarshaller = ResourceConfigurationUnmarshaller.Instance;
+                    unmarshalledObject.ResourceConfiguration = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
                 if (context.TestExpression("updatedAt", targetDepth, ref reader))
                 {
                     var unmarshaller = NullableDateTimeUnmarshaller.Instance;

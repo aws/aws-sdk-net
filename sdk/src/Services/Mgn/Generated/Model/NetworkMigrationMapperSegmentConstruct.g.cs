@@ -188,6 +188,19 @@ namespace Amazon.Mgn.Model
         internal bool IsSetProperties() => this.Properties != null && (this.Properties.Count > 0 || !AWSConfigs.InitializeCollections);
 
         /// <summary>
+        /// Gets and sets the property ResourceConfiguration. 
+        /// <para>
+        /// Details of the AWS resource that the construct represents.
+        /// </para>
+        /// </summary>
+        public ResourceConfiguration ResourceConfiguration { get; set; }
+
+        /// <summary>
+        /// Checks to see if the ResourceConfiguration property is set.
+        /// </summary>
+        internal bool IsSetResourceConfiguration() => this.ResourceConfiguration != null;
+
+        /// <summary>
         /// Gets and sets the property UpdatedAt. 
         /// <para>
         /// The timestamp when the construct was last updated.
