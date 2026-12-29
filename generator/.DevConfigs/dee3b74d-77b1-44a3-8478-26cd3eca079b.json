@@ -1,0 +1,11 @@
+{
+  "core": {
+    "changeLogMessages": [
+      "Service clients now use the profile's endpoint_url when the referenced [services] section has no endpoint_url, or a blank one, for that service.",
+      "To follow the service-specific endpoint URL specification, service clients no longer use an endpoint_url placed in a service sub-section of the profile itself, which the specification does not allow; move it into a [services] section referenced by the profile's services setting.",
+      "CredentialProfile.Properties now keeps a profile's own custom settings instead of replacing them with the contents of the referenced [services] section."
+    ],
+    "type": "patch",
+    "updateMinimum": false
+  }
+}

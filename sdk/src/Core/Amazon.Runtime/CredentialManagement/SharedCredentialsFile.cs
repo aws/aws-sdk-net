@@ -631,7 +631,7 @@ namespace Amazon.Runtime.CredentialManagement
                     if (profileDictionary.TryGetValue(ServicesField, out services))
                     {
                         if (!_configFile.TryGetSection(services, isSsoSession: false, isServicesSection: true,
-                                out userProperties, out nestedProperties))
+                                out _, out nestedProperties))
                         {
                             _logger.InfoFormat($"Failed to find services section [{services}]");
                             throw new AmazonClientException(

@@ -375,15 +375,16 @@ namespace Amazon.Runtime
                         }
                         if(profile != null)
                         {
-                            if (profile.NestedProperties.TryGetValue(transformedConfigServiceId, out innerDictionary))
+                            // Service specific endpoint urls are only read from the [services ...] section the profile references,
+                            // never from a sub-section of the profile itself. A missing or blank value falls back to the global endpoint_url.
+                            if (profile.Services != null &&
+                                profile.NestedProperties.TryGetValue(transformedConfigServiceId, out innerDictionary) &&
+                                innerDictionary.TryGetValue(SettingsConstants.EndpointUrl, out endpointUrlValue) &&
+                                !String.IsNullOrEmpty(endpointUrlValue))
                             {
-                                if (innerDictionary.TryGetValue(SettingsConstants.EndpointUrl, out endpointUrlValue))
-                                {
-                                    Logger.GetLogger(GetType()).InfoFormat($"ServiceURL configured from service specific endpoint url in " +
-                                    $"profile {profile.Name} from key {transformedConfigServiceId}.");
-                                    this.serviceURL = NormalizeServiceURL(endpointUrlValue);
-                                }
-
+                                Logger.GetLogger(GetType()).InfoFormat($"ServiceURL configured from service specific endpoint url in " +
+                                $"profile {profile.Name} from key {transformedConfigServiceId}.");
+                                this.serviceURL = NormalizeServiceURL(endpointUrlValue);
                             }
                             else if (!String.IsNullOrEmpty(profile.EndpointUrl))
                             {
