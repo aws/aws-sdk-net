@@ -193,6 +193,13 @@ namespace Amazon.Connect.Model.Internal.MarshallTransformations
                     continue;
                 }
 
+                if (context.TestExpression("RelatedEventSources", targetDepth, ref reader))
+                {
+                    var unmarshaller = new JsonListUnmarshaller<RelatedEventSource, RelatedEventSourceUnmarshaller>(RelatedEventSourceUnmarshaller.Instance);
+                    unmarshalledObject.RelatedEventSources = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
                 if (context.TestExpression("Status", targetDepth, ref reader))
                 {
                     var unmarshaller = StringUnmarshaller.Instance;

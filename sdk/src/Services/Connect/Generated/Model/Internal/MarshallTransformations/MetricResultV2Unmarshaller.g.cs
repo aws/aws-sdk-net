@@ -73,6 +73,13 @@ namespace Amazon.Connect.Model.Internal.MarshallTransformations
                     unmarshalledObject.MetricInterval = unmarshaller.Unmarshall(context, ref reader);
                     continue;
                 }
+
+                if (context.TestExpression("MetricResultType", targetDepth, ref reader))
+                {
+                    var unmarshaller = StringUnmarshaller.Instance;
+                    unmarshalledObject.MetricResultType = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
             }
             return unmarshalledObject;
         }

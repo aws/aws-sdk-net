@@ -285,7 +285,9 @@ namespace Amazon.Connect.Model
         /// <summary>
         /// Gets and sets the property PrimaryEventSource. 
         /// <para>
-        /// The primary event source for the metric data.
+        /// The primary event source for the metric data. For a custom metric with non-empty <c>RelatedEventSources</c>,
+        /// this is the value that you specified. For other custom metrics, Amazon Connect infers
+        /// it from the first calculation component.
         /// </para>
         /// </summary>
         [AWSProperty(Min = 1, Max = 100)]
@@ -322,6 +324,28 @@ namespace Amazon.Connect.Model
         /// Checks to see if the RefreshRate property is set.
         /// </summary>
         internal bool IsSetRefreshRate() => this.RefreshRate.HasValue;
+
+        /// <summary>
+        /// Gets and sets the property RelatedEventSources. 
+        /// <para>
+        /// The related event sources that the metric joins onto its primary event source. Calculation
+        /// components and metric filters can read a related event source's attributes, qualified
+        /// by its <c>Alias</c>, alongside the primary event source's own attributes.
+        /// </para>
+        /// <para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
+        /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
+        /// </summary>
+        [AWSProperty(Min = 0, Max = 3)]
+        public List<RelatedEventSource> RelatedEventSources { get; set; } = AWSConfigs.InitializeCollections ? new List<RelatedEventSource>() : null;
+
+        /// <summary>
+        /// Checks to see if the RelatedEventSources property is set.
+        /// </summary>
+        internal bool IsSetRelatedEventSources() => this.RelatedEventSources != null && (this.RelatedEventSources.Count > 0 || !AWSConfigs.InitializeCollections);
 
         /// <summary>
         /// Gets and sets the property Status. 
@@ -372,8 +396,8 @@ namespace Amazon.Connect.Model
         /// <summary>
         /// Gets and sets the property SupportsPreaggregateCalculation. 
         /// <para>
-        /// Specifies whether the metric can be used inside aggregating statistical functions
-        /// (SUM, AVG, etc.) in custom metric calculations.
+        /// Specifies whether the metric can be used inside aggregating statistical functions,
+        /// such as SUM and AVG, in custom metric calculations.
         /// </para>
         /// </summary>
         [AWSProperty(Required = true)]

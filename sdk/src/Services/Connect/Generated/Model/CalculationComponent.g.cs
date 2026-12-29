@@ -87,7 +87,35 @@ namespace Amazon.Connect.Model
         /// Gets and sets the property MetricName. 
         /// <para>
         /// The name of an AWS-managed metric used in this calculation component (for example,
-        /// <c>CONTACTS_HANDLED</c>). Mutually exclusive with <c>MetricId</c>.
+        /// <c>CONTACTS_HANDLED</c>). Mutually exclusive with <c>MetricId</c>. When the metric
+        /// has <c>RelatedEventSources</c>, every component must use <c>MetricName</c>, not <c>MetricId</c>,
+        /// in one of these forms:
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        /// The name of an AWS-managed metric of the primary event source, such as <c>FLOW_DURATION_MS</c>,
+        /// reads that metric.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>&lt;Alias&gt;.&lt;metric&gt;</c> reads an AWS-managed metric of a related event
+        /// source that has a <c>TO_ONE</c> relationship or uses <c>SingleEventSelection</c>,
+        /// for example <c>CONTACT.CONTACTS_HANDLED</c>.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>&lt;Alias&gt;.&lt;aggregateAlias&gt;</c> reads an aggregate <c>Alias</c> of a
+        /// related event source that uses <c>AggregateReduction</c>.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>&lt;Alias&gt;.$COUNT</c> returns the number of related rows of a related event
+        /// source that has a <c>TO_MANY</c> relationship and no <c>RelationshipCardinalityReduction</c>.
+        /// </para>
+        ///  </li> </ul> 
+        /// <para>
+        /// A bare <c>$COUNT</c> isn't supported. <c>&lt;Alias&gt;.$EXISTS</c> is valid only as
+        /// a metric filter key, not as a component.
         /// </para>
         /// </summary>
         [AWSProperty(Min = 1, Max = 128)]

@@ -67,9 +67,9 @@ namespace Amazon.Connect.Model
         /// <summary>
         /// Gets and sets the property MetricId. 
         /// <para>
-        /// The identifier of the metric to update. Adding the <c>$SAVED</c> qualifier will update
-        /// the saved version of the metric. Adding <c>$LATEST</c> or omitting a qualifier will
-        /// update the published version.
+        /// The identifier of the metric to update. Add the <c>$SAVED</c> qualifier to update
+        /// the saved version of the metric. Add the <c>$LATEST</c> qualifier or omit a qualifier
+        /// to update the published version.
         /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1, Max = 150)]
@@ -93,6 +93,46 @@ namespace Amazon.Connect.Model
         /// Checks to see if the PositiveTrendIndicator property is set.
         /// </summary>
         internal bool IsSetPositiveTrendIndicator() => this.PositiveTrendIndicator != null;
+
+        /// <summary>
+        /// Gets and sets the property PrimaryEventSource. 
+        /// <para>
+        /// The event source whose rows the metric computes values for, for example <c>contact_record</c>.
+        /// You must provide it if <c>RelatedEventSources</c> in the request is non-empty, and
+        /// you can't provide it otherwise. If you omit both this field and <c>RelatedEventSources</c>,
+        /// the primary event source remains unchanged.
+        /// </para>
+        /// </summary>
+        [AWSProperty(Min = 1, Max = 100)]
+        public string PrimaryEventSource { get; set; }
+
+        /// <summary>
+        /// Checks to see if the PrimaryEventSource property is set.
+        /// </summary>
+        internal bool IsSetPrimaryEventSource() => this.PrimaryEventSource != null;
+
+        /// <summary>
+        /// Gets and sets the property RelatedEventSources. 
+        /// <para>
+        /// The related event sources that the metric joins onto its primary event source. Each
+        /// related event source contributes attributes to the metric, qualified by its <c>Alias</c>.
+        /// If you omit this field, the existing related event sources remain unchanged. An empty
+        /// list removes all related event sources.
+        /// </para>
+        /// <para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
+        /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
+        /// </summary>
+        [AWSProperty(Min = 0, Max = 3)]
+        public List<RelatedEventSource> RelatedEventSources { get; set; } = AWSConfigs.InitializeCollections ? new List<RelatedEventSource>() : null;
+
+        /// <summary>
+        /// Checks to see if the RelatedEventSources property is set.
+        /// </summary>
+        internal bool IsSetRelatedEventSources() => this.RelatedEventSources != null && (this.RelatedEventSources.Count > 0 || !AWSConfigs.InitializeCollections);
 
         /// <summary>
         /// Gets and sets the property Unit. 

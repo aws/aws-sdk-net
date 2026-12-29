@@ -109,6 +109,26 @@ namespace Amazon.Connect.Model.Internal.MarshallTransformations
                 context.Writer.WritePropertyName("PositiveTrendIndicator");
                 context.Writer.WriteStringValue(publicRequest.PositiveTrendIndicator);
             }
+            if (publicRequest.IsSetPrimaryEventSource())
+            {
+                context.Writer.WritePropertyName("PrimaryEventSource");
+                context.Writer.WriteStringValue(publicRequest.PrimaryEventSource);
+            }
+            if (publicRequest.IsSetRelatedEventSources())
+            {
+                context.Writer.WritePropertyName("RelatedEventSources");
+                context.Writer.WriteStartArray();
+                foreach (var publicRequestRelatedEventSourcesListValue in publicRequest.RelatedEventSources)
+                {
+                    context.Writer.WriteStartObject();
+
+                    var marshaller = RelatedEventSourceMarshaller.Instance;
+                    marshaller.Marshall(publicRequestRelatedEventSourcesListValue, context);
+
+                    context.Writer.WriteEndObject();
+                }
+                context.Writer.WriteEndArray();
+            }
             if (publicRequest.IsSetStatus())
             {
                 context.Writer.WritePropertyName("Status");

@@ -59,6 +59,13 @@ namespace Amazon.Connect.Model
         /// <para>
         /// The default resource type of the widget.
         /// </para>
+        ///  
+        /// <para>
+        /// Valid resource types: <c>AGENT</c> | <c>CONTACT_CATEGORY</c> | <c>EVALUATION_FORM</c>
+        /// | <c>EVALUATOR_ID</c> | <c>FLOWS_RESOURCE_ID</c> | <c>FLOWS_MODULE_RESOURCE_ID</c>
+        /// | <c>INITIATING_FLOW</c> | <c>QUEUE</c> | <c>ROUTING_PROFILE</c> | <c>TEST_CASE</c>
+        /// | 
+        /// </para>
         /// </summary>
         [AWSProperty(Min = 1, Max = 25)]
         public string DefaultResourceType { get; set; }

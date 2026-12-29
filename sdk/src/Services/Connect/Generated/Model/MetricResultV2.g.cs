@@ -75,7 +75,9 @@ namespace Amazon.Connect.Model
         /// <summary>
         /// Gets and sets the property MetricInterval. 
         /// <para>
-        /// The interval period with the start and end time for the metrics.
+        /// The interval period with the start and end time for the metrics. For a result with
+        /// a <c>MetricResultType</c> of <c>SNAPSHOT</c>, <c>StartTime</c> and <c>EndTime</c>
+        /// both equal the snapshot time.
         /// </para>
         /// </summary>
         public MetricInterval MetricInterval { get; set; }
@@ -84,5 +86,24 @@ namespace Amazon.Connect.Model
         /// Checks to see if the MetricInterval property is set.
         /// </summary>
         internal bool IsSetMetricInterval() => this.MetricInterval != null;
+
+        /// <summary>
+        /// Gets and sets the property MetricResultType. 
+        /// <para>
+        /// The type of the result. <c>INTERVAL</c> means that the result covers the time range
+        /// from <c>StartTime</c> to <c>EndTime</c>. <c>SNAPSHOT</c> means that the result is
+        /// the value at one timestamp from <c>SnapshotTimes</c>.
+        /// </para>
+        ///  
+        /// <para>
+        /// Valid values: <c>INTERVAL</c> | <c>SNAPSHOT</c> 
+        /// </para>
+        /// </summary>
+        public MetricResultType MetricResultType { get; set; }
+
+        /// <summary>
+        /// Checks to see if the MetricResultType property is set.
+        /// </summary>
+        internal bool IsSetMetricResultType() => this.MetricResultType != null;
     }
 }

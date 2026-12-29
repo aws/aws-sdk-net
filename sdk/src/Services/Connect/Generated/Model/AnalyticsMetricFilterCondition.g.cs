@@ -54,6 +54,11 @@ namespace Amazon.Connect.Model
         /// <para>
         /// The alias of the metric.
         /// </para>
+        ///  
+        /// <para>
+        ///  Valid metrics for filtering include: <c>CURRENT_ACTIVE_SLOTS</c> | <c>CURRENT_AGENT_ADHERENCE_STATUS_DURATION</c>
+        /// | <c>CURRENT_AGENT_SCHEDULE_ADHERENCE</c> | <c>CURRENT_SLOTS_ACTIVE</c>. 
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1, Max = 128)]
         public string MetricAlias { get; set; }

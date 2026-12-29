@@ -61,10 +61,10 @@ namespace Amazon.Connect.Model
         /// <para>
         /// The timestamp, in UNIX Epoch time format, at which to end the reporting interval for
         /// the retrieval of historical metrics data. The time must be later than the start time
-        /// timestamp. It cannot be later than the current timestamp.
+        /// timestamp. It cannot be later than the current timestamp. Required unless you specify
+        /// <c>SnapshotTimes</c>.
         /// </para>
         /// </summary>
-        [AWSProperty(Required = true)]
         public DateTime? EndTime { get; set; }
 
         /// <summary>
@@ -305,7 +305,8 @@ namespace Amazon.Connect.Model
         /// <summary>
         /// Gets and sets the property Interval. 
         /// <para>
-        /// The interval period and timezone to apply to returned metrics.
+        /// The interval period and timezone to apply to returned metrics. You cannot specify
+        /// <c>Interval</c> with <c>SnapshotTimes</c>.
         /// </para>
         ///  <ul> <li> 
         /// <para>
@@ -704,6 +705,19 @@ namespace Amazon.Connect.Model
         /// <para>
         /// UI name: <a href="https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#average-case-resolution-time">Average
         /// case resolution time</a> 
+        /// </para>
+        ///  </dd> <dt>AVG_CONNECTED_TO_AGENT_TIME_OBSERVED</dt> <dd> 
+        /// <para>
+        /// Unit: Seconds
+        /// </para>
+        ///  
+        /// <para>
+        /// Valid groupings and filters: Queue, Channel, Routing Profile, Agent, contact/segmentAttributes/connect:Subtype
+        /// </para>
+        ///  
+        /// <para>
+        /// UI name: <a href="https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#avg-connected-to-agent-time-observed">Average
+        /// connected to agent time (observed)</a> 
         /// </para>
         ///  </dd> <dt>AVG_CONTACT_DURATION</dt> <dd> 
         /// <para>
@@ -1574,6 +1588,32 @@ namespace Amazon.Connect.Model
         /// UI name: <a href="https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#average-non-talk-time">Average
         /// non-talk time</a> 
         /// </para>
+        ///  </dd> <dt>AVG_PAUSE_TIME_OBSERVED</dt> <dd> 
+        /// <para>
+        /// Unit: Seconds
+        /// </para>
+        ///  
+        /// <para>
+        /// Valid groupings and filters: Queue, Channel, Routing Profile, Agent, contact/segmentAttributes/connect:Subtype
+        /// </para>
+        ///  
+        /// <para>
+        /// UI name: <a href="https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#avg-pause-time-observed">Average
+        /// pause time (observed)</a> 
+        /// </para>
+        ///  </dd> <dt>AVG_QUEUE_TIME_OBSERVED</dt> <dd> 
+        /// <para>
+        /// Unit: Seconds
+        /// </para>
+        ///  
+        /// <para>
+        /// Valid groupings and filters: Queue, Channel, Routing Profile, Agent, contact/segmentAttributes/connect:Subtype
+        /// </para>
+        ///  
+        /// <para>
+        /// UI name: <a href="https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#avg-queue-time-observed">Average
+        /// queue time (observed)</a> 
+        /// </para>
         ///  </dd> <dt>AVG_QUEUE_ANSWER_TIME</dt> <dd> 
         /// <para>
         /// Unit: Seconds
@@ -1957,7 +1997,44 @@ namespace Amazon.Connect.Model
         /// <para>
         /// Feature is a valid filter but not a valid grouping.
         /// </para>
-        ///  </note> </dd> <dt>CONTACTS_HANDLED</dt> <dd> 
+        ///  </note> </dd> <dt>CONTACTS_CONNECTED_TO_AGENT_OBSERVED</dt> <dd> 
+        /// <para>
+        /// Unit: Count
+        /// </para>
+        ///  
+        /// <para>
+        /// Supports <c>SnapshotTimes</c>. A request with <c>SnapshotTimes</c> returns the number
+        /// of contacts connected to an agent at each timestamp.
+        /// </para>
+        ///  
+        /// <para>
+        /// Valid groupings and filters: Queue, Channel, Routing Profile, Agent, contact/segmentAttributes/connect:Subtype
+        /// </para>
+        ///  
+        /// <para>
+        /// UI name: <a href="https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#contacts-connected-to-agent-observed">Contacts
+        /// connected to agent (observed)</a> 
+        /// </para>
+        ///  </dd> <dt>CONTACTS_DEFERRED_SERVICE_LEVEL_OBSERVED</dt> <dd> 
+        /// <para>
+        /// Unit: Percent
+        /// </para>
+        ///  
+        /// <para>
+        /// Threshold: For <c>ThresholdValue</c>, enter any whole number from 1 to 604800 (inclusive),
+        /// in seconds. For <c>Comparison</c>, you can use <c>LT</c> (for "Less than") or <c>LTE</c>
+        /// (for "Less than equal").
+        /// </para>
+        ///  
+        /// <para>
+        /// Valid groupings and filters: Queue, Channel, Routing Profile, Agent, contact/segmentAttributes/connect:Subtype
+        /// </para>
+        ///  
+        /// <para>
+        /// UI name: <a href="https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#contacts-deferred-service-level-observed">Contacts
+        /// deferred service level (observed)</a> 
+        /// </para>
+        ///  </dd> <dt>CONTACTS_HANDLED</dt> <dd> 
         /// <para>
         /// Unit: Count
         /// </para>
@@ -1997,6 +2074,37 @@ namespace Amazon.Connect.Model
         /// UI name: <a href="https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#contacts-handled-by-connected-to-agent-timestamp">Contacts
         /// handled (connected to agent timestamp)</a> 
         /// </para>
+        ///  </dd> <dt>CONTACTS_INITIATED_OBSERVED</dt> <dd> 
+        /// <para>
+        /// Unit: Count
+        /// </para>
+        ///  
+        /// <para>
+        /// Valid groupings and filters: Queue, Channel, Routing Profile, Agent, contact/segmentAttributes/connect:Subtype
+        /// </para>
+        ///  
+        /// <para>
+        /// UI name: <a href="https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#contacts-initiated-observed">Contacts
+        /// initiated (observed)</a> 
+        /// </para>
+        ///  </dd> <dt>CONTACTS_IN_QUEUE_OBSERVED</dt> <dd> 
+        /// <para>
+        /// Unit: Count
+        /// </para>
+        ///  
+        /// <para>
+        /// Supports <c>SnapshotTimes</c>. A request with <c>SnapshotTimes</c> returns the number
+        /// of contacts in queue at each timestamp.
+        /// </para>
+        ///  
+        /// <para>
+        /// Valid groupings and filters: Queue, Channel, Routing Profile, Agent, contact/segmentAttributes/connect:Subtype
+        /// </para>
+        ///  
+        /// <para>
+        /// UI name: <a href="https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#contacts-in-queue-observed">Contacts
+        /// in queue (observed)</a> 
+        /// </para>
         ///  </dd> <dt>CONTACTS_HOLD_ABANDONS</dt> <dd> 
         /// <para>
         /// Unit: Count
@@ -2010,6 +2118,28 @@ namespace Amazon.Connect.Model
         /// <para>
         /// UI name: <a href="https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#contacts-hold-disconnect">Contacts
         /// hold disconnect</a> 
+        /// </para>
+        ///  </dd> <dt>CONTACTS_ON_PAUSE_OBSERVED</dt> <dd> 
+        /// <para>
+        /// Unit: Count
+        /// </para>
+        ///  
+        /// <para>
+        /// Applies to tasks only.
+        /// </para>
+        ///  
+        /// <para>
+        /// Supports <c>SnapshotTimes</c>. A request with <c>SnapshotTimes</c> returns the number
+        /// of contacts on pause at each timestamp.
+        /// </para>
+        ///  
+        /// <para>
+        /// Valid groupings and filters: Queue, Channel, Routing Profile, Agent, contact/segmentAttributes/connect:Subtype
+        /// </para>
+        ///  
+        /// <para>
+        /// UI name: <a href="https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#contacts-on-pause-observed">Contacts
+        /// on pause (observed)</a> 
         /// </para>
         ///  </dd> <dt>CONTACTS_ON_HOLD_AGENT_DISCONNECT</dt> <dd> 
         /// <para>
@@ -3340,16 +3470,46 @@ namespace Amazon.Connect.Model
         internal bool IsSetResourceArn() => this.ResourceArn != null;
 
         /// <summary>
+        /// Gets and sets the property SnapshotTimes. 
+        /// <para>
+        /// A list of timestamps, in UNIX Epoch time format, at which to return the value of each
+        /// metric. Specify <c>SnapshotTimes</c> instead of <c>StartTime</c>, <c>EndTime</c>,
+        /// and <c>Interval</c>. The list must contain 1 to 100 timestamps. A timestamp cannot
+        /// be in the future, and the earliest timestamp must be within the last 30 days. Duplicate
+        /// timestamps are removed. The response contains one result for each timestamp, and each
+        /// result has a <c>MetricResultType</c> of <c>SNAPSHOT</c>.
+        /// </para>
+        ///  
+        /// <para>
+        /// The following metrics support <c>SnapshotTimes</c>: <c>CONTACTS_IN_QUEUE_OBSERVED</c>,
+        /// <c>CONTACTS_CONNECTED_TO_AGENT_OBSERVED</c>, and <c>CONTACTS_ON_PAUSE_OBSERVED</c>.
+        /// A request that includes any other metric returns an error.
+        /// </para>
+        /// <para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
+        /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
+        /// </summary>
+        [AWSProperty(Min = 1, Max = 100)]
+        public List<DateTime> SnapshotTimes { get; set; } = AWSConfigs.InitializeCollections ? new List<DateTime>() : null;
+
+        /// <summary>
+        /// Checks to see if the SnapshotTimes property is set.
+        /// </summary>
+        internal bool IsSetSnapshotTimes() => this.SnapshotTimes != null && (this.SnapshotTimes.Count > 0 || !AWSConfigs.InitializeCollections);
+
+        /// <summary>
         /// Gets and sets the property StartTime. 
         /// <para>
         /// The timestamp, in UNIX Epoch time format, at which to start the reporting interval
         /// for the retrieval of historical metrics data. The time must be before the end time
         /// timestamp. The start and end time depends on the <c>IntervalPeriod</c> selected. By
         /// default the time range between start and end time is 35 days. Historical metrics are
-        /// available for 3 months.
+        /// available for 3 months. Required unless you specify <c>SnapshotTimes</c>.
         /// </para>
         /// </summary>
-        [AWSProperty(Required = true)]
         public DateTime? StartTime { get; set; }
 
         /// <summary>

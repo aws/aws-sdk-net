@@ -52,7 +52,7 @@ namespace Amazon.Connect.Model
         /// <summary>
         /// Gets and sets the property FilterKeyType. 
         /// <para>
-        /// The type of the filter key.
+        /// The type of the filter key. Valid values: <c>PROFICIENCY</c>.
         /// </para>
         /// </summary>
         [AWSProperty(Min = 1, Max = 25)]
@@ -66,7 +66,8 @@ namespace Amazon.Connect.Model
         /// <summary>
         /// Gets and sets the property Key. 
         /// <para>
-        /// The filter key.
+        /// The filter key. Valid values are a predefined attribute key, followed by a double
+        /// colon and a value. An example is <c>Language::English</c>.
         /// </para>
         /// </summary>
         [AWSProperty(Required = true)]

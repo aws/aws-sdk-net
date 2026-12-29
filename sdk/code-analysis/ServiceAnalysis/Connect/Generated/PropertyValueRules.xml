@@ -886,6 +886,11 @@
     <max>128</max>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.Connect.Model.CreateMetricRequest.PrimaryEventSource</property>
+    <min>1</min>
+    <max>100</max>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.Connect.Model.CreateMetricResponse.MetricId</property>
     <min>1</min>
     <max>150</max>
@@ -5556,6 +5561,11 @@
     <max>150</max>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.Connect.Model.UpdateMetricContentRequest.PrimaryEventSource</property>
+    <min>1</min>
+    <max>100</max>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.Connect.Model.UpdateMetricMetadataRequest.Description</property>
     <min>0</min>
     <max>500</max>
@@ -7662,6 +7672,21 @@
     <max>500</max>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.Connect.Model.EventAggregate.Alias</property>
+    <min>1</min>
+    <max>128</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Connect.Model.EventAggregate.MetricName</property>
+    <min>1</min>
+    <max>255</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Connect.Model.EventAggregate.Stat</property>
+    <min>1</min>
+    <max>50</max>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.Connect.Model.EventBridgeActionDefinition.Name</property>
     <min>1</min>
     <max>100</max>
@@ -8644,6 +8669,27 @@
     <max>4096</max>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.Connect.Model.RelatedEventSource.Alias</property>
+    <min>1</min>
+    <max>128</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Connect.Model.RelatedEventSource.ParentAlias</property>
+    <min>1</min>
+    <max>128</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Connect.Model.RelatedEventSource.Relationship</property>
+    <min>1</min>
+    <max>255</max>
+    <pattern>^\w+\.\w+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Connect.Model.RelatedEventSourceCondition.Attribute</property>
+    <min>1</min>
+    <max>255</max>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.Connect.Model.ReplicationConfiguration.GlobalSignInEndpoint</property>
     <min>1</min>
     <max>128</max>
@@ -8911,6 +8957,11 @@
     <min>8</min>
     <max>31</max>
     <pattern>^[a-z]{2}(-[a-z]+){1,2}(-[0-9])?$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Connect.Model.SingleEventSelection.PositionAttribute</property>
+    <min>1</min>
+    <max>255</max>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.Connect.Model.SourceCampaign.CampaignId</property>

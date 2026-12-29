@@ -67,9 +67,9 @@ namespace Amazon.Connect.Model
         /// <summary>
         /// Gets and sets the property MetricId. 
         /// <para>
-        /// The identifier of the metric to update. Adding the <c>$SAVED</c> qualifier will update
-        /// the saved version of the metric. Adding <c>$LATEST</c> or omitting a qualifier will
-        /// update the published version.
+        /// The identifier of the metric to update. Add the <c>$SAVED</c> qualifier to update
+        /// the saved version of the metric. Add the <c>$LATEST</c> qualifier or omit a qualifier
+        /// to update the published version.
         /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1, Max = 150)]

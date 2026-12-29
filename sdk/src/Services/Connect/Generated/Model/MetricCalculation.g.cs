@@ -40,6 +40,33 @@ namespace Amazon.Connect.Model
         /// The formula expression that defines how the metric is calculated. Uses component aliases
         /// (for example, <c>100 * SUM(M1) / SUM(M2)</c>).
         /// </para>
+        ///  
+        /// <para>
+        /// When the metric has <c>RelatedEventSources</c>, the formula must follow these rules:
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        /// Wrap every component in a statistic, for example <c>SUM(M1)</c>.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// Use every declared component.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// Comparisons aren't allowed inside a statistic.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>COUNT</c> and <c>DISTINCT_COUNT</c> take exactly one component.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// A statistic applies to a component or an arithmetic expression of components. Don't
+        /// wrap a single component in extra parentheses, for example use <c>SUM(M1)</c>, not
+        /// <c>SUM((M1))</c>.
+        /// </para>
+        ///  </li> </ul>
         /// </summary>
         [AWSProperty(Required = true, Min = 1, Max = 1024)]
         public string Calculation { get; set; }

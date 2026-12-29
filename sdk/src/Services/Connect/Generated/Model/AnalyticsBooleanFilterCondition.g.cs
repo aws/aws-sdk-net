@@ -51,7 +51,7 @@ namespace Amazon.Connect.Model
         /// <summary>
         /// Gets and sets the property Key. 
         /// <para>
-        /// The filter key.
+        /// The filter key. Valid values: <c>Q_CONNECT_ENABLED</c>.
         /// </para>
         /// </summary>
         [AWSProperty(Required = true)]

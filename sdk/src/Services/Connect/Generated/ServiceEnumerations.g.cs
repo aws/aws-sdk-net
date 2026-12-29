@@ -5452,6 +5452,47 @@ namespace Amazon.Connect
     }
 
     /// <summary>
+    /// Constants used for properties of type EventPosition.
+    /// </summary>
+    public class EventPosition : ConstantClass
+    {
+        /// <summary>
+        /// Constant FIRST for EventPosition
+        /// </summary>
+        public static readonly EventPosition FIRST = new EventPosition("FIRST");
+
+        /// <summary>
+        /// Constant LAST for EventPosition
+        /// </summary>
+        public static readonly EventPosition LAST = new EventPosition("LAST");
+
+        /// <summary>
+        /// Constructs a custom EventPosition for a value not among the defined constants.
+        /// </summary>
+        public EventPosition(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static EventPosition FindValue(string value)
+        {
+            return FindValue<EventPosition>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator EventPosition(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
     /// Constants used for properties of type EventSourceName.
     /// </summary>
     public class EventSourceName : ConstantClass
@@ -7433,6 +7474,47 @@ namespace Amazon.Connect
         /// <param name="value">The string value to convert to the constant class.</param>
         /// <returns></returns>
         public static implicit operator MetricFilterStringConditionComparison(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type MetricResultType.
+    /// </summary>
+    public class MetricResultType : ConstantClass
+    {
+        /// <summary>
+        /// Constant INTERVAL for MetricResultType
+        /// </summary>
+        public static readonly MetricResultType INTERVAL = new MetricResultType("INTERVAL");
+
+        /// <summary>
+        /// Constant SNAPSHOT for MetricResultType
+        /// </summary>
+        public static readonly MetricResultType SNAPSHOT = new MetricResultType("SNAPSHOT");
+
+        /// <summary>
+        /// Constructs a custom MetricResultType for a value not among the defined constants.
+        /// </summary>
+        public MetricResultType(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static MetricResultType FindValue(string value)
+        {
+            return FindValue<MetricResultType>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator MetricResultType(string value)
         {
             return FindValue(value);
         }
@@ -11476,6 +11558,47 @@ namespace Amazon.Connect
         /// <param name="value">The string value to convert to the constant class.</param>
         /// <returns></returns>
         public static implicit operator RehydrationType(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type RelationshipCardinality.
+    /// </summary>
+    public class RelationshipCardinality : ConstantClass
+    {
+        /// <summary>
+        /// Constant TO_MANY for RelationshipCardinality
+        /// </summary>
+        public static readonly RelationshipCardinality TO_MANY = new RelationshipCardinality("TO_MANY");
+
+        /// <summary>
+        /// Constant TO_ONE for RelationshipCardinality
+        /// </summary>
+        public static readonly RelationshipCardinality TO_ONE = new RelationshipCardinality("TO_ONE");
+
+        /// <summary>
+        /// Constructs a custom RelationshipCardinality for a value not among the defined constants.
+        /// </summary>
+        public RelationshipCardinality(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static RelationshipCardinality FindValue(string value)
+        {
+            return FindValue<RelationshipCardinality>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator RelationshipCardinality(string value)
         {
             return FindValue(value);
         }

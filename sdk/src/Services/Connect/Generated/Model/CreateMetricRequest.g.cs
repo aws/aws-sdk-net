@@ -127,6 +127,50 @@ namespace Amazon.Connect.Model
         internal bool IsSetPositiveTrendIndicator() => this.PositiveTrendIndicator != null;
 
         /// <summary>
+        /// Gets and sets the property PrimaryEventSource. 
+        /// <para>
+        /// The event source whose rows the metric computes values for. Valid values: <c>contact_record</c>,
+        /// <c>contact_evaluation_record</c>, and <c>contact_flow_events</c>. You must provide
+        /// it if <c>RelatedEventSources</c> is non-empty, and you can't provide it otherwise.
+        /// If you omit it, Amazon Connect infers the primary event source from the first calculation
+        /// component.
+        /// </para>
+        /// </summary>
+        [AWSProperty(Min = 1, Max = 100)]
+        public string PrimaryEventSource { get; set; }
+
+        /// <summary>
+        /// Checks to see if the PrimaryEventSource property is set.
+        /// </summary>
+        internal bool IsSetPrimaryEventSource() => this.PrimaryEventSource != null;
+
+        /// <summary>
+        /// Gets and sets the property RelatedEventSources. 
+        /// <para>
+        /// The related event sources that the metric joins onto its primary event source. Each
+        /// related event source adds data to the metric. Calculation components and metric filters
+        /// refer to that data with the related event source's <c>Alias</c> as a prefix. A metric
+        /// can use at most three related event sources, and each related event source can be
+        /// at most two relationships away from the primary event source. If you omit this field,
+        /// the metric uses only its primary event source. When you provide related event sources,
+        /// each calculation component must name its metric with <c>MetricName</c>, not <c>MetricId</c>.
+        /// </para>
+        /// <para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
+        /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
+        /// </summary>
+        [AWSProperty(Min = 0, Max = 3)]
+        public List<RelatedEventSource> RelatedEventSources { get; set; } = AWSConfigs.InitializeCollections ? new List<RelatedEventSource>() : null;
+
+        /// <summary>
+        /// Checks to see if the RelatedEventSources property is set.
+        /// </summary>
+        internal bool IsSetRelatedEventSources() => this.RelatedEventSources != null && (this.RelatedEventSources.Count > 0 || !AWSConfigs.InitializeCollections);
+
+        /// <summary>
         /// Gets and sets the property Status. 
         /// <para>
         /// The publish status of the metric. Set to <c>PUBLISHED</c> to make the metric available

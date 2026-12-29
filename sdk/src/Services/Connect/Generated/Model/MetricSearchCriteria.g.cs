@@ -64,6 +64,16 @@ namespace Amazon.Connect.Model
         internal bool IsSetBooleanCondition() => this.BooleanCondition != null;
 
         /// <summary>
+        /// Gets and sets the property DateTimeCondition.
+        /// </summary>
+        public DateTimeCondition DateTimeCondition { get; set; }
+
+        /// <summary>
+        /// Checks to see if the DateTimeCondition property is set.
+        /// </summary>
+        internal bool IsSetDateTimeCondition() => this.DateTimeCondition != null;
+
+        /// <summary>
         /// Gets and sets the property OrConditions. 
         /// <para>
         /// A list of conditions to be met, where at least one condition must be satisfied.

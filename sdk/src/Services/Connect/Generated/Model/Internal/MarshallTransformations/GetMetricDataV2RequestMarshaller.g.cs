@@ -138,6 +138,16 @@ namespace Amazon.Connect.Model.Internal.MarshallTransformations
                 context.Writer.WritePropertyName("ResourceArn");
                 context.Writer.WriteStringValue(publicRequest.ResourceArn);
             }
+            if (publicRequest.IsSetSnapshotTimes())
+            {
+                context.Writer.WritePropertyName("SnapshotTimes");
+                context.Writer.WriteStartArray();
+                foreach (var publicRequestSnapshotTimesListValue in publicRequest.SnapshotTimes)
+                {
+                    context.Writer.WriteNumberValue(Amazon.Util.AWSSDKUtils.ConvertToUnixEpochSecondsDecimal(publicRequestSnapshotTimesListValue));
+                }
+                context.Writer.WriteEndArray();
+            }
             if (publicRequest.IsSetStartTime())
             {
                 context.Writer.WritePropertyName("StartTime");

@@ -72,6 +72,17 @@ namespace Amazon.Connect.Model.Internal.MarshallTransformations
                 context.Writer.WriteEndObject();
             }
 
+            if (requestObject.IsSetDateTimeCondition())
+            {
+                context.Writer.WritePropertyName("DateTimeCondition");
+                context.Writer.WriteStartObject();
+
+                var marshaller = DateTimeConditionMarshaller.Instance;
+                marshaller.Marshall(requestObject.DateTimeCondition, context);
+
+                context.Writer.WriteEndObject();
+            }
+
             if (requestObject.IsSetOrConditions())
             {
                 context.Writer.WritePropertyName("OrConditions");

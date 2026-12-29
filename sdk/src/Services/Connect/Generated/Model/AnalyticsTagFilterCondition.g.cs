@@ -39,6 +39,13 @@ namespace Amazon.Connect.Model
         /// <para>
         /// The resource type that the tags belong to.
         /// </para>
+        ///  
+        /// <para>
+        /// Valid resource types: <c>AGENT</c> | <c>CONTACT_CATEGORY</c> | <c>EVALUATION_FORM</c>
+        /// | <c>EVALUATOR_ID</c> | <c>FLOWS_RESOURCE_ID</c> | <c>FLOWS_MODULE_RESOURCE_ID</c>
+        /// | <c>INITIATING_FLOW</c> | <c>QUEUE</c> | <c>ROUTING_PROFILE</c> | <c>TEST_CASE</c>
+        /// | 
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true)]
         public string ResourceType { get; set; }
