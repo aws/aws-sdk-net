@@ -1,0 +1,11 @@
+{
+    "services": [
+        {
+            "serviceName": "S3",
+            "type": "patch",
+            "changeLogMessages": [
+                "Fixed an issue where TransferUtility's OpenStreamWithResponse returned corrupted data without an error, because the checksum of a part streamed directly to the caller was never validated."
+            ]
+        }
+    ]
+}

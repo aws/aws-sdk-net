@@ -49,6 +49,7 @@ namespace Amazon.S3.Transfer.Internal
         private readonly RequestEventHandler _requestEventHandler;
         private bool _disposed = false;
         private bool _discoveryCompleted = false;
+        private volatile bool _partFailed = false;
         private Task _downloadCompletionTask;
 
         private string _savedETag;
@@ -438,7 +439,7 @@ namespace Amazon.S3.Transfer.Internal
             // Pre-acquire capacity in sequential order to prevent race condition deadlock
             // This ensures Part 2 gets capacity before Part 3, etc., preventing out-of-order
             // parts from consuming all buffer slots and blocking the next expected part
-            for (int partNum = 2; partNum <= downloadResult.TotalParts && !internalCts.IsCancellationRequested; partNum++)
+            for (int partNum = 2; partNum <= downloadResult.TotalParts && !internalCts.IsCancellationRequested && !_partFailed; partNum++)
             {
                 _logger.DebugFormat("MultipartDownloadManager: [Part {0}] Waiting for buffer space", partNum);
 
@@ -446,9 +447,9 @@ namespace Amazon.S3.Transfer.Internal
                 await _dataHandler.WaitForCapacityAsync(internalCts.Token).ConfigureAwait(false);
                 
                 // Check cancellation after acquiring capacity - a task may have failed while waiting
-                if (internalCts.IsCancellationRequested)
+                if (internalCts.IsCancellationRequested || _partFailed)
                 {
-                    _logger.InfoFormat("MultipartDownloadManager: [Part {0}] Stopping early - cancellation requested after capacity acquired", partNum);
+                    _logger.InfoFormat("MultipartDownloadManager: [Part {0}] Stopping early - cancellation requested or a part failed after capacity acquired", partNum);
                     _dataHandler.ReleaseCapacity();
                     break;
                 }
@@ -463,9 +464,9 @@ namespace Amazon.S3.Transfer.Internal
                 await _httpConcurrencySlots.WaitAsync(internalCts.Token).ConfigureAwait(false);
                 
                 // Check cancellation after acquiring HTTP slot - a task may have failed while waiting
-                if (internalCts.IsCancellationRequested)
+                if (internalCts.IsCancellationRequested || _partFailed)
                 {
-                    _logger.InfoFormat("MultipartDownloadManager: [Part {0}] Stopping early - cancellation requested after HTTP slot acquired", partNum);
+                    _logger.InfoFormat("MultipartDownloadManager: [Part {0}] Stopping early - cancellation requested or a part failed after HTTP slot acquired", partNum);
                     _httpConcurrencySlots.Release();
                     _dataHandler.ReleaseCapacity();
                     break;
@@ -488,9 +489,9 @@ namespace Amazon.S3.Transfer.Internal
                 }
             }
             
-            if (internalCts.IsCancellationRequested && downloadTasks.Count < downloadResult.TotalParts - 1)
+            if ((internalCts.IsCancellationRequested || _partFailed) && downloadTasks.Count < downloadResult.TotalParts - 1)
             {
-                _logger.InfoFormat("MultipartDownloadManager: Stopped queuing early at {0} parts due to cancellation", downloadTasks.Count);
+                _logger.InfoFormat("MultipartDownloadManager: Stopped queuing early at {0} parts due to cancellation or a failed part", downloadTasks.Count);
             }
         }
 
@@ -620,6 +621,12 @@ namespace Amazon.S3.Transfer.Internal
                     ownsResponse = false;  // Ownership transferred to handler
 
                     _logger.DebugFormat("MultipartDownloadManager: [Part {0}] Processing completed successfully", partNumber);
+                }
+                catch
+                {
+                    // Set before the HTTP slot and capacity are released, since that's what wakes up the loop
+                    _partFailed = true;
+                    throw;
                 }
                 finally
                 {
