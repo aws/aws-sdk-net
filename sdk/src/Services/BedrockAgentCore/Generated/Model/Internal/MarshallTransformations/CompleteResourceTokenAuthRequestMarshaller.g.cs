@@ -68,6 +68,11 @@ namespace Amazon.BedrockAgentCore.Model.Internal.MarshallTransformations
 #endif
             writer.WriteStartObject();
             var context = new JsonMarshallerContext(request, writer);
+            if (publicRequest.IsSetCompletionCode())
+            {
+                context.Writer.WritePropertyName("completionCode");
+                context.Writer.WriteStringValue(publicRequest.CompletionCode);
+            }
             if (publicRequest.IsSetSessionUri())
             {
                 context.Writer.WritePropertyName("sessionUri");

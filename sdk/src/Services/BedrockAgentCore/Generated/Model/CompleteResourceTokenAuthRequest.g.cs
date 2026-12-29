@@ -36,6 +36,29 @@ namespace Amazon.BedrockAgentCore.Model
     public partial class CompleteResourceTokenAuthRequest : AmazonBedrockAgentCoreRequest
     {
         /// <summary>
+        /// Gets and sets the property CompletionCode. 
+        /// <para>
+        /// The single-use code issued for this authorization session. AgentCore Identity appends
+        /// this code to the authorization redirect as the <c>completion_code</c> query parameter.
+        /// Read the value from the redirect that your application endpoint received, and pass
+        /// that value through unchanged.
+        /// </para>
+        ///  
+        /// <para>
+        /// Treat the completion code as a secret for your session, because any system that has
+        /// the code can complete that session. Don't write the code to logs, metrics, or error
+        /// messages. Don't store the code. Don't reuse a code for another session.
+        /// </para>
+        /// </summary>
+        [AWSProperty(Sensitive = true, Max = 128)]
+        public string CompletionCode { get; set; }
+
+        /// <summary>
+        /// Checks to see if the CompletionCode property is set.
+        /// </summary>
+        internal bool IsSetCompletionCode() => this.CompletionCode != null;
+
+        /// <summary>
         /// Gets and sets the property SessionUri. 
         /// <para>
         /// Unique identifier for the user's authentication session for retrieving OAuth2 tokens.

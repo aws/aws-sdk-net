@@ -99,6 +99,11 @@
     <max>120</max>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.BedrockAgentCore.Model.CompleteResourceTokenAuthRequest.CompletionCode</property>
+    <max>128</max>
+    <pattern>^[A-Za-z0-9_-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.BedrockAgentCore.Model.CompleteResourceTokenAuthRequest.SessionUri</property>
     <min>1</min>
     <max>1024</max>
