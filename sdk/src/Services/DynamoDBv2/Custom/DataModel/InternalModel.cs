@@ -109,7 +109,7 @@ namespace Amazon.DynamoDBv2.DataModel
             return new SimplePropertyStorage(MemberType.GetGenericArguments()[0], this);
         }
 
-        [UnconditionalSuppressMessage("ReflectionAnalysis", "IL2062", Justification = "The user's type has been annotated with InternalConstants.DataModelModeledType with the public API into the library. At this point the type will not be trimmed.")]
+        [UnconditionalSuppressMessage("ReflectionAnalysis", "IL2067", Justification = "The user's type has been annotated with InternalConstants.DataModelModeledType with the public API into the library. At this point the type will not be trimmed.")]
         private SimplePropertyStorage FindDictionaryValueStorage()
         {
             if (!Utils.CanInstantiate(MemberType) || !DynamoDBContext.IsSupportedDictionaryType(MemberType, out Type valueType))

@@ -208,6 +208,7 @@ namespace Amazon.DynamoDBv2.DataModel
             );
         }
 
+        [UnconditionalSuppressMessage("ReflectionAnalysis", "IL2068", Justification = "The type kept in primitiveElementTypes is one GetElementType returned, which carries the annotation. The dictionary cannot.")]
         [return: DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicMethods | DynamicallyAccessedMemberTypes.PublicConstructors)]
         internal static Type GetPrimitiveElementType(Type collectionType)
         {
