@@ -30,11 +30,12 @@ using Amazon.Runtime.Internal;
 namespace Amazon.DSQL.Model
 {
     /// <summary>
-    /// Container for the parameters to the UpdateCluster operation. The <i>UpdateCluster</i>
-    /// API allows you to modify both single-Region and multi-Region cluster configurations.
-    /// Use the <i>multiRegionProperties</i> parameter to set the peer clusters of a multi-Region
+    /// Container for the parameters to the UpdateCluster operation. With the <i>UpdateCluster</i>
+    /// API, you can modify both single-Region and multi-Region cluster configurations. Use
+    /// the <i>multiRegionProperties</i> parameter to set the peer clusters of a multi-Region
     /// cluster. For a cluster that has a witness Region, you can also set the witness Region.
-    /// <note> <para> <i>UpdateCluster</i> accepts <i>multiRegionProperties</i> when a multi-Region
+    /// Use the <i>versions</i> parameter to start and manage a major version upgrade. <note>
+    /// <para> <i>UpdateCluster</i> accepts <i>multiRegionProperties</i> when a multi-Region
     /// cluster is in the <c>PENDING_SETUP</c> state. After peering completes, <i>UpdateCluster</i>
     /// rejects any request that includes <i>multiRegionProperties</i>. To use a different
     /// witness Region or peer clusters, create a new multi-Region cluster. </para> <para>
@@ -46,8 +47,12 @@ namespace Amazon.DSQL.Model
     /// <para> With this permission, you can set the cluster's recovery period. You need this
     /// permission when you specify <c>recoveryPeriodInDays</c>. </para> <para> Resources:
     /// <c>arn:aws:dsql:<i>region</i>:<i>account-id</i>:cluster/<i>cluster-id</i> </c> </para>
-    /// </dd> </dl> <dl> <dt>dsql:PutMultiRegionProperties</dt> <dd> <para> Permission to
-    /// configure multi-Region properties for a cluster. </para> <para> Resources: <c>arn:aws:dsql:<i>region</i>:<i>account-id</i>:cluster/<i>cluster-id</i>
+    /// </dd> </dl> <dl> <dt>dsql:UpdateClusterVersions</dt> <dd> <para> To specify <c>versions</c>
+    /// in <i>UpdateCluster</i>, you must have the <c>dsql:UpdateClusterVersions</c> permission.
+    /// You specify <c>versions</c> to start and manage a major version upgrade of the cluster.
+    /// </para> <para> Resources: <c>arn:aws:dsql:<i>region</i>:<i>account-id</i>:cluster/<i>cluster-id</i>
+    /// </c> </para> </dd> </dl> <dl> <dt>dsql:PutMultiRegionProperties</dt> <dd> <para> Permission
+    /// to configure multi-Region properties for a cluster. </para> <para> Resources: <c>arn:aws:dsql:<i>region</i>:<i>account-id</i>:cluster/<i>cluster-id</i>
     /// </c> </para> </dd> </dl> <dl> <dt>dsql:GetCluster</dt> <dd> <para> Permission to retrieve
     /// cluster information. </para> <para> Resources: <c>arn:aws:dsql:<i>region</i>:<i>account-id</i>:cluster/<i>cluster-id</i>
     /// </c> </para> </dd> <dt>dsql:AddPeerCluster</dt> <dd> <para> Permission to add peer
@@ -201,5 +206,71 @@ namespace Amazon.DSQL.Model
         /// Checks to see if the RecoveryPeriodInDays property is set.
         /// </summary>
         internal bool IsSetRecoveryPeriodInDays() => this.RecoveryPeriodInDays.HasValue;
+
+        /// <summary>
+        /// Gets and sets the property Versions. 
+        /// <para>
+        /// The complete list of major versions for the cluster, with the action for each version.
+        /// This list replaces the current list. If you omit this parameter, the versions don't
+        /// change.
+        /// </para>
+        ///  
+        /// <para>
+        /// You can specify <c>versions</c> only for a cluster that has the <c>version-upgrades</c>
+        /// early-access feature. To enable this feature, specify it in <c>earlyAccess</c> when
+        /// you create the cluster with <i>CreateCluster</i>. You can't add it later. For more
+        /// information, see <a href="https://docs.aws.amazon.com/aurora-dsql/latest/userguide/ephemeral-clusters.html">Early-access
+        /// features and ephemeral clusters in Aurora DSQL</a> in the <i>Aurora DSQL User Guide</i>.
+        /// </para>
+        ///  
+        /// <para>
+        /// The list can contain at most two versions. Each version can appear only once, and
+        /// exactly one version must have the <c>DEFAULT</c> action. Use this parameter to do
+        /// the following:
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        /// To start an upgrade, keep the current version as <c>DEFAULT</c> and add the new version
+        /// with the <c>ALLOW</c> action. You can't add a new version as <c>DEFAULT</c>.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// To make the new version the default for new connections, specify <c>DEFAULT</c> for
+        /// the new version and <c>ALLOW</c> for the previous version.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// To retire the previous version, specify <c>DRAIN</c> for it. After the drain is complete,
+        /// specify <c>DECOMMISSION</c>. You can't undo <c>DECOMMISSION</c>. After the decommission
+        /// is complete, <i>GetCluster</i> continues to return the most recently decommissioned
+        /// version, with the <c>DECOMMISSION</c> action and the <c>COMPLETE</c> status.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// To cancel an upgrade, omit the new version from the list. You can't specify <c>CANCEL</c>.
+        /// </para>
+        ///  </li> </ul> 
+        /// <para>
+        ///  <i>UpdateCluster</i> returns before the change is complete. To view the action and
+        /// status of each version, use <i>GetCluster</i>.
+        /// </para>
+        ///  
+        /// <para>
+        /// For more information, see <a href="https://docs.aws.amazon.com/aurora-dsql/latest/userguide/version-upgrade.html">Upgrading
+        /// cluster versions in Aurora DSQL</a> in the <i>Aurora DSQL User Guide</i>.
+        /// </para>
+        /// <para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
+        /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
+        /// </summary>
+        public List<VersionEntryRequest> Versions { get; set; } = AWSConfigs.InitializeCollections ? new List<VersionEntryRequest>() : null;
+
+        /// <summary>
+        /// Checks to see if the Versions property is set.
+        /// </summary>
+        internal bool IsSetVersions() => this.Versions != null && (this.Versions.Count > 0 || !AWSConfigs.InitializeCollections);
     }
 }

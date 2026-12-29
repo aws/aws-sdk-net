@@ -1137,10 +1137,11 @@ namespace Amazon.DSQL
 
 #if NETFRAMEWORK
         /// <summary>
-        /// The <i>UpdateCluster</i> API allows you to modify both single-Region and multi-Region
+        /// With the <i>UpdateCluster</i> API, you can modify both single-Region and multi-Region
         /// cluster configurations. Use the <i>multiRegionProperties</i> parameter to set the
         /// peer clusters of a multi-Region cluster. For a cluster that has a witness Region,
-        /// you can also set the witness Region.
+        /// you can also set the witness Region. Use the <i>versions</i> parameter to start and
+        /// manage a major version upgrade.
         /// 
         ///  <note> 
         /// <para>
@@ -1171,6 +1172,17 @@ namespace Amazon.DSQL
         /// <para>
         /// With this permission, you can set the cluster's recovery period. You need this permission
         /// when you specify <c>recoveryPeriodInDays</c>.
+        /// </para>
+        ///  
+        /// <para>
+        /// Resources: <c>arn:aws:dsql:<i>region</i>:<i>account-id</i>:cluster/<i>cluster-id</i>
+        /// </c> 
+        /// </para>
+        ///  </dd> </dl> <dl> <dt>dsql:UpdateClusterVersions</dt> <dd> 
+        /// <para>
+        /// To specify <c>versions</c> in <i>UpdateCluster</i>, you must have the <c>dsql:UpdateClusterVersions</c>
+        /// permission. You specify <c>versions</c> to start and manage a major version upgrade
+        /// of the cluster.
         /// </para>
         ///  
         /// <para>
@@ -1281,10 +1293,11 @@ namespace Amazon.DSQL
 #endif
 
         /// <summary>
-        /// The <i>UpdateCluster</i> API allows you to modify both single-Region and multi-Region
+        /// With the <i>UpdateCluster</i> API, you can modify both single-Region and multi-Region
         /// cluster configurations. Use the <i>multiRegionProperties</i> parameter to set the
         /// peer clusters of a multi-Region cluster. For a cluster that has a witness Region,
-        /// you can also set the witness Region.
+        /// you can also set the witness Region. Use the <i>versions</i> parameter to start and
+        /// manage a major version upgrade.
         /// 
         ///  <note> 
         /// <para>
@@ -1315,6 +1328,17 @@ namespace Amazon.DSQL
         /// <para>
         /// With this permission, you can set the cluster's recovery period. You need this permission
         /// when you specify <c>recoveryPeriodInDays</c>.
+        /// </para>
+        ///  
+        /// <para>
+        /// Resources: <c>arn:aws:dsql:<i>region</i>:<i>account-id</i>:cluster/<i>cluster-id</i>
+        /// </c> 
+        /// </para>
+        ///  </dd> </dl> <dl> <dt>dsql:UpdateClusterVersions</dt> <dd> 
+        /// <para>
+        /// To specify <c>versions</c> in <i>UpdateCluster</i>, you must have the <c>dsql:UpdateClusterVersions</c>
+        /// permission. You specify <c>versions</c> to start and manage a major version upgrade
+        /// of the cluster.
         /// </para>
         ///  
         /// <para>

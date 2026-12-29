@@ -123,8 +123,10 @@ namespace Amazon.DSQL.Model
         /// </para>
         ///  <dl> <dt>version-upgrades</dt> <dd> 
         /// <para>
-        /// Makes the cluster eligible for a major version upgrade. To upgrade the cluster, use
-        /// the Aurora DSQL console.
+        /// Makes the cluster eligible for a major version upgrade. To upgrade the cluster, specify
+        /// <c>versions</c> in <i>UpdateCluster</i> or use the Aurora DSQL console. For more information,
+        /// see <a href="https://docs.aws.amazon.com/aurora-dsql/latest/userguide/version-upgrade.html">Upgrading
+        /// cluster versions in Aurora DSQL</a> in the <i>Aurora DSQL User Guide</i>.
         /// </para>
         ///  </dd> <dt>preview-versions</dt> <dd> 
         /// <para>
@@ -150,6 +152,11 @@ namespace Amazon.DSQL.Model
         ///  </li> </ul> 
         /// <para>
         /// You can't add or remove early-access features after you create the cluster.
+        /// </para>
+        ///  
+        /// <para>
+        /// For more information, see <a href="https://docs.aws.amazon.com/aurora-dsql/latest/userguide/ephemeral-clusters.html">Early-access
+        /// features and ephemeral clusters in Aurora DSQL</a> in the <i>Aurora DSQL User Guide</i>.
         /// </para>
         /// <para />
         /// Starting with version 4 of the SDK this property will default to null. If no data

@@ -124,6 +124,21 @@ namespace Amazon.DSQL.Model.Internal.MarshallTransformations
                 context.Writer.WritePropertyName("recoveryPeriodInDays");
                 context.Writer.WriteNumberValue(publicRequest.RecoveryPeriodInDays.Value);
             }
+            if (publicRequest.IsSetVersions())
+            {
+                context.Writer.WritePropertyName("versions");
+                context.Writer.WriteStartArray();
+                foreach (var publicRequestVersionsListValue in publicRequest.Versions)
+                {
+                    context.Writer.WriteStartObject();
+
+                    var marshaller = VersionEntryRequestMarshaller.Instance;
+                    marshaller.Marshall(publicRequestVersionsListValue, context);
+
+                    context.Writer.WriteEndObject();
+                }
+                context.Writer.WriteEndArray();
+            }
 
             writer.WriteEndObject();
             writer.Flush();
