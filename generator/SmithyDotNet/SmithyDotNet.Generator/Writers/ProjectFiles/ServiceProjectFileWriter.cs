@@ -128,7 +128,7 @@ public sealed class ServiceProjectFileWriter(GenerationContext context)
                 w.WriteLine($"""<PackageReference Include="AWSSDK.Core" Version="{options.CoreVersion}" />""");
                 foreach (var extension in context.ExtensionDependencies)
                 {
-                    w.WriteLine($"""<PackageReference Include="{extension.PackageId}" Version="{StandaloneOptions.DefaultCoreVersion}" />""");
+                    w.WriteLine($"""<PackageReference Include="{extension.PackageId}" Version="{StandaloneOptions.DefaultExtensionVersion}" />""");
                 }
             }),
             w => w.WriteXmlBlock($"""<ItemGroup Condition="{IsNetFramework}">""", "ItemGroup", () =>

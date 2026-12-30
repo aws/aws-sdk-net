@@ -238,4 +238,17 @@ public class ServiceProjectFileWriterTests
         Assert.DoesNotContain("AWS_ASYNC_ENUMERABLES_API", unified);
         Assert.DoesNotContain("<IsTrimmable>", unified);
     }
+
+    // Generated code needs a minimum Core, which a floating "4.*" only meets by resolving to the
+    // latest: without --core-version, the standalone csproj references the Core the generator was
+    // built with.
+    [Fact]
+    public void StandaloneDefaultsToPinnedCoreVersion()
+    {
+        var options = new StandaloneOptions { ModelPath = "model.json", TargetFrameworks = ["net8.0"], OutputDirectory = "out" };
+        var standalone = new ServiceProjectFileWriter(_fixture.Context).WriteStandalone(options);
+
+        Assert.True(Version.TryParse(options.CoreVersion.Split('-')[0], out _), $"'{options.CoreVersion}' is not a fixed version.");
+        Assert.Contains($"""<PackageReference Include="AWSSDK.Core" Version="{options.CoreVersion}" />""", standalone);
+    }
 }
