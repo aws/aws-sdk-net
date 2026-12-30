@@ -57,6 +57,17 @@ namespace Amazon.BedrockAgentCoreControl.Model.Internal.MarshallTransformations
                 context.Writer.WriteStringValue(requestObject.ModelId);
             }
 
+            if (requestObject.IsSetPromptCachingConfig())
+            {
+                context.Writer.WritePropertyName("promptCachingConfig");
+                context.Writer.WriteStartObject();
+
+                var marshaller = PromptCachingConfigurationMarshaller.Instance;
+                marshaller.Marshall(requestObject.PromptCachingConfig, context);
+
+                context.Writer.WriteEndObject();
+            }
+
             if (requestObject.IsSetReasoning())
             {
                 context.Writer.WritePropertyName("reasoning");

@@ -65,6 +65,20 @@ namespace Amazon.BedrockAgentCoreControl.Model
         internal bool IsSetModelId() => this.ModelId != null;
 
         /// <summary>
+        /// Gets and sets the property PromptCachingConfig. 
+        /// <para>
+        ///  The prompt caching configuration for the evaluator's model calls. If you don't specify
+        /// this configuration, the default mode is <c>MODEL_DEFAULT</c>. 
+        /// </para>
+        /// </summary>
+        public PromptCachingConfiguration PromptCachingConfig { get; set; }
+
+        /// <summary>
+        /// Checks to see if the PromptCachingConfig property is set.
+        /// </summary>
+        internal bool IsSetPromptCachingConfig() => this.PromptCachingConfig != null;
+
+        /// <summary>
         /// Gets and sets the property Reasoning. 
         /// <para>
         ///  The reasoning configuration for reasoning models. Non-reasoning models ignore this

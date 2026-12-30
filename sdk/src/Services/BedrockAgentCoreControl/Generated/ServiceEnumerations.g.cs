@@ -5159,6 +5159,52 @@ namespace Amazon.BedrockAgentCoreControl
     }
 
     /// <summary>
+    /// Constants used for properties of type PromptCachingMode.
+    /// </summary>
+    public class PromptCachingMode : ConstantClass
+    {
+        /// <summary>
+        /// Constant DISABLED for PromptCachingMode
+        /// </summary>
+        public static readonly PromptCachingMode DISABLED = new PromptCachingMode("DISABLED");
+
+        /// <summary>
+        /// Constant MODEL_DEFAULT for PromptCachingMode
+        /// </summary>
+        public static readonly PromptCachingMode MODEL_DEFAULT = new PromptCachingMode("MODEL_DEFAULT");
+
+        /// <summary>
+        /// Constant SERVICE_MANAGED for PromptCachingMode
+        /// </summary>
+        public static readonly PromptCachingMode SERVICE_MANAGED = new PromptCachingMode("SERVICE_MANAGED");
+
+        /// <summary>
+        /// Constructs a custom PromptCachingMode for a value not among the defined constants.
+        /// </summary>
+        public PromptCachingMode(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static PromptCachingMode FindValue(string value)
+        {
+            return FindValue<PromptCachingMode>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator PromptCachingMode(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
     /// Constants used for properties of type PropagatedHeadersEncoding.
     /// </summary>
     public class PropagatedHeadersEncoding : ConstantClass

@@ -67,6 +67,13 @@ namespace Amazon.BedrockAgentCoreControl.Model.Internal.MarshallTransformations
                     continue;
                 }
 
+                if (context.TestExpression("promptCachingConfig", targetDepth, ref reader))
+                {
+                    var unmarshaller = PromptCachingConfigurationUnmarshaller.Instance;
+                    unmarshalledObject.PromptCachingConfig = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
                 if (context.TestExpression("reasoning", targetDepth, ref reader))
                 {
                     var unmarshaller = ReasoningConfigurationUnmarshaller.Instance;

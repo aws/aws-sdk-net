@@ -3997,8 +3997,8 @@ namespace Amazon.BedrockAgentCoreControl
 
 #if NETFRAMEWORK
         /// <summary>
-        /// Returns the account's service-defined default Agent Insight Store. The logical default
-        /// exists for every enrolled account; its backing state may be initialized on first access.
+        /// Gets the default Agent Insight Store for your account. AgentCore provides one Agent
+        /// Insight Store for each account, so you don't create it yourself.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the GetAgentInsightStore service method.</param>
         /// <returns>The response from the GetAgentInsightStore service method, as returned by BedrockAgentCoreControl.</returns>
@@ -4022,8 +4022,8 @@ namespace Amazon.BedrockAgentCoreControl
 #endif
 
         /// <summary>
-        /// Returns the account's service-defined default Agent Insight Store. The logical default
-        /// exists for every enrolled account; its backing state may be initialized on first access.
+        /// Gets the default Agent Insight Store for your account. AgentCore provides one Agent
+        /// Insight Store for each account, so you don't create it yourself.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the GetAgentInsightStore service method.</param>
         /// <param name="cancellationToken">
@@ -5983,8 +5983,8 @@ namespace Amazon.BedrockAgentCoreControl
 
 #if NETFRAMEWORK
         /// <summary>
-        /// Lists the account's service-defined default Agent Insight Store. The singleton backing
-        /// state may be initialized on first access.
+        /// Lists the Agent Insight Stores in your account. Each account has one default Agent
+        /// Insight Store, so the response contains at most one store.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the ListAgentInsightStores service method.</param>
         /// <returns>The response from the ListAgentInsightStores service method, as returned by BedrockAgentCoreControl.</returns>
@@ -6005,8 +6005,8 @@ namespace Amazon.BedrockAgentCoreControl
 #endif
 
         /// <summary>
-        /// Lists the account's service-defined default Agent Insight Store. The singleton backing
-        /// state may be initialized on first access.
+        /// Lists the Agent Insight Stores in your account. Each account has one default Agent
+        /// Insight Store, so the response contains at most one store.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the ListAgentInsightStores service method.</param>
         /// <param name="cancellationToken">

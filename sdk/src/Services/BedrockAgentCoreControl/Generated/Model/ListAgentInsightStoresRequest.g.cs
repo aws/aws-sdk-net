@@ -30,9 +30,9 @@ using Amazon.Runtime.Internal;
 namespace Amazon.BedrockAgentCoreControl.Model
 {
     /// <summary>
-    /// Container for the parameters to the ListAgentInsightStores operation. Lists the account's
-    /// service-defined default Agent Insight Store. The singleton backing state may be initialized
-    /// on first access.
+    /// Container for the parameters to the ListAgentInsightStores operation. Lists the Agent
+    /// Insight Stores in your account. Each account has one default Agent Insight Store,
+    /// so the response contains at most one store.
     /// </summary>
     public partial class ListAgentInsightStoresRequest : AmazonBedrockAgentCoreControlRequest
     {

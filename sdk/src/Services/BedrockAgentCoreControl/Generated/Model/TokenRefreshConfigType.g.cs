@@ -41,7 +41,7 @@ namespace Amazon.BedrockAgentCoreControl.Model
         /// attempts to obtain a new access token. When the remaining lifetime of a stored access
         /// token is at or below this value, AgentCore Identity no longer returns the stored access
         /// token from the token vault. Instead, AgentCore Identity attempts to obtain a new access
-        /// token. Valid values are 0 to 3600.
+        /// token.
         /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 0, Max = 3600)]

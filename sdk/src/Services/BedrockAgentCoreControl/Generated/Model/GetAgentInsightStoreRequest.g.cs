@@ -30,9 +30,9 @@ using Amazon.Runtime.Internal;
 namespace Amazon.BedrockAgentCoreControl.Model
 {
     /// <summary>
-    /// Container for the parameters to the GetAgentInsightStore operation. Returns the account's
-    /// service-defined default Agent Insight Store. The logical default exists for every
-    /// enrolled account; its backing state may be initialized on first access.
+    /// Container for the parameters to the GetAgentInsightStore operation. Gets the default
+    /// Agent Insight Store for your account. AgentCore provides one Agent Insight Store for
+    /// each account, so you don't create it yourself.
     /// </summary>
     public partial class GetAgentInsightStoreRequest : AmazonBedrockAgentCoreControlRequest
     {
