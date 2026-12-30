@@ -49,6 +49,21 @@ namespace Amazon.EMRContainers.Model
         internal bool IsSetCloudWatchMonitoringConfiguration() => this.CloudWatchMonitoringConfiguration != null;
 
         /// <summary>
+        /// Gets and sets the property ManagedLogs. 
+        /// <para>
+        /// The managed logs configuration for the job run. Use this parameter to configure managed
+        /// logs settings, such as whether logs can be retained by Amazon Web Services and the
+        /// encryption key to use, through job template parameters.
+        /// </para>
+        /// </summary>
+        public ManagedLogs ManagedLogs { get; set; }
+
+        /// <summary>
+        /// Checks to see if the ManagedLogs property is set.
+        /// </summary>
+        internal bool IsSetManagedLogs() => this.ManagedLogs != null;
+
+        /// <summary>
         /// Gets and sets the property PersistentAppUI. 
         /// <para>
         ///  Monitoring configurations for the persistent application UI.

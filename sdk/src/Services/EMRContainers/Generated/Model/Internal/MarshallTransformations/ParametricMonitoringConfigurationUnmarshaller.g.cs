@@ -60,6 +60,13 @@ namespace Amazon.EMRContainers.Model.Internal.MarshallTransformations
                     continue;
                 }
 
+                if (context.TestExpression("managedLogs", targetDepth, ref reader))
+                {
+                    var unmarshaller = ManagedLogsUnmarshaller.Instance;
+                    unmarshalledObject.ManagedLogs = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
                 if (context.TestExpression("persistentAppUI", targetDepth, ref reader))
                 {
                     var unmarshaller = StringUnmarshaller.Instance;

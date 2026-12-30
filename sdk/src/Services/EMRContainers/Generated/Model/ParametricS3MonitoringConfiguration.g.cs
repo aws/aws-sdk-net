@@ -37,6 +37,21 @@ namespace Amazon.EMRContainers.Model
     public partial class ParametricS3MonitoringConfiguration
     {
         /// <summary>
+        /// Gets and sets the property EncryptionKeyArn. 
+        /// <para>
+        /// The Amazon Resource Name (ARN) of the encryption key used to encrypt the logs stored
+        /// in Amazon S3, specified using job template parameters.
+        /// </para>
+        /// </summary>
+        [AWSProperty(Min = 3, Max = 2048)]
+        public string EncryptionKeyArn { get; set; }
+
+        /// <summary>
+        /// Checks to see if the EncryptionKeyArn property is set.
+        /// </summary>
+        internal bool IsSetEncryptionKeyArn() => this.EncryptionKeyArn != null;
+
+        /// <summary>
         /// Gets and sets the property LogUri. 
         /// <para>
         /// Amazon S3 destination URI for log publishing.
