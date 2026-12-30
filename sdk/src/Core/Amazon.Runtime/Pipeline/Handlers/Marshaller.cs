@@ -118,9 +118,19 @@ namespace Amazon.Runtime.Internal
                 }
 
                 if (ClientProtocol.TryGet(requestContext, out var protocol, out var operation))
+                {
                     requestContext.Request = protocol.Marshall(operation, requestContext.OriginalRequest);
-                else
+                }
+                else if (requestContext.Marshaller != null)
+                {
                     requestContext.Request = requestContext.Marshaller.Marshall(requestContext.OriginalRequest);
+                }
+                else
+                {
+                    // A service on the schema path ships without generated marshallers, so a null Protocol leaves
+                    // nothing to send the request with.
+                    throw new AmazonClientException($"{requestContext.RequestName} can't be sent with ClientConfig.Protocol set to null.");
+                }
                 requestContext.Request.AuthenticationRegion = requestContext.ClientConfig.AuthenticationRegion;
 
                 // If the request has a body and its request-specific marshaller didn't already

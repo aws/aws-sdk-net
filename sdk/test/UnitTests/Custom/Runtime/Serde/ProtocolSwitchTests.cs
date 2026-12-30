@@ -100,6 +100,16 @@ namespace AWSSDK.UnitTests
         [TestMethod]
         [TestCategory("UnitTest")]
         [TestCategory("Runtime")]
+        public void TheMarshallerThrowsWithoutAProtocolOrARequestMarshaller()
+        {
+            var context = Context(null, Operation);
+            var thrown = Assert.ThrowsExactly<AmazonClientException>(() => Pipeline(new Marshaller()).InvokeSync(context));
+            StringAssert.Contains(thrown.Message, "ClientConfig.Protocol set to null");
+        }
+
+        [TestMethod]
+        [TestCategory("UnitTest")]
+        [TestCategory("Runtime")]
         [DataRow(false)]
         [DataRow(true)]
         public void TheUnmarshallerReadsTheResponseWithTheProtocol(bool streaming)
