@@ -22,7 +22,6 @@ using System.Text;
 using Amazon.Runtime.Serde;
 using Amazon.Runtime.Serde.Codecs.Json;
 using Amazon.Runtime.Serde.Internal;
-using AWSSDK_DotNet.UnitTests.TestTools;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 namespace AWSSDK.UnitTests
@@ -44,7 +43,7 @@ namespace AWSSDK.UnitTests
         {
             var json = Encoding.UTF8.GetBytes("{\"ints\":[" + string.Join(",", Enumerable.Range(0, Count)) + "]}");
 
-            var ints = AssertAllocatesAsBuildingByHand(() => Codec.FromBytes<Collections>(json).Ints, () =>
+            var ints = AssertAllocatesAsBuildingByHand(() => Codec.Deserialize<Collections>(json).Ints, () =>
             {
                 var list = new List<int>();
                 for (var i = 0; i < Count; i++)
@@ -62,7 +61,7 @@ namespace AWSSDK.UnitTests
         {
             var json = Encoding.UTF8.GetBytes("{\"doubles\":{" + string.Join(",", Enumerable.Range(0, Count).Select(i => $"\"k{i:D3}\":{i}.5")) + "}}");
 
-            var doubles = AssertAllocatesAsBuildingByHand(() => Codec.FromBytes<Collections>(json).Doubles, () =>
+            var doubles = AssertAllocatesAsBuildingByHand(() => Codec.Deserialize<Collections>(json).Doubles, () =>
             {
                 var map = new Dictionary<string, double>();
                 for (var i = 0; i < Count; i++)

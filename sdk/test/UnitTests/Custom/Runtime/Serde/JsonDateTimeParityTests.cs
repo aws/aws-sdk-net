@@ -14,11 +14,9 @@
  */
 
 using System;
-using System.Text;
 using Amazon.Runtime.Internal.Util;
 using Amazon.Runtime.Serde;
 using Amazon.Runtime.Serde.Codecs.Json;
-using AWSSDK_DotNet.UnitTests.TestTools;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Amazon.Runtime.Serde.Internal;
 
@@ -56,7 +54,7 @@ namespace AWSSDK.UnitTests
                 new DateTime(2019, 12, 16, 23, 48, 18, DateTimeKind.Utc).AddTicks(9999),
             })
             {
-                var json = Encoding.UTF8.GetString(codec.ToBytes(new Event { When = when }));
+                var json = codec.Serialize(new Event { When = when });
 
                 Assert.AreEqual("{\"when\":\"" + StringUtils.FromDateTimeToISO8601WithOptionalMs(when) + "\"}", json);
             }

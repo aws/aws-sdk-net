@@ -20,7 +20,6 @@ using System.Text;
 using Amazon.Runtime.Serde;
 using Amazon.Runtime.Serde.Codecs.Json;
 using Amazon.Runtime.Serde.Internal;
-using AWSSDK_DotNet.UnitTests.TestTools;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 namespace AWSSDK.UnitTests
@@ -298,9 +297,9 @@ namespace AWSSDK.UnitTests
         }
 
         private static T Read<T>(string json, JsonCodec codec = null) where T : class, ISerializableStruct, new() =>
-            (codec ?? Codec).FromBytes<T>(Encoding.UTF8.GetBytes(json));
+            (codec ?? Codec).Deserialize<T>(json);
 
-        private static string Write(ISerializableStruct value, JsonCodec codec = null) => Encoding.UTF8.GetString((codec ?? Codec).ToBytes(value));
+        private static string Write(ISerializableStruct value, JsonCodec codec = null) => (codec ?? Codec).Serialize(value);
 
         // The JSON of a structure with this one member, written by the callback.
         private static string WriteMember(MemberSchema member, Action<ShapeWriter> write) =>

@@ -29,7 +29,6 @@ using Amazon.Runtime.Internal.Util;
 using Amazon.Runtime.Serde;
 using Amazon.Runtime.Serde.Codecs;
 using Amazon.Runtime.Serde.Codecs.Json;
-using AWSSDK_DotNet.UnitTests.TestTools;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Amazon.Runtime.Serde.Internal;
 
@@ -185,7 +184,7 @@ namespace AWSSDK.UnitTests
                 "{\"small\":-5,\"short\":300,\"big\":123456789012345678901234567890,\"precise\":1.50," +
                 "\"doc\":{\"a\":[1,2.5,null,\"x\"],\"b\":true,\"c\":12345678901234}," +
                 "\"bytes\":[1,-2,127],\"sparseShorts\":[1,null,3],\"docs\":[\"y\",null],\"decimals\":{\"d\":-0.001}}",
-                Encoding.UTF8.GetString(Codec.ToBytes(value)));
+                Codec.Serialize(value));
         }
 
         [TestMethod]
@@ -202,7 +201,7 @@ namespace AWSSDK.UnitTests
                 Doc = new Document(new List<Document> { new Document(), new Document(3000000000L) }),
             };
 
-            var read = Codec.FromBytes<Numbers>(Codec.ToBytes(value));
+            var read = Codec.Deserialize<Numbers>(Codec.Serialize(value));
 
             Assert.AreEqual(value.Small, read.Small);
             Assert.AreEqual(value.Short, read.Short);
@@ -238,7 +237,7 @@ namespace AWSSDK.UnitTests
             }
         }
 
-        private static Numbers Read(string json) => Codec.FromBytes<Numbers>(Encoding.UTF8.GetBytes(json));
+        private static Numbers Read(string json) => Codec.Deserialize<Numbers>(json);
 
         // As the generated unmarshallers call it: positioned before the value.
         private static T UnmarshallJson<T>(IJsonUnmarshaller<T, JsonUnmarshallerContext> unmarshaller, string json)
@@ -265,13 +264,13 @@ namespace AWSSDK.UnitTests
         [TestCategory("Runtime")]
         public void UnionMemberReadsAndWritesAsAStructure()
         {
-            var json = Encoding.UTF8.GetBytes("""{"Choice":{"Text":"hi"},"Unknown":1}""");
+            var json = """{"Choice":{"Text":"hi"},"Unknown":1}""";
 
-            var box = Codec.FromBytes<Box>(json);
+            var box = Codec.Deserialize<Box>(json);
 
             Assert.IsNotNull(box.Choice);
             Assert.AreEqual("hi", box.Choice.Text);
-            Assert.AreEqual("""{"Choice":{"Text":"hi"}}""", Encoding.UTF8.GetString(Codec.ToBytes(box)));
+            Assert.AreEqual("""{"Choice":{"Text":"hi"}}""", Codec.Serialize(box));
         }
 
         private sealed class Numbers : ISerializableStruct

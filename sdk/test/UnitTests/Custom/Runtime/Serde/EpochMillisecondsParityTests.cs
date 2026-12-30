@@ -26,7 +26,6 @@ using Amazon.Runtime.Serde.Codecs;
 using Amazon.Runtime.Serde.Codecs.Json;
 using Amazon.Runtime.Serde.Internal;
 using Amazon.Util;
-using AWSSDK_DotNet.UnitTests.TestTools;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 namespace AWSSDK.UnitTests
@@ -60,7 +59,7 @@ namespace AWSSDK.UnitTests
         public void ReadsAsTheSwapUnmarshallerReadsIt(string json)
         {
             var expected = Outcome(() => UnmarshallJson(json));
-            var actual = Outcome(() => Codec.FromBytes<Stamp>(Encoding.UTF8.GetBytes($"{{\"time\":{json}}}")).Time);
+            var actual = Outcome(() => Codec.Deserialize<Stamp>($"{{\"time\":{json}}}").Time);
             Assert.AreEqual(expected, actual, $"time = {json}");
         }
 
@@ -88,7 +87,7 @@ namespace AWSSDK.UnitTests
                     writer.WriteNumberValue(AWSSDKUtils.ConvertToUnixEpochMilliseconds(value));
                     writer.WriteEndObject();
                 }
-                Assert.AreEqual(Encoding.UTF8.GetString(stream.ToArray()), Encoding.UTF8.GetString(Codec.ToBytes(new Stamp { Time = value })), $"{value:o} ({value.Kind})");
+                Assert.AreEqual(Encoding.UTF8.GetString(stream.ToArray()), Codec.Serialize(new Stamp { Time = value }), $"{value:o} ({value.Kind})");
             }
         }
 
