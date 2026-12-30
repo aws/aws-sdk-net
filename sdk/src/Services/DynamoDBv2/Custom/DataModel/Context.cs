@@ -673,16 +673,6 @@ namespace Amazon.DynamoDBv2.DataModel
             }
         }
 
-        internal IEnumerable<T> FromDocumentsHelper<[DynamicallyAccessedMembers(InternalConstants.DataModelModeledType)] T>(IEnumerable<Document> documents, DynamoDBFlatConfig flatConfig)
-        {
-            ItemStorageConfig storageConfig = StorageConfigCache.GetConfig<T>(flatConfig);
-            foreach (var document in documents)
-            {
-                T item = FromDocumentHelper<T>(document, storageConfig, flatConfig);
-                yield return item;
-            }
-        }
-
         internal IEnumerable<SearchVectorsItem<T>> DocumentSearchVectorsItem<[DynamicallyAccessedMembers(InternalConstants.DataModelModeledType)] T>(IEnumerable<DocumentSearchVectorsItem> documentSearchVectorsItems, DynamoDBFlatConfig flatConfig)
         {
             ItemStorageConfig storageConfig = StorageConfigCache.GetConfig<T>(flatConfig);

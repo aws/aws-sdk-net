@@ -69,6 +69,57 @@ namespace Amazon.DynamoDBv2.DataModel
         // derived type information used for polymorphic deserialization
         private Dictionary<string, Type> _derivedTypeKeysDictionary;
 
+        // The storage of a list member's elements and of a dictionary member's values. They depend only on the
+        // member's type, so each is found on first use and kept. A field is null until then, and NoStorage when
+        // the type is not a list or a dictionary the context can create and fill.
+        private static readonly SimplePropertyStorage NoStorage = new SimplePropertyStorage(typeof(object));
+        private SimplePropertyStorage _listElementStorage;
+        private SimplePropertyStorage _dictionaryValueStorage;
+
+        public SimplePropertyStorage ListElementStorage
+        {
+            get
+            {
+                var storage = _listElementStorage ??= FindListElementStorage() ?? NoStorage;
+                return ReferenceEquals(storage, NoStorage) ? null : storage;
+            }
+        }
+
+        public SimplePropertyStorage DictionaryValueStorage
+        {
+            get
+            {
+                var storage = _dictionaryValueStorage ??= FindDictionaryValueStorage() ?? NoStorage;
+                return ReferenceEquals(storage, NoStorage) ? null : storage;
+            }
+        }
+
+        [UnconditionalSuppressMessage("ReflectionAnalysis", "IL2062",
+            Justification = "The user's type has been annotated with InternalConstants.DataModelModeledType with the public API into the library. At this point the type will not be trimmed.")]
+        private SimplePropertyStorage FindListElementStorage()
+        {
+            bool isCollection =
+                Utils.ImplementsInterface(MemberType, typeof(ICollection<>)) ||
+                Utils.ImplementsInterface(MemberType, typeof(IList));
+            if (!isCollection || !Utils.CanInstantiate(MemberType))
+            {
+                return null;
+            }
+
+            return new SimplePropertyStorage(MemberType.GetGenericArguments()[0], this);
+        }
+
+        [UnconditionalSuppressMessage("ReflectionAnalysis", "IL2067", Justification = "The user's type has been annotated with InternalConstants.DataModelModeledType with the public API into the library. At this point the type will not be trimmed.")]
+        private SimplePropertyStorage FindDictionaryValueStorage()
+        {
+            if (!Utils.CanInstantiate(MemberType) || !DynamoDBContext.IsSupportedDictionaryType(MemberType, out Type valueType))
+            {
+                return null;
+            }
+
+            return new SimplePropertyStorage(valueType, this);
+        }
+
         public bool TryGetDerivedTypeDiscriminator([DynamicallyAccessedMembers(InternalConstants.DataModelModeledType)] Type type, out string typeDiscriminator)
         {
             if (_derivedTypesDictionary.TryGetValue(type, out typeDiscriminator))
@@ -946,28 +997,23 @@ namespace Amazon.DynamoDBv2.DataModel
 
         public bool StorePolymorphicTypes => this.PolymorphicTypesStorageConfig.Any();
 
-        //public void RemovePropertyStorage(string propertyName)
-        //{
-        //    PropertyStorage storage;
-        //    if (!TryGetPropertyStorage(propertyName, out storage))
-        //        return;
+        /// <summary>
+        /// Whether an object of the type can be read from the attribute map of an item. A polymorphic type, a value
+        /// type, a type with a binding constructor and a type with flattened members are read from the whole Document.
+        /// So is a type with attributes stored as epoch seconds, which are converted while the Document is built.
+        /// </summary>
+        public bool CanReadFromItem => _canReadFromItem ??=
+            AttributesToStoreAsEpoch.Count == 0 &&
+            AttributesToStoreAsEpochLong.Count == 0 &&
+            !StorePolymorphicTypes &&
+            !BaseTypeStorageConfig.TargetType.IsValueType &&
+#if NET8_0_OR_GREATER
+            BaseTypeStorageConfig.BindingConstructor == null &&
+#endif
+            !BaseTypeStorageConfig.AllPropertyStorage.Any(property => property.IsFlattened || property.ShouldFlattenChildProperties);
 
-        //    string attributeName = storage.AttributeName;
-
-        //    // Remove all references
-        //    if (storage.IsHashKey)
-        //        HashKeyPropertyNames.Remove(propertyName);
-        //    if (storage.IsRangeKey)
-        //        RangeKeyPropertyNames.Remove(propertyName);
-        //    if (storage.IsVersion)
-        //        VersionPropertyName = null;
-        //    if (storage.IsGSIHashKey)
-        //        IndexNameToGSIMapping
-
-        //    AttributesToGet.Remove(attributeName);
-
-        //    PropertyToPropertyStorageMapping.Remove(propertyName);
-        //}
+        // The answer does not change once the config is built, and it is asked for every object read.
+        private bool? _canReadFromItem;
 
         public GSIConfig GetGSIConfig(string indexName)
         {

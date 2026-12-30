@@ -316,8 +316,99 @@ namespace Amazon.DynamoDBv2.DocumentModel
 
         internal List<Document> GetNextSetHelper()
         {
-            List<Document> ret = new List<Document>();
+            return ToDocuments(GetNextPage());
+        }
 
+        internal async Task<List<Document>> GetNextSetHelperAsync(CancellationToken cancellationToken)
+        {
+            return ToDocuments(await GetNextPageAsync(cancellationToken).ConfigureAwait(false));
+        }
+
+        /// <summary>
+        /// The items of the next page as they came in the response, for the DynamoDBContext, which builds its
+        /// objects from them. No Documents are made, so nothing is added to Matches.
+        /// </summary>
+        internal List<Dictionary<string, AttributeValue>> GetNextItemsHelper()
+        {
+            return ToItems(GetNextPage());
+        }
+
+        /// <inheritdoc cref="GetNextItemsHelper"/>
+        internal async Task<List<Dictionary<string, AttributeValue>>> GetNextItemsHelperAsync(CancellationToken cancellationToken)
+        {
+            return ToItems(await GetNextPageAsync(cancellationToken).ConfigureAwait(false));
+        }
+
+        // What the search takes from a Scan or a Query response.
+        private sealed class Page
+        {
+            public readonly List<Dictionary<string, AttributeValue>> Items;
+            public readonly Dictionary<string, AttributeValue> LastEvaluatedKey;
+            public readonly int ScannedCount;
+            public readonly ConsumedCapacity ConsumedCapacity;
+
+            public Page(List<Dictionary<string, AttributeValue>> items, Dictionary<string, AttributeValue> lastEvaluatedKey, int scannedCount, ConsumedCapacity consumedCapacity)
+            {
+                Items = items;
+                LastEvaluatedKey = lastEvaluatedKey;
+                ScannedCount = scannedCount;
+                ConsumedCapacity = consumedCapacity;
+            }
+        }
+
+        // The Documents of a page. There is no page when the search is done.
+        private List<Document> ToDocuments(Page page)
+        {
+            List<Document> ret = new List<Document>();
+            if (page == null)
+            {
+                return ret;
+            }
+
+            if (page.Items != null)
+            {
+                foreach (var item in page.Items)
+                {
+                    Document doc = SourceTable.FromAttributeMap(item);
+                    ret.Add(doc);
+                    if (CollectResults)
+                    {
+                        Matches.Add(doc);
+                    }
+                }
+            }
+
+            MoveToNextPage(page, ret.Count);
+            return ret;
+        }
+
+        // The items of a page, never null. There is no page when the search is done.
+        private List<Dictionary<string, AttributeValue>> ToItems(Page page)
+        {
+            if (page == null)
+            {
+                return new List<Dictionary<string, AttributeValue>>();
+            }
+
+            var items = page.Items ?? new List<Dictionary<string, AttributeValue>>();
+            MoveToNextPage(page, items.Count);
+            return items;
+        }
+
+        private void MoveToNextPage(Page page, int itemsReturned)
+        {
+            NextKey = page.LastEvaluatedKey;
+            scannedCount = page.ScannedCount;
+            UpdateMetricsAfterPage(page.ConsumedCapacity, page.ScannedCount, itemsReturned);
+            if (NextKey == null || NextKey.Count == 0)
+            {
+                IsDone = true;
+            }
+        }
+
+        // Sends the request for the next page. Returns null when the search is done.
+        private Page GetNextPage()
+        {
 #if !NETFRAMEWORK
             // Cast the IAmazonDynamoDB to the concrete client instead, so we can access the internal sync-over-async methods
             var internalClient = SourceTable.DDBClient as AmazonDynamoDBClient;
@@ -380,29 +471,7 @@ namespace Amazon.DynamoDBv2.DocumentModel
                         SourceTable.UpdateRequestUserAgentDetails(scanReq, isAsync: false);
 
                         var scanResult = internalClient.Scan(scanReq);
-                        if (scanResult.Items != null)
-                        {
-                            foreach (var item in scanResult.Items)
-                            {
-                                Document doc = SourceTable.FromAttributeMap(item);
-                                ret.Add(doc);
-                                if (CollectResults)
-                                {
-                                    Matches.Add(doc);
-                                }
-                            }
-                        }
-
-                        NextKey = scanResult.LastEvaluatedKey;
-                        scannedCount = scanResult.ScannedCount.GetValueOrDefault();
-                        UpdateMetricsAfterPage(scanResult.ConsumedCapacity, scanResult.ScannedCount.GetValueOrDefault(),
-                            ret.Count);
-                        if (NextKey == null || NextKey.Count == 0)
-                        {
-                            IsDone = true;
-                        }
-
-                        return ret;
+                        return new Page(scanResult.Items, scanResult.LastEvaluatedKey, scanResult.ScannedCount.GetValueOrDefault(), scanResult.ConsumedCapacity);
                     case SearchType.Query:
                         QueryRequest queryReq = new QueryRequest
                         {
@@ -449,41 +518,18 @@ namespace Amazon.DynamoDBv2.DocumentModel
                         SourceTable.UpdateRequestUserAgentDetails(queryReq, isAsync: false);
 
                         var queryResult = internalClient.Query(queryReq);
-                        if (queryResult.Items != null)
-                        {
-                            foreach (var item in queryResult.Items)
-                            {
-                                Document doc = SourceTable.FromAttributeMap(item);
-                                ret.Add(doc);
-                                if (CollectResults)
-                                {
-                                    Matches.Add(doc);
-                                }
-                            }
-                        }
-
-                        NextKey = queryResult.LastEvaluatedKey;
-                        scannedCount = queryResult.ScannedCount.GetValueOrDefault();
-                        UpdateMetricsAfterPage(queryResult.ConsumedCapacity,
-                            queryResult.ScannedCount.GetValueOrDefault(), ret.Count);
-                        if (NextKey == null || NextKey.Count == 0)
-                        {
-                            IsDone = true;
-                        }
-
-                        return ret;
+                        return new Page(queryResult.Items, queryResult.LastEvaluatedKey, queryResult.ScannedCount.GetValueOrDefault(), queryResult.ConsumedCapacity);
                     default:
                         throw new InvalidOperationException("Unknown Search Method");
                 }
             }
 
-            return ret;
+            return null;
         }
 
-        internal async Task<List<Document>> GetNextSetHelperAsync(CancellationToken cancellationToken)
+        /// <inheritdoc cref="GetNextPage"/>
+        private async Task<Page> GetNextPageAsync(CancellationToken cancellationToken)
         {
-            List<Document> ret = new List<Document>();
-
             if (!IsDone)
             {
                 switch (SearchMethod)
@@ -535,30 +581,7 @@ namespace Amazon.DynamoDBv2.DocumentModel
 
                         var scanResult = await SourceTable.DDBClient.ScanAsync(scanReq, cancellationToken)
                             .ConfigureAwait(false);
-                        if (scanResult.Items != null)
-                        {
-                            foreach (var item in scanResult.Items)
-                            {
-                                Document doc = SourceTable.FromAttributeMap(item);
-                                ret.Add(doc);
-                                if (CollectResults)
-                                {
-                                    Matches.Add(doc);
-                                }
-                            }
-                        }
-
-                        NextKey = scanResult.LastEvaluatedKey;
-                        scannedCount = scanResult.ScannedCount.GetValueOrDefault();
-                        UpdateMetricsAfterPage(scanResult.ConsumedCapacity, scanResult.ScannedCount.GetValueOrDefault(),
-                            ret.Count);
-
-                        if (NextKey == null || NextKey.Count == 0)
-                        {
-                            IsDone = true;
-                        }
-
-                        return ret;
+                        return new Page(scanResult.Items, scanResult.LastEvaluatedKey, scanResult.ScannedCount.GetValueOrDefault(), scanResult.ConsumedCapacity);
                     case SearchType.Query:
                         QueryRequest queryReq = new QueryRequest
                         {
@@ -607,36 +630,13 @@ namespace Amazon.DynamoDBv2.DocumentModel
 
                         var queryResult = await SourceTable.DDBClient.QueryAsync(queryReq, cancellationToken)
                             .ConfigureAwait(false);
-                        if (queryResult.Items != null)
-                        {
-                            foreach (var item in queryResult.Items)
-                            {
-                                Document doc = SourceTable.FromAttributeMap(item);
-                                ret.Add(doc);
-                                if (CollectResults)
-                                {
-                                    Matches.Add(doc);
-                                }
-                            }
-                        }
-
-                        NextKey = queryResult.LastEvaluatedKey;
-                        scannedCount = queryResult.ScannedCount.GetValueOrDefault();
-                        UpdateMetricsAfterPage(queryResult.ConsumedCapacity,
-                            queryResult.ScannedCount.GetValueOrDefault(), ret.Count);
-
-                        if (NextKey == null || NextKey.Count == 0)
-                        {
-                            IsDone = true;
-                        }
-
-                        return ret;
+                        return new Page(queryResult.Items, queryResult.LastEvaluatedKey, queryResult.ScannedCount.GetValueOrDefault(), queryResult.ConsumedCapacity);
                     default:
                         throw new InvalidOperationException("Unknown Search Method");
                 }
             }
 
-            return ret;
+            return null;
         }
 
         internal List<Document> GetRemainingHelper()
@@ -668,6 +668,24 @@ namespace Amazon.DynamoDBv2.DocumentModel
                 {
                     ret.Add(doc);
                 }
+
+                scannedCount += previousScannedCount;
+            }
+
+            return ret;
+        }
+
+        /// <summary>
+        /// The items of all the remaining pages, as GetNextItemsHelperAsync returns them.
+        /// </summary>
+        internal async Task<List<Dictionary<string, AttributeValue>>> GetRemainingItemsHelperAsync(CancellationToken cancellationToken)
+        {
+            var ret = new List<Dictionary<string, AttributeValue>>();
+
+            while (!IsDone)
+            {
+                var previousScannedCount = scannedCount;
+                ret.AddRange(await GetNextItemsHelperAsync(cancellationToken).ConfigureAwait(false));
 
                 scannedCount += previousScannedCount;
             }

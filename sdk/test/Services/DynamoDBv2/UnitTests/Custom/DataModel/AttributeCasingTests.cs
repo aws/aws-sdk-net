@@ -5,6 +5,9 @@ using Amazon.DynamoDBv2.Model;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using System;
+using System.Collections.Generic;
+using System.Threading;
+using System.Threading.Tasks;
 using System.Linq;
 using System.Linq.Expressions;
 
@@ -604,6 +607,34 @@ namespace AWSSDK_DotNet.UnitTests
             Assert.IsTrue(nested.ContainsKey("street"), "nested Address must inherit CamelCase even after being cached as a root");
             Assert.IsTrue(nested.ContainsKey("city"));
             Assert.IsFalse(nested.ContainsKey("Street"));
+        }
+
+        [TestMethod]
+        public async Task Scan_NestedWithNoCasing_InheritsCamelCase()
+        {
+            var item = new Dictionary<string, AttributeValue>
+            {
+                ["id"] = new AttributeValue { S = "1" },
+                ["shippingAddress"] = new AttributeValue
+                {
+                    M = new Dictionary<string, AttributeValue>
+                    {
+                        ["street"] = new AttributeValue { S = "Main" },
+                        ["city"] = new AttributeValue { S = "Seattle" }
+                    }
+                }
+            };
+
+            var mockClient = new Mock<IAmazonDynamoDB>();
+            mockClient.Setup(client => client
+                .ScanAsync(It.IsAny<ScanRequest>(), It.IsAny<CancellationToken>()))
+                .ReturnsAsync(new ScanResponse { Items = new List<Dictionary<string, AttributeValue>> { item } }
+            );
+            
+            var context = new DynamoDBContext(mockClient.Object, new DynamoDBContextConfig { DisableFetchingTableMetadata = true });
+            var order = (await context.ScanAsync<OrderCamelCase>(new ScanCondition[0]).GetRemainingAsync()).Single();
+            Assert.AreEqual("Main", order.ShippingAddress.Street);
+            Assert.AreEqual("Seattle", order.ShippingAddress.City);
         }
 
         [TestMethod]
