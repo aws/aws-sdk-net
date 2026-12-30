@@ -31,8 +31,10 @@
     <PackAsTool>true</PackAsTool>
     <ToolCommandName>smithy-dotnet</ToolCommandName>
     <PackageId>AWS.SmithyDotnet</PackageId>
-    <!-- Preview until the command line and standalone mode are final. The release build passes the
-         version with /p:Version. -->
+    <!-- Preview until the command line and standalone mode are final. Bump this by hand to release
+         the tool: every release build packs it, and only a version not yet on NuGet is pushed. The
+         tool references the AWSSDK.Core version it was built with, so bump it after a Core release
+         too, or the published tool keeps referencing the older Core. -->
     <Version>0.1.0-preview</Version>
     <Title>AWSSDK - Smithy code generator</Title>
     <Authors>Amazon Web Services</Authors>

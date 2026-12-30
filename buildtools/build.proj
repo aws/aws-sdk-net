@@ -23,6 +23,7 @@
         <run-tests-mstest-DependsOnTargets Condition="'$(run-tests-mstest-DependsOnTargets)'==''">build-test-wrapper;build-test-project</run-tests-mstest-DependsOnTargets>
         <run-tests-xunit-DependsOnTargets Condition="'$(run-tests-xunit-DependsOnTargets)'==''">build-test-wrapper;build-test-project</run-tests-xunit-DependsOnTargets>
         <package-extensions-DependsOnTargets Condition="'$(package-extensions-DependsOnTargets)'==''">build-extensions</package-extensions-DependsOnTargets>
+        <package-generator-tool-DependsOnTargets Condition="'$(package-generator-tool-DependsOnTargets)'==''">build-generator-tool</package-generator-tool-DependsOnTargets>
         <keyscan-DependsOnTargets Condition="'$(keyscan-DependsOnTargets)'==''">build-tools</keyscan-DependsOnTargets>
         <copy-license-and-notice-DependsOnTargets Condition="'$(copy-license-and-notice-DependsOnTargets)'==''">copy-dependencies</copy-license-and-notice-DependsOnTargets>
         <copy-service-models-DependsOnTargets Condition="'$(copy-service-models-DependsOnTargets)'==''">copy-license-and-notice</copy-service-models-DependsOnTargets>
@@ -91,15 +92,21 @@
         <Exec Command="dotnet run -c $(Configuration) --no-build --project SmithyDotNet.Generator/SmithyDotNet.Generator.csproj -- --repo-root &quot;$(MSBuildProjectDirectory)/..&quot;" WorkingDirectory="../generator/SmithyDotNet"/>
     </Target>
 
-    <!-- Packs the generator as the AWS.SmithyDotnet .NET tool into Deployment/nuget.
-         Pass /p:GeneratorToolVersion to override the version in the csproj. Not part of
-         package-extensions: everything in Deployment/nuget is pushed by the release build. -->
-    <Target Name="package-generator-tool">
+    <!-- Packs the generator as the AWS.SmithyDotnet .NET tool into Deployment/nuget. The version is
+         the one in the generator csproj; pass /p:GeneratorToolVersion to override it. Not part of
+         package-extensions: everything in Deployment/nuget is pushed by the release build.
+         The pack doesn't rebuild, so a signing step can run on the built DLL first: override
+         package-generator-tool-DependsOnTargets with "build-generator-tool;<signing target>". -->
+    <Target Name="build-generator-tool">
+        <Exec Command="dotnet build -c $(Configuration) SmithyDotNet.Generator/SmithyDotNet.Generator.csproj" WorkingDirectory="../generator/SmithyDotNet"/>
+    </Target>
+
+    <Target Name="package-generator-tool" DependsOnTargets="$(package-generator-tool-DependsOnTargets)">
         <PropertyGroup>
             <GeneratorToolVersionArgument Condition="'$(GeneratorToolVersion)'!=''">/p:Version=$(GeneratorToolVersion)</GeneratorToolVersionArgument>
         </PropertyGroup>
         <MakeDir Directories="../Deployment/nuget" />
-        <Exec Command="dotnet pack -c $(Configuration) SmithyDotNet.Generator/SmithyDotNet.Generator.csproj -o &quot;$(MSBuildProjectDirectory)/../Deployment/nuget&quot; $(GeneratorToolVersionArgument)" WorkingDirectory="../generator/SmithyDotNet"/>
+        <Exec Command="dotnet pack -c $(Configuration) --no-build SmithyDotNet.Generator/SmithyDotNet.Generator.csproj -o &quot;$(MSBuildProjectDirectory)/../Deployment/nuget&quot; $(GeneratorToolVersionArgument)" WorkingDirectory="../generator/SmithyDotNet"/>
     </Target>
 
     <!-- ============================================================
