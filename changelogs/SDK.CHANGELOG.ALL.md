@@ -1,3 +1,17 @@
+### 4.1.33.0 (2026-12-30 19:22 UTC)
+* BedrockAgentCoreControl (4.1.104.0)
+	* Prompt Caching support for custom evaluators
+* Connect (4.1.104.0)
+	* Amazon Connect now supports agent proficiency levels from 0 to 10. New SearchTaskTemplates API allows for users to search for task templates based on task template name, task template description, field names, and field descriptions. CreateTaskTemplate now supports tag-on-create capabilities.
+* EMRContainers (4.1.101.0)
+	* This feature adds managedLogs and the S3 log encryptionKeyArn to job template monitoring configuration.
+* SageMaker (4.1.105.0)
+	* Adds the SecurityConfig parameter to CreateHub and DescribeHub to encrypt hub content with a customer managed AWS KMS key. Adds the IncludedData parameter to DescribeHubContent. Set it to MetadataOnly to retrieve metadata without decrypt permission on the key (default AllData returns full content).
+* Core 4.1.100.5
+	* CredentialProfile.Properties now keeps a profile's own custom settings instead of replacing them with the contents of the referenced [services] section.
+	* Service clients now use the profile's endpoint_url when the referenced [services] section has no endpoint_url, or a blank one, for that service.
+	* To follow the service-specific endpoint URL specification, service clients no longer use an endpoint_url placed in a service sub-section of the profile itself, which the specification does not allow; move it into a [services] section referenced by the profile's services setting.
+
 ### 4.1.32.0 (2026-12-29 19:13 UTC)
 * BedrockAgentCore (4.1.102.0)
 	* Adds a completionCode parameter to CompleteResourceTokenAuth. Pass back the single-use code that is appended to the authorization redirect, so that completing a session requires having received that redirect rather than only knowing the session URI.
