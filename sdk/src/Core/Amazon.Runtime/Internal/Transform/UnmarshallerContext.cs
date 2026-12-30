@@ -19,6 +19,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
+using System.IO.Compression;
 using System.Xml;
 using System.Text.Json;
 
@@ -30,7 +31,10 @@ namespace Amazon.Runtime.Internal.Transform
     /// </summary>
     public abstract class UnmarshallerContext : IDisposable
     {
+        private const string Crc32Header = "x-amz-crc32";
+
         private bool disposed = false;
+        private bool crcCoversGzipBody = false;
 
         protected bool MaintainResponseBody { get; set; }
         protected bool IsException { get; set; }
@@ -75,10 +79,39 @@ namespace Amazon.Runtime.Internal.Transform
             get { return WebResponseData; }
         }
 
+        /// <summary>
+        /// Returns a stream that decompresses the response body. Unlike the checksums a context sets up itself,
+        /// x-amz-crc32 is the CRC of the compressed body, so it is computed below the decompression and handed to
+        /// the context with <see cref="SetGzipCrcStream"/>.
+        /// </summary>
+        internal static Stream DecompressGzipBody(IWebResponseData responseData, Stream responseStream, out Crc32Stream crcStream)
+        {
+            crcStream = responseData.IsHeaderPresent(Crc32Header) ? new Crc32Stream(responseStream) : null;
+            return new GZipStream(crcStream ?? responseStream, CompressionMode.Decompress);
+        }
+
+        internal void SetGzipCrcStream(IWebResponseData responseData, Crc32Stream crcStream)
+        {
+            if (crcStream != null && UInt32.TryParse(responseData.GetHeaderValue(Crc32Header), out var parsed))
+            {
+                this.Crc32Result = unchecked((int)parsed);
+                this.CrcStream = crcStream;
+                this.crcCoversGzipBody = true;
+            }
+        }
+
         internal void ValidateCRC32IfAvailable()
         {
             if (this.CrcStream != null)
             {
+                if (this.crcCoversGzipBody)
+                {
+                    // The end of the document can be decompressed before the gzip trailer has been read,
+                    // and the CRC covers the trailer too.
+                    var buffer = new byte[256];
+                    while (this.CrcStream.Read(buffer, 0, buffer.Length) > 0) { }
+                }
+
                 if (this.CrcStream.Crc32 != this.Crc32Result)
                 {
                     throw new IOException("CRC value returned with response does not match the computed CRC value for the returned response body.");
@@ -123,7 +156,7 @@ namespace Amazon.Runtime.Internal.Transform
             this.CrcStream = null;
 
             UInt32 parsed;
-            if (responseData != null && UInt32.TryParse(responseData.GetHeaderValue("x-amz-crc32"), out parsed))
+            if (responseData != null && UInt32.TryParse(responseData.GetHeaderValue(Crc32Header), out parsed))
             {
                 this.Crc32Result = unchecked((int) parsed);
                 this.CrcStream = new Crc32Stream(responseStream, contentLength);

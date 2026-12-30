@@ -1,0 +1,18 @@
+{
+    "core": {
+        "changeLogMessages": [
+            "Added support for requesting gzip-compressed responses and decompressing them, for service packages that enable it."
+        ],
+        "type": "patch",
+        "updateMinimum": true
+    },
+    "services": [
+        {
+            "serviceName": "DynamoDBv2",
+            "type": "patch",
+            "changeLogMessages": [
+                "Requests now ask for gzip-compressed responses, which are decompressed automatically, to reduce the amount of data received. Set EnableResponseCompression to false on AmazonDynamoDBConfig to turn this off."
+            ]
+        }
+    ]
+}

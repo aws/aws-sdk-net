@@ -43,6 +43,13 @@ namespace Amazon.Runtime.Internal.Transform
                 throw new AmazonServiceException("The Web Response for a successful request is null!");
             }
 
+            Crc32Stream gzipCrcStream = null;
+            if (requestContext is RequestContext { DecompressGzipResponse: true } &&
+                string.Equals(response.GetHeaderValue(HeaderKeys.ContentEncodingHeader), "gzip", StringComparison.OrdinalIgnoreCase))
+            {
+                stream = UnmarshallerContext.DecompressGzipBody(response, stream, out gzipCrcStream);
+            }
+
             UnmarshallerContext context;
 
             // If the request is using the flexible checksum feature to verify a response checksum,
@@ -67,6 +74,7 @@ namespace Amazon.Runtime.Internal.Transform
                 isException);
             }
 
+            context.SetGzipCrcStream(response, gzipCrcStream);
             return context;
         }
 

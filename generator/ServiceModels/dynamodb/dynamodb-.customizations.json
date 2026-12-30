@@ -1,4 +1,14 @@
 {
+    "runtimePipelineOverride": {
+        "overrides": [
+            {
+                "operation": "addAfter",
+                "newType": "Amazon.Runtime.Internal.GzipResponseHandler",
+                "targetType": "Amazon.Runtime.Internal.Signer",
+                "condition": "((AmazonDynamoDBConfig)this.Config).EnableResponseCompression"
+            }
+        ]
+    },
     "noArgOverloads": [
         "ListTables"
     ],

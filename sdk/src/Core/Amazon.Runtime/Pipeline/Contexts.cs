@@ -114,6 +114,12 @@ namespace Amazon.Runtime.Internal
         internal Amazon.Runtime.Endpoints.EndpointParameters ResolvedEndpointParameters;
         internal string ResolvedEndpointUrl;
 
+        /// <summary>
+        /// Set by <see cref="GzipResponseHandler"/> to have <see cref="ResponseUnmarshaller"/> decompress a
+        /// response with a gzip Content-Encoding.
+        /// </summary>
+        internal bool DecompressGzipResponse;
+
         public RequestContext(bool enableMetric)
             : this(enableMetric, null)
         {
