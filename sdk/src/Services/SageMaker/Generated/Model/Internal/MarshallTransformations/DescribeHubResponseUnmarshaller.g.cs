@@ -135,6 +135,13 @@ namespace Amazon.SageMaker.Model.Internal.MarshallTransformations
                     unmarshalledObject.S3StorageConfig = unmarshaller.Unmarshall(context, ref reader);
                     continue;
                 }
+
+                if (context.TestExpression("SecurityConfig", targetDepth, ref reader))
+                {
+                    var unmarshaller = HubSecurityConfigUnmarshaller.Instance;
+                    unmarshalledObject.SecurityConfig = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
             }
 
             return unmarshalledObject;

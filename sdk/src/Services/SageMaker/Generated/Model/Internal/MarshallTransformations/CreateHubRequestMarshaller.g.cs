@@ -105,6 +105,16 @@ namespace Amazon.SageMaker.Model.Internal.MarshallTransformations
 
                 context.Writer.WriteEndObject();
             }
+            if (publicRequest.IsSetSecurityConfig())
+            {
+                context.Writer.WritePropertyName("SecurityConfig");
+                context.Writer.WriteStartObject();
+
+                var marshaller = HubSecurityConfigMarshaller.Instance;
+                marshaller.Marshall(publicRequest.SecurityConfig, context);
+
+                context.Writer.WriteEndObject();
+            }
             if (publicRequest.IsSetTags())
             {
                 context.Writer.WritePropertyName("Tags");

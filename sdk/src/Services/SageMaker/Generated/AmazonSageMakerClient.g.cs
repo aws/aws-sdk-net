@@ -14095,6 +14095,15 @@ namespace Amazon.SageMaker
 #if NETFRAMEWORK
         /// <summary>
         /// Describe the content of a hub.
+        /// 
+        ///  <important> 
+        /// <para>
+        /// To read hub content metadata without <c>kms:Decrypt</c> permission on the hub's customer
+        /// managed key in KMS, set <c>IncludedData</c> to <c>MetadataOnly</c>. The default is
+        /// <c>AllData</c>, which returns the full hub content. If the hub uses a customer managed
+        /// key, you need <c>kms:Decrypt</c> permission on the key for <c>AllData</c>.
+        /// </para>
+        ///  </important>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the DescribeHubContent service method.</param>
         /// <returns>The response from the DescribeHubContent service method, as returned by SageMaker.</returns>
@@ -14123,6 +14132,15 @@ namespace Amazon.SageMaker
 
         /// <summary>
         /// Describe the content of a hub.
+        /// 
+        ///  <important> 
+        /// <para>
+        /// To read hub content metadata without <c>kms:Decrypt</c> permission on the hub's customer
+        /// managed key in KMS, set <c>IncludedData</c> to <c>MetadataOnly</c>. The default is
+        /// <c>AllData</c>, which returns the full hub content. If the hub uses a customer managed
+        /// key, you need <c>kms:Decrypt</c> permission on the key for <c>AllData</c>.
+        /// </para>
+        ///  </important>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the DescribeHubContent service method.</param>
         /// <param name="cancellationToken">

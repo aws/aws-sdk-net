@@ -31,7 +31,11 @@ namespace Amazon.SageMaker.Model
 {
     /// <summary>
     /// Container for the parameters to the DescribeHubContent operation. Describe the content
-    /// of a hub.
+    /// of a hub. <important> <para> To read hub content metadata without <c>kms:Decrypt</c>
+    /// permission on the hub's customer managed key in KMS, set <c>IncludedData</c> to <c>MetadataOnly</c>.
+    /// The default is <c>AllData</c>, which returns the full hub content. If the hub uses
+    /// a customer managed key, you need <c>kms:Decrypt</c> permission on the key for <c>AllData</c>.
+    /// </para> </important>
     /// </summary>
     public partial class DescribeHubContentRequest : AmazonSageMakerRequest
     {
@@ -90,5 +94,46 @@ namespace Amazon.SageMaker.Model
         /// Checks to see if the HubName property is set.
         /// </summary>
         internal bool IsSetHubName() => this.HubName != null;
+
+        /// <summary>
+        /// Gets and sets the property IncludedData. 
+        /// <para>
+        /// The hub content data to include in the response. Use this parameter to call <c>DescribeHubContent</c>
+        /// without <c>kms:Decrypt</c> permission on the hub's customer managed key in KMS.
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        ///  <c>AllData</c>: Returns the full hub content, including the full <c>HubContentDocument</c>
+        /// and <c>HubContentMarkdown</c>. If the hub uses a customer managed key, you need <c>kms:Decrypt</c>
+        /// permission on the key. This is the default.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>MetadataOnly</c>: Returns a <c>HubContentDocument</c> that holds only the document
+        /// fields that a customer managed key doesn't protect, and no <c>HubContentMarkdown</c>.
+        /// For hub content encrypted with a customer managed key, it also returns no <c>HubContentDependencies</c>.
+        /// The response includes every other member that <c>AllData</c> returns. This option
+        /// makes no call to the key, so you don't need any KMS permission. For the document fields
+        /// that it returns, see <c>HubContentDocument</c>.
+        /// </para>
+        ///  </li> </ul> 
+        /// <para>
+        /// If you don't specify a value, SageMaker returns <c>AllData</c>.
+        /// </para>
+        ///  
+        /// <para>
+        /// If a hub that another account shares with you uses a customer managed key, SageMaker
+        /// doesn't support <c>MetadataOnly</c> for DataSet content in that hub and returns a
+        /// <c>ValidationException</c>. To read that content, set <c>IncludedData</c> to <c>AllData</c>.
+        /// For that read, you need <c>kms:Decrypt</c> permission on the hub's customer managed
+        /// key.
+        /// </para>
+        /// </summary>
+        public IncludedData IncludedData { get; set; }
+
+        /// <summary>
+        /// Checks to see if the IncludedData property is set.
+        /// </summary>
+        internal bool IsSetIncludedData() => this.IncludedData != null;
     }
 }

@@ -204,5 +204,20 @@ namespace Amazon.SageMaker.Model
         /// Checks to see if the S3StorageConfig property is set.
         /// </summary>
         internal bool IsSetS3StorageConfig() => this.S3StorageConfig != null;
+
+        /// <summary>
+        /// Gets and sets the property SecurityConfig. 
+        /// <para>
+        /// The security configuration used to protect hub content, including the customer managed
+        /// key that encrypts it. If the hub uses an Amazon Web Services owned key, the response
+        /// doesn't include <c>SecurityConfig</c>.
+        /// </para>
+        /// </summary>
+        public HubSecurityConfig SecurityConfig { get; set; }
+
+        /// <summary>
+        /// Checks to see if the SecurityConfig property is set.
+        /// </summary>
+        internal bool IsSetSecurityConfig() => this.SecurityConfig != null;
     }
 }

@@ -90,6 +90,11 @@ namespace Amazon.SageMaker.Model.Internal.MarshallTransformations
                 context.Writer.WritePropertyName("HubName");
                 context.Writer.WriteStringValue(publicRequest.HubName);
             }
+            if (publicRequest.IsSetIncludedData())
+            {
+                context.Writer.WritePropertyName("IncludedData");
+                context.Writer.WriteStringValue(publicRequest.IncludedData);
+            }
 
             writer.WriteEndObject();
             writer.Flush();

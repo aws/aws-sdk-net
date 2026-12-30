@@ -172,6 +172,19 @@ namespace Amazon.SageMaker.Model
         /// The hub content document that describes information about the hub content such as
         /// type, associated containers, scripts, and more.
         /// </para>
+        ///  
+        /// <para>
+        /// When you set <c>IncludedData</c> to <c>MetadataOnly</c> in the request, <c>HubContentDocument</c>
+        /// holds only the document fields that a customer managed key doesn't protect, and can
+        /// be an empty JSON object (<c>{}</c>). For JsonDoc content, SageMaker returns <c>SubType</c>,
+        /// <c>ArtifactType</c>, and <c>Metadata</c>, and doesn't return <c>JsonContent</c>. For
+        /// other content types, SageMaker returns at most the top-level <c>Metadata</c> object.
+        /// </para>
+        ///  
+        /// <para>
+        /// To retrieve the complete document, set <c>IncludedData</c> to <c>AllData</c> or omit
+        /// the parameter.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 0, Max = 327680)]
         public string HubContentDocument { get; set; }
