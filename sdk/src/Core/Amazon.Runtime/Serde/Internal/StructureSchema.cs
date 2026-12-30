@@ -31,6 +31,7 @@ namespace Amazon.Runtime.Serde.Internal
         private ulong[] _jsonNameKeys;
         private HttpBindingInfo _httpRequestBindings;
         private HttpBindingInfo _httpResponseBindings;
+        private readonly bool _hasStreamingMember;
 
         public StructureSchema(string name) : base(name, ShapeType.Structure) { }
 
@@ -62,10 +63,17 @@ namespace Amazon.Runtime.Serde.Internal
                     }
                     member.Index = i;
                     members[i] = member;
+                    _hasStreamingMember |= member.Streaming.IsStreaming;
                 }
                 _members = members;
             }
         }
+
+        /// <summary>
+        /// Replaces the generated unmarshaller's <c>HasStreamingProperty</c> on the schema path: the caller reads a streaming
+        /// output member from the response stream, so the pipeline must leave the stream open.
+        /// </summary>
+        internal bool HasStreamingMember => _hasStreamingMember;
 
         /// <summary>The <c>xmlName</c> trait declared on the shape: the element name when the shape is the document root.</summary>
         public string XmlName { get; init; }

@@ -15,7 +15,6 @@
 
 using System;
 using System.IO;
-using System.Net;
 using System.Text;
 using Amazon.Runtime.Internal;
 using Amazon.Runtime.Internal.Transform;
@@ -56,13 +55,20 @@ namespace Amazon.Runtime.Serde.Protocols
         internal abstract IRequest Marshall(OperationSchema operation, AmazonWebServiceRequest request);
 
         /// <summary>Reads the success body into <paramref name="response"/>.</summary>
-        internal abstract void Unmarshall(OperationSchema operation, UnmarshallerContext context, AmazonWebServiceResponse response);
+        internal abstract void Unmarshall(OperationSchema operation, UnmarshallerContext context, IClientConfig config, AmazonWebServiceResponse response);
+
+        /// <summary>
+        /// A schema operation has no generated unmarshaller to create the unmarshaller context. The protocol creates it
+        /// because its type depends on the body format: the protocol reads the body and the error code through it
+        /// (<c>JsonUnmarshallerContext</c> for JSON).
+        /// </summary>
+        internal abstract UnmarshallerContext CreateUnmarshallerContext(IWebResponseData response, bool readEntireResponse, Stream stream, bool isException, IRequestContext requestContext);
 
         /// <summary>Creates the operation response, reads the body into it and fills in the response metadata.</summary>
-        internal AmazonWebServiceResponse UnmarshallResponse(OperationSchema operation, UnmarshallerContext context)
+        internal AmazonWebServiceResponse UnmarshallResponse(OperationSchema operation, UnmarshallerContext context, IClientConfig config)
         {
             var response = (AmazonWebServiceResponse)operation.Output.Create();
-            Unmarshall(operation, context, response);
+            Unmarshall(operation, context, config, response);
             response.ContentLength = context.ResponseData.ContentLength;
             response.HttpStatusCode = context.ResponseData.StatusCode;
             ReadResponseMetadata(context, response);
@@ -202,6 +208,6 @@ namespace Amazon.Runtime.Serde.Protocols
         /// Reads an error response into the exception for its error code: the matching error schema of
         /// <paramref name="operation"/>, else the service's base exception.
         /// </summary>
-        internal abstract AmazonServiceException UnmarshallException(OperationSchema operation, UnmarshallerContext context, Exception innerException, HttpStatusCode statusCode);
+        internal abstract AmazonServiceException UnmarshallException(OperationSchema operation, UnmarshallerContext context, IClientConfig config, Exception innerException);
     }
 }

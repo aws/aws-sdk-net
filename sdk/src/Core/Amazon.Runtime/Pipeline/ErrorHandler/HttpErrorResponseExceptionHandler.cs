@@ -126,22 +126,24 @@ namespace Amazon.Runtime.Internal
             // Unmarshall the service error response and throw the corresponding service exception.
             try
             {
-                var unmarshaller = requestContext.Unmarshaller;
                 var readEntireResponse = true;
 
-                var errorContext = unmarshaller.CreateContext(httpErrorResponse,
-                    readEntireResponse,
-                    responseStream,
-                    requestContext.Metrics,
-                    true,
-                    requestContext);
+                UnmarshallerContext errorContext;
+                if (ClientProtocol.TryGet(requestContext, out var protocol, out var operation))
+                {
+                    errorContext = protocol.CreateUnmarshallerContext(httpErrorResponse, readEntireResponse, responseStream, true, requestContext);
+                }
+                else
+                {
+                    errorContext = requestContext.Unmarshaller.CreateContext(httpErrorResponse, readEntireResponse, responseStream, requestContext.Metrics, true, requestContext);
+                }
 
                 try
                 {
-                    if (ClientProtocol.TryGet(requestContext, out var protocol, out var operation))
-                        errorResponseException = protocol.UnmarshallException(operation, errorContext, exception, httpErrorResponse.StatusCode);
+                    if (protocol != null)
+                        errorResponseException = protocol.UnmarshallException(operation, errorContext, requestContext.ClientConfig, exception);
                     else
-                        errorResponseException = unmarshaller.UnmarshallException(errorContext,
+                        errorResponseException = requestContext.Unmarshaller.UnmarshallException(errorContext,
                             exception, httpErrorResponse.StatusCode);
                 }
                 catch (Exception e)

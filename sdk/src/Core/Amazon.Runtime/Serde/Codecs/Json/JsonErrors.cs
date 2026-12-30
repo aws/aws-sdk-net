@@ -15,7 +15,6 @@
 
 using System;
 using System.IO;
-using System.Net;
 using Amazon.Runtime.Internal.Transform;
 using Amazon.Runtime.Internal.Util;
 using Amazon.Runtime.Serde.Internal;
@@ -39,14 +38,14 @@ namespace Amazon.Runtime.Serde.Codecs.Json
         public static AmazonServiceException Unmarshall(
             OperationSchema operation,
             JsonUnmarshallerContext json,
+            int maxDepth,
             Exception innerException,
-            HttpStatusCode statusCode,
             JsonCodec codec)
         {
-            var reader = JsonShapeReader.OpenReader(json.Stream, json.JsonMaxDepth);
+            var reader = JsonShapeReader.OpenReader(json.Stream, maxDepth);
             var errorResponse = JsonErrorResponseUnmarshaller.GetInstance().Unmarshall(json, ref reader);
             errorResponse.InnerException = innerException;
-            errorResponse.StatusCode = statusCode;
+            errorResponse.StatusCode = json.ResponseData.StatusCode;
 
             var error = operation.FindError(errorResponse.Code);
             if (operation.Service.AwsQueryCompatible)
@@ -60,7 +59,7 @@ namespace Amazon.Runtime.Serde.Codecs.Json
                 {
                     using (var body = new MemoryStream(json.GetResponseBodyBytes()))
                     {
-                        codec.CreateReader(body, json.JsonMaxDepth).ReadInto((ISerializableStruct)exception);
+                        codec.CreateReader(body, maxDepth).ReadInto((ISerializableStruct)exception);
                     }
                 }
             }

@@ -40,6 +40,7 @@ namespace AWSSDK.UnitTests
     public class HttpBindingResponseTests
     {
         private static readonly RestJson1Protocol Protocol = new RestJson1Protocol();
+        private static readonly IClientConfig Config = new Amazon.DynamoDBv2.AmazonDynamoDBConfig();
 
         private static readonly ServiceSchema Service = new ServiceSchema("TestService", "com.example")
         {
@@ -165,7 +166,7 @@ namespace AWSSDK.UnitTests
             var data = new WebResponseData { StatusCode = status, ContentLength = body.CanSeek ? body.Length : -1 };
             configure?.Invoke(data);
             var context = new JsonUnmarshallerContext(body, false, data);
-            return Protocol.UnmarshallResponse(Operation(shape), context);
+            return Protocol.UnmarshallResponse(Operation(shape), context, Config);
         }
 
         // Headers, prefix headers and the status code
@@ -211,7 +212,7 @@ namespace AWSSDK.UnitTests
             message.Headers.TryAddWithoutValidation("X-Pre-A", "1");
             var context = new JsonUnmarshallerContext(new MemoryStream(), false, new HttpClientResponseData(message));
 
-            var output = (Output)Protocol.UnmarshallResponse(Operation(shape), context);
+            var output = (Output)Protocol.UnmarshallResponse(Operation(shape), context, Config);
 
             Assert.AreEqual("p", output.Values["Present"]);
             Assert.IsFalse(output.Values.ContainsKey("Absent"));
@@ -323,7 +324,7 @@ namespace AWSSDK.UnitTests
             var data = new WebResponseData { ContentLength = body.Length };
             var context = new JsonUnmarshallerContext(body, false, data);
 
-            var output = (Output)Protocol.UnmarshallResponse(Operation(shape), context);
+            var output = (Output)Protocol.UnmarshallResponse(Operation(shape), context, Config);
 
             var stream = (Stream)output.Values["Stream"];
             using (var reader = new StreamReader(stream))
@@ -340,7 +341,7 @@ namespace AWSSDK.UnitTests
             configure?.Invoke(data);
             var context = new JsonUnmarshallerContext(new MemoryStream(Encoding.UTF8.GetBytes(body)), false, data, isException: true);
             var operation = Operation(OutputShape(), TestError.ShapeSchema);
-            return Protocol.UnmarshallException(operation, context, null, status);
+            return Protocol.UnmarshallException(operation, context, Config, null);
         }
 
         [TestMethod]

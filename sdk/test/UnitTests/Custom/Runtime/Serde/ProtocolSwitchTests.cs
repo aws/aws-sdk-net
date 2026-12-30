@@ -43,6 +43,17 @@ namespace AWSSDK.UnitTests
             Output = new StructureSchema("OpOutput") { Create = static () => new OpResponse() },
         };
 
+        private static readonly OperationSchema StreamingOperation = new OperationSchema("Op")
+        {
+            Service = Operation.Service,
+            Input = new StructureSchema("OpInput"),
+            Output = new StructureSchema("OpOutput")
+            {
+                Create = static () => new OpResponse(),
+                Members = [new MemberSchema("Body", Prelude.Blob) { Streaming = new() { IsStreaming = true } }],
+            },
+        };
+
         [TestMethod]
         [TestCategory("UnitTest")]
         [TestCategory("Runtime")]
@@ -89,15 +100,19 @@ namespace AWSSDK.UnitTests
         [TestMethod]
         [TestCategory("UnitTest")]
         [TestCategory("Runtime")]
-        public void TheUnmarshallerReadsTheResponseWithTheProtocol()
+        [DataRow(false)]
+        [DataRow(true)]
+        public void TheUnmarshallerReadsTheResponseWithTheProtocol(bool streaming)
         {
             var protocol = new RecordingProtocol();
-            var context = Context(protocol, Operation);
+            var context = Context(protocol, streaming ? StreamingOperation : Operation);
 
             Pipeline(new Unmarshaller(false)).InvokeSync(context);
 
             CollectionAssert.AreEqual(new[] { "Unmarshall" }, protocol.Calls);
             Assert.IsInstanceOfType(context.ResponseContext.Response, typeof(OpResponse));
+            // The caller reads a streaming output, so the body stays open.
+            Assert.AreEqual(streaming, protocol.LastBody.CanRead);
         }
 
         [TestMethod]
@@ -149,6 +164,7 @@ namespace AWSSDK.UnitTests
         {
             public List<string> Calls { get; } = new List<string>();
             public IRequest LastRequest { get; private set; }
+            public System.IO.Stream LastBody { get; private set; }
             public AmazonServiceException Exception { get; } = new AmazonServiceException("from the protocol");
 
             public override string Id => "test#protocol";
@@ -159,9 +175,16 @@ namespace AWSSDK.UnitTests
                 return LastRequest = NewRequest(request);
             }
 
-            internal override void Unmarshall(OperationSchema operation, UnmarshallerContext context, AmazonWebServiceResponse response) => Calls.Add("Unmarshall");
+            internal override UnmarshallerContext CreateUnmarshallerContext(IWebResponseData response, bool readEntireResponse, System.IO.Stream stream, bool isException, IRequestContext requestContext) =>
+                new JsonUnmarshallerContext(stream, readEntireResponse, response, isException, requestContext);
 
-            internal override AmazonServiceException UnmarshallException(OperationSchema operation, UnmarshallerContext context, Exception innerException, HttpStatusCode statusCode)
+            internal override void Unmarshall(OperationSchema operation, UnmarshallerContext context, IClientConfig config, AmazonWebServiceResponse response)
+            {
+                Calls.Add("Unmarshall");
+                LastBody = ((JsonUnmarshallerContext)context).Stream;
+            }
+
+            internal override AmazonServiceException UnmarshallException(OperationSchema operation, UnmarshallerContext context, IClientConfig config, Exception innerException)
             {
                 Calls.Add("UnmarshallException");
                 return Exception;

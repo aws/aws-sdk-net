@@ -17,7 +17,6 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
-using System.Net;
 using Amazon.Runtime.Internal;
 using Amazon.Runtime.Internal.Transform;
 using Amazon.Runtime.Internal.Util;
@@ -58,7 +57,7 @@ namespace Amazon.Runtime.Serde.Protocols
         /// A reader for the response body of <paramref name="context"/>, to be used once. A <paramref name="payload"/> body
         /// is the <c>httpPayload</c> member's value, whose members are all read from the body.
         /// </summary>
-        internal abstract ShapeReader CreateBodyReader(UnmarshallerContext context, bool payload);
+        internal abstract ShapeReader CreateBodyReader(UnmarshallerContext context, IClientConfig config, bool payload);
 
         internal override IRequest Marshall(OperationSchema operation, AmazonWebServiceRequest request)
         {
@@ -158,7 +157,7 @@ namespace Amazon.Runtime.Serde.Protocols
         /// and the status code. A failure that isn't a service or client exception is
         /// an <see cref="AmazonUnmarshallingException"/>, so a malformed body is retried.
         /// </summary>
-        internal override void Unmarshall(OperationSchema operation, UnmarshallerContext context, AmazonWebServiceResponse response)
+        internal override void Unmarshall(OperationSchema operation, UnmarshallerContext context, IClientConfig config, AmazonWebServiceResponse response)
         {
             if (!(response is ISerializableStruct output))
                 throw new AmazonClientException($"{response.GetType().Name} does not carry a schema.");
@@ -166,7 +165,7 @@ namespace Amazon.Runtime.Serde.Protocols
 
             try
             {
-                var reader = ReadBody(info, context, output);
+                var reader = ReadBody(info, context, config, output);
                 ReadBoundMembers(info, context.ResponseData, output, reader);
             }
             catch (Exception e) when (!(e is AmazonServiceException))
@@ -176,13 +175,13 @@ namespace Amazon.Runtime.Serde.Protocols
         }
 
         // The reader the payload was read through, for the bound members to reuse; null without a payload.
-        private HttpMessageReader ReadBody(HttpBindingInfo info, UnmarshallerContext context, ISerializableStruct output)
+        private HttpMessageReader ReadBody(HttpBindingInfo info, UnmarshallerContext context, IClientConfig config, ISerializableStruct output)
         {
             var payload = info.Payload;
             if (payload == null)
             {
                 // An output of only bound members has no body to read. Body members need one: an empty body is an unmarshalling exception.
-                if (info.HasBodyMembers && !CreateBodyReader(context, payload: false).TryReadInto(output))
+                if (info.HasBodyMembers && !CreateBodyReader(context, config, payload: false).TryReadInto(output))
                     throw new AmazonClientException("The response body is empty, but the operation has output members.");
                 return null;
             }
@@ -214,12 +213,12 @@ namespace Amazon.Runtime.Serde.Protocols
                         ?? throw new AmazonClientException($"The schema of '{payload.Name}' cannot create a {payload.Target.Name}.");
                     var value = create();
                     // An empty body leaves the member unset.
-                    if (!CreateBodyReader(context, payload: true).TryReadInto(value))
+                    if (!CreateBodyReader(context, config, payload: true).TryReadInto(value))
                         return reader;
                     reader.Set(value);
                     break;
                 case PayloadKind.Document:
-                    if (!CreateBodyReader(context, payload: true).TryReadDocument(out var document))
+                    if (!CreateBodyReader(context, config, payload: true).TryReadDocument(out var document))
                         return reader;
                     reader.Set(document);
                     break;
@@ -252,12 +251,12 @@ namespace Amazon.Runtime.Serde.Protocols
         }
 
         /// <summary>Reads an error response into its exception: the code, the message and the body members.</summary>
-        internal abstract AmazonServiceException ReadError(OperationSchema operation, UnmarshallerContext context, Exception innerException, HttpStatusCode statusCode);
+        internal abstract AmazonServiceException ReadError(OperationSchema operation, UnmarshallerContext context, IClientConfig config, Exception innerException);
 
         /// <summary>The exception <see cref="ReadError"/> gives, with its members bound to headers and the status code read.</summary>
-        internal sealed override AmazonServiceException UnmarshallException(OperationSchema operation, UnmarshallerContext context, Exception innerException, HttpStatusCode statusCode)
+        internal sealed override AmazonServiceException UnmarshallException(OperationSchema operation, UnmarshallerContext context, IClientConfig config, Exception innerException)
         {
-            var exception = ReadError(operation, context, innerException, statusCode);
+            var exception = ReadError(operation, context, config, innerException);
             if (exception is ISerializableStruct error)
                 ReadBoundMembers(error.Schema.HttpResponseBindings, context.ResponseData, error, null);
             return exception;

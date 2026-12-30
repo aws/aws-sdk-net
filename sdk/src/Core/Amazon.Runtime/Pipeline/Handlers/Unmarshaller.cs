@@ -105,7 +105,8 @@ namespace Amazon.Runtime.Internal
 
             using (requestContext.Metrics.StartEvent(Metric.ResponseProcessingTime))
             {
-                var unmarshaller = requestContext.Unmarshaller;
+                ClientProtocol.TryGet(requestContext, out var protocol, out var operation);
+                var hasStreamingProperty = protocol != null ? operation.Output.HasStreamingMember : requestContext.Unmarshaller.HasStreamingProperty;
                 UnmarshallerContext context = null;
                 try
                 {
@@ -113,12 +114,15 @@ namespace Amazon.Runtime.Internal
                         (requestContext.ClientConfig.LogResponse
                         || AWSConfigs.LoggingConfig.LogResponses != ResponseLoggingOption.Never);
 
-                    context = unmarshaller.CreateContext(responseContext.HttpResponse,
-                        readEntireResponse,
-                        responseContext.HttpResponse.ResponseBody.OpenResponse(),
-                        requestContext.Metrics,
-                        false,
-                        requestContext);
+                    var responseStream = responseContext.HttpResponse.ResponseBody.OpenResponse();
+                    if (protocol != null)
+                    {
+                        context = protocol.CreateUnmarshallerContext(responseContext.HttpResponse, readEntireResponse, responseStream, false, requestContext);
+                    }
+                    else
+                    {
+                        context = requestContext.Unmarshaller.CreateContext(responseContext.HttpResponse, readEntireResponse, responseStream, requestContext.Metrics, false, requestContext);
+                    }
 
                     try
                     {
@@ -143,7 +147,7 @@ namespace Amazon.Runtime.Internal
                 }
                 finally
                 {
-                    if (!unmarshaller.HasStreamingProperty)
+                    if (!hasStreamingProperty)
                     {
                         // The response has been fully consumed, so the context (and the pooled
                         // buffers it holds) can be released together with the body.
@@ -169,7 +173,8 @@ namespace Amazon.Runtime.Internal
 
             using (requestContext.Metrics.StartEvent(Metric.ResponseProcessingTime))
             {
-                var unmarshaller = requestContext.Unmarshaller;
+                ClientProtocol.TryGet(requestContext, out var protocol, out var operation);
+                var hasStreamingProperty = protocol != null ? operation.Output.HasStreamingMember : requestContext.Unmarshaller.HasStreamingProperty;
                 var cancellationToken = requestContext.CancellationToken;
                 var abortRegistration = default(CancellationTokenRegistration);
                 UnmarshallerContext context = null;
@@ -177,7 +182,7 @@ namespace Amazon.Runtime.Internal
                 {
                     // HttpClient stops observing the token once headers arrive; abort the response on cancellation
                     // so a stalled synchronous body read doesn't block forever (aws/aws-sdk-net#4534).
-                    if (!unmarshaller.HasStreamingProperty)
+                    if (!hasStreamingProperty)
                         abortRegistration = cancellationToken.Register(responseContext.HttpResponse.ResponseBody.Dispose);
 
                     var readEntireResponse = _supportsResponseLogging &&
@@ -186,12 +191,14 @@ namespace Amazon.Runtime.Internal
 
                     var responseStream = await responseContext.HttpResponse.
                         ResponseBody.OpenResponseAsync().ConfigureAwait(false);
-                    context = unmarshaller.CreateContext(responseContext.HttpResponse,
-                        readEntireResponse,
-                        responseStream,
-                        requestContext.Metrics,
-                        false,
-                        requestContext);
+                    if (protocol != null)
+                    {
+                        context = protocol.CreateUnmarshallerContext(responseContext.HttpResponse, readEntireResponse, responseStream, false, requestContext);
+                    }
+                    else
+                    {
+                        context = requestContext.Unmarshaller.CreateContext(responseContext.HttpResponse, readEntireResponse, responseStream, requestContext.Metrics, false, requestContext);
+                    }
 
                     var response = UnmarshallResponse(context, requestContext);
                     responseContext.Response = response;
@@ -208,7 +215,7 @@ namespace Amazon.Runtime.Internal
                 finally
                 {
                     abortRegistration.Dispose();
-                    if (!unmarshaller.HasStreamingProperty)
+                    if (!hasStreamingProperty)
                     {
                         // The response has been fully consumed, so the context (and the pooled
                         // buffers it holds) can be released together with the body.
@@ -225,15 +232,14 @@ namespace Amazon.Runtime.Internal
         {
             try
             {
-                var unmarshaller = requestContext.Unmarshaller;
                 AmazonWebServiceResponse response = null;
                 using (requestContext.Metrics.StartEvent(Metric.ResponseUnmarshallTime))
                 using (MetricsUtilities.MeasureDuration(requestContext, TelemetryConstants.DeserializationDurationMetricName))
                 {
                     if (ClientProtocol.TryGet(requestContext, out var protocol, out var operation))
-                        response = protocol.UnmarshallResponse(operation, context);
+                        response = protocol.UnmarshallResponse(operation, context, requestContext.ClientConfig);
                     else
-                        response = unmarshaller.UnmarshallResponse(context);
+                        response = requestContext.Unmarshaller.UnmarshallResponse(context);
                     InitializeEventInputStream(response, requestContext);
                 }
 

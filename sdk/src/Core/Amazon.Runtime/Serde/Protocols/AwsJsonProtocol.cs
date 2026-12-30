@@ -15,7 +15,6 @@
 
 using System;
 using System.IO;
-using System.Net;
 using Amazon.Runtime.Internal;
 using Amazon.Runtime.Internal.Transform;
 using Amazon.Runtime.Internal.Util;
@@ -69,7 +68,24 @@ namespace Amazon.Runtime.Serde.Protocols
             return httpRequest;
         }
 
-        internal override void Unmarshall(OperationSchema operation, UnmarshallerContext context, AmazonWebServiceResponse response)
+        /// <summary>
+        /// The generated JSON unmarshallers never copy an <c>application/octet-stream</c> body for the response log
+        /// (<c>JsonResponseUnmarshaller.ShouldReadEntireResponse</c>), so the schema path doesn't either.
+        /// </summary>
+        internal override UnmarshallerContext CreateUnmarshallerContext(IWebResponseData response, bool readEntireResponse, Stream stream, bool isException, IRequestContext requestContext)
+        {
+            // JsonUnmarshallerContext, unlike the XML and CBOR ones, validates flexible checksums whenever it has the request
+            // context, without checking CoreChecksumMode. So the request context is withheld when checksums are disabled,
+            // as ResponseUnmarshaller.CreateContext does. That leaves the context's JsonMaxDepth at the default, which is
+            // why the body is read with the client config's depth instead.
+            if (requestContext.OriginalRequest?.CoreChecksumMode == CoreChecksumResponseBehavior.DISABLED)
+            {
+                requestContext = null;
+            }
+            return new JsonUnmarshallerContext(stream, readEntireResponse && response.ContentType != "application/octet-stream", response, isException, requestContext);
+        }
+
+        internal override void Unmarshall(OperationSchema operation, UnmarshallerContext context, IClientConfig config, AmazonWebServiceResponse response)
         {
             var json = AsJson(context);
             if (!(response is ISerializableStruct output))
@@ -81,7 +97,7 @@ namespace Amazon.Runtime.Serde.Protocols
             // A malformed body is an unmarshalling exception, which the retry handler retries.
             try
             {
-                if (!Codec.CreateReader(json.Stream, json.JsonMaxDepth).TryReadInto(output))
+                if (!Codec.CreateReader(json.Stream, config.JsonMaxDepth).TryReadInto(output))
                 {
                     throw new AmazonClientException("The response body is empty, but the operation has output members.");
                 }
@@ -92,9 +108,9 @@ namespace Amazon.Runtime.Serde.Protocols
             }
         }
 
-        internal override AmazonServiceException UnmarshallException(OperationSchema operation, UnmarshallerContext context, Exception innerException, HttpStatusCode statusCode)
+        internal override AmazonServiceException UnmarshallException(OperationSchema operation, UnmarshallerContext context, IClientConfig config, Exception innerException)
         {
-            return JsonErrors.Unmarshall(operation, AsJson(context), innerException, statusCode, Codec);
+            return JsonErrors.Unmarshall(operation, AsJson(context), config.JsonMaxDepth, innerException, Codec);
         }
 
         private static JsonUnmarshallerContext AsJson(UnmarshallerContext context) =>

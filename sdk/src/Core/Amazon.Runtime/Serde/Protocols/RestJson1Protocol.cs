@@ -15,7 +15,6 @@
 
 using System;
 using System.IO;
-using System.Net;
 using Amazon.Runtime.Internal.Transform;
 using Amazon.Runtime.Serde.Codecs.Json;
 using Amazon.Runtime.Serde.Internal;
@@ -37,6 +36,23 @@ namespace Amazon.Runtime.Serde.Protocols
 
         public override string Id => "aws.protocols#restJson1";
 
+        /// <summary>
+        /// The generated JSON unmarshallers never copy an <c>application/octet-stream</c> body for the response log
+        /// (<c>JsonResponseUnmarshaller.ShouldReadEntireResponse</c>), so the schema path doesn't either.
+        /// </summary>
+        internal override UnmarshallerContext CreateUnmarshallerContext(IWebResponseData response, bool readEntireResponse, Stream stream, bool isException, IRequestContext requestContext)
+        {
+            // JsonUnmarshallerContext, unlike the XML and CBOR ones, validates flexible checksums whenever it has the request
+            // context, without checking CoreChecksumMode. So the request context is withheld when checksums are disabled,
+            // as ResponseUnmarshaller.CreateContext does. That leaves the context's JsonMaxDepth at the default, which is
+            // why the body is read with the client config's depth instead.
+            if (requestContext.OriginalRequest?.CoreChecksumMode == CoreChecksumResponseBehavior.DISABLED)
+            {
+                requestContext = null;
+            }
+            return new JsonUnmarshallerContext(stream, readEntireResponse && response.ContentType != "application/octet-stream", response, isException, requestContext);
+        }
+
         private static JsonUnmarshallerContext AsJson(UnmarshallerContext context)
         {
             return context as JsonUnmarshallerContext ?? throw new AmazonClientException("Unsupported UnmarshallerContext.");
@@ -44,15 +60,14 @@ namespace Amazon.Runtime.Serde.Protocols
 
         internal override Stream OpenBody(UnmarshallerContext context) => AsJson(context).Stream;
 
-        internal override ShapeReader CreateBodyReader(UnmarshallerContext context, bool payload)
+        internal override ShapeReader CreateBodyReader(UnmarshallerContext context, IClientConfig config, bool payload)
         {
-            var json = AsJson(context);
-            return JsonCodec.CreateReader(json.Stream, json.JsonMaxDepth, payload);
+            return JsonCodec.CreateReader(AsJson(context).Stream, config.JsonMaxDepth, payload);
         }
 
-        internal override AmazonServiceException ReadError(OperationSchema operation, UnmarshallerContext context, Exception innerException, HttpStatusCode statusCode)
+        internal override AmazonServiceException ReadError(OperationSchema operation, UnmarshallerContext context, IClientConfig config, Exception innerException)
         {
-            return JsonErrors.Unmarshall(operation, AsJson(context), innerException, statusCode, JsonCodec);
+            return JsonErrors.Unmarshall(operation, AsJson(context), config.JsonMaxDepth, innerException, JsonCodec);
         }
     }
 }

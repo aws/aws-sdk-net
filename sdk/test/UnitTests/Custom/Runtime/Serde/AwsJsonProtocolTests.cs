@@ -38,6 +38,7 @@ namespace AWSSDK.UnitTests
     public class AwsJsonProtocolTests
     {
         private static readonly AwsJson10Protocol Protocol = new AwsJson10Protocol();
+        private static readonly IClientConfig Config = new Amazon.DynamoDBv2.AmazonDynamoDBConfig();
 
         private static readonly ServiceSchema Service = new ServiceSchema("Things_20200101", "com.example")
         {
@@ -200,7 +201,7 @@ namespace AWSSDK.UnitTests
         {
             var operation = Operation(output: EmptyResponse.ShapeSchema);
 
-            var response = Protocol.UnmarshallResponse(operation, Context("not json"));
+            var response = Protocol.UnmarshallResponse(operation, Context("not json"), Config);
 
             Assert.IsInstanceOfType(response, typeof(EmptyResponse));
         }
@@ -210,9 +211,19 @@ namespace AWSSDK.UnitTests
         [TestCategory("Runtime")]
         public void AMalformedResponseBodyThrowsAnUnmarshallingException()
         {
-            var e = Assert.ThrowsExactly<AmazonUnmarshallingException>(() => Protocol.UnmarshallResponse(Operation(), Context("""{"Id":""")));
+            var e = Assert.ThrowsExactly<AmazonUnmarshallingException>(() => Protocol.UnmarshallResponse(Operation(), Context("""{"Id":"""), Config));
 
             Assert.AreEqual("request-1", e.RequestId);
+        }
+
+        [TestMethod]
+        [TestCategory("UnitTest")]
+        [TestCategory("Runtime")]
+        public void TheResponseBodyIsReadToTheClientsJsonMaxDepth()
+        {
+            var config = new Amazon.DynamoDBv2.AmazonDynamoDBConfig { JsonMaxDepth = 2 };
+
+            Assert.ThrowsExactly<AmazonUnmarshallingException>(() => Protocol.UnmarshallResponse(Operation(), Context("""{"Unknown":{"a":{}}}"""), config));
         }
 
         [TestMethod]
@@ -224,7 +235,7 @@ namespace AWSSDK.UnitTests
         [DataRow("true")]
         public void AResponseBodyThatIsNotAnObjectArrayOrStringThrowsAnUnmarshallingException(string body)
         {
-            Assert.ThrowsExactly<AmazonUnmarshallingException>(() => Protocol.UnmarshallResponse(Operation(), Context(body)));
+            Assert.ThrowsExactly<AmazonUnmarshallingException>(() => Protocol.UnmarshallResponse(Operation(), Context(body), Config));
         }
 
         [TestMethod]
@@ -234,7 +245,7 @@ namespace AWSSDK.UnitTests
         [DataRow("\"text\"")]
         public void AResponseBodyThatIsAnArrayOrStringReadsAsAnEmptyResponse(string body)
         {
-            var response = Protocol.UnmarshallResponse(Operation(), Context(body));
+            var response = Protocol.UnmarshallResponse(Operation(), Context(body), Config);
 
             Assert.IsInstanceOfType<PutThingResponse>(response);
         }
@@ -252,7 +263,7 @@ namespace AWSSDK.UnitTests
             var operation = Operation(service, errors: [NotFound]);
             var context = ErrorContext("""{"__type":"ThingNotFound","message":"gone"}""", queryError: "Custom.Code;Sender");
 
-            var exception = Protocol.UnmarshallException(operation, context, null, HttpStatusCode.BadRequest);
+            var exception = Protocol.UnmarshallException(operation, context, Config, null);
 
             // The error class is chosen by the code in the body; the header then replaces the exception's code and type.
             Assert.IsInstanceOfType<ThingNotFound>(exception);
@@ -271,7 +282,7 @@ namespace AWSSDK.UnitTests
             var operation = Operation(errors: [Busy]);
             var context = ErrorContext(body, errorType: "ThingBusy");
 
-            var exception = Protocol.UnmarshallException(operation, context, null, HttpStatusCode.BadRequest);
+            var exception = Protocol.UnmarshallException(operation, context, Config, null);
 
             Assert.IsInstanceOfType<ThingBusy>(exception);
             Assert.IsNull(((ThingBusy)exception).Reason);
@@ -285,7 +296,7 @@ namespace AWSSDK.UnitTests
             var operation = Operation(errors: [Busy]);
             var context = ErrorContext("""{"Reason":"queue full"}""", errorType: "ThingBusy");
 
-            var exception = Protocol.UnmarshallException(operation, context, null, HttpStatusCode.BadRequest);
+            var exception = Protocol.UnmarshallException(operation, context, Config, null);
 
             Assert.AreEqual("queue full", ((ThingBusy)exception).Reason);
         }
