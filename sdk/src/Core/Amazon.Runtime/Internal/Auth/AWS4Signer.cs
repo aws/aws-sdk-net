@@ -14,6 +14,7 @@
  */
 
 using System;
+using System.Buffers;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Linq;
@@ -73,6 +74,79 @@ namespace Amazon.Runtime.Internal.Auth
             HeaderKeys.XAmzUserAgentHeader
         };
 
+        private sealed class CachedUtcSecond
+        {
+            public readonly long UtcSecond;
+            public readonly string IsoDateTime;
+            public readonly string IsoDate;
+
+            public CachedUtcSecond(long utcSecond, string isoDateTime, string isoDate)
+            {
+                UtcSecond = utcSecond;
+                IsoDateTime = isoDateTime;
+                IsoDate = isoDate;
+            }
+        }
+
+        private static volatile CachedUtcSecond _lastFormattedSecond;
+
+        private static CachedUtcSecond GetFormattedUtcSecond(DateTime dt)
+        {
+            var utc = dt.ToUniversalTime();
+            long utcSecond = utc.Ticks / TimeSpan.TicksPerSecond;
+            var cached = _lastFormattedSecond;
+            if (cached != null && cached.UtcSecond == utcSecond)
+            {
+                return cached;
+            }
+
+            var isoDateTime = utc.ToString(AWSSDKUtils.ISO8601BasicDateTimeFormat, CultureInfo.InvariantCulture);
+            var isoDate = (cached != null && (cached.UtcSecond / 86400) == (utcSecond / 86400))
+                ? cached.IsoDate
+                : utc.ToString(AWSSDKUtils.ISO8601BasicDateFormat, CultureInfo.InvariantCulture);
+            var created = new CachedUtcSecond(utcSecond, isoDateTime, isoDate);
+            _lastFormattedSecond = created;
+            return created;
+        }
+
+        private sealed class LowerOrdinalHeaderKeyComparer : IComparer<KeyValuePair<string, string>>
+        {
+            public static readonly LowerOrdinalHeaderKeyComparer Instance = new LowerOrdinalHeaderKeyComparer();
+
+            public int Compare(KeyValuePair<string, string> x, KeyValuePair<string, string> y)
+            {
+                return CompareLowerOrdinal(x.Key, y.Key);
+            }
+
+            public static int CompareLowerOrdinal(string a, string b)
+            {
+                if (ReferenceEquals(a, b)) return 0;
+                if (a == null) return -1;
+                if (b == null) return 1;
+
+                int minLen = Math.Min(a.Length, b.Length);
+                for (int i = 0; i < minLen; i++)
+                {
+                    char ca = a[i];
+                    char cb = b[i];
+                    if (ca != cb)
+                    {
+                        ca = ToLowerInvariantFast(ca);
+                        cb = ToLowerInvariantFast(cb);
+                        if (ca != cb)
+                            return ca - cb;
+                    }
+                }
+                return a.Length - b.Length;
+            }
+
+            private static char ToLowerInvariantFast(char c)
+            {
+                if (c >= 'A' && c <= 'Z') return (char)(c | 0x20);
+                return c < 128 ? c : char.ToLowerInvariant(c);
+            }
+        }
+
         // Derived signing keys are deterministic for a given secret, region, date and service,
         // so they are reused across requests. One entry is kept per secret, region and service;
         // it is replaced in place when the UTC date changes, so stale keys never accumulate.
@@ -94,13 +168,15 @@ namespace Amazon.Runtime.Internal.Auth
             private readonly IncrementalHash[] _hmacs = new IncrementalHash[MaxPooledHmacs];
 #endif
 
-            public SigningKeyCacheEntry(string dateStamp, byte[] key)
+            public SigningKeyCacheEntry(string dateStamp, string scope, byte[] key)
             {
                 DateStamp = dateStamp;
+                Scope = scope;
                 Key = key;
             }
 
             public string DateStamp { get; }
+            public string Scope { get; }
             public byte[] Key { get; }
 
 #if NET8_0_OR_GREATER
@@ -326,8 +402,17 @@ namespace Amazon.Runtime.Internal.Auth
             request.DeterminedSigningRegion = DetermineSigningRegion(clientConfig, clientConfig.RegionEndpointServiceName, request.AlternateEndpoint, request);
             SetXAmzTrailerHeader(request.Headers, request.TrailingHeaders);
 
-            var parametersToCanonicalize = GetParametersToCanonicalize(request);
-            var canonicalParameters = CanonicalizeQueryParameters(parametersToCanonicalize);
+            string canonicalParameters;
+            if ((request.SubResources == null || request.SubResources.Count == 0) &&
+                (!request.UseQueryString || request.Parameters == null || request.Parameters.Count == 0))
+            {
+                canonicalParameters = string.Empty;
+            }
+            else
+            {
+                var parametersToCanonicalize = GetParametersToCanonicalize(request);
+                canonicalParameters = CanonicalizeQueryParameters(parametersToCanonicalize);
+            }
 
             // If the request should use a fixed x-amz-content-sha256 header value, determine the appropriate one
             var bodySha = request.TrailingHeaders?.Count > 0
@@ -335,29 +420,204 @@ namespace Amazon.Runtime.Internal.Auth
                 : StreamingBodySha256;
 
             var bodyHash = SetRequestBodyHash(request, SignPayload, bodySha, ChunkedUploadWrapperStream.V4_SIGNATURE_LENGTH);
-            var sortedHeaders = SortAndPruneHeaders(request.Headers);
-
-            var canonicalRequestHash = CanonicalizeAndHashRequest(
-                                                             request.Endpoint,
-                                                             request.ResourcePath,
-                                                             request.HttpMethod,
-                                                             sortedHeaders,
-                                                             canonicalParameters,
-                                                             bodyHash,
-                                                             request.PathResources,
-                                                             request.UseDoubleEncoding,
-                                                             metrics,
-                                                             out var signedHeaderNames);
             request.SignatureVersion = SignatureVersion.SigV4;
-            return ComputeSignatureFromHash(awsAccessKeyId,
+
+            return SignCanonicalizedRequest(request,
+                                            awsAccessKeyId,
+                                            awsSecretAccessKey,
+                                            signedAt,
+                                            serviceSigningName,
+                                            canonicalParameters,
+                                            bodyHash,
+                                            metrics);
+        }
+
+        private static AWS4SigningResult SignCanonicalizedRequest(IRequest request,
+                                                                  string awsAccessKeyId,
+                                                                  string awsSecretAccessKey,
+                                                                  DateTime signedAt,
+                                                                  string serviceSigningName,
+                                                                  string canonicalParameters,
+                                                                  string bodyHash,
+                                                                  RequestMetrics metrics)
+        {
+            var headers = request.Headers;
+            var rentedHeaders = ArrayPool<KeyValuePair<string, string>>.Shared.Rent(headers.Count);
+            int headerCount = 0;
+            try
+            {
+                if (headers is Dictionary<string, string> dict)
+                {
+                    foreach (var header in dict)
+                    {
+                        if (_headersToIgnoreWhenSigning.Contains(header.Key)) continue;
+                        rentedHeaders[headerCount++] = header;
+                    }
+                }
+                else
+                {
+                    foreach (var header in headers)
+                    {
+                        if (_headersToIgnoreWhenSigning.Contains(header.Key)) continue;
+                        rentedHeaders[headerCount++] = header;
+                    }
+                }
+
+                if (headerCount > 1)
+                {
+                    Array.Sort(rentedHeaders, 0, headerCount, LowerOrdinalHeaderKeyComparer.Instance);
+                    for (int i = 1; i < headerCount; i++)
+                    {
+                        if (LowerOrdinalHeaderKeyComparer.CompareLowerOrdinal(rentedHeaders[i - 1].Key, rentedHeaders[i].Key) == 0)
+                        {
+                            throw new ArgumentException($"An entry with the same key already exists: {rentedHeaders[i].Key}");
+                        }
+                    }
+                }
+
+                var namesBuilder = new ValueStringBuilder(stackalloc char[256]);
+                var canonicalRequest = new ValueStringBuilder(stackalloc char[512]);
+                try
+                {
+                    canonicalRequest.Append(request.HttpMethod);
+                    canonicalRequest.Append('\n');
+                    canonicalRequest.Append(AWSSDKUtils.CanonicalizeResourcePathV2(request.Endpoint, request.ResourcePath, request.UseDoubleEncoding, request.PathResources));
+                    canonicalRequest.Append('\n');
+                    canonicalRequest.Append(canonicalParameters);
+                    canonicalRequest.Append('\n');
+
+                    for (int i = 0; i < headerCount; i++)
+                    {
+                        var entry = rentedHeaders[i];
+                        AppendLowerInvariant(ref canonicalRequest, entry.Key);
+                        canonicalRequest.Append(':');
+                        canonicalRequest.Append(AWSSDKUtils.CompressSpaces(entry.Value, trim: true));
+                        canonicalRequest.Append('\n');
+
+                        if (namesBuilder.Length > 0)
+                            namesBuilder.Append(';');
+                        AppendLowerInvariant(ref namesBuilder, entry.Key);
+                    }
+
+                    canonicalRequest.Append('\n');
+                    canonicalRequest.Append(namesBuilder.AsSpan());
+                    canonicalRequest.Append('\n');
+
+                    if (bodyHash != null)
+                        canonicalRequest.Append(bodyHash);
+                    else if (headers.TryGetValue(HeaderKeys.XAmzContentSha256Header, out var contentHash))
+                        canonicalRequest.Append(contentHash);
+
+                    var signedHeaderNames = namesBuilder.ToString();
+
+                    if (metrics != null && metrics.IsEnabled)
+                    {
+                        var canonicalRequestStr = canonicalRequest.ToString();
+                        metrics.AddProperty(Metric.CanonicalRequest, canonicalRequestStr);
+                        return ComputeSignature(awsAccessKeyId,
+                                                awsSecretAccessKey,
+                                                request.DeterminedSigningRegion,
+                                                signedAt,
+                                                serviceSigningName,
+                                                signedHeaderNames,
+                                                canonicalRequestStr,
+                                                metrics);
+                    }
+
+#if NET8_0_OR_GREATER
+                    return ComputeSignatureFromCanonicalSpan(awsAccessKeyId,
+                                                             awsSecretAccessKey,
+                                                             request.DeterminedSigningRegion,
+                                                             signedAt,
+                                                             serviceSigningName,
+                                                             signedHeaderNames,
+                                                             canonicalRequest.AsSpan());
+#else
+                    return ComputeSignature(awsAccessKeyId,
                                             awsSecretAccessKey,
                                             request.DeterminedSigningRegion,
                                             signedAt,
                                             serviceSigningName,
                                             signedHeaderNames,
-                                            canonicalRequestHash,
+                                            canonicalRequest.ToString(),
                                             metrics);
+#endif
+                }
+                finally
+                {
+                    // Clear any session token or header material before returning buffers to ArrayPool.
+                    canonicalRequest.RawChars.Slice(0, canonicalRequest.Length).Clear();
+                    canonicalRequest.Dispose();
+                    namesBuilder.Dispose();
+                }
+            }
+            finally
+            {
+                ArrayPool<KeyValuePair<string, string>>.Shared.Return(rentedHeaders, clearArray: true);
+            }
         }
+
+#if NET8_0_OR_GREATER
+        private static AWS4SigningResult ComputeSignatureFromCanonicalSpan(string awsAccessKey,
+                                                                           string awsSecretAccessKey,
+                                                                           string region,
+                                                                           DateTime signedAt,
+                                                                           string service,
+                                                                           string signedHeaders,
+                                                                           ReadOnlySpan<char> canonicalRequest)
+        {
+            var formatted = GetFormattedUtcSecond(signedAt);
+            var signingKeyEntry = GetSigningKeyEntry(awsSecretAccessKey, region, formatted.IsoDate, service);
+            var scope = signingKeyEntry.Scope;
+
+            Span<byte> canonicalRequestHash = stackalloc byte[SHA256.HashSizeInBytes];
+            int canonicalMaxBytes = Encoding.UTF8.GetMaxByteCount(canonicalRequest.Length);
+            byte[] canonicalUtf8Buffer = ArrayPool<byte>.Shared.Rent(canonicalMaxBytes);
+            try
+            {
+                int canonicalWritten = Encoding.UTF8.GetBytes(canonicalRequest, canonicalUtf8Buffer);
+                SHA256.HashData(canonicalUtf8Buffer.AsSpan(0, canonicalWritten), canonicalRequestHash);
+            }
+            finally
+            {
+                ArrayPool<byte>.Shared.Return(canonicalUtf8Buffer, clearArray: true);
+            }
+
+            // Build UTF-8 string-to-sign directly: "{AWS4AlgorithmTag}\n{isoDateTime}\n{scope}\n{hexHash}".
+            int scopeMaxBytes = Encoding.UTF8.GetMaxByteCount(scope.Length);
+            int totalMaxBytes = AWS4AlgorithmTagUtf8.Length + 1 + formatted.IsoDateTime.Length + 1 + scopeMaxBytes + 1 + (SHA256.HashSizeInBytes * 2);
+
+            byte[] rentedSts = null;
+            Span<byte> stsBuffer = totalMaxBytes <= 256
+                ? stackalloc byte[256]
+                : (rentedSts = ArrayPool<byte>.Shared.Rent(totalMaxBytes));
+
+            var signature = new byte[HMACSHA256.HashSizeInBytes];
+            try
+            {
+                int pos = 0;
+                AWS4AlgorithmTagUtf8.CopyTo(stsBuffer); pos += AWS4AlgorithmTagUtf8.Length;
+                stsBuffer[pos++] = (byte)'\n';
+                pos += Encoding.UTF8.GetBytes(formatted.IsoDateTime.AsSpan(), stsBuffer.Slice(pos));
+                stsBuffer[pos++] = (byte)'\n';
+                pos += Encoding.UTF8.GetBytes(scope.AsSpan(), stsBuffer.Slice(pos));
+                stsBuffer[pos++] = (byte)'\n';
+                AWSSDKUtils.ToLowerHexAsciiBytes(canonicalRequestHash, stsBuffer.Slice(pos, SHA256.HashSizeInBytes * 2));
+                pos += SHA256.HashSizeInBytes * 2;
+
+                signingKeyEntry.ComputeHmac(stsBuffer.Slice(0, pos), signature);
+            }
+            finally
+            {
+                if (rentedSts != null)
+                {
+                    ArrayPool<byte>.Shared.Return(rentedSts, clearArray: true);
+                }
+            }
+
+            return new AWS4SigningResult(awsAccessKey, awsSecretAccessKey, signedAt, signedHeaders, scope, signingKeyEntry.Key, signature);
+        }
+#endif
 
         #region Public Signing Helpers
 
@@ -395,7 +655,7 @@ namespace Amazon.Runtime.Internal.Auth
             }
 
             var dt = requestDateTime;
-            headers[HeaderKeys.XAmzDateHeader] = dt.ToUniversalTime().ToString(AWSSDKUtils.ISO8601BasicDateTimeFormat, CultureInfo.InvariantCulture);
+            headers[HeaderKeys.XAmzDateHeader] = GetFormattedUtcSecond(dt).IsoDateTime;
 
             return dt;
         }
@@ -526,9 +786,9 @@ namespace Amazon.Runtime.Internal.Auth
                                                                   string canonicalRequestHash,
                                                                   RequestMetrics metrics)
         {
-            var dateStamp = FormatDateTime(signedAt, AWSSDKUtils.ISO8601BasicDateFormat);
-            var scope = $"{dateStamp}/{region}/{service}/{Terminator}";
+            var dateStamp = GetFormattedUtcSecond(signedAt).IsoDate;
             var signingKeyEntry = GetSigningKeyEntry(awsSecretAccessKey, region, dateStamp, service);
+            var scope = signingKeyEntry.Scope;
 #if NET8_0_OR_GREATER
             // Encode the string to sign straight into a UTF-8 buffer; a string is only built for metrics.
             if (metrics != null && metrics.IsEnabled)
@@ -601,7 +861,13 @@ namespace Amazon.Runtime.Internal.Auth
             if (payloadBytes != null && payloadBytes.Length == 0)
                 return EmptyBodySha256;
 
+#if NET8_0_OR_GREATER
+            Span<byte> hash = stackalloc byte[SHA256.HashSizeInBytes];
+            SHA256.HashData(payloadBytes, hash);
+            return AWSSDKUtils.ToHex(hash, true);
+#else
             return AWSSDKUtils.ToHex(CryptoUtilFactory.CryptoInstance.ComputeSHA256Hash(payloadBytes), true);
+#endif
         }
 
         /// <summary>
@@ -617,7 +883,8 @@ namespace Amazon.Runtime.Internal.Auth
             }
 
             var key = ComposeSigningKey(awsSecretAccessKey, region, dateStamp, service);
-            var newEntry = new SigningKeyCacheEntry(dateStamp, key);
+            var scope = $"{dateStamp}/{region}/{service}/{Terminator}";
+            var newEntry = new SigningKeyCacheEntry(dateStamp, scope, key);
             if (entry != null)
             {
                 // Same scope, new UTC date: replace the stale key; the queue already tracks this cache key.
@@ -648,6 +915,14 @@ namespace Amazon.Runtime.Internal.Auth
         /// <returns>The UTC date/time in the requested format</returns>
         public static string FormatDateTime(DateTime dt, string formatString)
         {
+            if (string.Equals(formatString, AWSSDKUtils.ISO8601BasicDateTimeFormat, StringComparison.Ordinal))
+            {
+                return GetFormattedUtcSecond(dt).IsoDateTime;
+            }
+            if (string.Equals(formatString, AWSSDKUtils.ISO8601BasicDateFormat, StringComparison.Ordinal))
+            {
+                return GetFormattedUtcSecond(dt).IsoDate;
+            }
             return dt.ToUniversalTime().ToString(formatString, CultureInfo.InvariantCulture);
         }
 
