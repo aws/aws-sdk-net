@@ -34,6 +34,28 @@ namespace AWSSDKDocSamples.Amazon.Connect.Generated
             #endregion
         }
 
+        public void ConnectSearchTaskTemplates()
+        {
+            #region SearchTaskTemplates-1
+
+            var client = new AmazonConnectClient();
+            var response = client.SearchTaskTemplates(new SearchTaskTemplatesRequest
+            {
+                InstanceId = "a1b2c3d4-5678-90ab-cdef-EXAMPLE33333",
+                MaxResults = 10,
+                SearchCriteria = new TaskTemplateSearchCriteria { StringCondition = new StringCondition {
+                    ComparisonType = "STARTS_WITH",
+                    FieldName = "templateName",
+                    Value = "Customer"
+                } }
+            });
+
+            long? approximateTotalCount = response.ApproximateTotalCount;
+            List<TaskTemplateSearchSummary> taskTemplates = response.TaskTemplates;
+
+            #endregion
+        }
+
         #region ISample Members
         public virtual void Run()
         {

@@ -16,4 +16,20 @@
       </example>
     </value>
   </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Connect.IAmazonConnect.SearchTaskTemplates(Amazon.Connect.Model.SearchTaskTemplatesRequest)" />
+      <member name="M:Amazon.Connect.AmazonConnectClient.SearchTaskTemplates(Amazon.Connect.Model.SearchTaskTemplatesRequest)" />
+      <member name="T:Amazon.Connect.Model.SearchTaskTemplatesRequest" />
+      <member name="T:Amazon.Connect.Model.SearchTaskTemplatesResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          Searches for task templates in an Amazon Connect instance whose name starts with a given value.
+        </para>
+        <code title="SearchTaskTemplates" source=".\AWSSDKDocSamples\Connect\Connect.GeneratedSamples.cs" region="SearchTaskTemplates-1" />
+      </example>
+    </value>
+  </doc>
 </docs>
