@@ -52,12 +52,23 @@ namespace Amazon.Runtime.Serde.Protocols
                 httpRequest.Headers["X-Amz-Target"] = operation.AwsJsonTarget;
                 httpRequest.Headers["Content-Type"] = _contentType;
                 if (operation.Service.AwsQueryCompatible)
+                {
                     httpRequest.Headers[HeaderKeys.XAmzQueryMode] = "true";
+                }
                 httpRequest.HttpMethod = "POST";
                 httpRequest.ResourcePath = "/";
+                
                 // Before the body, so an invalid host label throws before a buffer is rented.
                 ApplyOperationTraits(operation, httpRequest, TraitMemberValues(operation, request), hasBody: true);
-                WriteBody(httpRequest, Codec, input, static (writer, value) => writer.WriteStruct(null, value));
+                if (operation.Input is { MemberCount: 0 } schema && ReferenceEquals(schema, input.Schema))
+                {
+                    // AWS JSON sends an empty object for an input without members. Keep the mutable content per request.
+                    httpRequest.Content = new byte[] { (byte)'{', (byte)'}' };
+                }
+                else
+                {
+                    WriteBody(httpRequest, Codec, input, static (writer, value) => writer.WriteStruct(null, value));
+                }
             }
             catch
             {

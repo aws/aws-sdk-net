@@ -197,6 +197,21 @@ namespace AWSSDK.UnitTests
         [TestMethod]
         [TestCategory("UnitTest")]
         [TestCategory("Runtime")]
+        public void AnInputWithoutMembersSendsAnEmptyObjectInItsOwnByteArray()
+        {
+            var operation = new OperationSchema("Healthcheck") { Service = Service, Input = EmptyRequest.ShapeSchema };
+
+            using (var first = Protocol.Marshall(operation, new EmptyRequest()))
+            using (var second = Protocol.Marshall(operation, new EmptyRequest()))
+            {
+                CollectionAssert.AreEqual(Encoding.UTF8.GetBytes("{}"), first.Content);
+                Assert.AreNotSame(first.Content, second.Content);
+            }
+        }
+
+        [TestMethod]
+        [TestCategory("UnitTest")]
+        [TestCategory("Runtime")]
         public void AnOutputWithoutMembersDoesNotReadTheBody()
         {
             var operation = Operation(output: EmptyResponse.ShapeSchema);
@@ -413,6 +428,17 @@ namespace AWSSDK.UnitTests
                 Create = static () => new PutThingResponse(),
                 Members = [new MemberSchema("Id", Prelude.String)],
             };
+
+            StructureSchema ISerializableStruct.Schema => ShapeSchema;
+
+            void ISerializableStruct.Write(ShapeWriter writer) { }
+
+            void ISerializableStruct.ReadMember(int index, ShapeReader reader) { }
+        }
+
+        private sealed class EmptyRequest : AmazonWebServiceRequest, ISerializableStruct
+        {
+            internal static readonly StructureSchema ShapeSchema = new StructureSchema("EmptyInput");
 
             StructureSchema ISerializableStruct.Schema => ShapeSchema;
 

@@ -200,7 +200,9 @@ namespace Amazon.Runtime.Serde.Protocols
                     reader.Set(OpenBody(context));
                     break;
                 case PayloadKind.Blob:
-                    var blob = new MemoryStream();
+                    // Sized from Content-Length when the response has one, so the buffer doesn't regrow as the body is copied.
+                    var length = context.ResponseData.ContentLength;
+                    var blob = length > 0 && length <= int.MaxValue ? new MemoryStream((int)length) : new MemoryStream();
                     AWSSDKUtils.CopyStream(OpenBody(context), blob);
                     blob.Seek(0, SeekOrigin.Begin);
                     // An empty body leaves the member unset.

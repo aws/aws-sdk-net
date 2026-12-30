@@ -34,7 +34,7 @@ namespace Amazon.Runtime.Internal
     /// </summary>
     public class DefaultRequest : IRequest
     {
-        readonly IDictionary<string, string> headers = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+        readonly Dictionary<string, string> headers;
         // Created on first use: many requests have no parameters, subresources or path resources, and few have
         // trailing headers or event headers.
         ParameterCollection parametersCollection;
@@ -67,6 +67,11 @@ namespace Amazon.Runtime.Internal
         /// <param name="request">The orignal request that is being wrapped</param>
         /// <param name="serviceName">The service name</param>
         public DefaultRequest(AmazonWebServiceRequest request, String serviceName)
+            : this(request, serviceName, 0)
+        {
+        }
+
+        internal DefaultRequest(AmazonWebServiceRequest request, string serviceName, int headerCapacity)
         {
             if (request == null) throw new ArgumentNullException("request");
             if (string.IsNullOrEmpty(serviceName)) throw new ArgumentNullException("serviceName");
@@ -75,7 +80,12 @@ namespace Amazon.Runtime.Internal
             this.originalRequest = request;
             this.SignatureVersion = ((Amazon.Runtime.Internal.IAmazonWebServiceRequest)this.originalRequest).SignatureVersion;
             this.HostPrefix = string.Empty;
+            this.headers = new Dictionary<string, string>(headerCapacity, StringComparer.OrdinalIgnoreCase);
         }
+
+#if NET8_0_OR_GREATER
+        internal void EnsureHeaderCapacity(int capacity) => this.headers.EnsureCapacity(capacity);
+#endif
 
         /// <inheritdoc/>
         public IEventStreamPublisher EventStreamPublisher { get; set; }

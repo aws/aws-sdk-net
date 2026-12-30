@@ -16,6 +16,7 @@
 using System;
 using System.Text;
 using System.Text.Json;
+using Amazon.Runtime.Serde.Internal.HttpBindings;
 
 namespace Amazon.Runtime.Serde.Internal
 {
@@ -127,7 +128,18 @@ namespace Amazon.Runtime.Serde.Internal
         public QueryMemberTraits Query { get => _query ?? QueryMemberTraits.None; init => _query = value; }
 
         /// <summary>The HTTP bindings: where the HTTP protocols put the member.</summary>
-        public HttpMemberBinding Http { get => _http ?? HttpMemberBinding.None; init => _http = value; }
+        public HttpMemberBinding Http
+        {
+            get => _http ?? HttpMemberBinding.None;
+            init
+            {
+                _http = value;
+                RequestRoute = value == null ? HttpRoute.Body : HttpBindingInfo.GetRequestRoute(value);
+            }
+        }
+
+        /// <summary>The request route computed from the member's HTTP traits when the schema is built.</summary>
+        internal HttpRoute RequestRoute { get; private init; }
 
         /// <summary>The streaming and event stream traits.</summary>
         public StreamingTraits Streaming { get => _streaming ?? StreamingTraits.None; init => _streaming = value; }

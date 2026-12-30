@@ -103,9 +103,9 @@ namespace Amazon.Runtime.Serde.Protocols
         /// The request every protocol starts from: the service, the operation's HTTP/2 pin and request compression, and
         /// the API version header.
         /// </summary>
-        internal static IRequest CreateRequest(OperationSchema operation, AmazonWebServiceRequest request)
+        internal static DefaultRequest CreateRequest(OperationSchema operation, AmazonWebServiceRequest request)
         {
-            IRequest httpRequest = new DefaultRequest(request, operation.Service.ServiceName);
+            var httpRequest = new DefaultRequest(request, operation.Service.ServiceName, InitialHeaderCapacity);
 #if NET8_0_OR_GREATER
             if (operation.RequiresHttp2)
                 httpRequest.HttpProtocolVersion = System.Net.HttpVersion.Version20;
@@ -115,6 +115,13 @@ namespace Amazon.Runtime.Serde.Protocols
             httpRequest.Headers[HeaderKeys.XAmzApiVersion] = operation.Service.Version;
             return httpRequest;
         }
+
+#if NET8_0_OR_GREATER
+        // Most requests fit their modeled and pipeline headers in this capacity.
+        internal const int InitialHeaderCapacity = 17;
+#else
+        private const int InitialHeaderCapacity = 0;
+#endif
 
         /// <summary>
         /// Applies the operation's traits that don't depend on the body's content: the checksum (only when the request has

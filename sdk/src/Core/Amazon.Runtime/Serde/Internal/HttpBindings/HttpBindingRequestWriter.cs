@@ -22,6 +22,7 @@ using Amazon.Extensions.Numerics;
 using Amazon.Runtime.Documents;
 using Amazon.Runtime.Internal;
 using Amazon.Runtime.Internal.Util;
+using Amazon.Runtime.Serde.Protocols;
 using Amazon.Util;
 
 namespace Amazon.Runtime.Serde.Internal.HttpBindings
@@ -33,7 +34,7 @@ namespace Amazon.Runtime.Serde.Internal.HttpBindings
     /// </summary>
     /// <remarks>
     /// The input's generated <see cref="ISerializableStruct.Write"/> calls the writer for each set member with its own
-    /// member schema, so a member's route is its index in <see cref="HttpBindingInfo.Routes"/>. A list or map starts at
+    /// member schema, which carries the request route. A list or map starts at
     /// the top level and may hold further collections; until it ends, every call has the route of the member that
     /// started it. This class is itself the <see cref="ISerializableStruct"/> the body writer writes as the body object:
     /// the body writer opens the object, calls <see cref="ISerializableStruct.Write"/>, which runs the input against this
@@ -52,8 +53,7 @@ namespace Amazon.Runtime.Serde.Internal.HttpBindings
     {
         private readonly OperationSchema _operation;
         private readonly ISerializableStruct _input;
-        private readonly IRequest _request;
-        private readonly HttpRoute[] _routes;
+        private readonly DefaultRequest _request;
         private readonly string[] _names;
 
         private ShapeWriter _body;
@@ -84,13 +84,13 @@ namespace Amazon.Runtime.Serde.Internal.HttpBindings
             public List<KeyValuePair<string, List<string>>> QueryParamLists;
         }
 
-        public HttpBindingRequestWriter(OperationSchema operation, ISerializableStruct input, IRequest request)
+        public HttpBindingRequestWriter(OperationSchema operation, ISerializableStruct input, DefaultRequest request)
         {
             _operation = operation;
             _input = input;
             _request = request;
+
             var info = operation.Input.HttpRequestBindings;
-            _routes = info.Routes;
             _names = info.Names;
         }
 
@@ -144,9 +144,9 @@ namespace Amazon.Runtime.Serde.Internal.HttpBindings
         #region Routing
 
         // The route of what is being written: a top-level member's own, else that of the collection it is in.
-        private HttpRoute RouteOf(MemberSchema member) => _depth == 0 ? _routes[member.Index] : _route;
+        private HttpRoute RouteOf(MemberSchema member) => _depth == 0 ? member.RequestRoute : _route;
 
-        private bool IsPayload(MemberSchema member) => _depth == 0 && _routes[member.Index] == HttpRoute.Payload;
+        private bool IsPayload(MemberSchema member) => _depth == 0 && member.RequestRoute == HttpRoute.Payload;
 
         // The body writer a body member goes to; an operation that sends no body has none.
         private ShapeWriter Body(MemberSchema member) =>
@@ -180,8 +180,10 @@ namespace Amazon.Runtime.Serde.Internal.HttpBindings
                 case HttpRoute.Header:
                     var headers = _request.Headers;
 #if NET8_0_OR_GREATER
-                    if (headers.Count == GrowHeadersAt)
-                        GrowHeaders(headers, member);
+                    if (headers.Count == ClientProtocol.InitialHeaderCapacity)
+                    {
+                        _request.EnsureHeaderCapacity(headers.Count + Info.HeadersFrom[member.Index] + PipelineHeaderAllowance);
+                    }
 #endif
                     headers[_names[member.Index]] = text;
                     break;
@@ -191,15 +193,9 @@ namespace Amazon.Runtime.Serde.Internal.HttpBindings
         }
 
 #if NET8_0_OR_GREATER
-        // A request with more headers than this grows the dictionary once, to hold every header member still to come,
-        // rather than doubling it as they are added. One with fewer never allocates for members it doesn't set.
-        private const int GrowHeadersAt = 3;
-
-        private void GrowHeaders(IDictionary<string, string> headers, MemberSchema member)
-        {
-            if (headers is Dictionary<string, string> dictionary)
-                dictionary.EnsureCapacity(headers.Count + Info.HeadersFrom[member.Index]);
-        }
+        // Wait for the request to fill the initial header capacity before reserving
+        // room for the remaining modeled headers. Allow for headers added later by the request pipeline, too.
+        private const int PipelineHeaderAllowance = 8;
 #endif
 
         private void CountRequiredQuery(MemberSchema member)
@@ -343,7 +339,7 @@ namespace Amazon.Runtime.Serde.Internal.HttpBindings
         public override void WriteStringList(MemberSchema member, List<string> values)
         {
             // A query list is the caller's list, not a copy.
-            if (_depth == 0 && _routes[member.Index] == HttpRoute.Query)
+            if (_depth == 0 && member.RequestRoute == HttpRoute.Query)
             {
                 _request.ParameterCollection.Add(_names[member.Index], values);
                 CountRequiredQuery(member);
@@ -356,7 +352,7 @@ namespace Amazon.Runtime.Serde.Internal.HttpBindings
         {
             if (_depth == 0)
             {
-                _route = _routes[member.Index];
+                _route = member.RequestRoute;
                 switch (_route)
                 {
                     case HttpRoute.Body:
@@ -422,7 +418,7 @@ namespace Amazon.Runtime.Serde.Internal.HttpBindings
         {
             if (_depth == 0)
             {
-                _route = _routes[member.Index];
+                _route = member.RequestRoute;
                 if (_route == HttpRoute.Body)
                     Body(member).WriteStartMap(member, count);
                 else if (_route != HttpRoute.QueryParams)

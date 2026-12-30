@@ -317,6 +317,22 @@ namespace AWSSDK.UnitTests
         }
 
         [TestMethod]
+        public void ABlobPayloadIsBufferedAtItsContentLength()
+        {
+            var shape = OutputShape(new MemberSchema("Blob", Prelude.Blob) { Http = new() { Payload = true } });
+            var body = new byte[20000];
+            var data = new WebResponseData { ContentLength = body.Length };
+            // Keeping the response body makes the context read the stream in chunks, as a network stream is read.
+            var context = new JsonUnmarshallerContext(new MemoryStream(body), true, data);
+
+            var output = (Output)Protocol.UnmarshallResponse(Operation(shape), context, Config);
+
+            var blob = (MemoryStream)output.Values["Blob"];
+            CollectionAssert.AreEqual(body, blob.ToArray());
+            Assert.AreEqual(body.Length, blob.Capacity);
+        }
+
+        [TestMethod]
         public void AStreamingBlobPayloadIsTheResponseStreamItself()
         {
             var shape = OutputShape(new MemberSchema("Stream", Prelude.Blob) { Http = new() { Payload = true }, Streaming = new() { IsStreaming = true } });

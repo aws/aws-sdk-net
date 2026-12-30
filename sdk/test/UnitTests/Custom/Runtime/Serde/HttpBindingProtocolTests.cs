@@ -99,6 +99,32 @@ namespace AWSSDK.UnitTests
         private static List<string> Query(IRequest request) =>
             request.ParameterCollection.GetSortedParametersList().Select(p => p.Key + "=" + p.Value).ToList();
 
+#if NET8_0_OR_GREATER
+        [TestMethod]
+        [DataRow(1)]
+        [DataRow(40)]
+        public void TheHeaderDictionaryLeavesRoomForPipelineHeaders(int modeledHeaders)
+        {
+            var shape = new StructureSchema("Input")
+            {
+                Members = Enumerable.Range(0, modeledHeaders).Select(i =>
+                    new MemberSchema($"Header{i}", Prelude.String) { Http = new() { Header = $"x-modeled-{i}" } }).ToArray(),
+            };
+
+            using var request = Marshall("PUT", "/", shape, writer =>
+            {
+                for (int i = 0; i < shape.MemberCount; i++)
+                    writer.WriteString(shape.Member(i), "value");
+            });
+            var headers = (Dictionary<string, string>)request.Headers;
+            var capacity = headers.EnsureCapacity(0);
+            for (int i = 0; i < 8; i++)
+                headers.Add($"x-pipeline-{i}", "value");
+
+            Assert.AreEqual(capacity, headers.EnsureCapacity(0));
+        }
+#endif
+
         // Labels
 
         [TestMethod]

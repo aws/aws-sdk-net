@@ -136,25 +136,35 @@ namespace Amazon.Runtime.Serde.Internal.HttpBindings
 
         private HttpRoute RouteRequestMember(MemberSchema member)
         {
-            if (member.Http.Query != null)
+            switch (member.RequestRoute)
             {
-                HasQuery = true;
+                case HttpRoute.Query:
+                case HttpRoute.QueryParams:
+                    HasQuery = true;
+                    break;
+                case HttpRoute.Payload:
+                    return BindPayload(member);
+                case HttpRoute.Body:
+                    return BindBodyMember();
+            }
+            return member.RequestRoute;
+        }
+
+        internal static HttpRoute GetRequestRoute(HttpMemberBinding binding)
+        {
+            if (binding.Query != null)
                 return HttpRoute.Query;
-            }
-            if (member.Http.Header != null)
+            if (binding.Header != null)
                 return HttpRoute.Header;
-            if (member.Http.PrefixHeaders != null)
+            if (binding.PrefixHeaders != null)
                 return HttpRoute.PrefixHeaders;
-            if (member.Http.Label)
+            if (binding.Label)
                 return HttpRoute.Label;
-            if (member.Http.Payload)
-                return BindPayload(member);
-            if (member.Http.QueryParams)
-            {
-                HasQuery = true;
+            if (binding.Payload)
+                return HttpRoute.Payload;
+            if (binding.QueryParams)
                 return HttpRoute.QueryParams;
-            }
-            return BindBodyMember();
+            return HttpRoute.Body;
         }
 
         // On a response a label, query or query parameters member is a body member, and an error has no payload binding.
