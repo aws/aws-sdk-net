@@ -67,10 +67,19 @@ namespace Amazon.Connect.Model
         /// <summary>
         /// Gets and sets the property Level. 
         /// <para>
-        /// The level of the proficiency. The valid values are 1, 2, 3, 4 and 5.
+        /// The level of the proficiency. Valid values are whole numbers from 0 to 10:
         /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        ///  <c>0</c> - The lowest proficiency level.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>10</c> - The highest proficiency level.
+        /// </para>
+        ///  </li> </ul>
         /// </summary>
-        [AWSProperty(Required = true, Min = 1, Max = 5)]
+        [AWSProperty(Required = true, Min = 0, Max = 10)]
         public float? Level { get; set; }
 
         /// <summary>

@@ -579,6 +579,12 @@ namespace Amazon.Connect.Model
         ISearchSecurityProfilesPaginator SearchSecurityProfiles(SearchSecurityProfilesRequest request);
 
         /// <summary>
+        /// Paginator for SearchTaskTemplates operation
+        /// </summary>
+        [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
+        ISearchTaskTemplatesPaginator SearchTaskTemplates(SearchTaskTemplatesRequest request);
+
+        /// <summary>
         /// Paginator for SearchTestCases operation
         /// </summary>
         [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]

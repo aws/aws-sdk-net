@@ -12561,6 +12561,11 @@ namespace Amazon.Connect
         public static readonly StringComparisonType EXACT = new StringComparisonType("EXACT");
 
         /// <summary>
+        /// Constant RELEVANCE for StringComparisonType
+        /// </summary>
+        public static readonly StringComparisonType RELEVANCE = new StringComparisonType("RELEVANCE");
+
+        /// <summary>
         /// Constant STARTS_WITH for StringComparisonType
         /// </summary>
         public static readonly StringComparisonType STARTS_WITH = new StringComparisonType("STARTS_WITH");

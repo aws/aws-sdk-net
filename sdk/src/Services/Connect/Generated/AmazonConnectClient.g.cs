@@ -28104,6 +28104,86 @@ namespace Amazon.Connect
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Searches task templates in an Connect Customer instance, with optional filtering.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the SearchTaskTemplates service method.</param>
+        /// <returns>The response from the SearchTaskTemplates service method, as returned by Connect.</returns>
+        /// <exception cref="Amazon.Connect.Model.AccessDeniedException">
+        /// You do not have sufficient permissions to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.InternalServiceException">
+        /// Request processing failed because of an error or failure with the service.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.InvalidParameterException">
+        /// One or more of the specified parameters are not valid.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.InvalidRequestException">
+        /// The request is not valid.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.ResourceNotFoundException">
+        /// The specified resource was not found.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.ThrottlingException">
+        /// The throttling limit has been exceeded.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/SearchTaskTemplates">REST API Reference for SearchTaskTemplates Operation</seealso>
+        public virtual SearchTaskTemplatesResponse SearchTaskTemplates(SearchTaskTemplatesRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = SearchTaskTemplatesRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = SearchTaskTemplatesResponseUnmarshaller.Instance;
+
+            return Invoke<SearchTaskTemplatesResponse>(request, options);
+        }
+#else
+        internal virtual SearchTaskTemplatesResponse SearchTaskTemplates(SearchTaskTemplatesRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = SearchTaskTemplatesRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = SearchTaskTemplatesResponseUnmarshaller.Instance;
+
+            return Invoke<SearchTaskTemplatesResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Searches task templates in an Connect Customer instance, with optional filtering.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the SearchTaskTemplates service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the SearchTaskTemplates service method, as returned by Connect.</returns>
+        /// <exception cref="Amazon.Connect.Model.AccessDeniedException">
+        /// You do not have sufficient permissions to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.InternalServiceException">
+        /// Request processing failed because of an error or failure with the service.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.InvalidParameterException">
+        /// One or more of the specified parameters are not valid.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.InvalidRequestException">
+        /// The request is not valid.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.ResourceNotFoundException">
+        /// The specified resource was not found.
+        /// </exception>
+        /// <exception cref="Amazon.Connect.Model.ThrottlingException">
+        /// The throttling limit has been exceeded.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/SearchTaskTemplates">REST API Reference for SearchTaskTemplates Operation</seealso>
+        public virtual Task<SearchTaskTemplatesResponse> SearchTaskTemplatesAsync(SearchTaskTemplatesRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = SearchTaskTemplatesRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = SearchTaskTemplatesResponseUnmarshaller.Instance;
+
+            return InvokeAsync<SearchTaskTemplatesResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Searches for test cases in the specified Amazon Connect instance, with optional filtering.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the SearchTestCases service method.</param>

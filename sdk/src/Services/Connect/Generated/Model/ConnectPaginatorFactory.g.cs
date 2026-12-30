@@ -761,6 +761,14 @@ namespace Amazon.Connect.Model
         }
 
         /// <summary>
+        /// Paginator for SearchTaskTemplates operation
+        /// </summary>
+        public ISearchTaskTemplatesPaginator SearchTaskTemplates(SearchTaskTemplatesRequest request)
+        {
+            return new SearchTaskTemplatesPaginator(this.client, request);
+        }
+
+        /// <summary>
         /// Paginator for SearchTestCases operation
         /// </summary>
         public ISearchTestCasesPaginator SearchTestCases(SearchTestCasesRequest request)

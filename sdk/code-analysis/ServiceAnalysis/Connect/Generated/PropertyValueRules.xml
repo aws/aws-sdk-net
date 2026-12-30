@@ -4118,6 +4118,26 @@
     <max>2500</max>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.Connect.Model.SearchTaskTemplatesRequest.InstanceId</property>
+    <min>1</min>
+    <max>100</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Connect.Model.SearchTaskTemplatesRequest.MaxResults</property>
+    <min>1</min>
+    <max>100</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Connect.Model.SearchTaskTemplatesRequest.NextToken</property>
+    <min>1</min>
+    <max>2500</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Connect.Model.SearchTaskTemplatesResponse.NextToken</property>
+    <min>1</min>
+    <max>2500</max>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.Connect.Model.SearchTestCasesRequest.InstanceId</property>
     <min>1</min>
     <max>250</max>
@@ -6553,8 +6573,8 @@
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.Connect.Model.AttributeCondition.ProficiencyLevel</property>
-    <min>1</min>
-    <max>5</max>
+    <min>0</min>
+    <max>10</max>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.Connect.Model.AttributeCondition.Value</property>
@@ -8472,13 +8492,13 @@
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.Connect.Model.Range.MaxProficiencyLevel</property>
-    <min>1</min>
-    <max>5</max>
+    <min>0</min>
+    <max>10</max>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.Connect.Model.Range.MinProficiencyLevel</property>
-    <min>1</min>
-    <max>5</max>
+    <min>0</min>
+    <max>10</max>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.Connect.Model.RealTimeContactAnalysisAttachment.AttachmentId</property>
@@ -9131,6 +9151,36 @@
     <max>100</max>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.Connect.Model.TaskTemplateSearchSummary.ContactFlowId</property>
+    <min>0</min>
+    <max>500</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Connect.Model.TaskTemplateSearchSummary.Description</property>
+    <min>1</min>
+    <max>255</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Connect.Model.TaskTemplateSearchSummary.Id</property>
+    <min>1</min>
+    <max>500</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Connect.Model.TaskTemplateSearchSummary.InstanceId</property>
+    <min>1</min>
+    <max>100</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Connect.Model.TaskTemplateSearchSummary.Name</property>
+    <min>1</min>
+    <max>100</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Connect.Model.TaskTemplateSearchSummary.SelfAssignFlowId</property>
+    <min>0</min>
+    <max>500</max>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.Connect.Model.TemplatedMessageConfig.KnowledgeBaseId</property>
     <min>1</min>
     <max>500</max>
@@ -9337,8 +9387,8 @@
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.Connect.Model.UserProficiency.Level</property>
-    <min>1</min>
-    <max>5</max>
+    <min>0</min>
+    <max>10</max>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.Connect.Model.UserProficiencyDisassociate.AttributeName</property>

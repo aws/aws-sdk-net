@@ -40,7 +40,7 @@ namespace Amazon.Connect.Model
         /// The maximum proficiency level of the range.
         /// </para>
         /// </summary>
-        [AWSProperty(Min = 1, Max = 5)]
+        [AWSProperty(Min = 0, Max = 10)]
         public float? MaxProficiencyLevel { get; set; }
 
         /// <summary>
@@ -54,7 +54,7 @@ namespace Amazon.Connect.Model
         /// The minimum proficiency level of the range.
         /// </para>
         /// </summary>
-        [AWSProperty(Min = 1, Max = 5)]
+        [AWSProperty(Min = 0, Max = 10)]
         public float? MinProficiencyLevel { get; set; }
 
         /// <summary>

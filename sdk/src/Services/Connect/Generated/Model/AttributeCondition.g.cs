@@ -81,7 +81,7 @@ namespace Amazon.Connect.Model
         /// The proficiency level of the condition.
         /// </para>
         /// </summary>
-        [AWSProperty(Min = 1, Max = 5)]
+        [AWSProperty(Min = 0, Max = 10)]
         public float? ProficiencyLevel { get; set; }
 
         /// <summary>
