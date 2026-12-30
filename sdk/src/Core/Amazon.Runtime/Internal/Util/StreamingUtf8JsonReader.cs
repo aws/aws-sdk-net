@@ -72,7 +72,7 @@ namespace Amazon.Runtime.Internal.Util
         /// Compares the UTF-8 encoded text of the current JSON token value to the supplied UTF-8 text, as
         /// <see cref="ValueTextEquals(string)"/> does, without transcoding.
         /// </summary>
-        public bool ValueTextEquals(ReadOnlySpan<byte> utf8Text)
+        internal bool ValueTextEquals(ReadOnlySpan<byte> utf8Text)
         {
             return _reader.ValueTextEquals(utf8Text);
         }
