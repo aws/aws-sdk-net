@@ -132,23 +132,32 @@ namespace Amazon.Runtime.Serde.Codecs.Json
         {
             Expect(ref reader, JsonTokenType.StartObject);
             var schema = target.Schema;
-            while (reader.Read() && reader.TokenType == JsonTokenType.PropertyName)
+            int index = -1;
+            try
             {
-                int index = IndexOf(ref reader, schema, _useJsonName);
-                reader.Read();
-                if (index < 0 || reader.TokenType == JsonTokenType.Null)
+                while (reader.Read() && reader.TokenType == JsonTokenType.PropertyName)
                 {
-                    // TODO: a union keeps the name of an unknown member (string UnknownMember on the generated union types), skipping __type.
-                    Skip(ref reader);
-                    continue;
+                    index = IndexOf(ref reader, schema, _useJsonName);
+                    reader.Read();
+                    if (index < 0 || reader.TokenType == JsonTokenType.Null)
+                    {
+                        // TODO: a union keeps the name of an unknown member (string UnknownMember on the generated union types), skipping __type.
+                        Skip(ref reader);
+                        continue;
+                    }
+                    if (root && IsReadFromHttpMessage(schema.Member(index)))
+                    {
+                        Skip(ref reader);
+                        continue;
+                    }
+                    ReadValue(ref reader, schema.Member(index));
+                    target.ReadMember(index, this);
                 }
-                if (root && IsReadFromHttpMessage(schema.Member(index)))
-                {
-                    Skip(ref reader);
-                    continue;
-                }
-                ReadValue(ref reader, schema.Member(index));
-                target.ReadMember(index, this);
+            }
+            catch (Exception e)
+            {
+                AddLocation(e, ref reader, index < 0 ? null : WireName(schema.Member(index)));
+                throw;
             }
         }
 
@@ -291,8 +300,18 @@ namespace Amazon.Runtime.Serde.Codecs.Json
         private IList ReadList<T>(ref StreamingUtf8JsonReader reader, ListSchema schema)
         {
             var list = (List<T>)schema.Create();
-            while (ReadItem(ref reader))
-                list.Add(ReadElement<T>(ref reader, schema.Member, schema.Sparse));
+            try
+            {
+                while (ReadItem(ref reader))
+                {
+                    list.Add(ReadElement<T>(ref reader, schema.Member, schema.Sparse));
+                }
+            }
+            catch (Exception e)
+            {
+                AddLocation(e, ref reader, null);
+                throw;
+            }
             return list;
         }
 
@@ -308,8 +327,19 @@ namespace Amazon.Runtime.Serde.Codecs.Json
         private IDictionary ReadMap<TValue>(ref StreamingUtf8JsonReader reader, MapSchema schema)
         {
             var map = (Dictionary<string, TValue>)schema.Create();
-            while (ReadEntry(ref reader, out var key))
-                map.Add(key, ReadElement<TValue>(ref reader, schema.Value, schema.Sparse));
+            string key = null;
+            try
+            {
+                while (ReadEntry(ref reader, out key))
+                {
+                    map.Add(key, ReadElement<TValue>(ref reader, schema.Value, schema.Sparse));
+                }
+            }
+            catch (Exception e)
+            {
+                AddLocation(e, ref reader, key);
+                throw;
+            }
             return map;
         }
 
@@ -383,6 +413,23 @@ namespace Amazon.Runtime.Serde.Codecs.Json
             reader.Read();
             return true;
         }
+
+        // Builds the location only as a failure passes up through each object and array; the generated unmarshallers track
+        // it on every token.
+        private static void AddLocation(Exception e, ref StreamingUtf8JsonReader reader, string name)
+        {
+            var inner = e.Data[LastKnownLocationKey] as string;
+            if (inner == null && reader.TokenType != JsonTokenType.PropertyName)
+            {
+                // The value was read but didn't convert. As on the generated unmarshallers, {"Integer":"abc"} fails at
+                // "/", while {"Integer": (cut off) fails at "/Integer".
+                name = null;
+            }
+            e.Data[LastKnownLocationKey] = "/" + name + inner;
+        }
+
+        // The member's name as it is in the body.
+        private string WireName(MemberSchema member) => _useJsonName ? member.Json.Name ?? member.Name : member.Name;
 
         // Consumes the value of an unknown member: an object or array through its end; a scalar is already consumed.
         private static void Skip(ref StreamingUtf8JsonReader reader)

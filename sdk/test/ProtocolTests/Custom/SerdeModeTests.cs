@@ -13,9 +13,12 @@
  * permissions and limitations under the License.
  */
 
+using System.Text;
+using System.Threading.Tasks;
 using AWSSDK.ProtocolTests.Utils;
 using Amazon.JSONRPC10;
 using Amazon.JsonProtocol;
+using Amazon.JsonProtocol.Model;
 using Amazon.QueryCompatibleJSONRPC10;
 using Amazon.RestJsonProtocol;
 using Amazon.Runtime;
@@ -50,6 +53,29 @@ namespace AWSSDK.ProtocolTests
                 MockHttpClientUtils.InjectMockHttp(client, new MockHttpResponse(), useGeneratedMarshallers: true);
 
                 Assert.IsNull(client.Config.Protocol);
+            }
+        }
+
+        [TestMethod]
+        [TestCategory("ProtocolTest")]
+        [DataRow("""{"Integer":"abc"}""", "/")]
+        [DataRow("""{"RecursiveStruct":{"Integer":"abc"}}""", "/RecursiveStruct/")]
+        [DataRow("""{"RecursiveMap":{"first":{"RecursiveList":[{"Integer":"abc"}]}}}""", "/RecursiveMap/first/RecursiveList//")]
+        [DataRow("""{"RecursiveStruct":{"Integer":""", "/RecursiveStruct/Integer")]
+        [DataRow("""{"Integer":1,"Str""", "/")]
+        [DataRow("""{"MapOfStrings":{"k":""", "/MapOfStrings/k")]
+        public async Task ABadResponseReportsWhereItFailedAsTheGeneratedUnmarshallersDo(string body, string location)
+        {
+            foreach (var useGeneratedMarshallers in new[] { true, false })
+            {
+                using (var client = new AmazonJsonProtocolClient(MockHttpClientUtils.TestCredentials, new AmazonJsonProtocolConfig { ServiceURL = MockHttpClientUtils.TestServiceUrl, MaxErrorRetry = 0 }))
+                {
+                    MockHttpClientUtils.InjectMockHttp(client, new MockHttpResponse { ContentType = "application/x-amz-json-1.1", Body = Encoding.UTF8.GetBytes(body) }, useGeneratedMarshallers);
+
+                    var e = await Assert.ThrowsExactlyAsync<AmazonUnmarshallingException>(() => client.KitchenSinkOperationAsync(new KitchenSinkOperationRequest()));
+
+                    Assert.AreEqual(location, e.LastKnownLocation, $"useGeneratedMarshallers: {useGeneratedMarshallers}");
+                }
             }
         }
 

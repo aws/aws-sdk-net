@@ -104,7 +104,7 @@ namespace Amazon.Runtime.Serde.Protocols
             }
             catch (Exception e)
             {
-                throw new AmazonUnmarshallingException(json.ResponseData.GetHeaderValue(HeaderKeys.RequestIdHeader), json.CurrentPath, e, json.ResponseData.StatusCode);
+                throw new AmazonUnmarshallingException(json.ResponseData.GetHeaderValue(HeaderKeys.RequestIdHeader), ShapeReader.LastKnownLocation(e), e, json.ResponseData.StatusCode);
             }
         }
 

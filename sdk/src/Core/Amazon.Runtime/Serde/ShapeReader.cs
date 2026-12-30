@@ -58,6 +58,15 @@ namespace Amazon.Runtime.Serde
             throw new NotSupportedException($"{GetType().Name} does not read a document as the whole body.");
         }
 
+        internal const string LastKnownLocationKey = "Amazon.Runtime.Serde.LastKnownLocation";
+
+        /// <summary>
+        /// Where in the body the read that threw <paramref name="e"/> failed, in the form
+        /// <see cref="AmazonUnmarshallingException.LastKnownLocation"/> has on the generated unmarshallers; null when the
+        /// reader recorded none.
+        /// </summary>
+        internal static string LastKnownLocation(Exception e) => e.Data[LastKnownLocationKey] as string;
+
         public abstract bool? ReadBoolean(MemberSchema member);
         public abstract sbyte? ReadByte(MemberSchema member);
         public abstract short? ReadShort(MemberSchema member);
