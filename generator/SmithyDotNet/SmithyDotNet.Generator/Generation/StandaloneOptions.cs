@@ -1,3 +1,5 @@
+using SmithyDotNet.Generator.Generation.Manifests;
+
 namespace SmithyDotNet.Generator.Generation;
 
 /// <summary>
@@ -7,10 +9,17 @@ namespace SmithyDotNet.Generator.Generation;
 /// </summary>
 public sealed record StandaloneOptions
 {
-    // TODO: the generated code needs a minimum Core version (e.g. for PooledContentStream), which a floating version only meets by resolving to the latest.
-    // When the generator is packaged as a tool, snapshot CoreVersion and the AWSSDK.Extensions.* versions from _sdk-versions.json at pack time.
-    // The extensions are versioned independently of Core, so they always float for now.
-    public const string DefaultCoreVersion = "4.*";
+    // The generated code needs a minimum Core version (e.g. for PooledContentStream), so the default is
+    // the Core version in the _sdk-versions.json embedded at build time: the Core the generator shipped
+    // with. A bare PackageReference version is a minimum, so later Core releases still resolve.
+    private static readonly Lazy<string> PinnedCoreVersion = new(() => SdkVersionManifest.LoadEmbedded().GetCorePackageVersion());
+
+    /// <summary>The <c>AWSSDK.Core</c> version used when <c>--core-version</c> is not given.</summary>
+    public static string DefaultCoreVersion => PinnedCoreVersion.Value;
+
+    // TODO: snapshot the AWSSDK.Extensions.* versions from _sdk-versions.json too. The extensions are
+    // versioned independently of Core, so they float for now.
+    public const string DefaultExtensionVersion = "4.*";
     public const string DefaultVersion = "1.0.0.0";
 
     /// <summary>The Smithy AST JSON file: one service, all shapes included.</summary>

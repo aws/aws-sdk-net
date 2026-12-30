@@ -56,9 +56,27 @@ public sealed class SdkVersionManifest
     public static SdkVersionManifest Load(string manifestPath)
     {
         using var stream = File.OpenRead(manifestPath);
+        return Deserialize(stream, manifestPath);
+    }
+
+    /// <summary>
+    /// Reads the copy of the manifest embedded at build time, for standalone runs outside the repo.
+    /// A packed tool therefore carries the versions of the build that packed it.
+    /// </summary>
+    public static SdkVersionManifest LoadEmbedded()
+    {
+        const string resourceName = "SmithyDotNet.Generator._sdk-versions.json";
+        using var stream = typeof(SdkVersionManifest).Assembly.GetManifestResourceStream(resourceName)
+            ?? throw new GeneratorException($"Embedded resource '{resourceName}' not found.");
+        return Deserialize(stream, resourceName);
+    }
+
+    // sourcePath only names the source in error messages.
+    private static SdkVersionManifest Deserialize(Stream stream, string sourcePath)
+    {
         var manifest = JsonSerializer.Deserialize<SdkVersionManifest>(stream)
-            ?? throw new GeneratorException($"'{manifestPath}' deserialized to null.");
-        manifest.SourcePath = manifestPath;
+            ?? throw new GeneratorException($"'{sourcePath}' deserialized to null.");
+        manifest.SourcePath = sourcePath;
         return manifest;
     }
 

@@ -20,13 +20,34 @@
        Core NuGet package does not ship the file, so the repo copy is embedded at build time. -->
   <ItemGroup>
     <EmbeddedResource Include="../../../sdk/src/Core/sdk-default-configuration.json" LogicalName="SmithyDotNet.Generator.sdk-default-configuration.json" />
+    <!-- Standalone runs default the AWSSDK.Core reference to the CoreVersion in this copy, so a packed
+         tool references the Core it was built with rather than a floating version. -->
+    <EmbeddedResource Include="../../ServiceModels/_sdk-versions.json" LogicalName="SmithyDotNet.Generator._sdk-versions.json" />
   </ItemGroup>
 
+  <!-- Packaged with dotnet pack rather than a nuspec: a tool package needs the layout and
+       DotnetToolSettings.xml that the tool pack targets generate. -->
   <PropertyGroup>
     <PackAsTool>true</PackAsTool>
     <ToolCommandName>smithy-dotnet</ToolCommandName>
-    <Version>0.1.0</Version>
+    <PackageId>AWS.SmithyDotnet</PackageId>
+    <!-- Preview until the command line and standalone mode are final. The release build passes the
+         version with /p:Version. -->
+    <Version>0.1.0-preview</Version>
+    <Title>AWSSDK - Smithy code generator</Title>
+    <Authors>Amazon Web Services</Authors>
+    <Description>Generates an AWS SDK for .NET client project from the Smithy JSON AST model of an AWS service. This is not a general-purpose Smithy code generator: the model must describe an AWS service, with the aws.api#service trait and a supported AWS protocol. The generated project references AWSSDK.Core from NuGet. Preview: the command line can change between releases.</Description>
+    <PackageTags>AWS Amazon aws-sdk-v4 Smithy codegen</PackageTags>
+    <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
+    <PackageProjectUrl>https://github.com/aws/aws-sdk-net/</PackageProjectUrl>
+    <PackageIcon>AWSLogo.png</PackageIcon>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
   </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="../../../sdk/nuget-content/AWSLogo.png" Pack="true" PackagePath="" Visible="false" />
+    <None Include="README.md" Pack="true" PackagePath="" />
+  </ItemGroup>
 
   <ItemGroup>
     <!-- Held at 5.0.0: 5.3.0 pulls an analyzer which is built against compiler 4.12 (and fails with .NET 8) -->

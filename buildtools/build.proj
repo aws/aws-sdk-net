@@ -91,6 +91,17 @@
         <Exec Command="dotnet run -c $(Configuration) --no-build --project SmithyDotNet.Generator/SmithyDotNet.Generator.csproj -- --repo-root &quot;$(MSBuildProjectDirectory)/..&quot;" WorkingDirectory="../generator/SmithyDotNet"/>
     </Target>
 
+    <!-- Packs the generator as the AWS.SmithyDotnet .NET tool into Deployment/nuget.
+         Pass /p:GeneratorToolVersion to override the version in the csproj. Not part of
+         package-extensions: everything in Deployment/nuget is pushed by the release build. -->
+    <Target Name="package-generator-tool">
+        <PropertyGroup>
+            <GeneratorToolVersionArgument Condition="'$(GeneratorToolVersion)'!=''">/p:Version=$(GeneratorToolVersion)</GeneratorToolVersionArgument>
+        </PropertyGroup>
+        <MakeDir Directories="../Deployment/nuget" />
+        <Exec Command="dotnet pack -c $(Configuration) SmithyDotNet.Generator/SmithyDotNet.Generator.csproj -o &quot;$(MSBuildProjectDirectory)/../Deployment/nuget&quot; $(GeneratorToolVersionArgument)" WorkingDirectory="../generator/SmithyDotNet"/>
+    </Target>
+
     <!-- ============================================================
          ROSLYN ANALYZERS
          ============================================================ -->
