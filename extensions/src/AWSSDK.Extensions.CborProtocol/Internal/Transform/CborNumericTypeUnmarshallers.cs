@@ -17,6 +17,7 @@ using System;
 using System.Formats.Cbor;
 using System.Numerics;
 using Amazon.Extensions.Numerics;
+using Amazon.Runtime.Internal.Util;
 
 namespace Amazon.Extensions.CborProtocol.Internal.Transform
 {
@@ -51,7 +52,7 @@ namespace Amazon.Extensions.CborProtocol.Internal.Transform
         /// </summary>
         public static short ReadInt16(CborStreamReader reader) => checked((short)reader.ReadInt32());
 
-        public static BigInteger ReadBigInteger(CborStreamReader reader)
+        public static BigInteger ReadBigInteger(CborStreamReader reader, int maxNumericConversionDigits)
         {
             switch (reader.PeekState())
             {
@@ -62,19 +63,19 @@ namespace Amazon.Extensions.CborProtocol.Internal.Transform
                     // rather than ReadInt64, which overflows below long.MinValue.
                     return BigInteger.MinusOne - reader.ReadCborNegativeIntegerRepresentation();
                 case CborReaderState.Tag:
-                    return ReadTaggedBigInteger(reader, reader.ReadTag());
+                    return ReadTaggedBigInteger(reader, reader.ReadTag(), maxNumericConversionDigits);
                 default:
                     throw new CborContentException($"Expected a CBOR integer or bignum for a bigInteger value but found {reader.PeekState()}.");
             }
         }
 
-        public static BigDecimal ReadBigDecimal(CborStreamReader reader)
+        public static BigDecimal ReadBigDecimal(CborStreamReader reader, int maxNumericConversionDigits)
         {
             switch (reader.PeekState())
             {
                 case CborReaderState.UnsignedInteger:
                 case CborReaderState.NegativeInteger:
-                    return new BigDecimal(ReadBigInteger(reader));
+                    return new BigDecimal(ReadBigInteger(reader, maxNumericConversionDigits));
                 case CborReaderState.Tag:
                     break;
                 default:
@@ -84,7 +85,7 @@ namespace Amazon.Extensions.CborProtocol.Internal.Transform
             var tag = reader.ReadTag();
             if (tag != CborTag.DecimalFraction)
             {
-                return new BigDecimal(ReadTaggedBigInteger(reader, tag));
+                return new BigDecimal(ReadTaggedBigInteger(reader, tag, maxNumericConversionDigits));
             }
 
             // RFC 8949 section 3.4.4: a two-element array [exponent, mantissa], value = mantissa * 10^exponent.
@@ -94,14 +95,23 @@ namespace Amazon.Extensions.CborProtocol.Internal.Transform
                 throw new CborContentException("A CBOR decimal fraction must be an array of exactly two items.");
             }
             var exponent = reader.ReadInt64();
-            var mantissa = ReadBigInteger(reader);
+            var mantissa = ReadBigInteger(reader, maxNumericConversionDigits);
             reader.ReadEndArray();
 
-            // BigDecimal's scale is the negated exponent and must fit in an int.
-            return new BigDecimal(mantissa, checked((int)-exponent));
+            // BigDecimal's scale is the negated exponent and must fit in a signed 32-bit integer, so the
+            // supported exponents run from -2147483647 through 2147483648 inclusive. Anything outside that is
+            // well-formed CBOR this SDK cannot represent, so it is reported as a content error rather than an
+            // arithmetic overflow.
+            if (exponent < -(long)int.MaxValue || exponent > -(long)int.MinValue)
+            {
+                throw new CborContentException(
+                    $"A CBOR decimal fraction exponent of {exponent} produces a bigDecimal scale outside the supported signed 32-bit range.");
+            }
+
+            return new BigDecimal(mantissa, (int)(-exponent));
         }
 
-        private static BigInteger ReadTaggedBigInteger(CborStreamReader reader, CborTag tag)
+        private static BigInteger ReadTaggedBigInteger(CborStreamReader reader, CborTag tag, int maxNumericConversionDigits)
         {
             if (tag != CborTag.UnsignedBigNum && tag != CborTag.NegativeBigNum)
             {
@@ -116,6 +126,11 @@ namespace Amazon.Extensions.CborProtocol.Internal.Transform
                 littleEndian[i] = bigEndian[bigEndian.Length - 1 - i];
             }
             var magnitude = new BigInteger(littleEndian);
+
+            // The bignum arrives as bytes, so the conversion digit limit is checked here, before the value can
+            // reach a decimal conversion.
+            NumericConversionLimits.EnsureMagnitudeWithinLimit(magnitude, maxNumericConversionDigits);
+
             return tag == CborTag.UnsignedBigNum ? magnitude : BigInteger.MinusOne - magnitude;
         }
     }
@@ -164,7 +179,8 @@ namespace Amazon.Extensions.CborProtocol.Internal.Transform
 
         public static CborBigIntegerUnmarshaller Instance { get; } = new CborBigIntegerUnmarshaller();
 
-        public BigInteger Unmarshall(CborUnmarshallerContext context) => CborNumericReader.ReadBigInteger(context.Reader);
+        public BigInteger Unmarshall(CborUnmarshallerContext context) =>
+            CborNumericReader.ReadBigInteger(context.Reader, context.MaxNumericConversionDigits);
     }
 
     public class CborNullableBigIntegerUnmarshaller : ICborUnmarshaller<BigInteger?, CborUnmarshallerContext>
@@ -174,7 +190,7 @@ namespace Amazon.Extensions.CborProtocol.Internal.Transform
         public static CborNullableBigIntegerUnmarshaller Instance { get; } = new CborNullableBigIntegerUnmarshaller();
 
         public BigInteger? Unmarshall(CborUnmarshallerContext context) =>
-            CborNumericReader.TryReadNull(context.Reader) ? (BigInteger?)null : CborNumericReader.ReadBigInteger(context.Reader);
+            CborNumericReader.TryReadNull(context.Reader) ? (BigInteger?)null : CborNumericReader.ReadBigInteger(context.Reader, context.MaxNumericConversionDigits);
     }
 
     public class CborBigDecimalUnmarshaller : ICborUnmarshaller<BigDecimal, CborUnmarshallerContext>
@@ -183,7 +199,8 @@ namespace Amazon.Extensions.CborProtocol.Internal.Transform
 
         public static CborBigDecimalUnmarshaller Instance { get; } = new CborBigDecimalUnmarshaller();
 
-        public BigDecimal Unmarshall(CborUnmarshallerContext context) => CborNumericReader.ReadBigDecimal(context.Reader);
+        public BigDecimal Unmarshall(CborUnmarshallerContext context) =>
+            CborNumericReader.ReadBigDecimal(context.Reader, context.MaxNumericConversionDigits);
     }
 
     public class CborNullableBigDecimalUnmarshaller : ICborUnmarshaller<BigDecimal?, CborUnmarshallerContext>
@@ -193,6 +210,6 @@ namespace Amazon.Extensions.CborProtocol.Internal.Transform
         public static CborNullableBigDecimalUnmarshaller Instance { get; } = new CborNullableBigDecimalUnmarshaller();
 
         public BigDecimal? Unmarshall(CborUnmarshallerContext context) =>
-            CborNumericReader.TryReadNull(context.Reader) ? (BigDecimal?)null : CborNumericReader.ReadBigDecimal(context.Reader);
+            CborNumericReader.TryReadNull(context.Reader) ? (BigDecimal?)null : CborNumericReader.ReadBigDecimal(context.Reader, context.MaxNumericConversionDigits);
     }
 }

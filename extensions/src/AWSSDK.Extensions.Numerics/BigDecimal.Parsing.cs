@@ -186,6 +186,10 @@ namespace Amazon.Extensions.Numerics
             return true;
         }
 
+        // scale = fractionDigits - exponent, with fractionDigits below 2^31, so no exponent beyond 2^32 can give a
+        // scale inside int. Anything larger is rejected early, which also keeps the subtraction from overflowing long.
+        private const long MaxExponentMagnitude = 1L << 32;
+
         private static bool TryParseExponent(string text, ref int index, out long exponent, out string error)
         {
             exponent = 0;
@@ -203,7 +207,9 @@ namespace Amazon.Extensions.Numerics
             while (index < text.Length && text[index] >= '0' && text[index] <= '9')
             {
                 magnitude = magnitude * 10 + (text[index] - '0');
-                if (magnitude > int.MaxValue)
+                // The exponent itself may exceed int: "1E+2147483648" has scale int.MinValue, which is valid. The
+                // caller rejects any scale outside int, so this bound only has to keep that arithmetic in range.
+                if (magnitude > MaxExponentMagnitude)
                 {
                     error = "The exponent is outside the supported range.";
                     return false;

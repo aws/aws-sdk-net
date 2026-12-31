@@ -262,6 +262,10 @@ namespace Amazon.Extensions.NETCore.Setup
             {
                 config.JsonMaxDepth = defaultConfig.JsonMaxDepth.Value;
             }
+            if (defaultConfig.MaxNumericConversionDigits.HasValue)
+            {
+                config.MaxNumericConversionDigits = defaultConfig.MaxNumericConversionDigits.Value;
+            }
             if (defaultConfig.DisableClockSkewCorrection.HasValue)
             {
                 config.DisableClockSkewCorrection = defaultConfig.DisableClockSkewCorrection.Value;

@@ -16,6 +16,9 @@ namespace Amazon.CborProtocol.Tests;
 /// </summary>
 public class NumericTypesTests
 {
+    // The conversion digit limit the specification requires by default (Core keeps the same value internal).
+    private const int DefaultMaxNumericConversionDigits = 4300;
+
     [Theory]
     // RFC 8949 appendix A: 18446744073709551616 (2^64) as a bignum.
     [InlineData("18446744073709551616", "C249010000000000000000")]
@@ -71,6 +74,8 @@ public class NumericTypesTests
     [InlineData("1.50", "C482211896")]
     [InlineData("-0.5", "C4822024")]
     [InlineData("1E+3", "C4820301")]
+    // Scale int.MinValue: the exponent is +2147483648, which 32-bit negation would wrap to -2147483648.
+    [InlineData("1E+2147483648", "C4821A8000000001")]
     public void BigDecimal_IsWrittenAsDecimalFraction_AndReadBack(string text, string expectedHex)
     {
         var value = BigDecimal.Parse(text, CultureInfo.InvariantCulture);
@@ -116,17 +121,56 @@ public class NumericTypesTests
         Assert.Throws<CborContentException>(() => { Read(CborBigIntegerUnmarshaller.Instance, bytes); });
     }
 
-    [Fact]
-    public void BigDecimal_ScaleOutsideInt32_Throws()
+    private static byte[] DecimalFraction(long cborExponent, long coefficient)
     {
         var writer = new CborWriter();
         writer.WriteTag(CborTag.DecimalFraction);
         writer.WriteStartArray(2);
-        writer.WriteInt64((long)int.MaxValue + 2);
-        writer.WriteInt32(1);
+        writer.WriteInt64(cborExponent);
+        writer.WriteInt64(coefficient);
         writer.WriteEndArray();
+        return writer.Encode();
+    }
 
-        Assert.Throws<OverflowException>(() => { Read(CborBigDecimalUnmarshaller.Instance, writer.Encode()); });
+    /// <summary>
+    /// A scale outside the signed 32-bit range is well-formed CBOR this SDK cannot represent, so the
+    /// specification requires a deserialization error rather than an arithmetic overflow.
+    /// </summary>
+    [Theory]
+    [InlineData(2147483649L)]   // scale -2147483649
+    [InlineData(-2147483648L)]  // scale 2147483648
+    public void BigDecimal_ScaleOutsideInt32_ReportsContentError(long cborExponent)
+    {
+        Assert.Throws<CborContentException>(() => { Read(CborBigDecimalUnmarshaller.Instance, DecimalFraction(cborExponent, 1)); });
+    }
+
+    /// <summary>
+    /// The inclusive edges of the supported range: a signed 32-bit scale accepts CBOR exponents from
+    /// -2147483647 through 2147483648.
+    /// </summary>
+    [Theory]
+    [InlineData(2147483648L, int.MinValue)]
+    [InlineData(-2147483647L, int.MaxValue)]
+    public void BigDecimal_ScaleAtInt32Edges_IsAccepted(long cborExponent, int expectedScale)
+    {
+        var actual = Read(CborBigDecimalUnmarshaller.Instance, DecimalFraction(cborExponent, 1));
+
+        Assert.Equal(BigInteger.One, actual.UnscaledValue);
+        Assert.Equal(expectedScale, actual.Scale);
+    }
+
+    /// <summary>
+    /// A bignum arrives as bytes, so the conversion digit limit is enforced before the magnitude can reach a
+    /// decimal conversion.
+    /// </summary>
+    [Fact]
+    public void BigInteger_BeyondDigitLimit_IsRejected()
+    {
+        var tooLarge = BigInteger.Pow(10, DefaultMaxNumericConversionDigits);
+        var writer = new CborWriter();
+        writer.WriteBigInteger(tooLarge);
+
+        Assert.Throws<OverflowException>(() => { Read(CborBigIntegerUnmarshaller.Instance, writer.Encode()); });
     }
 
     [Theory]

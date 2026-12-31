@@ -76,7 +76,7 @@ namespace Amazon.NumericTypesJson.Model.Internal.MarshallTransformations
                 context.Writer.WriteStartArray();
                 foreach (var publicRequestBigDecimalListListValue in publicRequest.BigDecimalList)
                 {
-                    StringUtils.WriteBigDecimalValue(context.Writer, publicRequestBigDecimalListListValue);
+                    StringUtils.WriteBigDecimalValue(context.Writer, publicRequestBigDecimalListListValue, context.Request);
                 }
                 context.Writer.WriteEndArray();
             }
@@ -88,14 +88,14 @@ namespace Amazon.NumericTypesJson.Model.Internal.MarshallTransformations
                 {
                     context.Writer.WritePropertyName(publicRequestBigDecimalMapKvp.Key);
                     var publicRequestBigDecimalMapValue = publicRequestBigDecimalMapKvp.Value;
-                    StringUtils.WriteBigDecimalValue(context.Writer, publicRequestBigDecimalMapValue);
+                    StringUtils.WriteBigDecimalValue(context.Writer, publicRequestBigDecimalMapValue, context.Request);
                 }
                 context.Writer.WriteEndObject();
             }
             if (publicRequest.IsSetBigDecimalValue())
             {
                 context.Writer.WritePropertyName("BigDecimalValue");
-                StringUtils.WriteBigDecimalValue(context.Writer, publicRequest.BigDecimalValue.Value);
+                StringUtils.WriteBigDecimalValue(context.Writer, publicRequest.BigDecimalValue.Value, context.Request);
             }
             if (publicRequest.IsSetBigIntegerList())
             {
@@ -103,7 +103,7 @@ namespace Amazon.NumericTypesJson.Model.Internal.MarshallTransformations
                 context.Writer.WriteStartArray();
                 foreach (var publicRequestBigIntegerListListValue in publicRequest.BigIntegerList)
                 {
-                    StringUtils.WriteBigIntegerValue(context.Writer, publicRequestBigIntegerListListValue);
+                    StringUtils.WriteBigIntegerValue(context.Writer, publicRequestBigIntegerListListValue, context.Request);
                 }
                 context.Writer.WriteEndArray();
             }
@@ -115,14 +115,14 @@ namespace Amazon.NumericTypesJson.Model.Internal.MarshallTransformations
                 {
                     context.Writer.WritePropertyName(publicRequestBigIntegerMapKvp.Key);
                     var publicRequestBigIntegerMapValue = publicRequestBigIntegerMapKvp.Value;
-                    StringUtils.WriteBigIntegerValue(context.Writer, publicRequestBigIntegerMapValue);
+                    StringUtils.WriteBigIntegerValue(context.Writer, publicRequestBigIntegerMapValue, context.Request);
                 }
                 context.Writer.WriteEndObject();
             }
             if (publicRequest.IsSetBigIntegerValue())
             {
                 context.Writer.WritePropertyName("BigIntegerValue");
-                StringUtils.WriteBigIntegerValue(context.Writer, publicRequest.BigIntegerValue.Value);
+                StringUtils.WriteBigIntegerValue(context.Writer, publicRequest.BigIntegerValue.Value, context.Request);
             }
             if (publicRequest.IsSetByteList())
             {

@@ -19,6 +19,7 @@ using System.Text;
 
 using Amazon.Runtime.Internal;
 using Amazon.Runtime.Internal.Auth;
+using Amazon.Runtime.Internal.Util;
 
 namespace Amazon.Runtime
 {
@@ -74,5 +75,12 @@ namespace Amazon.Runtime
         /// Checksum algorithms that are supported for validating the integrity of this request's response
         /// </summary>
         protected internal virtual ReadOnlyCollection<CoreChecksumAlgorithm> ChecksumResponseAlgorithms => new List<CoreChecksumAlgorithm>(0).AsReadOnly();
+
+        /// <summary>
+        /// The conversion digit limit for modeled bigInteger and bigDecimal values in this request, copied from
+        /// the client configuration by the marshaller handler just before the request is marshalled. Marshalling
+        /// outside the pipeline, such as when presigning, keeps the 4,300 digit default.
+        /// </summary>
+        internal int MaxNumericConversionDigits { get; set; } = NumericConversionLimits.DefaultMaxNumericConversionDigits;
     }
 }

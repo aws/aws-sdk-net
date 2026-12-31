@@ -804,7 +804,7 @@ namespace Amazon.Runtime.Internal.Transform
 
         public BigInteger Unmarshall(XmlUnmarshallerContext context)
         {
-            return BigInteger.Parse(context.ReadText(), NumberStyles.Integer, CultureInfo.InvariantCulture);
+            return StringUtils.ParseBigInteger(context.ReadText(), context.MaxNumericConversionDigits);
         }
         public BigInteger Unmarshall(JsonUnmarshallerContext context, ref StreamingUtf8JsonReader reader)
         {
@@ -814,7 +814,7 @@ namespace Amazon.Runtime.Internal.Transform
             {
                 return default(BigInteger);
             }
-            return BigInteger.Parse(text, NumberStyles.Integer, CultureInfo.InvariantCulture);
+            return StringUtils.ParseBigInteger(text, context.MaxNumericConversionDigits);
         }
     }
 
@@ -845,7 +845,7 @@ namespace Amazon.Runtime.Internal.Transform
             {
                 return null;
             }
-            return BigInteger.Parse(text, NumberStyles.Integer, CultureInfo.InvariantCulture);
+            return StringUtils.ParseBigInteger(text, context.MaxNumericConversionDigits);
         }
 
         public BigInteger? Unmarshall(JsonUnmarshallerContext context, ref StreamingUtf8JsonReader reader)
@@ -857,7 +857,7 @@ namespace Amazon.Runtime.Internal.Transform
             {
                 return null;
             }
-            return BigInteger.Parse(text, NumberStyles.Integer, CultureInfo.InvariantCulture);
+            return StringUtils.ParseBigInteger(text, context.MaxNumericConversionDigits);
         }
     }
 
@@ -881,7 +881,7 @@ namespace Amazon.Runtime.Internal.Transform
 
         public BigDecimal Unmarshall(XmlUnmarshallerContext context)
         {
-            return BigDecimal.Parse(context.ReadText(), CultureInfo.InvariantCulture);
+            return StringUtils.ParseBigDecimal(context.ReadText(), context.MaxNumericConversionDigits);
         }
         public BigDecimal Unmarshall(JsonUnmarshallerContext context, ref StreamingUtf8JsonReader reader)
         {
@@ -891,7 +891,7 @@ namespace Amazon.Runtime.Internal.Transform
             {
                 return default(BigDecimal);
             }
-            return BigDecimal.Parse(text, CultureInfo.InvariantCulture);
+            return StringUtils.ParseBigDecimal(text, context.MaxNumericConversionDigits);
         }
     }
 
@@ -922,7 +922,7 @@ namespace Amazon.Runtime.Internal.Transform
             {
                 return null;
             }
-            return BigDecimal.Parse(text, CultureInfo.InvariantCulture);
+            return StringUtils.ParseBigDecimal(text, context.MaxNumericConversionDigits);
         }
 
         public BigDecimal? Unmarshall(JsonUnmarshallerContext context, ref StreamingUtf8JsonReader reader)
@@ -934,7 +934,7 @@ namespace Amazon.Runtime.Internal.Transform
             {
                 return null;
             }
-            return BigDecimal.Parse(text, CultureInfo.InvariantCulture);
+            return StringUtils.ParseBigDecimal(text, context.MaxNumericConversionDigits);
         }
     }
 

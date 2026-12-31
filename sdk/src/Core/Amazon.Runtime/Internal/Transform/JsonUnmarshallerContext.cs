@@ -141,6 +141,8 @@ namespace Amazon.Runtime.Internal.Transform
                 baseStream = responseStream;
 
             _jsonMaxDepth = requestContext?.ClientConfig?.JsonMaxDepth ?? JsonConstants.JsonMaxDepth;
+            this.MaxNumericConversionDigits = requestContext?.ClientConfig?.MaxNumericConversionDigits
+                ?? NumericConversionLimits.DefaultMaxNumericConversionDigits;
         }
 
         #endregion

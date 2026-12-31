@@ -116,6 +116,10 @@ namespace Amazon.Runtime.Internal
                         break;
                 }
 
+                // The generated marshallers only receive the request object, so the client's conversion digit
+                // limit travels on it, the same way CoreChecksumMode does above.
+                requestContext.OriginalRequest.MaxNumericConversionDigits = requestContext.ClientConfig.MaxNumericConversionDigits;
+
                 requestContext.Request = requestContext.Marshaller.Marshall(requestContext.OriginalRequest);
                 requestContext.Request.AuthenticationRegion = requestContext.ClientConfig.AuthenticationRegion;
 

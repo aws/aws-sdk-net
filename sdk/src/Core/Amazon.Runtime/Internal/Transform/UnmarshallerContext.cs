@@ -33,6 +33,13 @@ namespace Amazon.Runtime.Internal.Transform
         private bool disposed = false;
 
         protected bool MaintainResponseBody { get; set; }
+
+        /// <summary>
+        /// The conversion digit limit for modeled <c>bigInteger</c> and <c>bigDecimal</c> values, taken from the
+        /// client configuration that issued the request. Defaults to 4,300 when no configuration is available,
+        /// such as for an event-stream message or a directly constructed context.
+        /// </summary>
+        public int MaxNumericConversionDigits { get; internal set; } = NumericConversionLimits.DefaultMaxNumericConversionDigits;
         protected bool IsException { get; set; }
         protected Crc32Stream CrcStream { get; set; }
         protected int Crc32Result { get; set; }

@@ -63,7 +63,7 @@ namespace AWSSDK.ProtocolTests.NumericTypes
             Assert.AreEqual(BigIntegerText, Child(root, "BigIntegerValue").Value);
             Assert.AreEqual(BigDecimalText, Child(root, "BigDecimalValue").Value);
             CollectionAssert.AreEqual(new[] { "-128", "127" }, Child(root, "ByteList").Elements().Select(e => e.Value).ToArray());
-            Assert.AreEqual("1000", Child(root, "BigDecimalMap").Descendants().Single(e => e.Name.LocalName == "value").Value);
+            Assert.AreEqual("1E+3", Child(root, "BigDecimalMap").Descendants().Single(e => e.Name.LocalName == "value").Value);
             Assert.AreEqual(NestedBigDecimalText, Child(Child(root, "Nested"), "BigDecimalValue").Value);
         }
 
@@ -129,6 +129,30 @@ namespace AWSSDK.ProtocolTests.NumericTypes
         [TestMethod]
         [TestCategory("ProtocolTest")]
         [TestCategory("RequestTest")]
+        public void RestXml_HttpBindings_EscapeTheExponentSign()
+        {
+            // The specification's text form writes a negative scale with an exponent, and a literal "+" in a
+            // URI label or query string would be read as a space, so it must be sent as %2B.
+            var request = new RestXmlSvc.Model.HttpNumbersRequest
+            {
+                LabelByte = 1,
+                LabelShort = 1,
+                LabelBigInteger = System.Numerics.BigInteger.One,
+                LabelBigDecimal = BigDecimal("1E+12"),
+                QueryBigDecimal = BigDecimal("1E+12"),
+            };
+            var config = new RestXmlSvc.AmazonNumericTypesRestXmlConfig { ServiceURL = "https://test.com/" };
+
+            var marshalled = ProtocolTestUtils.RunMockRequest(request, new RestXmlSvc.Model.Internal.MarshallTransformations.HttpNumbersRequestMarshaller(), config);
+
+            var uri = AmazonServiceClient.ComposeUrl(marshalled);
+            Assert.AreEqual("/HttpNumbers/1/1/1/1E%2B12", ProtocolTestUtils.GetEncodedResourcePathFromOriginalString(uri));
+            CollectionAssert.Contains(ProtocolTestUtils.GetQuerySegmentsFromOriginalString(uri), "BigDecimal=1E%2B12");
+        }
+
+        [TestMethod]
+        [TestCategory("ProtocolTest")]
+        [TestCategory("RequestTest")]
         public void RestXml_HttpBindings_WriteDecimalText()
         {
             var request = new RestXmlSvc.Model.HttpNumbersRequest
@@ -156,7 +180,7 @@ namespace AWSSDK.ProtocolTests.NumericTypes
                 CollectionAssert.Contains(query, "ShortList=1");
                 CollectionAssert.Contains(query, "ShortList=-2");
                 Assert.AreEqual(BigIntegerInMapText, marshalled.Headers["X-BigInteger"]);
-                Assert.AreEqual("1.50,1000", marshalled.Headers["X-BigDecimalList"]);
+                Assert.AreEqual("1.50,1E+3", marshalled.Headers["X-BigDecimalList"]);
                 Assert.AreEqual("-1,2", marshalled.Headers["X-ShortList"]);
             });
         }

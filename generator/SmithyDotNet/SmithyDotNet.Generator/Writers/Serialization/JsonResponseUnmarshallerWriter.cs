@@ -381,7 +381,11 @@ public sealed class JsonResponseUnmarshallerWriter(GenerationContext context, st
             LongShape => $"long.Parse({value}, CultureInfo.InvariantCulture)",
             FloatShape => $"float.Parse({value}, CultureInfo.InvariantCulture)",
             DoubleShape => $"double.Parse({value}, CultureInfo.InvariantCulture)",
-            ByteShape or ShortShape or BigIntegerShape or BigDecimalShape => $"{TypeMapper.MapNonNullableScalar(member.Type.Target)}.Parse({value}, CultureInfo.InvariantCulture)",
+            // The arbitrary-precision types parse through StringUtils so the conversion digit limit from the
+            // client configuration applies, and so bigInteger accepts an integral exponent such as "12E2".
+            BigIntegerShape => $"StringUtils.ParseBigInteger({value}, context.MaxNumericConversionDigits)",
+            BigDecimalShape => $"StringUtils.ParseBigDecimal({value}, context.MaxNumericConversionDigits)",
+            ByteShape or ShortShape => $"{TypeMapper.MapNonNullableScalar(member.Type.Target)}.Parse({value}, CultureInfo.InvariantCulture)",
             _ => throw new GeneratorException($"Unsupported header member type '{member.Type.DotNetType}' (member: {member.PropertyName})."),
         };
     }
@@ -405,6 +409,14 @@ public sealed class JsonResponseUnmarshallerWriter(GenerationContext context, st
             // (restJson1's header binding default); the shared helper maps it to the runtime parser's name.
             var format = HttpBindingConversions.TimestampFormatName(element.TimestampFormat ?? "http-date");
             return $"""MultiValueHeaderParser.ToDateTimeList({value}, "{format}")""";
+        }
+        if (element.Target is BigIntegerShape)
+        {
+            return $"MultiValueHeaderParser.ToValueTypeList<{element.DotNetType}>({value}, s => StringUtils.ParseBigInteger(s, context.MaxNumericConversionDigits))";
+        }
+        if (element.Target is BigDecimalShape)
+        {
+            return $"MultiValueHeaderParser.ToValueTypeList<{element.DotNetType}>({value}, s => StringUtils.ParseBigDecimal(s, context.MaxNumericConversionDigits))";
         }
         if (element is { IsScalar: true, IsSparse: false, NeedsTypedHeaderConverter: true })
         {
